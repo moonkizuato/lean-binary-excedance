@@ -15,3 +15,19 @@ The project entry point is [SequenceProofs.lean](../SequenceProofs.lean). To ins
 | Two block sums | [Level recurrence](LevelTriangle.lean) and [power differences](PowerDifferences.lean) → [common expansion](BlockExpansion.lean) → [trailing blocks](TrailingBlocks.lean), [run lengths](RunLengths.lean), [leading blocks](LeadingBlocks.lean) and [boundary equivalence](LevelBoundary.lean) |
 | A358612 | [Division-free rows](ExtendedStirling.lean) → [basis expansion](RisingExpansion.lean) → [coefficient formulas](StirlingCoefficients.lean) and [Stirling updates](WalkKernel.lean) |
 | A329369 (10) | [Prefix paths](PrefixFlow.lean) → [first departure](SeedSplit.lean) → [prefix product](PrefixProduct.lean) → [ordered coefficients](TagCoefficients.lean) → [polynomial rows](TaggedRows.lean) → [exact support](TaggedAux.lean) |
+
+## Further results
+
+See [binary concatenation and polynomial coefficients](../MIRROR.md), [the two A380971 corrections](../A380971.md) and [the prior-work comparison](../PRIOR_WORK.md).
+
+| Result | Read in this order |
+|---|---|
+| Weighted inner product and uniqueness | [Bit reversal with complement](MirrorWords.lean) → [adjoints](AdjointRows.lean) → [recovering the original row index](RowRecovery.lean) |
+| Determinant | [Sum of squares and strictness](SpliceGap.lean) → [factorial bound and minimum cases](GapMinimum.lean) |
+| A379817 | [Positive support and weighted log-concavity](RowShape.lean) · [sums over binary words](DyadicSum.lean) → [column sums](ColumnTotals.lean) |
+| A329369 (10) | [Single coefficient](TagFactor.lean) → [greatest common divisor](PrefixDivisor.lean) → [block sum](ColumnTotals.lean) |
+| Nonzero coefficients | [Prefix products](PrefixShape.lean) → [log-concavity with equality cases](TagShape.lean) → [maxima](TagPeaks.lean) → [two infinite families of ties](TagTies.lean) |
+| A380971 definitions | [Arrays](A380971Rows.lean) → [polynomial existence and uniqueness](SourcePolynomials.lean) → [statements for all models](A380971.lean) |
+| First formula | [Signed coordinates](SignedCoordinates.lean) → [shifted rows](ShiftedTriangle.lean) → [exact range](FirstRange.lean) · [reference value for A380944](ReferenceStirling.lean) |
+| Second formula | [Sums by weight](WeightBlocks.lean) → [cutoff comparison](CutoffComparison.lean) · [A380179 double sum](A380179.lean) → [recurrence](TriangleRecurrence.lean) → [exact range](SecondRange.lean) |
+| Signed arithmetic | [Integer row factors](SignedBoundary.lean) · [negative columns in MO 434911](SignedGap.lean) |

@@ -4,9 +4,23 @@
 
 本项目研究 OEIS 中一组由 Mikhail Kurkov 提出的猜想。核心对象是一个排列中满足 $\pi(i)>i$ 的位置集合。用二进制数记录这些位置，就能把排列计数、二项式系数的奇偶性、有限差分和两类 Stirling 数放在同一套计算中。
 
-项目涵盖 [A329369](https://oeis.org/A329369) 公式栏的 10 条编号猜想及评论栏的 2 条猜想、[A373183](https://oeis.org/A373183) 的 9 条编号猜想，并研究 [A358612](https://oeis.org/A358612)、[A379817](https://oeis.org/A379817) 与 [A284005](https://oeis.org/A284005) 的相关公式。部分公式互为特例，也有已经发表或形式化的结果。下文分别列出证明、反例、边界约定和已有工作。
+项目涵盖 [A329369](https://oeis.org/A329369) 公式栏的 10 条编号猜想及评论栏的 2 条猜想、[A373183](https://oeis.org/A373183) 的 9 条编号猜想，并研究 [A358612](https://oeis.org/A358612)、[A379817](https://oeis.org/A379817)、[A284005](https://oeis.org/A284005) 和 [A380971](https://oeis.org/A380971) 的相关公式。部分公式互为特例，也有已经发表或形式化的结果。下文分别列出证明、反例、边界约定和已有工作。
 
-## 重点结果
+## 本次证明了什么
+
+**[从多项式的一个系数读出另一张表](MIRROR.md)。** 把一个正整数切成非空前缀 $q$ 和 $w$ 位后缀 $t$。设 $p=\lfloor q/2\rfloor$，$h$ 是 $q$ 的二进制 1 的个数，$D_w(t)$ 把后缀按原宽度倒序并逐位取反。若 $P_n$ 是 A329369 第 10 条的多项式，则
+
+$$
+[X^p]P_{2^wq+t}(X)=\mathrm{A284005}(p)\,h!\,\mathrm{A379817}(D_w(t),h-1).
+$$
+
+例如固定前缀 `11`，后缀遍历 `00` 至 `11`，一次项系数依次为 $12,4,8,0$。公式同时给出一整组系数的[最大公约数](SequenceProofs/PrefixDivisor.lean)和[总和](SequenceProofs/ColumnTotals.lean)。进一步证明了非零系数按幂次排序后的对数凹性，精确刻画等号情形，并给出[两族并列峰值](SequenceProofs/TagTies.lean)。A379817 的行还能恢复输入，见[拼接恒等式和严格不等式](MIRROR.md#拼接恒等式)。
+
+**[A380971 两条猜想的成立范围和修正](A380971.md)。** 第一条对非负整数 $m,k$ 恰在 $m=0$ 时成立，其余情形右侧偏小。第二条在 $0\le k<n$ 内恰在 $n=k+1$ 时成立，其余情形右侧偏大。两条修正式都已在 [Lean 中证明](SequenceProofs/A380971.lean)，分别适用于原题的全部参数。第一条[已有公开反例](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean)。
+
+**[查重结果](PRIOR_WORK.md)。** MathOverflow 434911 已有[完整文字证明](https://github.com/xinjieyua/dyadic-sequence-notes/blob/3f2c639ab2e6dda2bae07336d54c1234042a96f3/mathoverflow-434911.pdf)，A373183 九条都有[此前的形式化记录](https://github.com/NOELOO6/lean-conjecture-proofs/blob/b5c53429cebebd7a726abf4e01ecff34f1fd3a23/solutions/A373183.md)。下文保留原式、反例和不同推导，方便核对。尚未检索到对应证明的结果也不据此主张首证。
+
+## 其他问题的形式化与化简
 
 **[MathOverflow 434911](https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1) 的原式与化简。** 将 $n$ 个连续的 1 中从右数第 $p$ 位清零（从 0 开始），在末尾追加 $m$ 个零。这个数对应的排列计数可以只用第二类 Stirling 数 $S$ 和二项式系数写成
 
@@ -20,7 +34,7 @@ $$
 
 **最容易手算的结果是 [A373183 第 5 条](https://oeis.org/A373183) 的反例。** 取 $(n,k,m,q)=(0,2,1,0)$。此时求和只含两项，两个系数都是 1。左边为 $\mathrm{A329369}(0)+\mathrm{A329369}(2)=1+3=4$，右边为 $2!\,\mathrm{A357990}(0,2)=2$。这里 $q<2^m$ 仍然成立。
 
-我们在 Lean 中证明了两族反例和一个修正定理。令 $\ell(x)$ 为二进制长度，取 $\ell(0)=0$，并记原式左端为 $L$，右端为 $R$。当 $k>0$ 且 $0\le q<2^m$ 时，
+[同一反例和分段修正](https://github.com/NOELOO6/lean-conjecture-proofs/blob/b5c53429cebebd7a726abf4e01ecff34f1fd3a23/Conjectures/A373183.lean#L425-L488)已见于更早的 Lean 证明。本项目给出两族反例和一个修正定理。令 $\ell(x)$ 为二进制长度，取 $\ell(0)=0$，并记原式左端为 $L$，右端为 $R$。当 $k>0$ 且 $0\le q<2^m$ 时，
 
 $$
 L=k^{\ell(n)+m-\ell(2^mn+q)} R.
@@ -76,7 +90,7 @@ $$
 
 A329369 公式 9、10 和 A379817 最后一条共用一个辅助递推。若把原文的 $n>0$ 同时用于奇数行和偶数行，就会遗漏第 1 行。我们采用奇数行在 $n=0$ 也成立的自然解释，因此 $c(1,1)=1$，且 $j>1$ 时 $c(1,j)=0$。
 
-[Boundary.lean](SequenceProofs/Boundary.lean) 还证明了更精确的结论。即使只要求正父行递推，对角线等式以及反向数组等式各自都与这组缺失的初值等价。文件给出了满足受限规则、但不满足对角线等式的具体数组。
+[Boundary.lean](SequenceProofs/Boundary.lean) 还证明了更精确的结论。即使只要求正父行递推，对角线等式以及反向数组等式各自都与这组缺失的初值等价。文件给出了满足受限规则、但不满足对角线等式的具体数组。[SignedBoundary.lean](SequenceProofs/SignedBoundary.lean) 又在整数上验证这一条件，允许行外系数中出现负因子。
 
 A373183 公式 3 与 A329369 公式 8 共用系数 $W$。原文只给了 $k<n$ 的递推，计算 $k=n-1$ 时却会读到较小一行的对角线。参照原文引用的四张欧拉数表，取 $W(0,0,m)=1$，正数行 $W(n,n,m)=0$，其中 $m>0$。[LevelBoundary](SequenceProofs/LevelBoundary.lean) 证明了在其余规则下，此约定与 A373183 公式 3 的整族分段恒等式等价。仅检查所有由一串 1 后接一个 0 构成的二进制串，就已足以确定它。
 
@@ -101,11 +115,11 @@ lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-运行 `python replay.py --all` 可导出全部定理并调用六个检查程序。运行 `python verify.py` 可执行独立数值核对，包括枚举 1 至 10 个元素的所有排列。两个 Python 脚本仅使用标准库。Lean 证明不依赖数值脚本。
+运行 `python replay.py --all` 可导出全部定理并调用六个检查程序。运行 `python verify.py` 可执行独立数值核对，包括枚举 1 至 10 个元素的所有排列。另用 `python verify_extensions.py` 核对多项式系数、拼接、行形状和 A380971 的两条公式。`python audit_environment.py` 核查编译后的模块和每个定理的公理依赖。四个 Python 脚本均只使用标准库。Lean 证明不依赖数值脚本。
 
 ## 证据和边界
 
-- [验证记录](VERIFICATION.md) 列出了 46 个证明模块、470 个定理声明（含引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
+- [验证记录](VERIFICATION.md) 列出了 74 个证明模块、714 个定理声明（含引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
 - “猜想”指所引 OEIS 版本中的标注。文献检索无法证明世界范围内尚无证明。本项目不主张首证，也不代表 OEIS 或期刊审稿结论。
-- 已有工作包括 Ehrenborg 与 Steingrímsson 的[排列越位集合论文](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf)，尤其是引理 6.1 和定理 6.3。已有的相关形式化、不同题目之间的区别以及出处列于[证明笔记](PROOFS.md#sources-and-scope)。
+- 已有工作包括 Ehrenborg 与 Steingrímsson 的[排列越位集合论文](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf)，尤其是引理 6.1 和定理 6.3。已有的相关形式化、不同题目之间的区别以及出处列于[已有工作](PRIOR_WORK.md)和[英文证明笔记](PROOFS.md#sources-and-scope)。
 - 本项目由 OpenAI Codex 辅助完成。题意与代码之间的对应仍值得人工复核。

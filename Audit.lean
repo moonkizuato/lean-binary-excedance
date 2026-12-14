@@ -234,3 +234,156 @@ open SequenceProofs
 
 #check MO434911.simplified
 #print axioms MO434911.simplified
+
+#check Mirror.dual_twice
+#print axioms Mirror.dual_twice
+
+#check Mirror.a379817_splice
+#print axioms Mirror.a379817_splice
+
+#check Mirror.splice_comm
+#print axioms Mirror.splice_comm
+
+#check Mirror.a379817_projective
+#print axioms Mirror.a379817_projective
+
+#check Mirror.splice_squares
+#print axioms Mirror.splice_squares
+
+#check Mirror.weighted_bound
+#print axioms Mirror.weighted_bound
+
+#check Mirror.splice_strict
+#print axioms Mirror.splice_strict
+
+#check Mirror.splice_eq_iff
+#print axioms Mirror.splice_eq_iff
+
+#check Mirror.a379817_column_sum
+#print axioms Mirror.a379817_column_sum
+
+#check Tags.mass_closed
+#print axioms Tags.mass_closed
+
+#check Tags.a329369_a379817_factor
+#print axioms Tags.a329369_a379817_factor
+
+#check Tags.cutValue_spec
+#print axioms Tags.cutValue_spec
+
+#check Tags.unit_attained
+#print axioms Tags.unit_attained
+
+#check Tags.cut_gcd
+#print axioms Tags.cut_gcd
+
+#check Tags.tagged_block_sum
+#print axioms Tags.tagged_block_sum
+
+#check Tags.c_initial
+#print axioms Tags.c_initial
+
+#check Tags.tagged_log_concave
+#print axioms Tags.tagged_log_concave
+
+#check Tags.c_strict_iff
+#print axioms Tags.c_strict_iff
+
+#check Tags.gap_le_peak
+#print axioms Tags.gap_le_peak
+
+#check Tags.maxima_iff
+#print axioms Tags.maxima_iff
+
+#check Tags.increment_zero
+#print axioms Tags.increment_zero
+
+#check Tags.increment_one
+#print axioms Tags.increment_one
+
+#check Tags.lift_tie
+#print axioms Tags.lift_tie
+
+#check Tags.two_ones_peaks
+#print axioms Tags.two_ones_peaks
+
+#check Tags.three_ones_peaks
+#print axioms Tags.three_ones_peaks
+
+#check Kurkov.a380971_definitions
+#print axioms Kurkov.a380971_definitions
+
+#check Kurkov.polynomial_coeff
+#print axioms Kurkov.polynomial_coeff
+
+#check Kurkov.shifted_V
+#print axioms Kurkov.shifted_V
+
+#check Kurkov.shifted_count
+#print axioms Kurkov.shifted_count
+
+#check Kurkov.a380944_all_ones
+#print axioms Kurkov.a380944_all_ones
+
+#check Kurkov.first_source
+#print axioms Kurkov.first_source
+
+#check Kurkov.first_underestimate
+#print axioms Kurkov.first_underestimate
+
+#check Kurkov.a380179_diagonal
+#print axioms Kurkov.a380179_diagonal
+
+#check Kurkov.a380179_next
+#print axioms Kurkov.a380179_next
+
+#check Kurkov.a380179_signed
+#print axioms Kurkov.a380179_signed
+
+#check Kurkov.second_source
+#print axioms Kurkov.second_source
+
+#check Kurkov.second_strict
+#print axioms Kurkov.second_strict
+
+#check Kurkov.printed_failures
+#print axioms Kurkov.printed_failures
+
+#check Kurkov.first_witness
+#print axioms Kurkov.first_witness
+
+#check Kurkov.second_witness
+#print axioms Kurkov.second_witness
+
+#check Mirror.gap_factorial
+#print axioms Mirror.gap_factorial
+
+#check Mirror.gap_two_iff
+#print axioms Mirror.gap_two_iff
+
+#check RowShape.row_pos_iff
+#print axioms RowShape.row_pos_iff
+
+#check RowShape.a379817_log_concave
+#print axioms RowShape.a379817_log_concave
+
+#check SignedGap.model_exists
+#print axioms SignedGap.model_exists
+
+#check SignedGap.original_signed
+#print axioms SignedGap.original_signed
+
+#check SignedGap.no_truncation
+#print axioms SignedGap.no_truncation
+
+#check SignedGap.simplified_signed
+#print axioms SignedGap.simplified_signed
+
+#check SignedBoundary.model
+#print axioms SignedBoundary.model
+
+#check SignedBoundary.diagonal_iff
+#print axioms SignedBoundary.diagonal_iff
+
+#check SignedBoundary.triangle_iff
+#print axioms SignedBoundary.triangle_iff

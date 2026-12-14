@@ -1,16 +1,16 @@
 # 复核记录
 
-2026 年 12 月 13 日在 Windows x86-64 本地核验。Lean 固定为 [v4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，mathlib 固定到 [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。依赖的精确版本均记录在 [lake-manifest.json](lake-manifest.json) 中。
+2026 年 12 月 14 日在 Windows x86-64 本地核验。Lean 固定为 [v4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，mathlib 固定到 [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。依赖的精确版本均记录在 [lake-manifest.json](lake-manifest.json) 中。
 
 ## Lean 验证
 
 | 检查 | 实测结果 |
 |---|---|
 | `lake build` | 项目构建成功 |
-| `lake env lean -DwarningAsError=true Audit.lean` | 76 个主要定理的类型与公理报告成功输出 |
+| `lake env lean -DwarningAsError=true Audit.lean` | 127 个主要定理的类型与公理报告成功输出 |
 | `lake env leanchecker --fresh --verbose SequenceProofs` | 从空内核环境重放，退出码 0 |
-| 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 46 个模块都返回 0 |
-| `python replay.py --all` | 470 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
+| 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 74 个模块都返回 0 |
+| `python replay.py --all` | 714 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
 
 导出检查使用 Lean 工具链自带的 `leanchecker`、`leanchecker-paranoid`、`lean4lean`、`nanoda_bin`、`con-leche` 和 `con-ron`。这些程序共享同一份输入。它们的声明计数口径不同，验收依据为退出码、导出定理名单和公理名单。检查脚本不会将一次数值测试当作定理证明。
 
@@ -23,12 +23,16 @@ lake build
 lake env lean -DwarningAsError=true Audit.lean
 lake env leanchecker --fresh --verbose SequenceProofs
 python replay.py --all
+python audit_environment.py
 python verify.py
+python verify_extensions.py
 ```
 
 普通构建与 `Audit.lean` 只需要项目的 Lean 和 Lake 依赖。导出复核与交叉测试需要 Python 3.10 或更高版本。`replay.py` 在临时目录生成导出，检查结束后清理临时目录。若本地工具链不包含全部额外检查器，可以省略 `--all`，只用 Lean 内核复核。
 
 完整复核还在独立目录重新构建了项目。它复用已经固定版本的依赖目录，开始时没有本项目的编译产物。两次导出检查均要求列出的定理全部出现。六个程序验证同一份导出，它们之间共享部分实现和输入约定。
+
+[audit_environment.py](audit_environment.py) 从编译后的环境列出全部 74 个证明模块和 1 个汇总入口，逐个比对 714 个手写定理名，并分别执行 `#print axioms`。其中 3 个不依赖任何公理，其余 711 个只用到上述三项标准公理中的全部或一部分。计数不含编译器自动产生的等式及辅助证明。714 是声明总数，包含证明途中使用的引理。脚本还直接检查项目的定理、定义和不透明常量的主体是否含占位证明。
 
 ## 独立数值核对
 
@@ -49,9 +53,23 @@ python verify.py
 | A373183 第 1、3 条和 A329369 第 8 条 | 核对 1 至 4,095 的分段递推及 2,592 组三重和 |
 | A329369 第 10 条 | 0 到 4,095 行，独立构造稀疏多项式并核对所有幂次与系数 |
 
+### 拼接、标记系数和 A380971
+
+[verify_extensions.py](verify_extensions.py) 用原方程组、原多项式和有理数双重和交叉检查公式。下表统计有限计算，定理本身由 Lean 对一般参数证明。
+
+| 验证对象 | 范围与结果 |
+|---|---|
+| A379817 插值解 | $0\le n<512$，$0\le k\le9$。有理数消元得到 5,120 个表项，全部与数位递推一致 |
+| 拼接、行列式、下界及取等情况 | $0\le x,y<512$ 的 262,144 个有序对，其中 4,096 对另外展开全部二阶子式 |
+| 归一化与列总和 | 65,536 个输入归一化后互不相同。检查 458,753 个相邻三元组的加权严格不等式，列和查到宽度 16 |
+| A329369 第 10 条 | 32,767 个多项式，458,753 个前后缀切分，180,241 个非零系数三元组。出现 434 次并列峰值 |
+| 固定前缀 | 对 $1\le q\le127$、$0\le w\le8$ 的 1,143 组参数枚举全部后缀，检查系数和、最大公约数及达到该值的后缀 |
+| 第一条原式与修正 | $0\le k<4096$、$0\le m\le8$，共 36,864 组。另对全一数参照式检查 475 组 |
+| 第二条原式与修正 | 对 $1\le n\le16$、$0\le k<n$ 的全部 136 组参数，和 A380179 原始双重和比较 |
+
 ## OEIS 原始数据
 
-另用 [OEIS Foundation 的公开数据导出](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 核对了 33,343 项。三个长表按该版本 Git LFS 指针中的 SHA-256 校验，另九个三角表或方表按各条目的展示顺序展开。原始表格不随代码分发。
+另用 [OEIS Foundation 的公开数据导出](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 核对了 15 张表的 33,558 项。三个长表按该版本 Git LFS 指针中的 SHA-256 校验，另十二个序列、三角表或方表按各条目的展示顺序展开。原始表格不随代码分发。
 
 | 文件 | 对照项数 |
 |---|---:|
@@ -67,7 +85,10 @@ python verify.py
 | [A062253.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062253.seq) | 55 |
 | [A062254.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062254.seq) | 45 |
 | [A062255.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062255.seq) | 45 |
+| [A380944.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380944.seq) | 78 |
+| [A380971.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380971.seq) | 82 |
+| [A380179.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380179.seq) | 55 |
 
-如已有对照数据，可用 `python verify.py --tables 路径`。该目录须包含三个长表，可选放入上表所列的九个 `.seq` 文件。长表的校验值固定在脚本里，若 OEIS 更新数据，请先检查版本。默认执行 `python verify.py` 不联网。
+复核前 12 行用 `python verify.py --tables 路径`。目录须包含三个长表，可以同时放入前九个 `.seq` 文件。复核最后 3 行用 `python verify_extensions.py --tables 路径`，目录须包含 A380944、A380971、A380179 三个 `.seq` 文件。长表的校验值固定在脚本里。两个脚本默认均不联网，省略 `--tables` 时只运行独立计算。
 
 内核复核说明形式化语句有证据。它不能自行判定自然语言题意是否翻译准确，也不能证明此前无人给出相同结果。建议审阅者从 [Audit.lean](Audit.lean) 的实际类型、[证明笔记](PROOFS.md) 的原文对照和 [Boundary.lean](SequenceProofs/Boundary.lean) 的边界处理开始。
