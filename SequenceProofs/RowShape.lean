@@ -37,7 +37,7 @@ theorem weak {v : ℕ → ℕ} (h : Shape v) (i : ℕ) :
     exact Nat.zero_le _
   · exact (h.2 i (Nat.pos_of_ne_zero hz)).le
 
-theorem raised {v : ℕ → ℕ} (h : Shape v) : Shape (raise v) := by
+private theorem raised {v : ℕ → ℕ} (h : Shape v) : Shape (raise v) := by
   constructor
   · intro i hi
     rw [raise, Nat.mul_eq_zero] at hi
@@ -53,7 +53,7 @@ theorem raised {v : ℕ → ℕ} (h : Shape v) : Shape (raise v) := by
         (Nat.mul_lt_mul_right (pow_pos hp 2)).mpr (Nat.lt_succ_self _)
       _ = _ := by unfold raise; ring
 
-theorem shifted_window {a b c d : ℕ}
+private theorem shifted_window {a b c d : ℕ}
     (h0 : a*c ≤ b^2) (h1 : b*d ≤ c^2)
     (h0' : 0 < b → a*c < b^2) (h1' : 0 < c → b*d < c^2)
     (hp : 0 < b+c) : (a+b)*(c+d) < (b+c)^2 := by
@@ -81,7 +81,7 @@ theorem shifted_window {a b c d : ℕ}
     _ < (b^2+c^2)+(b*c+b*c) := add_lt_add_of_lt_of_le hs (Nat.add_le_add_right he _)
     _ = _ := by ring
 
-theorem adjacent_shape {v : ℕ → ℕ} (h : Shape v) : Shape (adjacent v) := by
+private theorem adjacent_shape {v : ℕ → ℕ} (h : Shape v) : Shape (adjacent v) := by
   constructor
   · intro i hi
     cases i with
@@ -101,7 +101,7 @@ theorem adjacent_shape {v : ℕ → ℕ} (h : Shape v) : Shape (adjacent v) := b
     | succ i =>
       exact shifted_window (weak h i) (weak h (i+1)) (h.2 i) (h.2 (i+1)) hi
 
-theorem scaled_odd (n : ℕ) : scaled (2*n+1) = adjacent (raise (scaled n)) := by
+private theorem scaled_odd (n : ℕ) : scaled (2*n+1) = adjacent (raise (scaled n)) := by
   funext k
   cases k with
   | zero => simp [adjacent, scaled, raise]
@@ -109,7 +109,7 @@ theorem scaled_odd (n : ℕ) : scaled (2*n+1) = adjacent (raise (scaled n)) := b
     rw [scaled, row_odd_succ, adjacent, raise, raise, scaled, scaled, Nat.factorial_succ k]
     ring
 
-theorem scaled_even (n i : ℕ) : scaled (2*n) i = scaled (2*n+1) (i+1) := by
+private theorem scaled_even (n i : ℕ) : scaled (2*n) i = scaled (2*n+1) (i+1) := by
   rw [scaled, scaled, row_even_odd, Nat.factorial_succ]
   ring
 

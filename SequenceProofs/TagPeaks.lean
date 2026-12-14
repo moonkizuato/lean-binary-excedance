@@ -15,7 +15,7 @@ strict descents. This excludes a plateau of length three.
 namespace SequenceProofs
 namespace Tags
 
-theorem last_drop (n : ℕ) : c n (z n + 1) ≤ c n (z n) := by
+private theorem last_drop (n : ℕ) : c n (z n + 1) ≤ c n (z n) := by
   rw [c_vanish (Nat.lt_succ_self _)]
   exact (c_positive (le_refl _)).le
 
@@ -45,7 +45,7 @@ theorem gap_le_peak (n : ℕ) : gap n ≤ peak n := by
   rw [initial_doubling hn h, two_mul] at step
   exact (not_lt_of_ge step) (lt_add_of_pos_left _ (peak_pos n))
 
-theorem later_drop {n i : ℕ} (h : peak n ≤ i) (hi : i+1 ≤ z n)
+private theorem later_drop {n i : ℕ} (h : peak n ≤ i) (hi : i+1 ≤ z n)
     (hd : c n (i+1) ≤ c n i) : c n (i+2) < c n (i+1) := by
   have hs := (c_strict_iff hi).mpr ((gap_le_peak n).trans (by omega))
   apply lt_of_mul_lt_mul_left _ (c_positive (by omega : i ≤ z n)).le

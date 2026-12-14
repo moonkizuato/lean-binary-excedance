@@ -17,7 +17,7 @@ namespace Tags
 
 open Mirror RowPoly
 
-theorem next_cut_zero {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
+private theorem next_cut_zero {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
     c (2^(w+1)*q+t) q.size =
       (unitFactor (2*q) : ℚ) * row (dualBits w t) (wt q-1) := by
   have hs : (2*q).size = q.size+1 := by
@@ -26,7 +26,7 @@ theorem next_cut_zero {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
   rw [hs, Nat.add_sub_cancel, wt_even, ← mul_assoc, ← pow_succ] at hh
   exact hh
 
-theorem next_cut_one {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
+private theorem next_cut_one {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
     c (2^(w+1)*q+(2^w+t)) q.size =
       (unitFactor (2*q+1) : ℚ) * row (dualBits w t) (wt q) := by
   have hs : (2*q+1).size = q.size+1 := by
@@ -36,13 +36,13 @@ theorem next_cut_one {q w t : ℕ} (hq : 0 < q) (ht : t < 2^w) :
     show 2^w*(2*q+1)+t = 2^(w+1)*q+(2^w+t) by ring] at hh
   exact hh
 
-theorem unit_even (q : ℕ) :
+private theorem unit_even (q : ℕ) :
     unitFactor (2*q) = (wt q + 1) * unitFactor q := by
   rw [unitFactor, unitFactor, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
     wt_even, a284005_step q]
   ring
 
-theorem unit_odd (q : ℕ) :
+private theorem unit_odd (q : ℕ) :
     unitFactor (2*q+1) = (wt q + 1)^2 * unitFactor q := by
   rw [unitFactor, unitFactor, show (2*q+1)/2 = q by omega, wt_odd, Nat.factorial_succ,
     a284005_step q]

@@ -15,7 +15,7 @@ range, but keeping it in the induction makes the two recurrences agree.
 namespace SequenceProofs
 namespace Kurkov
 
-theorem first_column_sum (n : ℕ) : (allRows (n+1) 0 : ℚ) + indicator n 0 = 1 := by
+private theorem first_column_sum (n : ℕ) : (allRows (n+1) 0 : ℚ) + indicator n 0 = 1 := by
   induction n with
   | zero => rw [(blocks_zero (le_refl _)).1]; simp [indicator]
   | succ n ih =>

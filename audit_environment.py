@@ -1,20 +1,21 @@
-"""Audit compiled modules, proof placeholders and each source theorem's axioms.
+"""Check the compiled project, including its private helper theorems.
 
-Run with Python 3.10+ and the project's pinned Lean toolchain. No extra
-packages or saved exports are required. For kernel replay use replay.py.
+Run with Python 3.10+ and the Lean toolchain pinned by this project.
+For kernel replay of the same declarations, run replay.py.
 """
+import json
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-sys.dont_write_bytecode = True
-from replay import ROOT, STANDARD, theorem_names
+ROOT = Path(__file__).resolve().parent
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
-# In addition to named source theorems, check compiler-generated bodies in
-# every imported project module, including the main entry point.
+# Lean knows how private names were encoded. Keep the full kernel name for
+# leanexport and the source name for matching. Check generated bodies too.
 INSPECT = """import Lean
 import SequenceProofs
 
@@ -29,7 +30,12 @@ run_cmd do
         | .axiomInfo val => throwError "project axiom {val.name}"
         | .thmInfo val =>
           if val.value.hasSorry then throwError "placeholder in {val.name}"
-          IO.println s!"THEOREM {val.name}"
+          let src := (privateToUserName? val.name).getD val.name
+          let axioms ← collectAxioms val.name
+          IO.println (Json.mkObj [
+            ("name", toJson val.name.toString),
+            ("source", toJson src.toString),
+            ("axioms", toJson (axioms.map (·.toString))) ]).compress
         | .defnInfo val =>
           if val.value.hasSorry then throwError "placeholder in {val.name}"
         | .opaqueInfo val =>
@@ -37,50 +43,85 @@ run_cmd do
         | _ => pure ()
 """
 
-AXIOM_LINE = re.compile(
-    r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
-)
+
+def source_declarations():
+    """Read this project's named declarations and their expected visibility."""
+    decls = {}
+    modules = {"SequenceProofs"}
+    for path in sorted((ROOT / "SequenceProofs").glob("*.lean")):
+        module = "SequenceProofs." + path.stem
+        modules.add(module)
+        stack = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("namespace "):
+                stack.append(line.split()[1])
+            elif line.startswith("end "):
+                if not stack or stack.pop() != line.split()[1]:
+                    raise ValueError(f"Namespace mismatch in {path.name}")
+            elif m := re.match(r"^(?:@\[[^]]+\] )?(private )?(?:theorem|lemma) +(\S+)", line):
+                name = ".".join(stack + [m[2]])
+                key = (module, name)
+                if key in decls:
+                    raise ValueError(f"Duplicate theorem in {module}: {name}")
+                decls[key] = bool(m[1])
+        if stack:
+            raise ValueError(f"Unclosed namespace in {path.name}")
+    public = {name for (_, name), private in decls.items() if not private}
+    audit = (ROOT / "Audit.lean").read_text(encoding="utf-8")
+    checks = re.findall(r"^#check (\S+)", audit, re.M)
+    reports = re.findall(r"^#print axioms (\S+)", audit, re.M)
+    if not checks or checks != reports or len(checks) != len(set(checks)):
+        raise ValueError("Audit.lean needs one matching axiom report per checked statement")
+    missing = {"SequenceProofs." + name for name in checks} - public
+    if missing:
+        raise ValueError(f"Audit.lean names are missing or private: {sorted(missing)}")
+    return decls, modules
 
 
 def inspect_output(output, expected, modules):
-    seen, compiled, deps = set(), set(), {}
+    seen, roots, deps = set(), {}, {}
+    module = None
     for line in output.splitlines():
         if line.startswith("MODULE "):
-            seen.add(line.removeprefix("MODULE "))
-        elif line.startswith("THEOREM "):
-            compiled.add(line.removeprefix("THEOREM "))
-        elif match := AXIOM_LINE.fullmatch(line):
-            name, raw = match.groups()
-            if name in deps:
-                raise ValueError(f"Duplicate axiom report for {name}")
-            deps[name] = set(raw.split(", ")) if raw else set()
-            if deps[name] - STANDARD:
-                raise ValueError(f"Unexpected axioms in {name}: {sorted(deps[name] - STANDARD)}")
-        elif line.strip():
-            raise ValueError(f"Unexpected Lean output: {line}")
+            module = line.removeprefix("MODULE ")
+            seen.add(module)
+            continue
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        name, src = item["name"], item["source"]
+        axioms = set(item["axioms"])
+        if axioms - STANDARD:
+            raise ValueError(f"Unexpected axioms in {name}: {sorted(axioms - STANDARD)}")
+        key = (module, src)
+        if key not in expected:
+            continue  # Compiler-generated lemmas are not source roots.
+        if expected[key] != (name != src):
+            raise ValueError(f"Visibility mismatch: {key}")
+        if key in roots or name in deps:
+            raise ValueError(f"Duplicate compiled theorem: {name}")
+        roots[key] = name
+        deps[name] = axioms
     if seen != modules:
         raise ValueError(f"Module list differs from sources: {sorted(seen ^ modules)}")
-    if expected - compiled:
-        raise ValueError(f"Missing compiled theorems: {sorted(expected - compiled)}")
-    if set(deps) != expected:
-        raise ValueError(f"Axiom reports differ from sources: {sorted(set(deps) ^ expected)}")
+    missing = expected.keys() - roots.keys()
+    if missing:
+        raise ValueError(f"Missing compiled theorems: {sorted(missing)}")
+    private = sum(expected.values())
     print(f"OK  {len(seen)} modules including the root. No project axiom or placeholder.")
-    print(f"OK  {len(expected)} named source theorems with compiled bodies and axiom reports.")
+    print(f"OK  {len(roots)} named theorems: {len(roots)-private} public, {private} private.")
     for ax in sorted(STANDARD):
         print(f"{ax}: {sum(ax in v for v in deps.values())}")
-    print(f"No axioms: {sum(not v for v in deps.values())}")
+    print(f"No axioms: {sum(not v for v in deps.values())}", flush=True)
+    return [roots[key] for key in expected]
 
 
-def main():
-    expected = set(theorem_names())
-    modules = {"SequenceProofs"} | {
-        "SequenceProofs." + p.stem for p in (ROOT / "SequenceProofs").glob("*.lean")
-    }
-    subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+def inspect_environment():
+    """Return the checked kernel names, including private dependencies."""
+    expected, modules = source_declarations()
     with tempfile.TemporaryDirectory(prefix="sequence-audit-") as folder:
         source = Path(folder) / "Inspect.lean"
-        reports = "".join(f"#print axioms {n}\n" for n in sorted(expected))
-        source.write_text(INSPECT + "\n" + reports, encoding="utf-8")
+        source.write_text(INSPECT, encoding="utf-8")
         run = subprocess.run(
             ["lake", "env", "lean", "-DwarningAsError=true", str(source)],
             cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -88,8 +129,9 @@ def main():
         if run.returncode:
             sys.stdout.buffer.write(run.stdout)
             run.check_returncode()
-        inspect_output(run.stdout.decode("utf-8"), expected, modules)
+        return inspect_output(run.stdout.decode("utf-8"), expected, modules)
 
 
 if __name__ == "__main__":
-    main()
+    subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    inspect_environment()

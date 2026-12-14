@@ -37,7 +37,7 @@ theorem count_weight (n k : ℕ) :
       simp only [he, ih, Nat.choose_succ_succ, Nat.cast_add]
       ring
 
-theorem count_signed (n k : ℕ) :
+private theorem count_signed (n k : ℕ) :
     (∑ i ∈ range (2^n), signedChoose (wt i) k) = indicator n k := by
   induction n generalizing k with
   | zero => cases k <;> simp [indicator, signedChoose, Nat.choose_zero_succ]
@@ -65,7 +65,7 @@ theorem signed_eigen (w k : ℕ) :
     _ = (-1:ℤ)^(w+k) * ((w:ℤ)*w.choose k) := by ring
     _ = _ := by rw [e]; ring
 
-theorem extra_as_signed (w k : ℕ) :
+private theorem extra_as_signed (w k : ℕ) :
     extra w k = (k:ℤ)*(indicator w k - signedChoose w k) +
       ((k:ℤ)+1)*signedChoose w (k+1) := by
   rcases lt_trichotomy k w with h|rfl|h
@@ -76,7 +76,7 @@ theorem extra_as_signed (w k : ℕ) :
       signed_above (by omega : w < k+1)]
     ring
 
-theorem sum_extra (n k : ℕ) :
+private theorem sum_extra (n k : ℕ) :
     (∑ i ∈ range (2^n), extra (wt i) k) =
       (k:ℤ)*((n.choose k : ℤ) - indicator n k) + ((k:ℤ)+1)*indicator n (k+1) := by
   simp only [extra_as_signed, sum_add_distrib, ← mul_sum, sum_sub_distrib, count_weight, count_signed]
@@ -89,11 +89,11 @@ def top (n k : ℕ) : ℤ := if wt n = k+1 then T n (k+1) else 0
 
 def topRows (n k : ℕ) : ℤ := ∑ i ∈ range (2^n), top i k
 
-theorem top_odd (n k : ℕ) : top (2*n+1) k =
+private theorem top_odd (n k : ℕ) : top (2*n+1) k =
     if k = 0 then 0 else top n (k-1) := by
   cases k <;> simp [top, wt_odd, T_odd]
 
-theorem top_even (n k : ℕ) :
+private theorem top_even (n k : ℕ) :
     top (2*n) k = ((k:ℤ)+1)*top n k + ((k:ℤ)+1)^2*indicator (wt n) (k+1) := by
   simp only [top, wt_even, T_even, indicator]
   by_cases h : wt n = k+1

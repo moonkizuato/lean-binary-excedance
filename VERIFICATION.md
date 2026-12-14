@@ -2,12 +2,17 @@
 
 2026 年 12 月 14 日在 Windows x86-64 本地核验。Lean 固定为 [v4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，mathlib 固定到 [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。依赖的精确版本均记录在 [lake-manifest.json](lake-manifest.json) 中。
 
+## 公开复现
+
+打开[验证工作流](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml)，选择要检查的提交和 `verify` 作业。每次运行都在 GitHub 的 Ubuntu 环境中安装工具链、按实际导入拉取 mathlib 缓存，然后依次构建、检查公理、导出并重放证明、运行两组数值核对。[工作流配置](.github/workflows/verify.yml)只申请仓库内容的读取权限。检验 OEIS 数据表需要另行获取文件，未包含在自动运行中。
+
 ## Lean 验证
 
 | 检查 | 实测结果 |
 |---|---|
 | `lake build` | 项目构建成功 |
 | `lake env lean -DwarningAsError=true Audit.lean` | 127 个主要定理的类型与公理报告成功输出 |
+| `python audit_environment.py` | 对照编译后的模块和源码，匹配 668 个公开声明、46 个私有引理 |
 | `lake env leanchecker --fresh --verbose SequenceProofs` | 从空内核环境重放，退出码 0 |
 | 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 74 个模块都返回 0 |
 | `python replay.py --all` | 714 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
@@ -30,9 +35,9 @@ python verify_extensions.py
 
 普通构建与 `Audit.lean` 只需要项目的 Lean 和 Lake 依赖。导出复核与交叉测试需要 Python 3.10 或更高版本。`replay.py` 在临时目录生成导出，检查结束后清理临时目录。若本地工具链不包含全部额外检查器，可以省略 `--all`，只用 Lean 内核复核。
 
-完整复核还在独立目录重新构建了项目。它复用已经固定版本的依赖目录，开始时没有本项目的编译产物。两次导出检查均要求列出的定理全部出现。六个程序验证同一份导出，它们之间共享部分实现和输入约定。
+本机复核使用独立目录，复用固定版本的依赖，开始时没有本项目的编译产物。导出检查要求列出的定理全部出现。六个程序验证同一份导出，它们之间共享部分实现和输入约定。
 
-[audit_environment.py](audit_environment.py) 从编译后的环境列出全部 74 个证明模块和 1 个汇总入口，逐个比对 714 个手写定理名，并分别执行 `#print axioms`。其中 3 个不依赖任何公理，其余 711 个只用到上述三项标准公理中的全部或一部分。计数不含编译器自动产生的等式及辅助证明。714 是声明总数，包含证明途中使用的引理。脚本还直接检查项目的定理、定义和不透明常量的主体是否含占位证明。
+[audit_environment.py](audit_environment.py) 从编译后的环境列出全部 74 个证明模块和 1 个汇总入口，通过 `Lean.privateToUserName?` 将私有引理的内部名字映射回源码，并用 `Lean.collectAxioms` 检查依赖。`Audit.lean` 另对 127 个主要结论逐一执行 `#check` 和 `#print axioms`。714 个声明都在编译环境中找到了对应证明。其中 3 个不依赖任何公理，其余 711 个只用到上述三项标准公理中的全部或一部分。计数不含编译器自动产生的等式及辅助证明。714 是声明总数，包含证明途中使用的引理。脚本还直接检查项目的定理、定义和不透明常量的主体是否含占位证明。`replay.py` 使用完整的内核名称，包括所有私有引理。
 
 ## 独立数值核对
 

@@ -1,6 +1,8 @@
 # Lean modules
 
-The project entry point is [SequenceProofs.lean](../SequenceProofs.lean). To inspect the statements and axiom dependencies, use [Audit.lean](../Audit.lean). The [Chinese index](../README.md) follows the OEIS numbering and the [English notes](../PROOFS.md) follow the proofs.
+The project entry point is [SequenceProofs.lean](../SequenceProofs.lean). To inspect the statements and axiom dependencies, use [Audit.lean](../Audit.lean). The [English overview](../README_EN.md) gives the main results and reproduction commands. The [Chinese index](../README.md) follows the OEIS numbering and the [English notes](../PROOFS.md) follow the proofs.
+
+The 127 conclusions in the audit remain public. File-local helper theorems marked `private` are included in the compiled audit and the six-checker replay. The [pairing argument](../PROOFS.md#11-pairing-binary-words) and [A380971 corrections](../PROOFS.md#12-two-corrections-to-a380971) are available in English.
 
 ## Recommended paths
 

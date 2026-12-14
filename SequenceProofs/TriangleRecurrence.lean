@@ -17,12 +17,12 @@ open Finset
 namespace SequenceProofs
 namespace Kurkov
 
-theorem summand_next_n {n i : ℕ} (hi : i ≤ n) (k j : ℕ) :
+private theorem summand_next_n {n i : ℕ} (hi : i ≤ n) (k j : ℕ) :
     summand (n+1) k i j = ((i:ℚ)+1) * summand n k i j := by
   rw [summand, summand, Nat.sub_add_comm hi, show n-i+1+j = n-i+j+1 by omega, pow_succ]
   ring
 
-theorem summand_next_k {k i : ℕ} (hi : i ≤ k) (n j : ℕ) :
+private theorem summand_next_k {k i : ℕ} (hi : i ≤ k) (n j : ℕ) :
     ((k:ℚ)+1-i) * summand n (k+1) i j = - summand n k i j := by
   have hp : ((k-i+1 : ℕ):ℚ) ≠ 0 := (Nat.cast_pos.mpr (Nat.succ_pos _)).ne'
   have hx : (k:ℚ)+1-i = ↑(k-i+1 : ℕ) := by
@@ -33,7 +33,7 @@ theorem summand_next_k {k i : ℕ} (hi : i ≤ k) (n j : ℕ) :
     mul_div_mul_left _ _ hp]
   ring
 
-theorem doubleSum_next {n k : ℕ} (hk : k+1 ≤ n) :
+private theorem doubleSum_next {n k : ℕ} (hk : k+1 ≤ n) :
     doubleSum (n+1) (k+1) = ((k:ℚ)+2) * doubleSum n (k+1) + doubleSum n k := by
   unfold doubleSum
   rw [sum_range_succ, sum_range_succ (fun i => ∑ j ∈ range (i+2), summand n (k+1) i j),

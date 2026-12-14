@@ -1,6 +1,6 @@
 # 二进制拼接、系数分解与两种对数凹性
 
-[项目首页](README.md) · [已有工作](PRIOR_WORK.md) · [验证方法](VERIFICATION.md)
+[English proof](PROOFS.md#11-pairing-binary-words) · [项目首页](README.md) · [已有工作](PRIOR_WORK.md) · [验证方法](VERIFICATION.md)
 
 [A329369](https://oeis.org/A329369) 第 10 条给出一族多项式的非零系数递推。[A379817](https://oeis.org/A379817) 则通过有理线性方程组定义一张三角表。以下定理将这两道题联系起来。列号从 $j=0$ 开始，行外取零。
 

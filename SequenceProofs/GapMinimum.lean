@@ -23,7 +23,7 @@ open Tags
 theorem gap_comm (x y : ℕ) : gapDet x y = gapDet y x := by
   rw [gapDet, gapDet, splice_comm x y, mul_comm]
 
-theorem last_separates {x y : ℕ} (h : x ≠ y) (hw : wt y ≤ wt x) :
+private theorem last_separates {x y : ℕ} (h : x ≠ y) (hw : wt y ≤ wt x) :
     ∃ i, i < wt x ∧ row y i * row x (wt x) ≠ row y (wt x) * row x i := by
   by_contra hn
   apply h.symm
@@ -36,7 +36,7 @@ theorem last_separates {x y : ℕ} (h : x ≠ y) (hw : wt y ≤ wt x) :
   · rw [hi, mul_comm]
   · rw [row_vanish hi, row_vanish (hw.trans_lt hi), mul_zero, mul_zero]
 
-theorem gap_last_bound {x y : ℕ} (h : x ≠ y) (hw : wt y ≤ wt x) :
+private theorem gap_last_bound {x y : ℕ} (h : x ≠ y) (hw : wt y ≤ wt x) :
     (scale (wt x) : ℤ) ≤ gapDet x y := by
   obtain ⟨i, hi, hn⟩ := last_separates h hw
   rw [gap_comm]
@@ -55,13 +55,13 @@ theorem gap_factorial {x y : ℕ} (h : x ≠ y) :
   · rw [max_eq_left hyx]
     exact gap_last_bound h hyx
 
-theorem scale_big {j : ℕ} (hj : 2 ≤ j) : 12 ≤ scale j := by
+private theorem scale_big {j : ℕ} (hj : 2 ≤ j) : 12 ≤ scale j := by
   obtain ⟨k, rfl⟩ : ∃ k, j = k+1 := ⟨j-1, by omega⟩
   rw [scale_step]
   have h := Nat.mul_le_mul (show 2 ≤ k+1 by omega) (show 3 ≤ k+2 by omega)
   exact Nat.mul_le_mul h (scale_ge_two (by omega : 0 < k))
 
-theorem weight_small {x y : ℕ} (h : gapDet x y = 2) : wt x ≤ 1 ∧ wt y ≤ 1 := by
+private theorem weight_small {x y : ℕ} (h : gapDet x y = 2) : wt x ≤ 1 ∧ wt y ≤ 1 := by
   have hn : x ≠ y := by
     rintro rfl
     rw [gapDet, pow_two, sub_self] at h
@@ -73,7 +73,7 @@ theorem weight_small {x y : ℕ} (h : gapDet x y = 2) : wt x ≤ 1 ∧ wt y ≤ 
   have hi := scale_big (by omega : 2 ≤ max (wt x) (wt y))
   omega
 
-theorem light_gap {x y : ℕ} (hx : wt x ≤ 1) (hy : wt y ≤ 1) :
+private theorem light_gap {x y : ℕ} (hx : wt x ≤ 1) (hy : wt y ≤ 1) :
     gapDet x y =
       2 * ((row x 0:ℤ)*row y 1 - (row x 1:ℤ)*row y 0)^2 := by
   let b := max 1 (max x.size y.size)
@@ -90,7 +90,7 @@ theorem light_gap {x y : ℕ} (hx : wt x ≤ 1) (hy : wt y ≤ 1) :
   rw [minorTerm, row_vanish (by omega : wt x < j), row_vanish (by omega : wt y < j)]
   simp
 
-theorem light_row {n : ℕ} (hn : wt n ≤ 1) :
+private theorem light_row {n : ℕ} (hn : wt n ≤ 1) :
     row n 1 = n ∧ (0 < n → row n 0 + 1 = 2*n) ∧ (1 < n → n%2 = 0) := by
   induction n using Nat.binaryRec' with
   | zero => simp
@@ -113,13 +113,13 @@ theorem light_row {n : ℕ} (hn : wt n ≤ 1) :
       rw [Nat.bit_true, hz]
       decide
 
-theorem gap_two_linear {t : ℤ} (he : 2*t^2 = 2) : t = 1 ∨ t = -1 := by
+private theorem gap_two_linear {t : ℤ} (he : 2*t^2 = 2) : t = 1 ∨ t = -1 := by
   have hs : t^2 = 1 := by omega
   have h : (t-1)*(t+1) = 0 := by
     rw [show (t-1)*(t+1) = t^2-1 by ring, hs, sub_self]
   rcases mul_eq_zero.mp h with h|h <;> omega
 
-theorem gap_two_ascending {x y : ℕ} (hxy : x < y) :
+private theorem gap_two_ascending {x y : ℕ} (hxy : x < y) :
     gapDet x y = 2 ↔ (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 2) := by
   constructor
   · intro h

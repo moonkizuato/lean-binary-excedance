@@ -59,7 +59,7 @@ structure PolynomialRules (P : ℕ → ℤ[X]) : Prop where
 noncomputable def polynomial (n : ℕ) : ℤ[X] :=
   ∑ k ∈ Icc 1 (wt n), C (T n k : ℤ) * X^k
 
-theorem expand_coeff (n j : ℕ) (f : ℕ → ℤ)
+private theorem expand_coeff (n j : ℕ) (f : ℕ → ℤ)
     (h0 : f 0 = 0) (habove : ∀ i, wt n < i → f i = 0) :
     (∑ k ∈ Icc 1 (wt n), C (f k) * X^k).coeff j = f j := by
   rw [finsetSum_coeff, sum_eq_single j]
@@ -76,7 +76,7 @@ theorem expand_coeff (n j : ℕ) (f : ℕ → ℤ)
 theorem polynomial_coeff (n j : ℕ) : (polynomial n).coeff j = (T n j:ℤ) := by
   exact expand_coeff n j (fun i => (T n i:ℤ)) (by simp) (by intro i h; simp [T_above h])
 
-theorem weighted_coeff (n j : ℕ) :
+private theorem weighted_coeff (n j : ℕ) :
     (∑ k ∈ Icc 1 (wt n), C ((k:ℤ)*(polynomial n).coeff k) * X^k).coeff j =
       (j:ℤ)*T n j := by
   simp only [polynomial_coeff]

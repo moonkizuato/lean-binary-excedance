@@ -16,7 +16,7 @@ is strict, up to and including the final nonzero column.
 namespace SequenceProofs
 namespace Tags
 
-theorem shifted_tail {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
+private theorem shifted_tail {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
     (hi : i+1 ≤ z n) (hg : gap n ≤ i+1) :
     (mass (low n) (i-gap n) : ℚ) * mass (low n) (i+2-gap n) <
       (mass (low n) (i+1-gap n) : ℚ)^2 := by
@@ -29,7 +29,7 @@ theorem shifted_tail {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
       show i+2-(i+1) = 1 by omega, pow_two]
     exact mul_lt_mul_of_pos_left (mass_descends (Nat.zero_le _)) (mass_pos (Nat.zero_le _))
 
-theorem strict_step {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
+private theorem strict_step {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
     (hi : i+1 ≤ z n) (hg : gap n ≤ i+1) :
     c n i * c n (i+2) < c n (i+1)^2 := by
   have h := shifted_tail hn hc hi hg
@@ -46,7 +46,7 @@ theorem strict_step {n i : ℕ} (hn : 0 < n) (hc : LogConcaveRow (low n))
       mul_lt_mul_of_pos_left h (mul_pos (prefix_pos hn _) (prefix_pos hn _))
     _ ≤ _ := mul_le_mul_of_nonneg_right (prefix_log_concave hw) (sq_nonneg _)
 
-theorem geometric_step {n i : ℕ} (hn : 0 < n) (hg : i+1 < gap n) :
+private theorem geometric_step {n i : ℕ} (hn : 0 < n) (hg : i+1 < gap n) :
     c n i * c n (i+2) = c n (i+1)^2 := by
   rw [initial_doubling hn hg, initial_doubling hn (by omega : i < gap n)]
   ring

@@ -6,37 +6,13 @@ Only generated temporary files are removed at exit.
 """
 import argparse
 import json
-import re
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-STANDARD = {"propext", "Classical.choice", "Quot.sound"}
-
-
-def theorem_names():
-    """All theorem declarations in this project's simple namespace layout."""
-    names = []
-    for path in sorted((ROOT / "SequenceProofs").glob("*.lean")):
-        stack = []
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.startswith("namespace "):
-                stack.append(line.split()[1])
-            elif line.startswith("end "):
-                if stack.pop() != line.split()[1]:
-                    raise ValueError(f"Namespace mismatch in {path.name}")
-            elif match := re.match(r"^(?:@\[[^]]+\] )?theorem +(\S+)", line):
-                names.append(".".join(stack + [match[1]]))
-        if stack:
-            raise ValueError(f"Unclosed namespace in {path.name}")
-    if not names or len(names) != len(set(names)):
-        raise ValueError("Missing or duplicate theorem name")
-    audit = (ROOT / "Audit.lean").read_text(encoding="utf-8")
-    expected = {"SequenceProofs." + s for s in re.findall(r"^#print axioms (\S+)", audit, re.M)}
-    if not expected or not expected.issubset(names):
-        raise ValueError(f"Audit list and source disagree: {expected.difference(names)}")
-    return names
+sys.dont_write_bytecode = True
+from audit_environment import ROOT, STANDARD, inspect_environment
 
 
 def inspect_export(path, expected):
@@ -69,9 +45,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="Run all six bundled checker binaries")
     args = parser.parse_args()
-    names = theorem_names()
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "Audit.lean"], cwd=ROOT, check=True)
+    names = inspect_environment()
     with tempfile.TemporaryDirectory(prefix="lean-replay-") as folder:
         export = Path(folder).resolve() / "proofs.ndjson"
         config = export.with_name("nanoda.json")

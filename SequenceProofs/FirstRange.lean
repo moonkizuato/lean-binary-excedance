@@ -19,7 +19,7 @@ def reference (m r j : ℕ) : ℤ := V (2^m * (2^r-1)) j
 theorem reference_zero (r j : ℕ) : reference 0 r j = (r.choose j : ℤ) := by
   rw [reference, pow_zero, one_mul, V_ones]
 
-theorem reference_top (m r : ℕ) : reference m r r = 1 := by
+private theorem reference_top (m r : ℕ) : reference m r r = 1 := by
   have h := V_top (2^m * (2^r-1))
   rw [wt_zeros, wt_mersenne] at h
   exact h

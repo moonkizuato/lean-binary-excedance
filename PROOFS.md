@@ -1,5 +1,7 @@
 # Binary masks, excedance sets and a padding correction
 
+[English overview](README_EN.md) · [中文首页](README.md) · [Module guide](SequenceProofs/README.md)
+
 The formulas are grouped by proof method. The Lean files start from the literal finite permutation count and the two polynomial recursions. [Audit.lean](Audit.lean) lists the public conclusions. All finite differences below are forward differences.
 
 ## 1. The permutation count
@@ -258,6 +260,130 @@ Since $Z(n)=Z(h)+g$, induction gives vanishing above $Z(n)$ and strict positivit
 **A329369, Formulas 1 and 7.** The test-function identity of section 3 can also be summed over masks compressed to the $w(n)$ occupied positions. At an even step the product gains the factor $1+w(j)$, and at an odd step it also shifts $j$ right by one. Pairing the two parities gives [the compressed form](SequenceProofs/Compressed.lean) and its equality with the inverse transform. To sum $E$ over a fixed weight, apply the leading-bit identity from section 2. A set of size $k+1$ is obtained by adding one marked bit to a size-$k$ set in exactly $k+1$ ways. This gives the Eulerian recurrence with the indexing of [A008292](https://oeis.org/A008292).
 
 **A373183, Formulas 1 and 2.** The commutator $\delta(Xp)=Xp+\delta p+X\delta p$ proves the three-term rule at an odd index. Applying $\delta$ successively accounts for its trailing zeros. The corrected second formula follows from section 5 with $k=1$. The unrestricted version in A329369 (6) fails already at $n=2,m=0,q=1$, where the proposed equality reads $1=7$.
+
+## 11. Pairing binary words
+
+Keep $E,A,w,\ell,V$ from sections 1–4. In particular $V(n,j)$ equals the independently defined entry of [A379817](https://oeis.org/A379817). Let $D_s(t)$ read exactly the low $s$ bits of $t$ in reverse order and interchange 0 and 1. The width matters, since $D_2(0)=3$ whereas $D_0(0)=0$. This operation is an involution on the integers in $[0,2^s)$. Define $x\star y=2^{\ell(y)}x+D_{\ell(y)}(y)$.
+
+### Moving a suffix from one row to another
+
+With $d_i=i!(i+1)!$ the digit operations of section 3 are adjoints for the pairing $\langle u,v\rangle=\sum_i d_i u_i v_i$. The diagonal terms agree, and the off-diagonal terms agree because $d_{i+1}=(i+1)(i+2)d_i$. Moving all the digits of a suffix to the other row reverses their order and exchanges the two operations. The empty word has row $(1,0,\ldots)$. Thus
+
+$$
+E(x\star y)=\sum_{i\ge0}d_i V(x,i)V(y,i).
+$$
+
+The sum terminates at the shorter of the two row lengths. [AdjointRows](SequenceProofs/AdjointRows.lean) proves the finite version including the truncation term. For example, $2\star3=8$, and the rows $(3,2)$ and $(1,3,1)$ give $E(8)=3+2\cdot2\cdot3=15$.
+
+A row still identifies its input after division by its first entry. Indeed, $V(n,0)$ is odd and $V(n,1)\equiv n\pmod2$. If two normalized rows agree, cross-multiplication preserves the parity test on column 1. The last digits therefore coincide. The odd update can be inverted from left to right. The even update can be inverted from the zero tail backwards. This strips one digit while preserving proportionality. If a row has no positive column after column zero, its weight is zero. See [RowRecovery](SequenceProofs/RowRecovery.lean).
+
+Write $G=E(x\star x)E(y\star y)-E(x\star y)^2$. Expanding gives
+
+$$
+G=\sum_{i<j}d_i d_j\big(V(x,i)V(y,j)-V(x,j)V(y,i)\big)^2.
+$$
+
+For $x\ne y$ put $r=\max(w(x),w(y))$. The column at $r$ is nonzero. If all its minors vanished, the rows would be proportional. At least one integer minor therefore has magnitude at least 1, giving $G\ge r!(r+1)!$. For $G=2$ both weights are at most 1. A positive input of that weight is a power of two with row $(2n-1,n)$. Substituting these rows and the empty row gives exactly the unordered pairs $\{0,1\}$ and $\{1,2\}$. See [SpliceGap](SequenceProofs/SpliceGap.lean) and [GapMinimum](SequenceProofs/GapMinimum.lean).
+
+### A coefficient, its common divisor and its sum
+
+Let $P_n(X)=b(n,w(n))$ be the polynomial of section 9. Choose a positive prefix $q$, put $p=\lfloor q/2\rfloor$, $h=w(q)$, and append a suffix $0\le t<2^s$. Then
+
+$$
+C_t=[X^p]P_{2^s q+t}(X)=A(p)\,h!\,V(D_s(t),h-1).
+$$
+
+To see this, in the definition of $M(n,k)$ in section 9 retain the last entry of a prefix $u$. Pairing with the reversed and complemented remainder $y$ turns that entry into $A(u)w(u)!\,V(y,w(u))$, using the edge identity from section 3. Take the difference of these contributions at $u=p,q$. In the two cases $q=2p$ and $q=2p+1$, the digit update gives the same product above. [TagFactor](SequenceProofs/TagFactor.lean) also handles cuts beyond the support.
+
+If $s<h-1$ every coefficient in this block vanishes. Otherwise their greatest common divisor is $A(p)h!$, attained at $t=D_s(2^{h-1}-1)$ by the all-ones Stirling row. Splitting into odd and even inputs and using Pascal's identity gives the column total on the left below. The involution on suffixes then gives the sum on the right.
+
+$$
+k!\sum_{u<2^s}V(u,k)=s!\binom{s+1}{k+1},
+\qquad
+\sum_{t<2^s} C_t=(s+1)!\binom{s}{h-1}A(p).
+$$
+
+For $q=3,s=2$, the four values $12,4,8,0$ have greatest common divisor 4 and sum 24. See [PrefixDivisor](SequenceProofs/PrefixDivisor.lean) and [ColumnTotals](SequenceProofs/ColumnTotals.lean).
+
+### Two log-concavity statements
+
+For $1\le j\le w(n)$ we have $jV(n,j)^2>(j+1)V(n,j-1)V(n,j+1)$. To prove it, rescale the row by $j!$, multiply each entry by $j+1$, and add adjacent entries with zero padding on the left. This produces the next odd rescaled row. Removing its first entry gives the even rescaled row. Each step preserves the required strict log-concavity and positive support, as shown in [RowShape](SequenceProofs/RowShape.lean).
+
+For $n>0$ let $g$ count the zeros immediately following the first 1, and let $u$ be the result of clearing that 1. The ordered **nonzero** coefficients from section 9 satisfy
+
+$$
+c(n,j)=2^j E(u)\quad(0\le j\le g),\qquad
+c(n,j)^2\ge c(n,j-1)c(n,j+1)\quad(1\le j\le Z(n)),
+$$
+
+with equality in the inequality precisely when $j<g$. As usual the next entry after the last coefficient is zero. In the product of section 9, the prefix ratios are nonincreasing. The other factor is a tail sum of a shorter log-concave row. After the initial constant segment its successive ratios decrease strictly. [TagShape](SequenceProofs/TagShape.lean) proves the equality criterion by induction.
+
+The first descent or tie occurs at or after $g$. There can only be a single peak or two adjacent maxima. [TagTies](SequenceProofs/TagTies.lean) gives two infinite families with a tie at indices $\ell(q)-1,\ell(q)$, namely $4q$ for $w(q)=2$ and $256q+70$ for $w(q)=3$. For the second family $D_7(70)=78$, and columns 1 and 2 of row 78 both equal 870. See also the [worked examples in Chinese](MIRROR.md).
+
+## 12. Two corrections to A380971
+
+This section uses fresh notation for a different triangle. The [original entry](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380971.seq#L5-L9) defines $T(n,j)=[X^j]R_n$ by $R_0=0$, $R_{2n+1}=XR_n$, and, for $n>0$ with $r=w(n)$,
+
+$$
+R_{2n}=rX\big((X+1)^r-X^r\big)+\sum_{j=1}^r jT(n,j)X^j.
+$$
+
+Write $b(n)=B(n,w(n))$ for [A380944](https://oeis.org/A380944), with $B(n,0)=1$ and $B(0,j)=0$ for $j>0$. For $j>0$ the odd rule is Pascal addition, $B(2n+1,j)=B(n,j)+B(n,j-1)$. The even rule for $n>0$ multiplies that sum by $w(n)-j+1$. [SourcePolynomials](SequenceProofs/SourcePolynomials.lean) proves existence, uniqueness and identification of the coefficients. Consequently [the two final statements](SequenceProofs/A380971.lean) hold for every solution of the source recurrences.
+
+### First formula
+
+Set $r=w(k)$. For all $m,k\ge0$ the corrected identity is
+
+$$
+b(2^m(2k+1))=b(2^m(2^{r+1}-1))
++\sum_{j=1}^{r}(j+1)^m T(k,j)(-1)^{r-j}.
+$$
+
+The printed formula uses $2^r-1$ in the reference term. For $m=k=1$ the sum vanishes and the two printed sides are $b(6)=3$ and $b(2)=2$. The [earlier public disproof](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean) uses $m=1,k=0$.
+
+Reverse the auxiliary row as $U(n,j)=B(n,w(n)-j)$, with zeros past its end, and put $D(n,i)=(-1)^{w(n)+i+1}T(n,i+1)$. The digit recurrences give
+
+$$
+U(n,j)=\binom{w(n)}j+\sum_{i=0}^{w(n)-1}D(n,i)\binom ij.
+$$
+
+Appending a zero applies $(j+1)(U(n,j)+U(n,j+1))$, with $w(n)$ subtracted at the top index $j=w(n)$. Subtracting the reference row of **the same weight** cancels that boundary term. Each binomial column in the expansion acquires a multiplier $i+1$ since $(j+1)(\binom ij+\binom i{j+1})=(i+1)\binom ij$. Iterate $m$ times, start at $2k+1$ and take column zero. This yields the corrected formula. See [SignedCoordinates](SequenceProofs/SignedCoordinates.lean) and [ShiftedTriangle](SequenceProofs/ShiftedTriangle.lean).
+
+At $m=0$ the two reference values are both 1. For every $m>0$, induction on the same zero update shows that the column-zero reference strictly increases with the weight. Thus the printed right side is strictly smaller for every positive shift. See [FirstRange](SequenceProofs/FirstRange.lean).
+
+### Second formula
+
+Let $F(n,k)$ denote the [A380179 double sum](https://oeis.org/A380179), including the leading term $-\binom{n+1}k$. For $0\le k<n$,
+
+$$
+F(n,k)=\sum_{0\le i<2^{n+1}} [w(i)\ge k+1]\,T(i,k+1)(-1)^{w(i)-k+1}.
+$$
+
+The printed filter $w(i)\le k+1$ retains only weight $k+1$ with nonzero contributions. At $(n,k)=(2,0)$ this gives 3. Adding the contribution $-2$ at $i=6$ gives the correct value 1.
+
+Let $C(N,k)=\sum_{i<2^N}D(i,k)$, and let $P(N,k)$ denote the sum at weight exactly $k+1$. Zero extension identifies the corrected sum with $C(n+1,k)$ and the printed one with $P(n+1,k)$. Splitting words by their last digit gives, for $Y=C,P$,
+
+$$
+Y(N+1,k)=(k+1)Y(N,k)+Y(N,k-1)+E_Y(N,k),
+$$
+
+where negative columns are zero and
+
+$$
+E_C=k\left(\binom Nk-[N=k]\right)+(k+1)[N=k+1],
+\qquad E_P=(k+1)^2\binom N{k+1}.
+$$
+
+The two sums vanish for $N\le k+1$ and agree at $N=k+2$. For $N>k+1$ the forcing terms satisfy $E_P>E_C$. Induction gives $P>C$ for $N>k+2$. See [WeightBlocks](SequenceProofs/WeightBlocks.lean) and [CutoffComparison](SequenceProofs/CutoffComparison.lean).
+
+To connect this to $F$, group the summands on the diagonal $n=k$ by $k-i+j$. Each group reduces to the highest finite difference of a monic polynomial divided by the factorial of its degree. This gives $F(k,k)=1$. Cancelling a factorial in the double sum then gives
+
+$$
+F(n+1,k)=(k+1)F(n,k)+F(n,k-1)+k\binom{n+1}k
+\qquad (1\le k\le n).
+$$
+
+Together with $F(n,0)=1$, this implies $F(n,k)=C(n+1,k)+[n=k]$ for $0\le k\le n$. On the stated domain $k<n$, the original equality therefore holds exactly when $n=k+1$. See [A380179](SequenceProofs/A380179.lean), [TriangleRecurrence](SequenceProofs/TriangleRecurrence.lean), [SecondRange](SequenceProofs/SecondRange.lean) and the [Chinese derivation](A380971.md).
 
 ## Sources and scope
 

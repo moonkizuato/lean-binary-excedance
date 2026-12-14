@@ -26,7 +26,7 @@ theorem kernel_above {t j : ℕ} (h : t < j) : kernel t j = 0 := by
   rw [kernel, Nat.stirlingSecond_eq_zero_of_lt (by omega : t+1 < j+1)]
   simp
 
-theorem kernel_next (t j : ℕ) :
+private theorem kernel_next (t j : ℕ) :
     kernel (t+1) (j+1) = ((j:ℤ)+2)*kernel t (j+1) + ((j:ℤ)+1)*kernel t j := by
   unfold kernel
   rw [Nat.stirlingSecond_succ_succ (t+1) (j+1), Nat.factorial_succ]
@@ -35,7 +35,7 @@ theorem kernel_next (t j : ℕ) :
 
 def smooth (t : ℕ) (v : ℕ → ℤ) : ℤ := ∑ j ∈ range (t+1), kernel t j * v j
 
-theorem smooth_step (t : ℕ) (v : ℕ → ℤ) :
+private theorem smooth_step (t : ℕ) (v : ℕ → ℤ) :
     smooth (t+1) v = smooth t (fun j => ((j:ℤ)+1)*(v j + v (j+1))) := by
   let d := fun j : ℕ => kernel t j * (j+1 : ℤ) * v j
   let e := fun j : ℕ => kernel t j * (j+1 : ℤ) * v (j+1)
@@ -56,7 +56,7 @@ theorem smooth_step (t : ℕ) (v : ℕ → ℤ) :
     ring
   · simp [d]
 
-theorem smooth_choose (t r : ℕ) :
+private theorem smooth_choose (t r : ℕ) :
     smooth t (fun i => (r.choose i:ℤ)) = ((r:ℤ)+1)^t := by
   induction t with
   | zero => simp [smooth]
@@ -68,14 +68,14 @@ theorem smooth_choose (t r : ℕ) :
     rw [← choose_spectral]
     ring
 
-theorem smooth_spike (t r : ℕ) :
+private theorem smooth_spike (t r : ℕ) :
     smooth t (fun i => if i = r then (r:ℤ) else 0) = kernel t r * r := by
   by_cases h : r ≤ t
   · simp [smooth, mul_ite, h]
   · rw [kernel_above (lt_of_not_ge h)]
     simp [smooth, mul_ite, h]
 
-theorem smooth_reference (m t r : ℕ) :
+private theorem smooth_reference (m t r : ℕ) :
     smooth t (reference m r) =
       ((r:ℤ)+1)^(t+m) - (r:ℤ)*r.factorial *
         ∑ i ∈ range m, (Nat.stirlingSecond (t+i+1) (r+1) : ℤ) := by
@@ -97,7 +97,7 @@ theorem smooth_reference (m t r : ℕ) :
     rw [he]
     ring
 
-theorem sum_cut (m r : ℕ) :
+private theorem sum_cut (m r : ℕ) :
     (∑ i ∈ range m, (Nat.stirlingSecond (0+i+1) (r+1) : ℤ)) =
       ∑ i ∈ range (m-r), (Nat.stirlingSecond (r+1+i) (r+1) : ℤ) := by
   by_cases h : r ≤ m

@@ -1,6 +1,8 @@
 # 二进制数位与排列的越位集合
 
-[英文证明笔记](PROOFS.md) · [主要定理与公理](Audit.lean) · [模块导航](SequenceProofs/README.md) · [复核记录](VERIFICATION.md)
+[English overview](README_EN.md) · [英文证明笔记](PROOFS.md) · [主要定理与公理](Audit.lean) · [模块导航](SequenceProofs/README.md) · [复核记录](VERIFICATION.md)
+
+[![Verify Lean proofs](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml)
 
 本项目研究 OEIS 中一组由 Mikhail Kurkov 提出的猜想。核心对象是一个排列中满足 $\pi(i)>i$ 的位置集合。用二进制数记录这些位置，就能把排列计数、二项式系数的奇偶性、有限差分和两类 Stirling 数放在同一套计算中。
 
@@ -107,6 +109,8 @@ $$
 
 ## 复现
 
+[GitHub Actions](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml) 会在向 `main` 推送或提交拉取请求时自动构建、核对公理、重放导出证明，并运行两组独立数值检查。点击一次运行即可查看对应提交的完整日志。
+
 项目固定使用 Lean 4.36.0 和 mathlib v4.36.0。安装带 Lake 的 Lean 工具链和 Git 后，在项目根目录运行以下命令。首次获取依赖需要网络。
 
 ```sh
@@ -119,7 +123,11 @@ lake env lean -DwarningAsError=true Audit.lean
 
 ## 证据和边界
 
-- [验证记录](VERIFICATION.md) 列出了 74 个证明模块、714 个定理声明（含引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
+- [验证记录](VERIFICATION.md) 列出了 74 个证明模块、714 个定理声明（含 46 个私有辅助引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
 - “猜想”指所引 OEIS 版本中的标注。文献检索无法证明世界范围内尚无证明。本项目不主张首证，也不代表 OEIS 或期刊审稿结论。
 - 已有工作包括 Ehrenborg 与 Steingrímsson 的[排列越位集合论文](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf)，尤其是引理 6.1 和定理 6.3。已有的相关形式化、不同题目之间的区别以及出处列于[已有工作](PRIOR_WORK.md)和[英文证明笔记](PROOFS.md#sources-and-scope)。
 - 本项目由 OpenAI Codex 辅助完成。题意与代码之间的对应仍值得人工复核。
+
+## 许可与署名
+
+本项目的原创 Lean 代码、Python 检查脚本和工作流采用 [MIT 许可证](LICENSE)。OEIS 条目及其他第三方材料保留各自的署名和许可。OEIS 内容由 OEIS Foundation 依 [CC BY-SA 4.0](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/LICENSE) 提供。出处见[已有工作](PRIOR_WORK.md)和[参考文献](PROOFS.md#sources-and-scope)。

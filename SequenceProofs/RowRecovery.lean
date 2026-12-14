@@ -40,7 +40,7 @@ theorem second_bit (n : ℕ) : row n 1 % 2 = n % 2 := by
         first_odd, Nat.mul_add_mod]
 
 /-- Removing the last bit preserves a proportionality with the same scalars. -/
-theorem peel_one {x y a b : ℕ}
+private theorem peel_one {x y a b : ℕ}
     (h : ∀ i, a * row (2*x+1) i = b * row (2*y+1) i) (i : ℕ) :
     a * row x i = b * row y i := by
   induction i with
@@ -51,7 +51,7 @@ theorem peel_one {x y a b : ℕ}
       mul_left_comm a, mul_left_comm b] at e
     exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos _) (Nat.add_left_cancel e)
 
-theorem peel_zero {x y a b : ℕ}
+private theorem peel_zero {x y a b : ℕ}
     (h : ∀ i, a * row (2*x) i = b * row (2*y) i) (i : ℕ) :
     a * row x i = b * row y i := by
   suffices ∀ r i, wt x < i+r → wt y < i+r → a * row x i = b * row y i from
@@ -71,7 +71,7 @@ theorem peel_zero {x y a b : ℕ}
       ih (i+1) (by omega) (by omega)] at ee
     exact Nat.add_right_cancel ee
 
-theorem recover_odd_scalars {a b : ℕ} (ha : a%2 = 1) (hb : b%2 = 1) (x y : ℕ)
+private theorem recover_odd_scalars {a b : ℕ} (ha : a%2 = 1) (hb : b%2 = 1) (x y : ℕ)
     (h : ∀ i, a * row x i = b * row y i) : x = y := by
   by_cases hz : x+y = 0
   · omega

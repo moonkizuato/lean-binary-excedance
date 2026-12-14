@@ -1,0 +1,48 @@
+# Lean Binary Excedance
+
+[中文首页](README.md) · [Proofs](PROOFS.md) · [Lean modules](SequenceProofs/README.md) · [![Verify Lean proofs](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml)
+
+Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This project encodes that set as a binary word. It connects the resulting counts to interpolation, Stirling numbers and the coefficients of a family of sparse polynomials.
+
+## A small example
+
+For $n=12=(1100)_2$, the polynomial in [A329369, formula 10](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A329/A329369.seq#L53-L55) is $7+12X+12X^3$. Its nonzero exponents come from the prefixes of lengths 0, 1 and 2. To find the coefficient of $X$ alone, split the word as `11` followed by `00`. Reverse and complement the two suffix bits to get `11`. The prefix contributes a factor of 4 and [A379817](https://oeis.org/A379817) contributes the entry 3 in row 3, column 1. Their product is 12.
+
+[The factorization](PROOFS.md#11-pairing-binary-words) also gives the greatest common divisor and sum as the suffix varies. The [coefficient proof](SequenceProofs/TagShape.lean) concerns the nonzero list $(7,12,12)$. Inserting a zero at degree 2 would invalidate log-concavity.
+
+## Two corrections to A380971
+
+Both formulas in the [source snapshot](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380971.seq#L5-L9) fail for some inputs. Write $w(i)$ for the number of ones in the binary expansion of $i$.
+
+| Formula | The printed equality holds exactly when | Correction on the entire stated domain |
+|---|---|---|
+| First, $m,k\ge 0$ | $m=0$ | Use $w(k)+1$ ones in the reference word. |
+| Second, $0\le k<n$ | $n=k+1$ | Change the filter from $w(i)\le k+1$ to $w(i)\ge k+1$. |
+
+The [two Lean statements](SequenceProofs/A380971.lean) quantify over all solutions of the defining recurrences. [Existence and uniqueness](SequenceProofs/SourcePolynomials.lean) are proved separately. See the [derivation](PROOFS.md#12-two-corrections-to-a380971) and the [earlier counterexample to the first formula](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean).
+
+## Reproduce the checks
+
+Use Git, [elan](https://github.com/leanprover/elan) and Python 3.10 or later. Run the following from the repository root. The first build downloads dependencies. [CI](.github/workflows/verify.yml) shows how to fetch only the mathlib imports used here.
+
+```sh
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+python3 audit_environment.py
+python3 replay.py --all
+python3 verify.py
+python3 verify_extensions.py
+```
+
+- [Audit.lean](Audit.lean) prints the types and axiom reports for 127 selected statements. The compiled audit checks 714 named theorems and lemmas, including 46 private helpers. It rejects project axioms, proof placeholders and axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
+- The replay script exports the transitive dependencies of those theorems. Six checkers read the same export. Omit `--all` for the standard Lean kernel alone.
+- The two numerical checks use only the Python standard library. They run without OEIS downloads. The optional `--tables` checks use [separately obtained reference data](VERIFICATION.md#oeis-原始数据).
+
+## Scope and attribution
+
+The [proof notes](PROOFS.md#sources-and-scope) and [prior-work comparison in Chinese](PRIOR_WORK.md) distinguish known results, corrected statements and additional identities. The [one-missing-bit question](https://mathoverflow.net/questions/434911/) already has a [written proof](https://github.com/xinjieyua/dyadic-sequence-notes/blob/3f2c639ab2e6dda2bae07336d54c1234042a96f3/mathoverflow-434911.pdf). A conjecture label can remain after a proof appears. This AI-assisted formalization makes no claim of priority.
+
+For A329369 (9–10) and the reversed A379817 array, the odd update includes parent row zero. [Boundary](SequenceProofs/Boundary.lean) explains why that initial row matters. Kernel checks validate formal statements. The correspondence with the original questions requires separate review.
+
+The [MIT license](LICENSE) covers the original code. OEIS entries and other third-party material retain their respective terms and attribution. See the [OEIS license](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/LICENSE) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

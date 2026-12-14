@@ -27,7 +27,7 @@ def doubleSum (n k : ℕ) : ℚ :=
 
 def a380179 (n k : ℕ) : ℚ := -((n+1).choose k : ℚ) + doubleSum n k
 
-theorem regroup (N : ℕ) (f : ℕ → ℕ → ℚ) :
+private theorem regroup (N : ℕ) (f : ℕ → ℕ → ℚ) :
     (∑ i ∈ range (N+1), ∑ j ∈ range (N-i+1), f i j) =
       ∑ s ∈ range (N+1), ∑ i ∈ range (s+1), f i (s-i) := by
   induction N with
@@ -46,7 +46,7 @@ theorem regroup (N : ℕ) (f : ℕ → ℕ → ℚ) :
 def reflected (k r j : ℕ) : ℚ :=
   ((k:ℚ)+1-r)^(r+j) * (-1)^r / ((j.factorial:ℚ)*r.factorial)
 
-theorem reflected_group (k s : ℕ) :
+private theorem reflected_group (k s : ℕ) :
     (∑ r ∈ range (s+1), reflected k r (s-r)) = 1 := by
   calc
     _ = weight (k+1) s s := by
@@ -64,7 +64,7 @@ theorem reflected_group (k s : ℕ) :
         mul_div_mul_left _ _ hp]
     _ = 1 := weight_last _ _
 
-theorem diagonal_reflect (k : ℕ) :
+private theorem diagonal_reflect (k : ℕ) :
     doubleSum k k = ∑ r ∈ range (k+1+1), ∑ j ∈ range (k+1-r+1), reflected k r j := by
   rw [doubleSum, ← sum_range_reflect, sum_range_succ
     (fun r => ∑ j ∈ range (k+1-r+1), reflected k r j) (k+1)]
