@@ -206,6 +206,231 @@ def polynomials():
     print(f"OK  A373183, reversed coefficients, Conjecture 9, {count:,} suffix cases and two families")
 
 
+@cache
+def second(n, k):
+    """Stirling numbers of the second kind, with zero extension."""
+    if k == 0 or k > n or k < 0:
+        return int(n == k)
+    return k * second(n-1, k) + second(n-1, k-1)
+
+
+@cache
+def extended(n, i):
+    """A358612 from the original division recurrence."""
+    if i < 1:
+        return 0
+    if not n:
+        return int(i <= 2)
+    if i == 1:
+        return 1
+    h = n >> 1
+    total = i * extended(h, i) + extended(h, i-1)
+    if n & 1:
+        return total
+    quotient, remainder = divmod(extended(n, i-1) + extended(h, i-1), i-1)
+    check(remainder, 0, ("exact division", n, i))
+    return total - quotient
+
+
+def stirling_rows(bound):
+    for k in range(bound):
+        w = k.bit_count()
+        check(extended(k, w+2), digits(k)[-1], ("last A358612", k))
+        check(extended(k, w+3), 0, ("truncation A358612", k))
+        if k:
+            g = (k & -k).bit_length()-1
+            h = k >> (g+1)
+            for j in range(2, w+4):
+                check(extended(k, j), (j-1)**g * extended(h, j-1) + j**(g+1)*extended(h, j),
+                      ("odd core", k, j))
+        for q in range(1, w+4):
+            rev = sum(signed(w-i+3, q+1) * extended(k, w-i+3)
+                      for i in range(1, w-q+4))
+            check(at(poly(k), q), (-1)**(w+q+1) * rev, ("A373183 (7)", k, q))
+        for m in range(8):
+            n = (2*k+1) << m
+            total = sum(factorial(i) * i**m * extended(k, i) * (-1)**(w+2-i)
+                        for i in range(1, w+3))
+            check(total, table(n), ("A329369 (4)", k, m))
+            for q in range(1, w+4):
+                val = sum(signed(i, q) * extended(k, i) * i**m for i in range(q, w+3))
+                check(at(poly(n), q), (-1)**(w+q) * val, ("A373183 (8)", k, m, q))
+    print(f"OK  A358612 and both signed coefficient identities for k < {bound}")
+
+
+@cache
+def mo_count(n):
+    """The recurrences stated in MathOverflow 434911."""
+    if not n:
+        return 1
+    k = n >> 1
+    if n & 1:
+        return mo_count(k)
+    bit = k & -k
+    return mo_count(k) + mo_count(k-bit) + mo_count(2*k-bit)
+
+
+def simpler(n, p, i):
+    lost = sum(comb(p, j)*second(n-p+j, i-1) for j in range(p+1))
+    return second(n+1, i) - lost
+
+
+def gap_recurrence(top):
+    count = 0
+    for n in range(1, top+1):
+        for p in range(n):
+            for m in range(6):
+                val = sum((-1)**(n-i) * factorial(i)*i**m * simpler(n, p, i)
+                          for i in range(1, n+1))
+                x = (2**n-2**p-1) << m
+                check(val, table(x), ("simplified one-hole formula", n, m, p))
+                if n <= 12:
+                    check(val, mo_count(x), ("original recurrence", n, m, p))
+                count += 1
+    check([simpler(5, 3, i) for i in range(1, 6)], [1, 23, 44, 19, 2], "worked example")
+    print(f"OK  {count:,} simplified sums for n = 1..{top}, including both endpoints")
+
+
+def one_hole(top):
+    """Use the printed expression, including the factor p-j-1."""
+    for n in range(2, top+1):
+        for p in range(1, n):
+            coeffs = []
+            for i in range(1, n+1):
+                value = (i-p+1)*second(n, i) - second(n-p, i-p)
+                for j in range(p-1):
+                    inner = sum((i-k)**p * comb(j, k) * (-1)**k for k in range(j+1))
+                    value += Fraction((p-j-1)*second(n-p, i-j)*inner, factorial(j))
+                check(value, simpler(n, p, i), ("coefficient identity", n, p, i))
+                coeffs.append(value)
+            for m in range(6):
+                total = sum(factorial(i)*i**m*(-1)**(n-i)*v for i, v in enumerate(coeffs, 1))
+                check(total, table((2**n-2**p-1) << m), ("A329369 (5)", n, m, p))
+    print(f"OK  A329369 (5), n = 2..{top}, including deletion of the leading bit")
+
+
+@cache
+def level(n, k, m):
+    """W with zero on the right diagonal of every positive row."""
+    if k < 0 or k > n or m <= 0:
+        return 0
+    if n == 0:
+        return 1
+    if k == n:
+        return 0
+    return ((k+m)*level(n-1, k, m) + (n-k)*level(n-1, k-1, m)
+            + level(n, k, m-1))
+
+
+def blocks(bound):
+    for n in range(1, bound):
+        bit = n & -n
+        for q in range(1, n.bit_count()+2):
+            check(at(poly(2*n), q), at(poly(n), q)+at(poly(n-bit), q)+at(poly(2*n-bit), q),
+                  ("A373183 (1)", n, q))
+        word = bin(n)[2:]
+        if "0" not in word:
+            check(poly(n), (0,)*len(word)+(0, 1), ("all ones", n))
+            continue
+        s = word.index("0")
+        suffix = word[s:].lstrip("0")
+        g = len(word)-s-len(suffix)
+        t = int(suffix or "0", 2)
+        indices = [((2**j-1) << len(suffix))+t for j in range(s+1)]
+        for q in range(1, n.bit_count()+3):
+            p = [sum(at(poly(indices[j]), q)*level(s-j, k-j, j+1)
+                     for j in range(k+1)) for k in range(s)] + [at(poly(indices[s]), q)]
+            value = sum(p[s-i] * sum((s-j+1)**g * comb(i, j) * (-1)**j
+                                      for j in range(i+1)) for i in range(s+1))
+            check(value, at(poly(n), q), ("A373183 (3)", n, q))
+    for m in range(9):
+        for n in range(9):
+            for k in range(32):
+                total = sum(comb(m-i, j) * (m-j+1)**n * table(k << (q+1))
+                            * level(m-q, i-q, q+1) * (-1)**j
+                            for i in range(m+1) for j in range(m-i+1) for q in range(i+1))
+                check(total, table((((2*k+1) << n)-1) << m), ("A329369 (8)", m, n, k))
+    print(f"OK  leading blocks at n < {bound}, 2,592 trailing-block sums")
+
+
+@cache
+def marked(n, j):
+    """Sparse polynomial in the original, unreversed b recurrence."""
+    if j == 0:
+        return {n: digits(n)[-1]}
+    if n == 0:
+        return {}
+    h = n >> 1
+    if n & 1:
+        out = marked(h, j).copy()
+        for e, v in marked(h, j-1).items():
+            out[e] = out.get(e, 0) + (h.bit_count()-j+2)*v
+    else:
+        out = {e: (h.bit_count()-j+1)*v for e, v in marked(n+1, j).items()}
+    return {e: v for e, v in out.items() if v}
+
+
+@cache
+def coefficient_list(n):
+    if n == 0:
+        return (1,)
+    m = n ^ (1 << (n.bit_length()-1))
+    smaller = coefficient_list(m)
+    gap = n.bit_length()-1-m.bit_length()
+    factor = Fraction(1)
+    result = []
+    for k in range(n.bit_length()-n.bit_count()+1):
+        if k:
+            factor *= 1 + Fraction(1, (n >> (n.bit_length()-k)).bit_count())
+        result.append(factor * sum(smaller[max(0, k-gap):]))
+    return tuple(result)
+
+
+def prefix_tags(bound):
+    for n in range(bound):
+        tags = marked(n, n.bit_count())
+        values = coefficient_list(n)
+        check(sorted(tags.items()), [(n >> (n.bit_length()-k), v)
+                                     for k, v in enumerate(values)], ("A329369 (10)", n))
+        check(sum(tags.values()), table(n), ("coefficient total", n))
+    check(marked(12, 2), {0: 7, 1: 12, 3: 12}, "missing exponent at n=12")
+    print(f"OK  polynomial supports, nonzero coefficients and totals for n < {bound}")
+
+
+def compressed_and_eulerian(top):
+    for w in range(top+1):
+        hist = [0]*(w+1)
+        for n in range(1 << w):
+            hist[n.bit_count()] += table(n)
+        check(hist, [level(w+1, k, 1) for k in range(w+1)], ("Eulerian", w))
+    for n in range(1, 1024):
+        ones = [i for i in range(n.bit_length()) if n & (1 << i)]
+        gaps = [a-b for a, b in zip(ones, [-1]+ones)]
+        total = 0
+        for j in range(1 << len(ones)):
+            v = (-1)**(len(ones)-j.bit_count())
+            for i, g in enumerate(gaps):
+                v *= (1+(j >> i).bit_count())**g
+            total += v
+        check(total, table(n), ("compressed inverse", n))
+    print(f"OK  compressed transform through 1023 and Eulerian histograms through width {top}")
+
+
+def rook_tours(top):
+    total = 0
+    for size in range(1, top+1):
+        counts = [0]*(1 << (size-1))
+        for order in permutations(range(size)):
+            # Assign black to each departure cell followed by a smaller label.
+            # The final cell and all remaining departure cells must be white.
+            black = sum(1 << a for a, b in zip(order, order[1:]) if b < a)
+            counts[black >> 1] += 1
+        for mask, count in enumerate(counts):
+            check(count, table(mask), ("rook order", size, mask))
+        total += sum(counts)
+    print(f"OK  {total:,} complete rook visit orders on 1 through {top} cells")
+
+
 def compare_tables(folder):
     files = {
         "284005": (8192, "406af5ede5e15e98800901fed2c95d158f0b3413a9aae5a222336b5fd798b0ea", product),
@@ -224,7 +449,8 @@ def compare_tables(folder):
             if seq == "329369":
                 check(pair[1], digits(n)[0], ("independent digit rule", n))
         print(f"OK  OEIS A{seq}, {length:,} terms")
-    for seq in ["357990", "379817", "373183"]:
+    level_tables = {"173018": 1, "062253": 2, "062254": 3, "062255": 4}
+    for seq in ["357990", "379817", "373183", "358612", "008292", *level_tables]:
         p = folder / f"A{seq}.seq"
         if not p.is_file():
             continue
@@ -232,6 +458,13 @@ def compare_tables(folder):
                 if line[:2] in ("%S", "%T", "%U") for x in line.split()[2].split(",") if x]
         if seq == "357990":
             values = (table(d-z, z) for d in range(1, len(data)+1) for z in range(1, d+1))
+        elif seq in level_tables:
+            values = (level(n, i, level_tables[seq]) for n in range(len(data))
+                      for i in range(n+1))
+        elif seq == "008292":
+            values = (level(n, i, 1) for n in range(1, len(data)+1) for i in range(n))
+        elif seq == "358612":
+            values = (extended(n, i) for n in range(len(data)) for i in range(1, n.bit_count()+3))
         elif seq == "373183":
             values = (v for n in range(len(data)) for v in poly(n)[1:])
         else:
@@ -249,5 +482,12 @@ if __name__ == "__main__":
     zero_bits(1 << 14)
     interpolation(12)
     polynomials()
+    stirling_rows(1024)
+    one_hole(18)
+    gap_recurrence(18)
+    blocks(4096)
+    prefix_tags(4096)
+    compressed_and_eulerian(13)
+    rook_tours(9)
     if args.tables:
         compare_tables(args.tables)

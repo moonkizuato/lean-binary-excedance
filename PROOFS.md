@@ -164,13 +164,111 @@ $$
 
 The diagonal term supplies exactly the extra summand in the source recursion, including $e(1,k,1)=T(2k,w+1)$. At $n=m+w+1$ this is the coefficient of $x^q$ in $\delta(x^m R_{2k})$. The binary word for its index is obtained by appending $m$ ones and then one zero to $2k$, giving $2^{m+1}(2k+1)-2$. The case $k=m=0$ uses $\delta(x)=x$. See [the polynomial kernel](SequenceProofs/RowPolynomial.lean) and [the closed form](SequenceProofs/A373183.lean).
 
+## 7. A shared expansion for the block sums
+
+For $s,g\geq 0$ let $D_i(x,g)=\sum_{j=0}^i(-1)^j\binom ij(x-j)^g$. Define polynomials $P_{s,k}$ with $P_{0,0}=X$, zero outside $0\leq k\leq s$, by
+
+$$
+P_{s+1,k}=(k+1)P_{s,k}+(X+s+1-k)P_{s,k-1}.
+$$
+
+Thus $P_{s,0}=X$ and $P_{s,s}=X^{s+1}$. Coefficient extraction gives the Eulerian level recurrence for $W(n,k,m)=[X^m]P_{n+m-1,k+m-1}$ at every $m\geq1$. In particular $L(s,k,q)=[X^{q+1}]P_{s,k}=W(s-q,k-q,q+1)$ when $q\leq k\leq s$. This includes the term $L(s,s,q)=[q=s]$ that A329369 (8) uses beyond the printed range of the definition of $L$. The level before $m=1$ is taken to be zero.
+
+The polynomial recurrence and the product rule for $\delta$ give
+
+$$
+\delta P_{s,k}=(k+1)P_{s,k}+(s-k+1)P_{s,k-1}.
+$$
+
+The second term vanishes at $k=0$. On the other hand
+$D_i(x,g+1)=(x-i)D_i(x,g)+iD_{i-1}(x,g)$ for positive $i$, and $D_0(x,g)=x^g$. Induction on $g$ now yields the common identity
+
+$$
+\boxed{\displaystyle \delta^g X^{s+1}=\sum_{i=0}^{s}D_i(s+1,g)P_{s,s-i}.}
+$$
+
+**A373183 (3).** Write the binary word as $s$ ones, $g$ zeros and the shortest word for $t$. A word consisting only of ones is a base case. For every other positive word the first two runs have positive lengths. Complementing its bits in its own width removes the first run of ones when the result is written without padding. Complementing again in the new width leaves $t$. This recovers the parameters [A090996](https://oeis.org/A090996), [A279209](https://oeis.org/A279209) and [A087734](https://oeis.org/A087734) in the non-base cases. [RunLengths](SequenceProofs/RunLengths.lean) proves both directions.
+
+Apply the linear action of the suffix $t$ to the boxed identity. Each $X^{q+1}$ becomes $R_{2^{\ell(t)}(2^q-1)+t}$. The action on $P_{s,k}$ is exactly the auxiliary polynomial in the source. Every new index is strictly smaller than the original because the nonempty zero run has been removed and $q\le s$. Strong induction gives uniqueness of the prescribed sequence, with $R$ as an explicit solution.
+
+**Which diagonal?** The source specifies the recurrence for $k<n$, but the last update needs $W(n-1,n-1,m)$. The four referenced Eulerian triangles have right edge zero in positive rows. [LevelBoundary](SequenceProofs/LevelBoundary.lean) proves that, with the other rules fixed, this choice for every level is necessary and sufficient for the block identity. Indeed at $g=1,t=0$ only the first two differences survive. Their coefficients determine $W(n+1,n,m)$ for all $n,m$. The interior recursion then forces each positive diagonal value because its multiplier is nonzero.
+
+**A329369 (8).** Move $n$ final ones across the functional of section 3. If $p$ is any polynomial, the odd update gives
+$L_{2^n(2k+1)-1}(p)=L_k(\delta^n(Xp))$ by induction. Set $p=X^m$ and apply the boxed identity with $s=m,g=n$. The value of $L_k(X^{q+1})$ is $E(2^{q+1}k)$. Expanding both $D$ and $P$ produces the literal triple sum, including the endpoint $i=m$. This works at $n=0$ as well.
+
+## 8. The extended Stirling array and the one missing bit
+
+Use the rising factorials from section 5. Let $B(0,i)=[i=1]$ and $B(n,0)=0$, and update positive columns by
+
+$$
+B(2n,i)=iB(n,i),\qquad B(2n+1,i)=iB(n,i)+B(n,i-1).
+$$
+
+Write $J(n,i)=B(2n+1,i)$. Then $J(2n,i+1)+B(n,i)=(i+1)J(n,i+1)$, and
+$J(2n,i)+J(n,i)=i(J(n,i)+B(n,i))$. This proves exact divisibility in the even rule of [A358612](https://oeis.org/A358612). Induction on the row, then on the column, proves uniqueness of the integer solution to the denominator-cleared rules. Its right edge is A341392. If $n=2^g(2h+1)>0$, then $B(n,i)=i^gJ(h,i)$, so the source's trailing-zero formula follows. The rules for $h$ in [A025480](https://oeis.org/A025480) give $h=\mathrm{A025480}(n-1)$.
+
+The two identities for $P_i$ in section 5 give a basis expansion by induction on the bits. Here $P_i$ denotes the rising factorial, distinct from the two-index block polynomials in section 7.
+
+$$
+R_{2^m(2k+1)}(X)=\sum_{i=1}^{w(k)+2}(-1)^{w(k)+2-i}J(k,i)i^m P_i(X).
+$$
+
+At $X=1$ this proves both A329369 (4) and the factorial sum in A358612. Taking coefficient $q$ gives A373183 (8), since $[X^q]P_i=|s(i,q)|$. With $m=0$ use $R_{2k+1}=XR_k$ and reverse the finite interval to obtain A373183 (7). When the original exponent of $-1$ may be negative we use a nonnegative exponent of the same parity, e.g. $w(k)+q$ for $w(k)-q$.
+
+**A329369 (5).** Delete the bit at position $p$ of a word of $n$ ones, replacing that one by zero. The initial run gives the ordinary second-kind Stirling column $S(n-p,r)$. The zero multiplies that entry by $r$. Appending $p$ ones applies the operator $Uf(i)=if(i)+f(i-1)$ exactly $p$ times. For $f(0)=0$ extend $f$ by zero to negative indices. The backward-difference recurrence in section 7 gives
+
+$$
+U^p f(i)=\sum_{j=0}^p \frac{D_j(i,p)}{j!}f(i-j).
+$$
+
+Apply this formula to $f(r)=rS(n-p,r)$. Split $i-j=(i-p+1)+(p-j-1)$. The first part contributes $(i-p+1)S(n,i)$. In the second part the term at $j=p$ is $-S(n-p,i-p)$ and the term at $p-1$ vanishes. This leaves exactly the printed inner sum. [OneHole](SequenceProofs/OneHole.lean) carries out the divisions in $\mathbb Q$ and proves the result for every $0<p<n$, including deletion of the leading bit.
+
+**Simplification for [MathOverflow 434911](https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1).** Put $Yf(i)=f(i-1)$ with the same zero extension. Omitting the transition $Y$ from a Stirling update removes $U^pYf$ from the all-ones result, where $f(i)=S(n-p,i)$. Since $UY=Y(U+I)$, the new coefficient is
+
+$$
+S(n+1,i)-\sum_{j=0}^p\binom pj S(n-p+j,i-1).
+$$
+
+[SingleGapFormula](SequenceProofs/SingleGapFormula.lean) proves that this subtraction is nonnegative and that the two coefficients agree before the outer sum. The simplified evaluation holds even for $p=0$. [MO434911](SequenceProofs/MO434911.lean) proves existence of a model, uniqueness of the count under the original recurrence, and the two evaluations for arbitrary sequences satisfying it. The [worked example](MO434911.md) gives both the original argument and its simplification in Chinese.
+
+## 9. Which exponents survive in A329369 (10)?
+
+Replace the edge value $A341392(n)$ by $A341392(n)X^n$, using the first row identified in section 3. Put $Z(n)=\ell(n)-w(n)$ and let $p_k$ be the value of the first $k$ bits, including $p_0=0$. The resulting diagonal polynomial has exactly the expansion
+
+$$
+b(n,w(n))=\sum_{k=0}^{Z(n)} c(n,k)X^{p_k},\qquad c(n,k)\in\mathbb Z_{>0}.
+$$
+
+To see why, start in the forward table $V$ of section 3 at the $k$-bit prefix. Keep only its last entry and apply the remaining digit operations. Let $M(n,k)$ be the value that arrives in column zero. Set it to zero for $k>\ell(n)$. Retaining only the paths that first leave the edge at the next step gives $c(n,k)=M(n,k)-M(n,k+1)$. [TaggedRows](SequenceProofs/TaggedRows.lean) proves this by checking the polynomial updates in every column, including the replacement on the edge itself. [TaggedAux](SequenceProofs/TaggedAux.lean) proves uniqueness, identifies each coefficient, and proves the exact support.
+
+For $n>0$ remove the initial one to get $h$ and $g$ as in section 2. The one-step split in [SeedSplit](SequenceProofs/SeedSplit.lean) gives
+
+$$
+c(n,k)=\left(\prod_{r=1}^k\left(1+\frac{1}{w(p_r)}\right)\right) M(h,\max(0,k-g)).
+$$
+
+The split is an identity between column vectors. For a nonempty prefix $u$ and the prefix $v$ with its leading one removed, the multiplier is $(w(u)+1)A341392(u)/A341392(v)$. Cancelling the factorials in the edge identity of section 3 turns this into $A(u)/A(v)$, giving the product. Each prefix used in the product is positive.
+
+Since $Z(n)=Z(h)+g$, induction gives vanishing above $Z(n)$ and strict positivity up to that endpoint. The prefix values increase strictly. Telescoping the tail recovers the sum in the source and the total $M(n,0)=E(n)$. For $n=12$ the powers are $0,1,3$ and the polynomial is $7+12X+12X^3$.
+
+## 10. Rook visits, Eulerian numbers and short recurrences
+
+**A329369, Comment 1.** Number the cells from the right, starting at zero. A chronological visit list has a descent top at each cell followed by a smaller cell. Insert a new minimum 0 at the start when its preimage is 0 in the permutation construction of section 1. Otherwise insert it immediately after the cell bearing that preimage label, having shifted every old label by one beforehand. The predecessor of zero recovers the choice and erasing zero recovers the old list. The list map is injective and both finite sets have the same factorial cardinality. The set of descent tops changes exactly as the permutation's set of strict drops. Equality with the one-bits of $2n$ therefore enforces the two move directions and the white final cell. This proves the count for every admissible width, with a single white cell in the canonical empty-word case.
+
+**A329369, Formulas 1 and 7.** The test-function identity of section 3 can also be summed over masks compressed to the $w(n)$ occupied positions. At an even step the product gains the factor $1+w(j)$, and at an odd step it also shifts $j$ right by one. Pairing the two parities gives [the compressed form](SequenceProofs/Compressed.lean) and its equality with the inverse transform. To sum $E$ over a fixed weight, apply the leading-bit identity from section 2. A set of size $k+1$ is obtained by adding one marked bit to a size-$k$ set in exactly $k+1$ ways. This gives the Eulerian recurrence with the indexing of [A008292](https://oeis.org/A008292).
+
+**A373183, Formulas 1 and 2.** The commutator $\delta(Xp)=Xp+\delta p+X\delta p$ proves the three-term rule at an odd index. Applying $\delta$ successively accounts for its trailing zeros. The corrected second formula follows from section 5 with $k=1$. The unrestricted version in A329369 (6) fails already at $n=2,m=0,q=1$, where the proposed equality reads $1=7$.
+
 ## Sources and scope
 
 - The source snapshot is the [OEIS Foundation Git export of 2026-12-13](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7). Entries and contributed statements are credited to their authors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The notation, zero-based matrix indices, proofs and counterexamples have been developed here for Lean.
 - Antti Karttunen's [A284005](https://oeis.org/A284005) and Mikhail Kurkov's [A329369](https://oeis.org/A329369), [A341392](https://oeis.org/A341392), [A357990](https://oeis.org/A357990), [A379817](https://oeis.org/A379817) and [A373183](https://oeis.org/A373183) supply the definitions and conjectures. Formula numbers refer to each entry's formula section. The inverse transform appears among the comments of A329369.
 - R. Ehrenborg and E. Steingrímsson, [The Excedance Set of a Permutation](https://doi.org/10.1006/aama.1999.0671), *Advances in Applied Mathematics* 24 (2000), 284–299. Their Lemma 6.1 and Theorem 6.3 give the classical restricted-count and inclusion-exclusion background. The binary transform is closely related to these results. The [author's PDF](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf) is available online.
 - The 2019 [lower-bit recurrence](https://www.trureturing.org/research/oeis-a284005-kurkov-lower-bit-recurrence/) and the April 2023 [two-parameter binomial identity](https://www.trureturing.org/research/oeis-a284005-kurkov-weight-product-binomial/) for A284005 have existing formalizations. They differ from the March 2023 transform treated here.
-- The [rook interpretation](https://mathoverflow.net/questions/408765/) is a related problem. This project starts with strict excedances. The [reversed-coefficient problem](https://mathoverflow.net/questions/473119/) also has an [existing Lean result](https://lefttosolve.com/p/mo-473119). The $k=1$ no-carry formula is related to Julien Lecras's [work on A373183 Formula 2](https://oeis.org/A373183/a373183.pdf). The additional padding factor matters for general $k$.
+- The [reversed-coefficient problem](https://mathoverflow.net/questions/473119/) also has an [existing Lean result](https://lefttosolve.com/p/mo-473119). The $k=1$ no-carry formula is related to Julien Lecras's [work on A373183 Formula 2](https://oeis.org/A373183/a373183.pdf). The additional padding factor matters for general $k$.
 - A [prior A379817 formalization record](https://lefttosolve.com/p/oeis-a379817) labels its translation as misstated. The present [system](SequenceProofs/Interpolation.lean) and [normalization](SequenceProofs/A379817.lean) are explicit, including uniqueness and a positive pivot.
+- The [one-missing-bit question](https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1) is A329369 (5). A [related formalization record](https://lefttosolve.com/p/mo-434911) flags a statement mismatch involving a bounded check of the all-ones example. Here the displayed [original theorem](SequenceProofs/MO434911.lean) includes the missing-bit parameter and all three unbounded indices.
+- Related work includes [the rook question](https://mathoverflow.net/questions/408765/) and its [tour inclusion-exclusion formalization](https://lefttosolve.com/p/mo-408765), [an earlier refutation of the unrestricted sixth formula](https://www.trureturing.org/research/oeis-a329369-printed-row-sum-range/), a [Pascal accumulator formalization](https://www.trureturing.org/knowledge/node/adeab20ac6b3d5b6a90545ccaa1a89ac33f93845f1efd5a847cba8063d96794f/), and work on the [extended Stirling recurrence](https://lefttosolve.com/p/mo-435104) and its [falling-factorial identity](https://lefttosolve.com/p/mo-483753). These are prior or related results, and the OEIS labels alone do not establish novelty.
+- The reference triangles [A173018](https://oeis.org/A173018), [A062253](https://oeis.org/A062253), [A062254](https://oeis.org/A062254), and [A062255](https://oeis.org/A062255) motivate the diagonal convention. Other index conventions are [A001511](https://oeis.org/A001511), [A007814](https://oeis.org/A007814), [A035327](https://oeis.org/A035327), [A062383](https://oeis.org/A062383) and [A080791](https://oeis.org/A080791).
 
 The search covered OEIS, the cited articles and accessible records of related formalizations. A conjecture label can outlive a proof. No assertion of global novelty or publication priority is made. This is an AI-assisted formalization, and the translation of each problem should be reviewed alongside its source.

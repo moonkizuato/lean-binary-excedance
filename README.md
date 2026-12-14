@@ -1,37 +1,84 @@
 # 二进制数位与排列的越位集合
 
-[English proof notes](PROOFS.md) · [定理与公理清单](Audit.lean) · [验证记录](VERIFICATION.md)
+[英文证明笔记](PROOFS.md) · [主要定理与公理](Audit.lean) · [模块导航](SequenceProofs/README.md) · [复核记录](VERIFICATION.md)
 
 本项目研究 OEIS 中一组由 Mikhail Kurkov 提出的猜想。核心对象是一个排列中满足 $\pi(i)>i$ 的位置集合。用二进制数记录这些位置，就能把排列计数、二项式系数的奇偶性、有限差分和两类 Stirling 数放在同一套计算中。
 
+项目涵盖 [A329369](https://oeis.org/A329369) 公式栏的 10 条编号猜想及评论栏的 2 条猜想、[A373183](https://oeis.org/A373183) 的 9 条编号猜想，并研究 [A358612](https://oeis.org/A358612)、[A379817](https://oeis.org/A379817) 与 [A284005](https://oeis.org/A284005) 的相关公式。部分公式互为特例，也有已经发表或形式化的结果。下文分别列出证明、反例、边界约定和已有工作。
+
+## 重点结果
+
+**[MathOverflow 434911](https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1) 的原式与化简。** 将 $n$ 个连续的 1 中从右数第 $p$ 位清零（从 0 开始），在末尾追加 $m$ 个零。这个数对应的排列计数可以只用第二类 Stirling 数 $S$ 和二项式系数写成
+
+$$
+a\!\left(2^m(2^n-2^p-1)\right)
+=\sum_{i=1}^{n}(-1)^{n-i}i!\,i^m
+\left(S(n+1,i)-\sum_{j=0}^{p}\binom pj S(n-p+j,i-1)\right).
+$$
+
+这里 $0\le p<n$ 且 $m\ge0$。Lean 从题目给出的递推出发，证明了原式、上面的化简式及二者的系数逐项相等。可从[中文推导与手算例子](MO434911.md)或[完整定理陈述](SequenceProofs/MO434911.lean)读起。
+
 **最容易手算的结果是 [A373183 第 5 条](https://oeis.org/A373183) 的反例。** 取 $(n,k,m,q)=(0,2,1,0)$。此时求和只含两项，两个系数都是 1。左边为 $\mathrm{A329369}(0)+\mathrm{A329369}(2)=1+3=4$，右边为 $2!\,\mathrm{A357990}(0,2)=2$。这里 $q<2^m$ 仍然成立。
 
-我们在 Lean 中证明了两族反例和一个修正定理。令 $\ell(x)$ 为二进制长度，取 $\ell(0)=0$，并记原式左右两端为 $L$、$R$。当 $k>0$ 且 $0\le q<2^m$ 时，
+我们在 Lean 中证明了两族反例和一个修正定理。令 $\ell(x)$ 为二进制长度，取 $\ell(0)=0$，并记原式左端为 $L$，右端为 $R$。当 $k>0$ 且 $0\le q<2^m$ 时，
 
 $$
 L=k^{\ell(n)+m-\ell(2^mn+q)} R.
 $$
 
-在这个范围内，**原等式成立当且仅当** $n>0$、$k=1$ 或 $\ell(q)=m$ 至少有一项成立。证明见 [Correction.lean](SequenceProofs/Correction.lean) 和 [Classification.lean](SequenceProofs/Classification.lean)。允许后缀进位时，还存在前缀非零的反例。
+在这个范围内，**原等式成立当且仅当** $n>0$、 $k=1$ 或 $\ell(q)=m$ 至少有一项成立。证明见 [Correction.lean](SequenceProofs/Correction.lean) 和 [Classification.lean](SequenceProofs/Classification.lean)。允许后缀进位时，还存在前缀非零的反例。
 
-## 结果索引
+**A329369 第 10 条里的非零项可以按二进制前缀定位。** 取 $n=12=(1100)_2$，将辅助数组第 0 列的数乘上 $x^n$ 后，对角线上得到
 
-| 原始问题 | 经 Lean 验证的结论 | 代码 |
+$$
+7+12x+12x^3.
+$$
+
+系数和为 $31$。为什么跳过了 $x^2$？因为 $1100$ 中有两个零，要依次取长度 $0,1,2$ 的前缀。空前缀、 $1$ 和 $11$ 的值正好是 $0,1,3$。对一般的 $n$，我们证明了非零项的幂次全部由这一规则给出，系数都是正整数。证明见 [TaggedAux](SequenceProofs/TaggedAux.lean) 和 [TagCoefficients](SequenceProofs/TagCoefficients.lean)。
+
+## 按原题查找
+
+### A329369 与二项式变换
+
+| 原始问题 | Lean 结论 | 代码 |
 |---|---|---|
-| [A284005](https://oeis.org/A284005) 2023-03-10 与 [A329369](https://oeis.org/A329369) 评论中的逆变换 | 对所有 $n\ge0$ 证明模二二项式变换及带符号逆式。只有二项式系数取模 | [Transform](SequenceProofs/Transform.lean) |
-| A329369 公式 2 | 删除最高位后，按剩余零位求和的递推对 $n>0$ 成立 | [ZeroBits](SequenceProofs/ZeroBits.lean) |
-| A329369 公式 3 与 [A357990](https://oeis.org/A357990) | 差分表第一列等于严格越位集合的排列数，并给出整张表的子集公式 | [Difference](SequenceProofs/Difference.lean) |
-| A329369 公式 9 | 证明辅助数组的对角线公式和带符号第一类 Stirling 数的推广式，越界列取零 | [FactorialBasis](SequenceProofs/FactorialBasis.lean) · [Stirling](SequenceProofs/Stirling.lean) |
-| [A379817](https://oeis.org/A379817) 的四条猜想 | 证明线性系统在有理数上有唯一解、系数公式、分母 $((k+1)!)^2$、全一数行及反向递推 | [Interpolation](SequenceProofs/Interpolation.lean) · [A379817](SequenceProofs/A379817.lean) |
-| A373183 公式 4 和 6 | 证明普通及上升阶乘初值的反向系数表示，包括 $d(n,1,1)=\mathrm{A341392}(n)$ | [Reversed](SequenceProofs/Reversed.lean) · [Edges](SequenceProofs/Edges.lean) |
-| A373183 公式 5 | 原式错误。给出反例、两族无限反例、修正公式以及不进位时的充要条件 | [Correction](SequenceProofs/Correction.lean) · [Classification](SequenceProofs/Classification.lean) |
-| A373183 公式 9，2026-06-21 | 证明带额外项的帕斯卡递推对所有 $m,k\ge0$、$q>0$ 成立，且零列也相符 | [A373183](SequenceProofs/A373183.lean) |
+| 评论 1 | 单行棋盘上，黑格向右、白格向左、终点为白格的遍历路径与指定越位集合的排列等数 | [VisitOrder](SequenceProofs/VisitOrder.lean) · [RookTours](SequenceProofs/RookTours.lean) |
+| 评论 2 与 A284005 的 2023 年 3 月公式 | 证明模二二项式变换和带符号逆变换。只有二项式系数取模 | [Transform](SequenceProofs/Transform.lean) |
+| 公式 1 | 按 1 的位置压缩后的分段乘积和等于上述逆变换 | [Compressed](SequenceProofs/Compressed.lean) |
+| 公式 2 | 按剩余零位求和的递推，含 $n=1$ 的边界 | [ZeroBits](SequenceProofs/ZeroBits.lean) |
+| 公式 3 | 排列计数等于 [A357990](https://oeis.org/A357990) 的第一列 | [Difference](SequenceProofs/Difference.lean) |
+| 公式 4 | 证明使用 A358612 的阶乘幂和公式 | [RisingExpansion](SequenceProofs/RisingExpansion.lean) |
+| 公式 5 | 证明把二进制全一串中一位清零的公式，允许清零首位。阶乘除法在有理数中进行 | [OneHole](SequenceProofs/OneHole.lean) · [简化式](SequenceProofs/SingleGapFormula.lean) |
+| 公式 6 | **原文的无限制范围错误。** $n=2,m=0,q=1$ 时等式两边分别为 $1$ 与 $7$。限定 $0\le q<2^m$ 后成立 | [BitRecurrence](SequenceProofs/BitRecurrence.lean) |
+| 公式 7 | 按 1 的个数汇总，得到 [A008292](https://oeis.org/A008292) 欧拉数 | [Eulerian](SequenceProofs/Eulerian.lean) |
+| 公式 8 | 证明三重和，并补出末项 $L(m,m,q)=[q=m]$，含指数为零的情况 | [TrailingBlocks](SequenceProofs/TrailingBlocks.lean) |
+| 公式 9 | 补全首行后，证明对角线公式和带符号第一类 Stirling 数推广式，越界列取零 | [FactorialBasis](SequenceProofs/FactorialBasis.lean) · [Stirling](SequenceProofs/Stirling.lean) |
+| 公式 10 | 补全同样的首行后，证明带幂次标记的递推、系数和、正整数性及精确幂次 | [TaggedAux](SequenceProofs/TaggedAux.lean) |
 
-### 需要说清的初值
+### A373183 行多项式
 
-A329369 公式 9 和 A379817 最后一条共用一个辅助递推。若把原文的 $n>0$ 同时用于奇数行和偶数行，就会遗漏第 1 行。我们采用奇数行在 $n=0$ 也成立的自然解释，因此 $c(1,1)=1$，且 $j>1$ 时 $c(1,j)=0$。
+| 编号 | Lean 结论 | 代码 |
+|---|---|---|
+| 1 | 证明由最低有效 1 控制的三项递推，适用于 $n>0$ | [BitRecurrence](SequenceProofs/BitRecurrence.lean) |
+| 2 | 证明 Lecras 在 2026 年订正的版本，要求 $0\le q<2^m$。这与 A329369 公式 6 的修订版相同 | [BitRecurrence](SequenceProofs/BitRecurrence.lean) |
+| 3 | 证明按首段连续 1 和随后的 0 递推时解存在且唯一，并给出系数边界的充要条件 | [LeadingBlocks](SequenceProofs/LeadingBlocks.lean) · [LevelBoundary](SequenceProofs/LevelBoundary.lean) |
+| 4 和 6 | 证明普通及上升阶乘初值的反向系数公式，包括 $d(n,1,1)=\mathrm{A341392}(n)$ | [Reversed](SequenceProofs/Reversed.lean) · [Edges](SequenceProofs/Edges.lean) |
+| 5 | **原式错误。** 给出两族反例、修正因子和不进位时原式成立的充要条件 | [Correction](SequenceProofs/Correction.lean) · [Classification](SequenceProofs/Classification.lean) |
+| 7 和 8 | 证明带符号 Stirling 数求和式，涵盖行尾以外的零列 | [StirlingCoefficients](SequenceProofs/StirlingCoefficients.lean) |
+| 9 | 证明带额外项的帕斯卡递推，对所有 $m,k\ge0$ 且 $q>0$ 成立，且零列也相符 | [A373183](SequenceProofs/A373183.lean) |
+
+### 两个相关三角表
+
+- [A358612](https://oeis.org/A358612) 的三个猜想分别涉及末项、阶乘幂和以及删去尾部零和一个 1 后的递推。证明还给出只用乘法与加法的构造、原除法的整除性以及整张表的唯一性。见 [ExtendedStirling](SequenceProofs/ExtendedStirling.lean) 和 [RisingExpansion](SequenceProofs/RisingExpansion.lean)。
+- [A379817](https://oeis.org/A379817) 的四个猜想涉及精确分母 $((k+1)!)^2$、方程组系数、全一数行和反向数组。证明包括有理数解的唯一性及分母非零。见 [Interpolation](SequenceProofs/Interpolation.lean) 和 [A379817](SequenceProofs/A379817.lean)。
+
+## 边界条件
+
+A329369 公式 9、10 和 A379817 最后一条共用一个辅助递推。若把原文的 $n>0$ 同时用于奇数行和偶数行，就会遗漏第 1 行。我们采用奇数行在 $n=0$ 也成立的自然解释，因此 $c(1,1)=1$，且 $j>1$ 时 $c(1,j)=0$。
 
 [Boundary.lean](SequenceProofs/Boundary.lean) 还证明了更精确的结论。即使只要求正父行递推，对角线等式以及反向数组等式各自都与这组缺失的初值等价。文件给出了满足受限规则、但不满足对角线等式的具体数组。
+
+A373183 公式 3 与 A329369 公式 8 共用系数 $W$。原文只给了 $k<n$ 的递推，计算 $k=n-1$ 时却会读到较小一行的对角线。参照原文引用的四张欧拉数表，取 $W(0,0,m)=1$，正数行 $W(n,n,m)=0$，其中 $m>0$。[LevelBoundary](SequenceProofs/LevelBoundary.lean) 证明了在其余规则下，此约定与 A373183 公式 3 的整族分段恒等式等价。仅检查所有由一串 1 后接一个 0 构成的二进制串，就已足以确定它。
 
 ## 从排列定义读起
 
@@ -49,7 +96,7 @@ $$
 项目固定使用 Lean 4.36.0 和 mathlib v4.36.0。安装带 Lake 的 Lean 工具链和 Git 后，在项目根目录运行以下命令。首次获取依赖需要网络。
 
 ```sh
-lake exe cache get Mathlib.Data.Nat.Choose.Lucas Mathlib.GroupTheory.Perm.Fin Mathlib.Data.Nat.Size Mathlib.Data.Nat.Log Mathlib.Combinatorics.Colex Mathlib.Combinatorics.Enumerative.Stirling Mathlib.Algebra.BigOperators.Group.Finset.Powerset Mathlib.Data.Fintype.Perm Mathlib.Data.Fin.Rev Mathlib.Tactic.Ring Mathlib.RingTheory.Polynomial.Basic
+lake exe cache get Mathlib.Data.Nat.Choose.Lucas Mathlib.GroupTheory.Perm.Fin Mathlib.Data.Nat.Size Mathlib.Data.Nat.Log Mathlib.Combinatorics.Colex Mathlib.Combinatorics.Enumerative.Stirling Mathlib.Algebra.BigOperators.Group.Finset.Powerset Mathlib.Data.Fintype.Perm Mathlib.Data.Fin.Rev Mathlib.Data.List.Permutation Mathlib.Tactic.Ring Mathlib.RingTheory.Polynomial.Basic
 lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
@@ -58,7 +105,7 @@ lake env lean -DwarningAsError=true Audit.lean
 
 ## 证据和边界
 
-- [验证记录](VERIFICATION.md) 列出了 21 个模块、228 个定理和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
+- [验证记录](VERIFICATION.md) 列出了 46 个证明模块、470 个定理声明（含引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
 - “猜想”指所引 OEIS 版本中的标注。文献检索无法证明世界范围内尚无证明。本项目不主张首证，也不代表 OEIS 或期刊审稿结论。
 - 已有工作包括 Ehrenborg 与 Steingrímsson 的[排列越位集合论文](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf)，尤其是引理 6.1 和定理 6.3。已有的相关形式化、不同题目之间的区别以及出处列于[证明笔记](PROOFS.md#sources-and-scope)。
 - 本项目由 OpenAI Codex 辅助完成。题意与代码之间的对应仍值得人工复核。

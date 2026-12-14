@@ -7,16 +7,16 @@
 | 检查 | 实测结果 |
 |---|---|
 | `lake build` | 项目构建成功 |
-| `lake env lean -DwarningAsError=true Audit.lean` | 29 个主要定理的类型与公理报告成功输出 |
+| `lake env lean -DwarningAsError=true Audit.lean` | 76 个主要定理的类型与公理报告成功输出 |
 | `lake env leanchecker --fresh --verbose SequenceProofs` | 从空内核环境重放，退出码 0 |
-| 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 21 个模块都返回 0 |
-| `python replay.py --all` | 228 个定理逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
+| 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 46 个模块都返回 0 |
+| `python replay.py --all` | 470 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
 
 导出检查使用 Lean 工具链自带的 `leanchecker`、`leanchecker-paranoid`、`lean4lean`、`nanoda_bin`、`con-leche` 和 `con-ron`。这些程序共享同一份输入。它们的声明计数口径不同，验收依据为退出码、导出定理名单和公理名单。检查脚本不会将一次数值测试当作定理证明。
 
 导出中仅有 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。源文件未使用 `sorry`、`admit`、`native_decide` 或自设公理。代码里的 `decide` 只用于有限的基础等式和不等式，均由内核规约。
 
-**Windows 复核说明**　直接在单个进程中按模块前缀运行默认批量重放时，本机的 `leanchecker` 曾以 `0xC0000005` 退出。该次运行不计入通过项。随后逐模块、全新环境及完整导出三条路径均已成功。可按下面的命令复核。
+**Windows 复核说明**　在首版开发期间，直接在单个进程中按模块前缀运行默认批量重放时，本机的 `leanchecker` 曾以 `0xC0000005` 退出。该次运行不计入通过项。随后逐模块、全新环境及完整导出三条路径均已成功。可按下面的命令复核。
 
 ```sh
 lake build
@@ -27,6 +27,8 @@ python verify.py
 ```
 
 普通构建与 `Audit.lean` 只需要项目的 Lean 和 Lake 依赖。导出复核与交叉测试需要 Python 3.10 或更高版本。`replay.py` 在临时目录生成导出，检查结束后清理临时目录。若本地工具链不包含全部额外检查器，可以省略 `--all`，只用 Lean 内核复核。
+
+完整复核还在独立目录重新构建了项目。它复用已经固定版本的依赖目录，开始时没有本项目的编译产物。两次导出检查均要求列出的定理全部出现。六个程序验证同一份导出，它们之间共享部分实现和输入约定。
 
 ## 独立数值核对
 
@@ -39,11 +41,17 @@ python verify.py
 | 零位递推与右边界 | `1 ≤ n < 16384` |
 | A379817 插值系统 | `0 ≤ k ≤ 12`，另含全一数行和越界列 |
 | A373183 第 9 条 | `0 ≤ k < 256`，`0 ≤ m < 8`，包括零列和右侧越界列 |
-| 第 5 条的修正式与充要条件 | 24,192 组固定宽度后缀参数。另对两族反例各算到 `k = 18` |
+| A373183 第 5 条的修正式与充要条件 | 24,192 组固定宽度后缀参数。另对两族反例各算到 `k = 18` |
+| 棋盘路径 | 1 至 9 格的 409,113 条访问顺序，按向右移动的出发格分类 |
+| A329369 第 1、7 条 | 压缩乘积验证到 1,023，按位数汇总的欧拉数表验证到宽度 13 |
+| A358612 与 A373183 第 7、8 条 | 0 到 1,023 行，检查原始整除递推、末项及带符号系数 |
+| A329369 第 5 条及化简 | 原系数和化简系数在 `2 ≤ n ≤ 18, 1 ≤ p < n` 逐项比较。化简式核对 1,026 组参数，含两个端点。另在 `1 ≤ n ≤ 12` 直接按 MathOverflow 原递推交叉核验 |
+| A373183 第 1、3 条和 A329369 第 8 条 | 核对 1 至 4,095 的分段递推及 2,592 组三重和 |
+| A329369 第 10 条 | 0 到 4,095 行，独立构造稀疏多项式并核对所有幂次与系数 |
 
 ## OEIS 原始数据
 
-另用 [OEIS Foundation 的公开数据导出](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 核对了 33,001 项。三个长表按该版本 Git LFS 指针中的 SHA-256 校验，另三个三角表或方表按各条目的展示顺序展开。原始表格不随代码分发。
+另用 [OEIS Foundation 的公开数据导出](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 核对了 33,343 项。三个长表按该版本 Git LFS 指针中的 SHA-256 校验，另九个三角表或方表按各条目的展示顺序展开。原始表格不随代码分发。
 
 | 文件 | 对照项数 |
 |---|---:|
@@ -53,7 +61,13 @@ python verify.py
 | [A357990.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A357/A357990.seq) | 76 |
 | [A379817.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A379/A379817.seq) | 74 |
 | [A373183.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A373/A373183.seq) | 82 |
+| [A358612.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A358/A358612.seq) | 76 |
+| [A008292.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A008/A008292.seq) | 55 |
+| [A173018.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A173/A173018.seq) | 66 |
+| [A062253.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062253.seq) | 55 |
+| [A062254.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062254.seq) | 45 |
+| [A062255.seq](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A062/A062255.seq) | 45 |
 
-如已有对照数据，可用 `python verify.py --tables 路径`。该目录须包含三个长表，可选放入三个同名 `.seq` 文件。长表的校验值固定在脚本里，若 OEIS 更新数据，请先检查版本。默认执行 `python verify.py` 不联网。
+如已有对照数据，可用 `python verify.py --tables 路径`。该目录须包含三个长表，可选放入上表所列的九个 `.seq` 文件。长表的校验值固定在脚本里，若 OEIS 更新数据，请先检查版本。默认执行 `python verify.py` 不联网。
 
 内核复核说明形式化语句有证据。它不能自行判定自然语言题意是否翻译准确，也不能证明此前无人给出相同结果。建议审阅者从 [Audit.lean](Audit.lean) 的实际类型、[证明笔记](PROOFS.md) 的原文对照和 [Boundary.lean](SequenceProofs/Boundary.lean) 的边界处理开始。

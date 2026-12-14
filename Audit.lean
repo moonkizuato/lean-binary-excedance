@@ -93,3 +93,144 @@ open SequenceProofs
 
 #check RowPoly.a373183_conjecture9
 #print axioms RowPoly.a373183_conjecture9
+
+#check Tours.all_orders
+#print axioms Tours.all_orders
+
+#check Tours.legal_visits
+#print axioms Tours.legal_visits
+
+#check Tours.a329369_rook
+#print axioms Tours.a329369_rook
+
+#check Compressed.compressed_sum
+#print axioms Compressed.compressed_sum
+
+#check Compressed.a329369_conjecture1
+#print axioms Compressed.a329369_conjecture1
+
+#check Eulerian.a329369_conjecture7
+#print axioms Eulerian.a329369_conjecture7
+
+#check RowPoly.a373183_conjecture1
+#print axioms RowPoly.a373183_conjecture1
+
+#check RowPoly.a373183_conjecture2
+#print axioms RowPoly.a373183_conjecture2
+
+#check RowPoly.a329369_formula6_counterexample
+#print axioms RowPoly.a329369_formula6_counterexample
+
+#check Blocks.W_rules
+#print axioms Blocks.W_rules
+
+#check Blocks.W_unique
+#print axioms Blocks.W_unique
+
+#check Blocks.L_last
+#print axioms Blocks.L_last
+
+#check Blocks.block_expansion
+#print axioms Blocks.block_expansion
+
+#check Blocks.decompose
+#print axioms Blocks.decompose
+
+#check Blocks.recover
+#print axioms Blocks.recover
+
+#check Blocks.R_rules
+#print axioms Blocks.R_rules
+
+#check Blocks.a373183_conjecture3
+#print axioms Blocks.a373183_conjecture3
+
+#check Blocks.a329369_conjecture8
+#print axioms Blocks.a329369_conjecture8
+
+#check RisingRows.a358612_rules
+#print axioms RisingRows.a358612_rules
+
+#check RisingRows.a358612_unique
+#print axioms RisingRows.a358612_unique
+
+#check RisingRows.numerator
+#print axioms RisingRows.numerator
+
+#check RisingRows.even
+#print axioms RisingRows.even
+
+#check RisingRows.a358612_edge
+#print axioms RisingRows.a358612_edge
+
+#check RisingRows.a358612_ones
+#print axioms RisingRows.a358612_ones
+
+#check RisingRows.a358612_trailing
+#print axioms RisingRows.a358612_trailing
+
+#check RisingRows.shifted_row
+#print axioms RisingRows.shifted_row
+
+#check RisingRows.a329369_conjecture4
+#print axioms RisingRows.a329369_conjecture4
+
+#check RisingRows.a329369_conjecture5
+#print axioms RisingRows.a329369_conjecture5
+
+#check RisingRows.a373183_conjecture7
+#print axioms RisingRows.a373183_conjecture7
+
+#check RisingRows.a373183_conjecture8
+#print axioms RisingRows.a373183_conjecture8
+
+#check Tags.b_rules
+#print axioms Tags.b_rules
+
+#check Tags.b_unique
+#print axioms Tags.b_unique
+
+#check Tags.c_empty
+#print axioms Tags.c_empty
+
+#check Tags.c_integer
+#print axioms Tags.c_integer
+
+#check Tags.pref_pos
+#print axioms Tags.pref_pos
+
+#check Tags.c_vanish
+#print axioms Tags.c_vanish
+
+#check Tags.b_expansion
+#print axioms Tags.b_expansion
+
+#check Tags.a329369_conjecture10
+#print axioms Tags.a329369_conjecture10
+
+#check Blocks.diagonal_iff_single
+#print axioms Blocks.diagonal_iff_single
+
+#check Blocks.block_iff_diagonal
+#print axioms Blocks.block_iff_diagonal
+
+#check RisingRows.missing_transition
+#print axioms RisingRows.missing_transition
+
+#check RisingRows.simplify_singleGapCoeff
+#print axioms RisingRows.simplify_singleGapCoeff
+
+#check RisingRows.shorter_evaluation
+#print axioms RisingRows.shorter_evaluation
+
+#check MO434911.model
+#print axioms MO434911.model
+
+#check MO434911.count_unique
+#print axioms MO434911.count_unique
+
+#check MO434911.original
+#print axioms MO434911.original
+
+#check MO434911.simplified
+#print axioms MO434911.simplified
