@@ -19,7 +19,7 @@ Both formulas in the [source snapshot](https://github.com/oeis/oeisdata/blob/a12
 | First, $m,k\ge 0$ | $m=0$ | Use $w(k)+1$ ones in the reference word. |
 | Second, $0\le k<n$ | $n=k+1$ | Change the filter from $w(i)\le k+1$ to $w(i)\ge k+1$. |
 
-The [two Lean statements](SequenceProofs/A380971.lean) quantify over all solutions of the defining recurrences. [Existence and uniqueness](SequenceProofs/SourcePolynomials.lean) are proved separately. See the [derivation](PROOFS.md#12-two-corrections-to-a380971) and the [earlier counterexample to the first formula](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean).
+The [two Lean statements](SequenceProofs/A380971.lean) quantify over all solutions of the defining recurrences. [Existence and uniqueness](SequenceProofs/SourcePolynomials.lean) are proved separately. Olivier Roland and Codex gave [written proofs of both corrections](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/kurkov-en.pdf) and [Lean proofs of the two counterexamples](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/A380971.lean#L78-L91) in November 2026. Our [derivation](PROOFS.md#12-two-corrections-to-a380971) also classifies the exact range of each printed identity and the sign of its error elsewhere.
 
 ## Reproduce the checks
 
@@ -42,6 +42,8 @@ python3 verify_extensions.py
 ## Scope and attribution
 
 The [proof notes](PROOFS.md#sources-and-scope) and [prior-work comparison in Chinese](PRIOR_WORK.md) distinguish known results, corrected statements and additional identities. The [one-missing-bit question](https://mathoverflow.net/questions/434911/) already has a [written proof](https://github.com/xinjieyua/dyadic-sequence-notes/blob/3f2c639ab2e6dda2bae07336d54c1234042a96f3/mathoverflow-434911.pdf). A conjecture label can remain after a proof appears. This AI-assisted formalization makes no claim of priority.
+
+[Zixuan He](https://doi.org/10.5281/zenodo.25120614) proves A329369 (8–10) and the four formulas of A379817 in Theorems 2.1, 3.1 and 4.1 and the discussion after Theorem 3.1. The [source notes](PROOFS.md#sources-and-scope) describe the conventions and earlier matrix representation.
 
 For A329369 (9–10) and the reversed A379817 array, the odd update includes parent row zero. [Boundary](SequenceProofs/Boundary.lean) explains why that initial row matters. Kernel checks validate formal statements. The correspondence with the original questions requires separate review.
 

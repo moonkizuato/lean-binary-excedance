@@ -18,9 +18,9 @@ $$
 
 例如固定前缀 `11`，后缀遍历 `00` 至 `11`，一次项系数依次为 $12,4,8,0$。公式同时给出一整组系数的[最大公约数](SequenceProofs/PrefixDivisor.lean)和[总和](SequenceProofs/ColumnTotals.lean)。进一步证明了非零系数按幂次排序后的对数凹性，精确刻画等号情形，并给出[两族并列峰值](SequenceProofs/TagTies.lean)。A379817 的行还能恢复输入，见[拼接恒等式和严格不等式](MIRROR.md#拼接恒等式)。
 
-**[A380971 两条猜想的成立范围和修正](A380971.md)。** 第一条对非负整数 $m,k$ 恰在 $m=0$ 时成立，其余情形右侧偏小。第二条在 $0\le k<n$ 内恰在 $n=k+1$ 时成立，其余情形右侧偏大。两条修正式都已在 [Lean 中证明](SequenceProofs/A380971.lean)，分别适用于原题的全部参数。第一条[已有公开反例](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean)。
+**[A380971 两条猜想的成立范围和修正](A380971.md)。** 第一条对非负整数 $m,k$ 恰在 $m=0$ 时成立，其余情形右侧偏小。第二条在 $0\le k<n$ 内恰在 $n=k+1$ 时成立，其余情形右侧偏大。两条修正式都已在 [Lean 中证明](SequenceProofs/A380971.lean)，分别适用于原题的全部参数。Roland 与 Codex 已给出[两条修正式的文字证明](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/kurkov-en.pdf)和[两个反例的 Lean 证明](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/A380971.lean#L78-L91)。
 
-**[查重结果](PRIOR_WORK.md)。** MathOverflow 434911 已有[完整文字证明](https://github.com/xinjieyua/dyadic-sequence-notes/blob/3f2c639ab2e6dda2bae07336d54c1234042a96f3/mathoverflow-434911.pdf)，A373183 九条都有[此前的形式化记录](https://github.com/NOELOO6/lean-conjecture-proofs/blob/b5c53429cebebd7a726abf4e01ecff34f1fd3a23/solutions/A373183.md)。下文保留原式、反例和不同推导，方便核对。尚未检索到对应证明的结果也不据此主张首证。
+**[查重结果](PRIOR_WORK.md)。** Zixuan He 的[预印本](https://doi.org/10.5281/zenodo.25120614)已证明 A329369 第 8 至 10 条和 A379817 四条。MathOverflow 434911 已有[完整文字证明](https://github.com/xinjieyua/dyadic-sequence-notes/blob/3f2c639ab2e6dda2bae07336d54c1234042a96f3/mathoverflow-434911.pdf)，A373183 九条都有[此前的形式化记录](https://github.com/NOELOO6/lean-conjecture-proofs/blob/b5c53429cebebd7a726abf4e01ecff34f1fd3a23/solutions/A373183.md)。下文保留原式、反例和不同推导，方便核对。尚未检索到对应证明的结果也不据此主张首证。
 
 ## 其他问题的形式化与化简
 

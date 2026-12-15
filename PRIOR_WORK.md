@@ -2,26 +2,38 @@
 
 [首页](README.md) · [拼接与多项式](MIRROR.md) · [A380971](A380971.md) · [验证记录](VERIFICATION.md)
 
-截至 2026 年 12 月 14 日，能确认多项原题早有证明或反例。这里把条目中的猜想标注、公开记录的覆盖范围、本项目 Lean 定理的内容分开列出。**本项目不主张首证。** 有些公式同属一个恒等式，不能按 OEIS 编号或 Lean 定理个数统计成独立发现。
+截至 2026 年 12 月 15 日，能确认多项原题早有证明或反例。这里把条目中的猜想标注、公开记录的覆盖范围、本项目 Lean 定理的内容分开列出。**本项目不主张首证。** 有些公式同属一个恒等式，不能按 OEIS 编号或 Lean 定理个数统计成独立发现。
 
 ## 本次重点
 
-### A329369 第 10 条与 A379817
+### A329369 第 8 至 10 条与 A379817
+
+Zixuan He 的预印本 [Binary operator refinements for prescribed excedance sets](https://doi.org/10.5281/zenodo.25120614)（2026 年 12 月 12 日）已给出以下证明。对照编号以原条目和该文的边界约定为准。
+
+| 条目 | 预印本中的位置 | 边界及覆盖范围 |
+|---|---|---|
+| A329369 第 10 条 | 定理 2.1，式 (5) 至 (7) | 规定 $B(1,1)=1$，证明幂次位置、非零系数递推及系数和。 |
+| A329369 第 9 条及 A379817 四条 | 定理 3.1，式 (9) 至 (11) 及其推论 | $m=0$ 给出对角线。一般情形给出带符号 Stirling 修正、插值唯一性、分母、全一数行及反向数组。 |
+| A329369 第 8 条 | 定理 4.1，式 (12) 至 (13) | 取 $n>0$，使用 $W(0,0,r)=1$ 和正数行对角线为零的约定。 |
+
+本项目给出相应的 Lean 证明。先前版本遗漏了上述预印本。
 
 - [第 10 条原文](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A329/A329369.seq#L53-L56) 讨论带标记多项式的非零系数。[A379817 原文](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A379/A379817.seq#L5-L12) 从有理方程组定义表格。这里核对了分母、矩阵的唯一解、全一数行和反向递推。最后一项和第 10 条都涉及首行约定。见 [Boundary](SequenceProofs/Boundary.lean) 和 [SignedBoundary](SequenceProofs/SignedBoundary.lean)。
 - [一份公开 Lean 题面](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/statements/oeis-a379817.lean) 的结论只有 `a n = a n`，[平台说明](https://lefttosolve.com/p/oeis-a379817) 也指出了翻译问题。它没有表达上述四个命题。相邻的 [A379819 已有形式化](https://github.com/ddanila/lefttosolve/blob/14c87e70ba88eca5d463b80a6d2fb060206083b7/problems/a379819/README.md)，使用 A379818 作为输入，行递推也有差别。
 - Ehrenborg 与 Steingrímsson 的论文 [The Excedance Set of a Permutation](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf) 中，命题 5.1 讨论在固定字后追加若干相同字母时一列计数的对数凹性。这里的 [RowShape](SequenceProofs/RowShape.lean) 固定输入、改变 A379817 的列号。[TagShape](SequenceProofs/TagShape.lean) 固定一个多项式，比较按幂次排列的非零系数。三个命题的自变量不同。
-- [本次推导](MIRROR.md) 包括拼接的加权内积、行的唯一恢复、二阶行列式的下界和最小正值分类、系数乘积分解、固定前缀的最大公约数与总和，以及两组对数凹性和并列峰值结果。在下列检索范围内，未定位到逐项覆盖这些结论的公开证明。经典恒等式、同一数组的别名和不同基底下的表达仍可能给出等价结果。
+- [拼接恒等式](MIRROR.md#拼接恒等式)的矩阵已有先例。Corteel、Josuat-Vergès、Prellberg 与 Rubey 的[命题 2](https://arxiv.org/pdf/0811.4606#page=4)取 $q=1$，再把行向量第 $i$ 个坐标除以 $i!$，就得到本项目的两种更新。加权配对来自它们的伴随关系。
+- [推导笔记](MIRROR.md)还给出归一化行的恢复、二阶行列式的下界和最小正值分类、系数乘积分解、固定前缀的最大公约数与总和，以及对数凹性和并列峰值。是否能从早期结果推出这些命题，需要逐项判断。
 
 ### A380971 的两条公式
 
 | 文献 | 可确认的内容 | 与本项目的关系 |
 |---|---|---|
 | [原文](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380971.seq#L5-L9) 和 [已有反例](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380971.lean) | Robert Joseph 的反例取 $m=1,k=0$，第一条得到 $2=1$。已公开的代码利用第一条否定两条的合取。另见[提交记录](https://github.com/lefttosolve2/open-math-agents/pull/70571)。 | 第一条的反例已有先例。仅反驳合取无法确定第二条的真假。 |
-| [A380944 的 Lean 证明](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380944.lean) | 全一数再追加零的 Stirling 数公式。 | 本项目在 [ReferenceStirling](SequenceProofs/ReferenceStirling.lean) 也推导了这个参照项。 |
+| Olivier Roland 与 Codex 的[预印本](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/kurkov-en.pdf)及 [PR #63066](https://github.com/lefttosolve2/open-math-agents/pull/63066)（2026 年 11 月 29 日） | 第 1 页给出两条原式的反例，参数分别为 $(m,k)=(1,2)$ 和 $(n,k)=(2,0)$。式 (1) 和 (2) 的证明见第 2 至 3 页。式 (2) 可去掉筛选，也可保留权重至少为 $k+1$ 的项。 | [配套 Lean 文件](https://github.com/IntelligentRebel/open-math-agents/blob/d74e56cee621817102b890039feda21848285d71/publications/roland-codex/A380971.lean#L78-L91)分别反驳两条原式。两条通用修正式已有文字证明，本项目用 Lean 证明了通用修正式、原式的成立范围和范围外的误差方向。 |
+| [A380944 的 Lean 证明](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380944.lean) | 全一数再追加零的 Stirling 数公式。另见 VestigeClub 的 [PR #44962](https://github.com/lefttosolve2/open-math-agents/pull/44962) 和[证明源码](https://github.com/lefttosolve2/open-math-agents/blob/187591e6a27f7ebf2a8bde88316522c5466129e4/proofs/oeis-a380944.lean)。 | 本项目在 [ReferenceStirling](SequenceProofs/ReferenceStirling.lean) 也推导了这个参照项。 |
 | [A380179 原文](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A380/A380179.seq#L5-L6) 和 [相关证明](https://github.com/lefttosolve2/open-math-agents/blob/87489f76443e9c3ae101f476177a931341b0f53d/proofs/oeis-a380179.lean) | 条目本身的猜想用行和表达 A347420。 | A380971 第二条需要固定列的精确值。这里从原双重和得到递推，再和按二进制权重筛选的和比较。 |
 
-[本项目的两个总定理](SequenceProofs/A380971.lean) 分别证明两条原式成立的充要条件，并证明修正式在各自全域成立。[中文推导](A380971.md) 还列出误差方向和可手算的反例。未找到与这两组完整分类和修正式逐项对应的在先文本。
+[本项目的两个总定理](SequenceProofs/A380971.lean) 分别证明两条原式成立的充要条件，并证明修正式在各自全域成立。[中文推导](A380971.md) 还列出误差方向和可手算的反例。上述预印本证明了修正式。原式的全参数分类及严格偏差是另外的命题，不能从一个反例得出。
 
 ## 已有直接证明或反例
 
@@ -38,6 +50,6 @@ Haobo Ma 与 Wenlin Zhang 的[覆盖表](https://github.com/mathesis-papers/10.5
 
 ## 检索与判断方法
 
-以 [OEIS 固定版本](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 为基准，交叉查阅条目链接、MathOverflow、可检索论文和公开 GitHub 记录。对照时检查输入定义、索引起点、量词、符号、空和和边界行。对 A329369 第 2、8、9、10 条及 A379817 四条，暂未确认上述资料中有完全对应的既有证明。若干组成部分有直接先例。
+以 [OEIS 固定版本](https://github.com/oeis/oeisdata/tree/a127d46de33c653c365bc87c6eea87620fd4dba7) 为基准，交叉查阅条目链接、MathOverflow、可检索论文和公开 GitHub 记录。对照时检查输入定义、索引起点、量词、符号、空和和边界行。对 A329369 第 2 条，暂未在上述资料中确认完全对应的既有证明。第 8 至 10 条与 A379817 四条的在先证明已列于上文。
 
 检索可能漏掉未索引、未公开、使用其他记号或没有交叉引用的工作。这里记录的是检索得到的证据。Lean 检查只针对本仓库的形式化命题。本文引用其他项目的源码以核对题面与覆盖范围，未将其计入本仓库的构建或验证结果。
