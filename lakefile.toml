@@ -1,9 +1,12 @@
 name = "SequenceProofs"
 version = "0.1.0"
-defaultTargets = ["SequenceProofs"]
+defaultTargets = ["SequenceProofs", "Sharp"]
 
 [[lean_lib]]
 name = "SequenceProofs"
+
+[[lean_lib]]
+name = "Sharp"
 
 [[require]]
 name = "mathlib"

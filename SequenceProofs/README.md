@@ -1,8 +1,8 @@
 # Lean modules
 
-The project entry point is [SequenceProofs.lean](../SequenceProofs.lean). To inspect the statements and axiom dependencies, use [Audit.lean](../Audit.lean). The [English overview](../README_EN.md) gives the main results and reproduction commands. The [Chinese index](../README.md) follows the OEIS numbering and the [English notes](../PROOFS.md) follow the proofs.
+The entry points are [SequenceProofs.lean](../SequenceProofs.lean) and [Sharp.lean](../Sharp.lean). To inspect the statements and axiom dependencies, use [Audit.lean](../Audit.lean). The [English overview](../README_EN.md) gives the main results and reproduction commands. The [Chinese index](../README.md) follows the OEIS numbering and the [English notes](../PROOFS.md) follow the proofs.
 
-The 127 conclusions in the audit remain public. File-local helper theorems marked `private` are included in the compiled audit and the six-checker replay. The [pairing argument](../PROOFS.md#11-pairing-binary-words) and [A380971 corrections](../PROOFS.md#12-two-corrections-to-a380971) are available in English.
+The audit prints 155 selected public statements across both libraries. File-local helper theorems marked `private` are included in the compiled audit and the six-checker replay. The [pairing argument](../PROOFS.md#11-pairing-binary-words) and [A380971 corrections](../PROOFS.md#12-two-corrections-to-a380971) are available in English.
 
 ## Recommended paths
 
@@ -25,7 +25,8 @@ See [binary concatenation and polynomial coefficients](../MIRROR.md), [the two A
 | Result | Read in this order |
 |---|---|
 | Weighted inner product and uniqueness | [Bit reversal with complement](MirrorWords.lean) → [adjoints](AdjointRows.lean) → [recovering the original row index](RowRecovery.lean) |
-| Determinant | [Sum of squares and strictness](SpliceGap.lean) → [factorial bound and minimum cases](GapMinimum.lean) |
+| Sharp Gram determinants | [Problem and proof](../SHARP.md) → [lower bound](../Sharp/Minimum.lean) → [equality](../Sharp/Equality.lean) → [attainment](../Sharp/Attainment.lean) |
+| Two-word determinant | [Sum of squares and strictness](SpliceGap.lean) → [factorial bound and minimum cases](GapMinimum.lean) |
 | A379817 | [Positive support and weighted log-concavity](RowShape.lean) · [sums over binary words](DyadicSum.lean) → [column sums](ColumnTotals.lean) |
 | A329369 (10) | [Single coefficient](TagFactor.lean) → [greatest common divisor](PrefixDivisor.lean) → [block sum](ColumnTotals.lean) |
 | Nonzero coefficients | [Prefix products](PrefixShape.lean) → [log-concavity with equality cases](TagShape.lean) → [maxima](TagPeaks.lean) → [two infinite families of ties](TagTies.lean) |

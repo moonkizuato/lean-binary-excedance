@@ -41,7 +41,7 @@ jobs:
           lake --version
           python3 --version
           mapfile -t modules < <(
-            awk '/^(public )?import Mathlib\./ {print $NF}' SequenceProofs/*.lean | sort -u
+            awk '/^(public )?import Mathlib\./ {print $NF}' SequenceProofs/*.lean Sharp/*.lean | sort -u
           )
           test "${#modules[@]}" -gt 0
           lake exe cache get "${modules[@]}"
@@ -60,3 +60,9 @@ jobs:
 
       - name: Check coefficient identities and both A380971 corrections
         run: python3 verify_extensions.py
+
+      - name: Check sharp Gram bounds by word reduction and exact elimination
+        run: python3 verify_gram.py
+
+      - name: Cross-check Gram determinants by Boolean inversion and cycle covers
+        run: python3 verify_gram_cycles.py

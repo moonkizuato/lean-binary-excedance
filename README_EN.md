@@ -4,6 +4,17 @@
 
 Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This project encodes that set as a binary word. It connects the resulting counts to interpolation, Stirling numbers and the coefficients of a family of sparse polynomials.
 
+## Sharp Gram determinants
+
+For a word $w$, let $E(w)$ count permutations with exactly the prescribed strict excedances. Let $v^*$ reverse and complement $v$. Among families of $k\ge2$ canonical words (empty or starting with 1) with maximum Hamming weight exactly $r\ge k-1$, the least positive determinant of $(E(x_a x_b^*))$ is
+
+$$
+\left(\prod_{i=0}^{k-2}i!(i+1)!\right)
+\sum_{i=k-1}^{r}i!(i+1)!\,S(r+1,i+1)^2,
+$$
+
+where $S$ denotes Stirling numbers of the second kind. Word lengths are unrestricted. If $r<k-1$, every determinant vanishes. The [proof and examples](SHARP.md) explain the [minimum](Sharp/Attainment.lean), [all equality cases](Sharp/Equality.lean), [integral diagonalization](Sharp/Smith.lean) and a separate [reconstruction result for positive weights](Sharp/Probes.lean). For two words of maximum weight 5, the unique minimizing pair consists of the empty word and `11111`, with determinant 1,441,922.
+
 ## A small example
 
 For $n=12=(1100)_2$, the polynomial in [A329369, formula 10](https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A329/A329369.seq#L53-L55) is $7+12X+12X^3$. Its nonzero exponents come from the prefixes of lengths 0, 1 and 2. To find the coefficient of $X$ alone, split the word as `11` followed by `00`. Reverse and complement the two suffix bits to get `11`. The prefix contributes a factor of 4 and [A379817](https://oeis.org/A379817) contributes the entry 3 in row 3, column 1. Their product is 12.
@@ -33,11 +44,13 @@ python3 audit_environment.py
 python3 replay.py --all
 python3 verify.py
 python3 verify_extensions.py
+python3 verify_gram.py
+python3 verify_gram_cycles.py
 ```
 
-- [Audit.lean](Audit.lean) prints the types and axiom reports for 127 selected statements. The compiled audit checks 714 named theorems and lemmas, including 46 private helpers. It rejects project axioms, proof placeholders and axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
+- [Audit.lean](Audit.lean) prints the types and axiom reports for 155 selected statements. The compiled audit checks 835 named theorems and lemmas across both libraries, including 56 private helpers. It rejects project axioms, proof placeholders and axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
 - The replay script exports the transitive dependencies of those theorems. Six checkers read the same export. Omit `--all` for the standard Lean kernel alone.
-- The two numerical checks use only the Python standard library. They run without OEIS downloads. The optional `--tables` checks use [separately obtained reference data](VERIFICATION.md#oeis-原始数据).
+- The four numerical checks use only the Python standard library. They run without OEIS downloads. The optional `--tables` checks use [separately obtained reference data](VERIFICATION.md#oeis-原始数据).
 
 ## Scope and attribution
 

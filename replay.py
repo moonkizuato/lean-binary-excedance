@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from audit_environment import ROOT, STANDARD, inspect_environment
+from audit_environment import LIBRARIES, ROOT, STANDARD, inspect_environment
 
 
 def inspect_export(path, expected):
@@ -52,7 +52,7 @@ def main():
         export = Path(folder).resolve() / "proofs.ndjson"
         config = export.with_name("nanoda.json")
         with export.open("wb") as f:
-            subprocess.run(["lake", "env", "leanexport", "SequenceProofs", "--", *names],
+            subprocess.run(["lake", "env", "leanexport", *LIBRARIES, "--", *names],
                            cwd=ROOT, stdout=f, check=True)
         inspect_export(export, names)
         commands = [["leanchecker", "--from-export", export]]

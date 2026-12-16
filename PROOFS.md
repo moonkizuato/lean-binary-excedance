@@ -263,6 +263,8 @@ Since $Z(n)=Z(h)+g$, induction gives vanishing above $Z(n)$ and strict positivit
 
 ## 11. Pairing binary words
 
+For the minimum positive Gram determinant at fixed order and maximum Hamming weight, see the [sharp bound, witnesses and equality cases](SHARP.md).
+
 Keep $E,A,w,\ell,V$ from sections 1–4. In particular $V(n,j)$ equals the independently defined entry of [A379817](https://oeis.org/A379817). Let $D_s(t)$ read exactly the low $s$ bits of $t$ in reverse order and interchange 0 and 1. The width matters, since $D_2(0)=3$ whereas $D_0(0)=0$. This operation is an involution on the integers in $[0,2^s)$. Define $x\star y=2^{\ell(y)}x+D_{\ell(y)}(y)$.
 
 ### Moving a suffix from one row to another

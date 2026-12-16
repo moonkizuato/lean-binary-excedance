@@ -1,4 +1,5 @@
 import SequenceProofs
+import Sharp
 
 /-!
 Run `lake env lean Audit.lean` after the build.
@@ -387,3 +388,89 @@ open SequenceProofs
 
 #check SignedBoundary.triangle_iff
 #print axioms SignedBoundary.triangle_iff
+
+/-! Sharp Gram determinants and weighted reconstruction. -/
+
+#check Sharp.factorial_tail
+#print axioms Sharp.factorial_tail
+
+#check Sharp.least_positive
+#print axioms Sharp.least_positive
+
+#check Sharp.family_weight
+#print axioms Sharp.family_weight
+
+#check Sharp.family_value
+#print axioms Sharp.family_value
+
+#check Sharp.G_nonneg
+#print axioms Sharp.G_nonneg
+
+#check Sharp.G_zero
+#print axioms Sharp.G_zero
+
+#check Sharp.G_divisible
+#print axioms Sharp.G_divisible
+
+#check Sharp.equality_edge
+#print axioms Sharp.equality_edge
+
+#check Sharp.equality_above
+#print axioms Sharp.equality_above
+
+#check Sharp.pair_lower
+#print axioms Sharp.pair_lower
+
+#check Sharp.pair_count
+#print axioms Sharp.pair_count
+
+#check Sharp.pair_equality
+#print axioms Sharp.pair_equality
+
+#check Sharp.smith_form
+#print axioms Sharp.smith_form
+
+#check Sharp.Weighted.projective
+#print axioms Sharp.Weighted.projective
+
+#check Sharp.Weighted.probes
+#print axioms Sharp.Weighted.probes
+
+#check Sharp.Weighted.q_probes
+#print axioms Sharp.Weighted.q_probes
+
+#check Sharp.Weighted.count_probes
+#print axioms Sharp.Weighted.count_probes
+
+#check Sharp.splitting
+#print axioms Sharp.splitting
+
+#check Sharp.envelope
+#print axioms Sharp.envelope
+
+#check Sharp.cost_lt
+#print axioms Sharp.cost_lt
+
+#check Sharp.binet
+#print axioms Sharp.binet
+
+#check Sharp.pivot_exists
+#print axioms Sharp.pivot_exists
+
+#check Sharp.Pivot.tail_relation
+#print axioms Sharp.Pivot.tail_relation
+
+#check Sharp.Pivot.lower
+#print axioms Sharp.Pivot.lower
+
+#check Sharp.exceptional
+#print axioms Sharp.exceptional
+
+#check Sharp.sharp_bound
+#print axioms Sharp.sharp_bound
+
+#check Sharp.optimal_last
+#print axioms Sharp.optimal_last
+
+#check Sharp.one_high
+#print axioms Sharp.one_high

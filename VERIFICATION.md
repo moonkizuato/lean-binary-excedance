@@ -1,21 +1,21 @@
 # 复核记录
 
-2026 年 12 月 14 日在 Windows x86-64 本地核验。Lean 固定为 [v4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，mathlib 固定到 [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。依赖的精确版本均记录在 [lake-manifest.json](lake-manifest.json) 中。
+2026 年 12 月 16 日在 Windows x86-64 本地复核了合并后的项目。Lean 固定为 [v4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0)，mathlib 固定到 [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。依赖的精确版本均记录在 [lake-manifest.json](lake-manifest.json) 中。
 
 ## 公开复现
 
-打开[验证工作流](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml)，选择要检查的提交和 `verify` 作业。每次运行都在 GitHub 的 Ubuntu 环境中安装工具链、按实际导入拉取 mathlib 缓存，然后依次构建、检查公理、导出并重放证明、运行两组数值核对。[工作流配置](.github/workflows/verify.yml)只申请仓库内容的读取权限。检验 OEIS 数据表需要另行获取文件，未包含在自动运行中。
+打开[验证工作流](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml)，选择要检查的提交和 `verify` 作业。每次运行都在 GitHub 的 Ubuntu 环境中安装工具链、按实际导入拉取 mathlib 缓存，然后依次构建、检查公理、导出并重放证明、运行四组数值核对。[工作流配置](.github/workflows/verify.yml)只申请仓库内容的读取权限。检验 OEIS 数据表需要另行获取文件，未包含在自动运行中。
 
 ## Lean 验证
 
 | 检查 | 实测结果 |
 |---|---|
 | `lake build` | 项目构建成功 |
-| `lake env lean -DwarningAsError=true Audit.lean` | 127 个主要定理的类型与公理报告成功输出 |
-| `python audit_environment.py` | 对照编译后的模块和源码，匹配 668 个公开声明、46 个私有引理 |
+| `lake env lean -DwarningAsError=true Audit.lean` | 155 个主要定理的类型与公理报告成功输出 |
+| `python audit_environment.py` | 对照编译后的模块和源码，匹配 779 个公开声明、56 个私有引理 |
 | `lake env leanchecker --fresh --verbose SequenceProofs` | 从空内核环境重放，退出码 0 |
-| 逐模块运行 `lake env leanchecker --verbose SequenceProofs.模块名` | 74 个模块都返回 0 |
-| `python replay.py --all` | 714 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
+| `lake env leanchecker --fresh --verbose Sharp` | 从空内核环境重放，退出码 0 |
+| `python replay.py --all` | 835 个定理声明（含引理）逐一在导出中找到。导出包含完整传递依赖，6 个程序全部接受 |
 
 导出检查使用 Lean 工具链自带的 `leanchecker`、`leanchecker-paranoid`、`lean4lean`、`nanoda_bin`、`con-leche` 和 `con-ron`。这些程序共享同一份输入。它们的声明计数口径不同，验收依据为退出码、导出定理名单和公理名单。检查脚本不会将一次数值测试当作定理证明。
 
@@ -27,17 +27,20 @@
 lake build
 lake env lean -DwarningAsError=true Audit.lean
 lake env leanchecker --fresh --verbose SequenceProofs
+lake env leanchecker --fresh --verbose Sharp
 python replay.py --all
 python audit_environment.py
 python verify.py
 python verify_extensions.py
+python verify_gram.py
+python verify_gram_cycles.py
 ```
 
 普通构建与 `Audit.lean` 只需要项目的 Lean 和 Lake 依赖。导出复核与交叉测试需要 Python 3.10 或更高版本。`replay.py` 在临时目录生成导出，检查结束后清理临时目录。若本地工具链不包含全部额外检查器，可以省略 `--all`，只用 Lean 内核复核。
 
 本机复核使用独立目录，复用固定版本的依赖，开始时没有本项目的编译产物。导出检查要求列出的定理全部出现。六个程序验证同一份导出，它们之间共享部分实现和输入约定。
 
-[audit_environment.py](audit_environment.py) 从编译后的环境列出全部 74 个证明模块和 1 个汇总入口，通过 `Lean.privateToUserName?` 将私有引理的内部名字映射回源码，并用 `Lean.collectAxioms` 检查依赖。`Audit.lean` 另对 127 个主要结论逐一执行 `#check` 和 `#print axioms`。714 个声明都在编译环境中找到了对应证明。其中 3 个不依赖任何公理，其余 711 个只用到上述三项标准公理中的全部或一部分。计数不含编译器自动产生的等式及辅助证明。714 是声明总数，包含证明途中使用的引理。脚本还直接检查项目的定理、定义和不透明常量的主体是否含占位证明。`replay.py` 使用完整的内核名称，包括所有私有引理。
+[audit_environment.py](audit_environment.py) 从编译后的环境列出全部 88 个证明模块和 2 个汇总入口，通过 `Lean.privateToUserName?` 将私有引理的内部名字映射回源码，并用 `Lean.collectAxioms` 检查依赖。`Audit.lean` 另对 155 个主要结论逐一执行 `#check` 和 `#print axioms`。835 个声明都在编译环境中找到了对应证明，其中 6 个不依赖任何公理，其余 829 个只用到上述三项标准公理中的全部或一部分。计数不含编译器自动产生的等式及辅助证明。835 是两个库的声明总数，含证明途中使用的引理，其中 `SequenceProofs` 有 714 个，`Sharp` 有 121 个。脚本还检查项目声明的类型，以及定理、定义和不透明常量的主体与公理依赖。`replay.py` 使用完整的内核名称，包括所有私有引理。旧库中的 `width_independent`、`Mirror.gap_factorial`、`Mirror.gap_two_iff` 和新库中的 `Sharp.factorial_tail` 都是本次导出的显式入口。
 
 ## 独立数值核对
 
@@ -71,6 +74,18 @@ python verify_extensions.py
 | 固定前缀 | 对 $1\le q\le127$、$0\le w\le8$ 的 1,143 组参数枚举全部后缀，检查系数和、最大公约数及达到该值的后缀 |
 | 第一条原式与修正 | $0\le k<4096$、$0\le m\le8$，共 36,864 组。另对全一数参照式检查 475 组 |
 | 第二条原式与修正 | 对 $1\le n\le16$、$0\le k<n$ 的全部 136 组参数，和 A380179 原始双重和比较 |
+
+**固定最大权的 Gram 行列式。** [消元程序](verify_gram.py)用相邻交换及边界删位来计数，再用 Bareiss 算法求行列式。[循环展开程序](verify_gram_cycles.py)对指定位置越位的计数作子集反演，再按包含最大下标的循环划分置换求行列式。两份程序各自计算取等判据，均可加 `--quick` 缩小范围。
+
+| 核对内容 | 2026 年 12 月 16 日的本地结果 |
+|---|---|
+| 直接枚举与越位集合计数 | 每份程序都核对 1 至 9 个元素上的 409,113 个排列 |
+| 长度至多 5 的 32 个规范词中，大小 2 至 6 的全部子集 | 各自核对 1,148,984 组，零值 908,155 组，正值 240,829 组 |
+| 各自参数下达到最小正值的词族 | 两种方法均找到 1,340 组，每组都核对了取等的充要条件 |
+| 正权恢复的特例 | 对 $q=0,1/2,1,2$ 各检查 4,096 个规范词的归一化行和末位判别 |
+| 较大参数 | 消元程序核对到阶数 9、最大权 14 的构造族，并测试固定种子的 4,000 组输入 |
+
+任意阶数和任意词长的结论见 [Sharp 证明笔记](SHARP.md)。有限核对是复现证据的一部分，未用作 Lean 证明的前提。
 
 ## OEIS 原始数据
 

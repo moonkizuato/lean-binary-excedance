@@ -10,6 +10,15 @@
 
 ## 本次证明了什么
 
+**[指定越位集合的 Gram 行列式](SHARP.md)。** 用 $E(w)$ 计数越位集合恰好由二进制词 $w$ 指定的排列。将 $v$ 按原长度倒序并逐位取反，记为 $v^*$。取 $k\ge2$ 个规范词（空词或以 1 开头的词），用 $E(x_a x_b^*)$ 组成方阵。词长不限，固定其中最大的 1 的个数为 $r$。若 $r<k-1$，行列式恒为零。否则[最小正值](Sharp/Attainment.lean)为
+
+$$
+\mathcal M_{k,r}=\left(\prod_{i=0}^{k-2}i!(i+1)!\right)
+\sum_{i=k-1}^{r}i!(i+1)!\,S(r+1,i+1)^2,
+$$
+
+其中 $S$ 是第二类 Stirling 数。取全一词 $1^0,1^1,\ldots,1^{k-2},1^r$ 即可达到，$1^0$ 表示空词。[取等定理](Sharp/Equality.lean)也覆盖权重重复的词族。例如 $k=2,r=5$ 时，原有阶乘下界为 $86\,400$，精确值为 $1\,441\,922$，只在空词与 `11111` 这一对上达到。见[中文推导](MIRROR.md#任意阶的最小正行列式)、[英文证明与复现](SHARP.md)及 [Lean 入口](Sharp.lean)。
+
 **[从多项式的一个系数读出另一张表](MIRROR.md)。** 把一个正整数切成非空前缀 $q$ 和 $w$ 位后缀 $t$。设 $p=\lfloor q/2\rfloor$，$h$ 是 $q$ 的二进制 1 的个数，$D_w(t)$ 把后缀按原宽度倒序并逐位取反。若 $P_n$ 是 A329369 第 10 条的多项式，则
 
 $$
@@ -109,21 +118,21 @@ $$
 
 ## 复现
 
-[GitHub Actions](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml) 会在向 `main` 推送或提交拉取请求时自动构建、核对公理、重放导出证明，并运行两组独立数值检查。点击一次运行即可查看对应提交的完整日志。
+[GitHub Actions](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/verify.yml) 会在向 `main` 推送或提交拉取请求时自动构建、核对公理、重放导出证明，并运行四组数值检查。点击一次运行即可查看对应提交的完整日志。
 
 项目固定使用 Lean 4.36.0 和 mathlib v4.36.0。安装带 Lake 的 Lean 工具链和 Git 后，在项目根目录运行以下命令。首次获取依赖需要网络。
 
 ```sh
-lake exe cache get Mathlib.Data.Nat.Choose.Lucas Mathlib.GroupTheory.Perm.Fin Mathlib.Data.Nat.Size Mathlib.Data.Nat.Log Mathlib.Combinatorics.Colex Mathlib.Combinatorics.Enumerative.Stirling Mathlib.Algebra.BigOperators.Group.Finset.Powerset Mathlib.Data.Fintype.Perm Mathlib.Data.Fin.Rev Mathlib.Data.List.Permutation Mathlib.Tactic.Ring Mathlib.RingTheory.Polynomial.Basic
+lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Powerset Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset Mathlib.Combinatorics.Colex Mathlib.Combinatorics.Enumerative.Stirling Mathlib.Data.Fin.Rev Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Perm Mathlib.Data.List.Permutation Mathlib.Data.Nat.Choose.Lucas Mathlib.Data.Nat.Log Mathlib.Data.Nat.Size Mathlib.GroupTheory.Perm.Fin Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.LinearAlgebra.Matrix.Determinant.Misc Mathlib.RingTheory.Polynomial.Basic Mathlib.Tactic.Ring
 lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-运行 `python replay.py --all` 可导出全部定理并调用六个检查程序。运行 `python verify.py` 可执行独立数值核对，包括枚举 1 至 10 个元素的所有排列。另用 `python verify_extensions.py` 核对多项式系数、拼接、行形状和 A380971 的两条公式。`python audit_environment.py` 核查编译后的模块和每个定理的公理依赖。四个 Python 脚本均只使用标准库。Lean 证明不依赖数值脚本。
+运行 `python replay.py --all` 可导出全部定理并调用六个检查程序。运行 `python verify.py` 可执行独立数值核对，包括枚举 1 至 10 个元素的所有排列。另用 `python verify_extensions.py` 核对多项式系数、拼接、行形状和 A380971 的两条公式。`python audit_environment.py` 核查编译后的模块和每个定理的公理依赖。两份行列式核验程序 [verify_gram.py](verify_gram.py) 和 [verify_gram_cycles.py](verify_gram_cycles.py) 可各自单独运行，支持 `--quick`。六个 Python 脚本均只使用标准库。Lean 证明不依赖数值脚本。
 
 ## 证据和边界
 
-- [验证记录](VERIFICATION.md) 列出了 74 个证明模块、714 个定理声明（含 46 个私有辅助引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
+- [验证记录](VERIFICATION.md) 列出了 88 个证明模块、两个汇总入口、835 个定理声明（含 56 个私有辅助引理）和导出检查的范围。只使用 `propext`、`Classical.choice`、`Quot.sound` 三项标准公理。
 - “猜想”指所引 OEIS 版本中的标注。文献检索无法证明世界范围内尚无证明。本项目不主张首证，也不代表 OEIS 或期刊审稿结论。
 - 已有工作包括 Ehrenborg 与 Steingrímsson 的[排列越位集合论文](https://www.ms.uky.edu/~jrge/papers/Excedance.pdf)，尤其是引理 6.1 和定理 6.3。已有的相关形式化、不同题目之间的区别以及出处列于[已有工作](PRIOR_WORK.md)和[英文证明笔记](PROOFS.md#sources-and-scope)。
 - 本项目由 OpenAI Codex 辅助完成。题意与代码之间的对应仍值得人工复核。

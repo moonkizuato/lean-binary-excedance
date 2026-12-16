@@ -2,7 +2,15 @@
 
 [首页](README.md) · [拼接与多项式](MIRROR.md) · [A380971](A380971.md) · [验证记录](VERIFICATION.md)
 
-截至 2026 年 12 月 15 日，能确认多项原题早有证明或反例。这里把条目中的猜想标注、公开记录的覆盖范围、本项目 Lean 定理的内容分开列出。**本项目不主张首证。** 有些公式同属一个恒等式，不能按 OEIS 编号或 Lean 定理个数统计成独立发现。
+2026 年 12 月 15 日的查重记录已确认多项原题早有证明或反例。12 月 16 日补充了行列式的相关文献。这里把条目中的猜想标注、公开记录的覆盖范围、本项目 Lean 定理的内容分开列出。**本项目不主张首证。** 有些公式同属一个恒等式，不能按 OEIS 编号或 Lean 定理个数统计成独立发现。
+
+## 固定最大权的行列式
+
+[早期代码](https://github.com/moonkizuato/lean-binary-excedance/tree/5c44804e3203855cf0f01bb72b48717475162672)已证明拼接配对、普通行的归一化恢复、二阶行列式的阶乘下界与全局最小值。[Sharp](SHARP.md) 进一步固定词族大小和实际最大权，在任意长度的规范词族中求精确最小正值，并给出两种参数范围的取等条件。这里没有把一般极值问题归给某条 OEIS 猜想。
+
+- 全一词对应的块计数和矩阵分解有明确先例。参见 [Clark 与 Ehrenborg 的越位矩阵工作](https://doi.org/10.1016/j.ejc.2008.11.014)、[Bényi 与 Hajnal 的定理 12(ii)](https://arxiv.org/pdf/1602.08684#page=11)、[Kaneko 等的式 (2.9)](https://arxiv.org/pdf/1604.00622#page=6) 和 [Knuth 第 29 页的行列式记载](https://cs.stanford.edu/~knuth/papers/poly-Bernoulli.pdf#page=29)。这类特定方阵的求值与在所有词族中取极小是两个不同的问题。
+- [Lecras 的引理 5](https://oeis.org/A373183/a373183.pdf#page=2)给出普通幂系数的正支撑，结合 [He 的式 (7) 和 (11)](https://doi.org/10.5281/zenodo.25120614) 换到下降阶乘基，即可得到全一词行相对于最高坐标的逐项最小性。He 的式 (9) 使用追加 1 再追加若干零的观测。[这里的一般正权恢复](Sharp/Probes.lean)用直接追加零的归一化观测。
+- 分裂估计也可由 [Sibuya 第 698 页式 (3.2)](https://www.ism.ac.jp/editsec/aism/pdf/040_4_0693.pdf#page=6) 推出。整数对角化可与 [Miller 和 Stanton 定理 8](https://arxiv.org/pdf/1704.03539#page=15) 的首一基矩阵比较。论证重点是[同一个非零子式强制给出的一组下界](Sharp/Forced.lean)、[尾和代价](Sharp/Cost.lean)及[取等条件](Sharp/Equality.lean)。
 
 ## 本次重点
 
