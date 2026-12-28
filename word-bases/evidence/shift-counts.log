@@ -1,0 +1,5 @@
+OK  27777890035255 keys accounted for, 75505 arrivals, 528 profiles through N=32.
+OK  5702870 direct chain visits through N=16.
+OK  46356 checks of both encodings, boundary defects and the score through N=11.
+OK  cpp all signed counts through N=32, ignoring CRLF conventions.
+OK  rs all signed counts through N=32, ignoring CRLF conventions.

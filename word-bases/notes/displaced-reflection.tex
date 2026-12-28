@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Displaced reflection and the golden ratio},pdfauthor={},
+  pdfsubject={Large families of first arrivals in binary word bases}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Displaced reflection and the golden ratio\par}
+{\normalsize Large families of first arrivals in binary word bases\par}
+
+\head{Abstract.} Reversing a strip of marked integer intervals cancels a signed Pascal sum in an odd row. We need to reserve the last position for a contribution of minus one. The natural reflection fills that position. We construct two zero-sum strips whose lengths differ by one. They permit an unrestricted central strip, together with a second independently chosen outer strip. This raises the lower exponential rate in [2] from $\sqrt2$ to the golden ratio.
+
+\head{Objects.} At width $N$ let $A_{N,H}$ count the new unordered unit determinants at offset one for $H$ heavy and $N-H$ light rows, in the two adjacent weights model of [1]. Page 2 gives the full list formulation. Write $A_N=\sum_{H=1}^N A_{N,H}$ and $\varphi=(1+\sqrt5)/2$.
+
+\head{Theorem 1.} The two upper limits agree and satisfy
+\[
+         \boxed{\quad\limsup_{N\to\infty} A_N^{1/N}
+                =\limsup_{N\to\infty}\big(\max_H A_{N,H}\big)^{1/N}
+                \ \ge\ \varphi.\quad}                             \tag{1}
+\]
+More precisely, for each $s=1,2,\ldots$ set
+\[
+ \begin{aligned}
+ R&=6s(2s+1)-1,& M&=R(R+1),& N&=M-1,\\
+ A&=s(R+1),& E&=s(6s+4)(6s+1),& U&=M/2-E .
+ \end{aligned}
+\]
+Then, with $F_0=0$ and $F_1=1$,
+\[
+                       A_N\ge 2^{A-2} F_{2U}.                    \tag{2}
+\]
+The first three widths are $305$, $3539$ and $15749$. These are lower bounds along a sequence. No exact value for the rate in (1) is claimed.
+
+\head{Verification.} The construction, counts and a rational form of (1) are proved in Lean. Pages 7--8 give both the asymptotic and the integer arguments. An independent direction, an upper bound by concentration of the signed score, is developed in [3].
+\pp
+\sect{01 \quad / \quad DEFINITIONS}{From binary words to strips}
+Use words with no leading zero and at most one zero in each word, allowing the empty word. The recurrence starts with $B_j(\eps)=[j=0]$ and uses $B_{-1}=0$. For $j\ge0$,
+\[
+        B_j(wb)=(j+1)B_j(w)+bB_{j-1}(w),\qquad b\in\{0,1\}.
+\]
+At offset $m$ the row of a word is $(B_m,\ldots,B_{m+N-1})$. Take $N-H$ words with $N+m-2$ ones and $H$ words with $N+m-1$ ones. The determinant is computed up to sign. Count sets of distinct words with absolute determinant one. From offset zero to one, appending one to each word preserves the absolute determinant. An arrival lies outside this image.
+
+\head{Keys.} The reduction in [1, Theorem 2] identifies arrivals with lists
+\[
+  1\le t_1<y_1\le t_2<y_2\le\cdots\le t_H<y_H\le N+1,\qquad
+               \left|\sum_{i=1}^H (y_i-y_{i-1})\st{t_i}\right|=1, \tag{3}
+\]
+where $y_0=0$ and $\st j=(-1)^j\binom Nj$. The light nodes are the complement of the cuts $t_i$ in $[1,N]$ and the heavy nodes are the endpoints $y_i$. For a word with $d$ ones and node $x$, use $1^{x-1}0\,1^{d+1-x}$, erasing the initial zero if $x=1$.
+
+\head{Strips.} A cell $(l,c,r)$ occupies the integer interval $[l,r)$ with $l\le c<r$. Its cut is $c$, and its score is $(r-l)\st c$. A strip is a concatenation of cells with consecutive endpoints. Scores add. A strict strip has $l<c$ in every cell, while a free strip allows equality.
+
+We construct strips covering $[0,M)$ with first cut positive. Reading the cuts and right endpoints gives (3) once their total score is $-1$. General keys may also have an unused tail.
+\pp
+\sect{02 \quad / \quad SYMMETRY}{Two centers of reflection}
+Since $N$ is odd, $\st{N-c}=-\st c$. Reverse the cell order and apply one of two maps to each cell.
+\[
+ \begin{array}{ccl}
+    \mathcal R_1 &(l,c,r)\longmapsto &(M-r,N-c,M-l),\\[2pt]
+    \mathcal R_0 &(l,c,r)\longmapsto &(N-r,N-c,N-l).
+ \end{array}                                                       \tag{4}
+\]
+Both preserve lengths and negate scores. For $\mathcal R_1$, the inequalities $l\le c<r$ imply $M-r\le N-c<M-l$. For $\mathcal R_0$ one needs the additional strict inequality $l<c$ to obtain $N-c<N-l$.
+
+\head{Why use both?} The first map permits all cuts, including those at a left endpoint. It reflects a strip starting at zero to one ending at $M$. That consumes the very last position, which we want to contribute $\st N=-1$. The second map leaves this position free, at the cost of making the original cuts strict.
+
+Apply $\mathcal R_0$ only to a short outer strip $L$ on $[0,A)$. The reflected copy starts at $N-A$. Use $\mathcal R_1$ for a long free strip $C$ on $[E,M/2)$. Its reflection ends at $M-E$. We must now fill two gaps
+\[
+             [A,E),\qquad [M-E,N-A).
+\]
+Their lengths differ by one. It suffices to supply zero-sum strips on $[A,E)$ and on $[A+1,E)$, reflecting the latter by $\mathcal R_1$.
+
+\head{Accounting.} The outer strip can be chosen independently of the free strip. The gaps are filled by exactly six fixed cells. The singleton at $N$ is the only uncancelled score. Page 4 constructs the two fillings, and page 5 exhibits every cell in the smallest example.
+\pp
+\sect{03 \quad / \quad THE DISPLACEMENT}{Three pairs with zero score}
+\head{Lemma 2.} Suppose $L\mid M$, $L\le e\le M$ and
+\[
+              p=\frac{e}{M/L+1}\quad\mbox{is integral with }0<p<L .
+\]
+Then the following two cells fill $[e-L,e)$ and have total score zero.
+\[
+       (e-L,e-p-1,e-p),\qquad(e-p,e-p,e).                        \tag{5}
+\]
+Indeed their lengths are $L-p$ and $p$. Set $c=e-p-1$. The scores have opposite signs, and $p(M-e+p)=(L-p)(e-p)$ gives
+\[
+                  (L-p)\binom Nc=p\binom N{c+1}.
+\]
+This proves the lemma. Denote this strip by $D(e,L)$.
+
+\head{Three compatible applications.} Use
+\[
+              Y=R+1,\qquad X=2sR,\qquad Z=(2s+1)R .
+\]
+The choices on page 1 give $E=A+Y+X=A+1+Z$. The divisors and parameters in the lemma are as follows.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$e$ & $L$ & $M/L$ & $p$\\
+\midrule
+$A+Y$ & $Y$ & $R$ & $s+1$\\
+$E$ & $X$ & $3(2s+1)$ & $s(6s+1)$\\
+$E$ & $Z$ & $6s$ & $s(6s+4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three satisfy $0<p<L$ by substitution for $R$ and $s\ge1$. In particular $A\ge2$ and $A+1<E$. Writing $t=s-1$ gives
+\[
+            U=72t^4+324t^3+522t^2+353t+83>0.
+\]
+Join $D(A+Y,Y)$ to $D(E,X)$ on the left. On the right use $\mathcal R_1D(E,Z)$. These are the two desired fillings.
+\pp
+\sect{04 \quad / \quad EXAMPLE}{Every endpoint at width 305}
+At $s=1$ the parameters are $M=306$, $A=18$, $Y=18$, $X=34$, $Z=51$, $E=70$ and $U=83$. The complete construction, in order, is
+\[
+       L,\quad D(A+Y,Y),\quad D(E,X),\quad C,\quad
+       \mathcal R_1 C,\quad\mathcal R_1D(E,Z),\quad
+       \mathcal R_0 L,\quad (N,N,M).
+\]
+Take $L$ and $C$ to have one cell each. Use the first legal cut in both. The strip in the table is the first example of height eleven in the accompanying viewer.
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Part & $l$ & $c$ & $r$ & Reason for cancellation\\
+\midrule
+$L$ & 0 & 1 & 18 & reflected at cut 304\\
+$D(36,18)$ & 18 & 33 & 34 & length 16\\
+ & 34 & 34 & 36 & length 2\\
+$D(70,34)$ & 36 & 62 & 63 & length 27\\
+ & 63 & 63 & 70 & length 7\\
+$C$ & 70 & 70 & 153 & reflected at cut 235\\
+$\mathcal R_1 C$ & 153 & 235 & 236 & length 83\\
+$\mathcal R_1D(70,51)$ & 236 & 245 & 246 & length 10\\
+ & 246 & 246 & 287 & length 41\\
+$\mathcal R_0 L$ & 287 & 304 & 305 & length 18\\
+\midrule
+Final singleton & 305 & 305 & 306 & contributes $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example $\binom{305}{34}/\binom{305}{33}=272/34=8$. This balances lengths $16$ and $2$. For the second pair the ratio is $243/63=27/7$. The last reflected pair has ratio $60/246=10/41$. Together with (4) these three ratios certify the score by small integer products.
+
+At this height there are $17$ choices for the exterior cut and $83$ for the free cut. Thus this one shape gives $1411$ distinct arrivals.
+\pp
+\sect{05 \quad / \quad ENUMERATION}{The height and the two sets of marks}
+Let $L$ have $m+1$ cells and $C$ have $d+1$ cells, where $m,d\ge0$. The resulting height is
+\[
+                  H=2(m+d)+11.
+\]
+\head{Exterior.} The cuts and the nonfinal right endpoints alternate strictly in $[1,A-1]$. Choosing the $2m+1$ marks in this range determines the strip, and any such choice works.
+
+\head{Interior.} Subtract $E$ from cuts and endpoints of the free strip. In cell $j=0,\ldots,d$ add $j$ to both numbers. The resulting list is strictly increasing, since a shared endpoint and cut now differ by one. Its last entry equals $U+d$. The other $2d+1$ entries form an arbitrary subset of $[0,U+d-1]$. Subtraction of the same shifts gives the inverse. Thus the count for a fixed split is
+\[
+                    \binom{A-1}{2m+1}\binom{U+d}{2d+1}.           \tag{6}
+\]
+
+\head{Recovery across splits.} Right endpoints strictly increase. The position of endpoint $A$ identifies $m+1$, even if a free choice happens to look like one of the fixed pairs. The endpoint $E$ follows four cells later. The next cells through $M/2$ recover $C$. The key therefore recovers both choices, and by (3) so does the word set.
+
+For $w\ge0$ with $2w+11\le N$ this proves
+\[
+      \boxed{\quad A_{N,2w+11}\ge
+        \sum_{m+d=w}\binom{A-1}{2m+1}\binom{U+d}{2d+1}.\quad}    \tag{7}
+\]
+An out-of-range binomial is zero. Every nonzero summand uses a valid height, since the cells have positive lengths and the first length is at least two.
+
+The construction produces odd heights only. The classification and existence statements at other heights in [1] are separate results.
+\pp
+\sect{06 \quad / \quad GROWTH}{Summation and the exponential rate}
+Summing (6) factors the total. The exterior factor is the number of odd subsets of $A-1$ positions, namely $2^{A-2}$. The interior factor counts all free strips of length $U$. A cell of length $j$ has $j$ possible cuts. Thus the generating function, including the empty strip, is
+\[
+        \frac1{1-\sum_{j\ge1}jz^j}
+                =\frac{(1-z)^2}{1-3z+z^2}
+                =1+\frac{z}{1-3z+z^2}.
+\]
+The positive coefficients are $F_{2U}$ for $U\ge1$. Equivalently, substituting $i=U-1-d$ gives
+\[
+          \sum_{d=0}^{U-1}\binom{U+d}{2d+1}
+                 =\sum_{i=0}^{U-1}\binom{2U-1-i}{i}=F_{2U},
+\]
+by counting tilings of $2U-1$ sites with $i$ dominoes. This proves (2).
+
+\head{Proof of (1).} In the parameter $s$, the width has degree four and $A,E$ have degree three. Hence $2U/N\to1$ and $A/N\to0$. As $\log F_j=j\log\varphi+O(1)$, the logarithm of the right side of (2), divided by $N$, tends to $\log\varphi$. Finally
+\[
+               \max_H A_{N,H}\le A_N\le N\max_H A_{N,H}.
+\]
+Taking upper limits of the $N$th roots proves (1). \proofend
+
+\head{On the size of the family.} It gives $\exp(N\log\varphi-O(N^{3/4}))$ arrivals along the stated sequence of widths. The count is still small relative to the full list of candidates, of size $F_{2N+1}-1$ by [4]. In particular exponential growth is consistent with the uniform decay result of [2].
+\pp
+\sect{07 \quad / \quad INTEGER PROOF}{An explicit rational comparison}
+We record the exact form used by the Lean proof. For positive integers $a,b$ with $a^2<ab+b^2$, put $D=3a^2+1$. At every parameter $t=s-1\ge D$ there exists a height $H$ such that
+\[
+                        a^N<b^N A_{N,H}.                          \tag{8}
+\]
+This is stronger than just asserting the existence of an arbitrarily late width for the given rational.
+
+\head{Step 1.} The rational $r=a(D+1)/(bD)$ satisfies $r^2\le r+1$. Indeed $ab+b^2-a^2\ge1$ and $2Da^2+a^2\le D^2$. Hence $r^j\le F_{j+2}$ for all $j\ge0$, by induction with $r\le2$.
+
+\head{Step 2.} Put $m=2U-2$ and $v=2E+1$, so $N=m+v$. Direct expansion gives
+\[
+              m-2tv=96t^3+356t^2+424t+164>0.
+\]
+Also $N<(E+1)^2\le 2^{2E}<2^v$ since $E\ge R+1$. From $(1+1/D)^D\ge2$ and $m\ge2Dv$ we obtain
+\[
+               (a/b)^m\,2^{2v}\le r^m\le F_{2U}.
+\]
+Multiply by the remaining factor using $a/b<2$ and $N<2^v$. This gives
+\[
+                 N(a/b)^N<F_{2U}\le A_N.
+\]
+At least one of the $N$ heights satisfies (8). \proofend
+
+The Lean statement \fref{Golden.golden} accepts a lower bound on the width and returns an admissible pair $(q,H-1)$. The arithmetic is entirely integral. The passage from comparison with all positive rationals below $\varphi$ to the real upper limit in (1) is made here.
+\pp
+\sect{08 \quad / \quad HEIGHTS}{Choosing a prescribed limiting proportion}
+Define $h(x)=-x\log x-(1-x)\log(1-x)$ with $0\log0=0$. For $0<\alpha<1$ take $m=0$ and $d=\lfloor\alpha U\rfloor$ as $s$ increases. Then $H=2d+11$ satisfies $H/N\to\alpha$. By (6) and Stirling's formula,
+\[
+     \liminf_{s\to\infty}\frac{\log A_{N,H}}N
+           \ \ge\ \frac{1+\alpha}{2}\,
+                    h\!\left(\frac{2\alpha}{1+\alpha}\right).     \tag{9}
+\]
+In fact the subfamily with this split has precisely this limiting exponent. The count of all candidate keys at the same height is $\binom{N+H}{2H}$. Its logarithmic exponent is twice the right side of (9).
+
+\head{Weighting the heights.} For $y>0$ let
+\[
+        B(y)=\frac{2+y+\sqrt{y^2+4y}}2,\qquad
+        G_N(y)=\sum_{H=1}^N A_{N,H}y^H .
+\]
+For the free strips let $Z_U(y)$ be the sum of $y$ raised to the number of cells. Replacing $jz^j$ by $yjz^j$ in the generating function on page 7 gives $Z_U(y)^{1/U}\to B(y)$. Keeping only $m=0$ in the construction gives
+\[
+            G_N(y)\ge(A-1)y^9 Z_U(y^2).
+\]
+Indeed a free strip with $d+1$ cells yields $H=2(d+1)+9$. Therefore
+\[
+                  \limsup_{N\to\infty}G_N(y)^{1/N}
+                                  \ge\sqrt{B(y^2)}.              \tag{10}
+\]
+The power $y^2$ accounts for reflecting the free strip. Inequalities (9)--(10) are paper consequences of the integer enumeration. The companion note [3] gives an upper bound for the same weighted count and for much wider score intervals.
+\pp
+\sect{09 \quad / \quad VERIFICATION}{Width 305 and the evidence trail}
+\head{Counts.} All $305$ heights were recomputed by first-cell recurrences, independently of the subset formulas. The largest constructed count occurs at $H=91$. The exact lower bounds are
+\[
+ \begin{aligned}
+   A_{305}&\ge1441926787200863235144634997410920071168,\\
+   A_{305,91}&\ge144193127389285171678596328710080093774 .
+ \end{aligned}
+\]
+Neither number is an exhaustive count of all arrivals at that width.
+
+\head{Lean.} Use the namespace \fref{WordBases.Pieces.WindowPoly.Path.Shift.Golden}. See \fref{adjacent\_zero}, \fref{left\_good}, \fref{right\_good}, \fref{shell\_key}, \fref{distinct} and \fref{diagonal} for (3)--(7). The sums and rates use \fref{fibonacci}, \fref{large\_height} and \fref{golden}. The two numerical statements are \fref{at\_305} and \fref{height\_91}.
+
+\head{Independent checks.} The script \fref{checks/golden.py} visits all $1411$ examples with $(N,H)=(305,11)$ and samples another $283$ ranks through width $46439$. It checks the keys, scores and decoding. For three cases at $N=305$ it starts with the binary words and the original $B$ recurrence. Before fraction-free elimination it applies a triangular change of columns with signs tracked, using the polynomial basis in [1, Lemma 1]. The resulting ordered determinants at $H=11,91,191$ are all $+1$. The individual lists and ranks are in \fref{evidence/golden-witnesses.json}.
+
+{\small\raggedright
+[1] Companion note, \emph{First arrivals of binary word bases}, Theorem 2 and pp.\ 15--16.\par
+[2] Companion note, \emph{How rare are first arrivals?}, Theorems A and C.\par
+[3] Companion note, \emph{Concentration of signed Pascal sums}, Theorems 1--2.\par
+[4] Companion note, \emph{A cutoff for light rows}, equation (5).\par}
+
+\head{AI assistance.} AI assisted in finding and verifying the construction, writing the Lean and Python code, checking background sources and preparing this draft. The result awaits independent review and no priority claim is made.
+\end{document}

@@ -1,0 +1,2 @@
+OK  N <= 10, m <= 5, N+m <= 12 | profiles 274 | pairs of determinants 4184818 | arrivals 6
+OK  B recurrence, gap formula, literal append-one sets, unit counts and witness words.

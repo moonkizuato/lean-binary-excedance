@@ -1,0 +1,5 @@
+OK  139068 exact padding, decoding and signed score corrections.
+OK  30 folded block distributions with five rational weights.
+OK  1560 separated translations at inverse ratio 11.
+OK  48 finite conditional products, 24 odd centered windows.
+OK  Unique maxima through L=7, 271 continuation states and 75 budget rows.

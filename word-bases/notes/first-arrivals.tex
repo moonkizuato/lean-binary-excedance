@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={First arrivals of binary word bases},pdfauthor={},
+  pdfsubject={Two adjacent weights and a signed binomial sum}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}First arrivals of binary word bases\par}
+{\normalsize Two adjacent weights and a signed binomial sum\par}
+
+\head{Abstract.} We count unordered bases of binary words with at most one zero per word. Increasing the column offset preserves every old basis by appending a one. Which bases appear for the first time? For two adjacent weights we give a determinant formula at every offset. At the first step it reduces the new bases to interlacing integer lists with a single signed binomial sum of absolute value one.
+
+With one or two heavy rows no new basis appears at any step. With three heavy rows the first step adds exactly one basis across all widths. It has width six. For every fixed heavy count of four or more, the number of first arrivals is unbounded. We can make the counts large at a single width for an entire interval of heavy counts. If the heavy count varies with the width, we obtain exponentially many arrivals on a subsequence.
+
+\head{The array.} A word has no leading zeros. Include the empty word $\eps$. Write $\wt(w)$ for the number of ones. For $j\ge0$ define
+\[
+ B_{-1}=0,\qquad B_j(\eps)=[j=0],\qquad
+ B_j(wb)=(j+1)B_j(w)+bB_{j-1}(w),\quad b\in\{0,1\}.
+\]
+These coordinates arise in the enumeration of excedance words [1,2]. At width $N=q+H$, $q\ge0$, $H\ge1$, and offset $m\ge0$, take $q$ light words of weight $m+N-2$ and $H$ heavy words of weight $m+N-1$. If $N=1$ there is no light word.
+
+\head{Units.} Each word contributes $(B_m,\ldots,B_{m+N-1})$. A unit is an unordered set of $N$ distinct words whose matrix has determinant $\pm1$. Denote the set of units by $\su m$. Write $A_{N,H}$ for the number in $\su1$ that do not arise by appending a one to every word of a unit in $\su0$.
+
+\head{Guide.} Pages 2--5 give the reduction. Pages 6--7 settle one and two heavy rows. Pages 8--13 classify three at the first step. Pages 14--16 give examples and exponential growth. Pages 17--20 prove the threshold theorem. Pages 21--22 discuss the census and formal results.
+\pp
+\sect{01 \quad / \quad WORDS}{Coordinates independent of the offset}
+\head{Node.} A word of weight $d$ has one of the forms
+\[
+   1^{x-1}0\,1^{d+1-x},\qquad 1\le x\le d+1.
+\]
+Erase the leading zero when $x=1$. The resulting all-ones word also covers $d=0$. Appending a one fixes $x$. Write $E$ and $Y$ for the increasing lists of light and heavy nodes, respectively. The same node may occur on both lists.
+
+\head{Lemma 1.} Put $L=N+m$. We have $E\subseteq[1,L-1]$ and $Y\subseteq[1,L]$, using integer intervals. The absolute determinant equals that obtained from the following rows indexed by $j=0,\ldots,N-1$.
+\[
+  \mbox{light }w\in E\quad \cc wj-[j=0],
+  \qquad
+  \mbox{heavy }y\in Y\quad \cc y{j+1}.                           \tag{1}
+\]
+
+\head{Proof.} Form the polynomial $R_\eps(X)=X$ and update by
+\[
+   R_{w1}(X)=XR_w(X),\qquad R_{w0}(X)=X(R_w(X+1)-R_w(X)).
+\]
+With $X^{\overline i}=X(X+1)\cdots(X+i-1)$ this gives
+\[
+    R_w(X)=\sum_{j=0}^{\wt(w)}
+       (-1)^{\wt(w)+j} B_j(w)X^{\overline{j+1}}.
+\]
+Indeed the zero update multiplies $X^{\overline i}$ by $i$, and multiplication by $X$ gives $X^{\overline{i+1}}-iX^{\overline i}$. Keep the coefficients of $X^{m+1},\ldots,X^{m+N}$. Lower indices vanish and there are no higher ones. The column change is triangular with unit diagonal up to row and column signs.
+
+For the displayed node word the polynomial is
+$X^{d+2-x}((X+1)^x-X^x)$. Reading its coefficients in reverse order gives (1), including the subtraction in the first light entry. \proofend
+
+\head{Consequence.} The rows in (1) depend only on the nodes. The append-one map is injective and preserves the absolute determinant. A unit at $m>0$ is new precisely when it uses $L-1$ in $E$ or $L$ in $Y$.
+\pp
+\sect{02 \quad / \quad REDUCTION}{A bordered matrix at every offset}
+Let $T=\{1,\ldots,L-1\}\setminus E$ in increasing order. Its $H+m-1$ members are called cuts. Write $Y=(y_1,\ldots,y_H)$, $y_0=0$, and $g_i=y_i-y_{i-1}$. Binomial coefficients outside their natural range are zero.
+
+\head{Theorem 1.} Use one column labelled $0$ and one for each $t\in T$. The following square matrix of size $H+m$ has the same absolute determinant as the word matrix.
+\[
+\begin{array}{c|c|c}
+ \mbox{row} & 0 & t\in T\\
+ \hline
+ 1\le i\le H & g_i & [y_{i-1}\le t<y_i]\\[2pt]
+ N\le r<L   & 0 & (-1)^{r+t}\cc rt
+\end{array}                                                        \tag{2}
+\]
+
+\head{Proof.} Extend (1) to $L$ columns and add coordinate rows in positions $N,\ldots,L-1$, with indices starting at zero. Expansion in these rows recovers the original determinant up to sign. Multiply on the right by a lower triangular matrix with column zero equal to the first coordinate vector and entries $(-1)^{j+t}\binom jt$ for $t>0$. Its diagonal is all ones.
+
+For the light row at $w$, column zero vanishes. The other columns give
+\[
+     \sum_{j=t}^{L-1}(-1)^{j+t}\cc wj\cc jt=[w=t].
+\]
+For a heavy row write $\binom y{j+1}=\sum_{a=0}^{y-1}\binom aj$ and apply the same identity. Column zero is $y$ and column $t>0$ is $[t<y]$. The added coordinate rows become the signed binomial rows in (2).
+
+Expand in the light pivots. Difference consecutive heavy rows from bottom to top to obtain the first $H$ rows of (2). All operations preserve the absolute determinant. \proofend
+
+At offset zero there is one fewer cut than heavy gaps. At offset one the counts agree. Each later step adds a cut and a signed binomial row.
+\pp
+\sect{03 \quad / \quad FIRST STEP}{Why each gap must have one cut}
+For $m=1$ put $\st t=(-1)^t\binom Nt$ and write $T=(t_1,\ldots,t_H)$. A key is an interlacing pair
+\[
+       1\le t_1<y_1\le t_2<y_2\le\cdots\le t_H<y_H\le N+1 .       \tag{3}
+\]
+Its score is $S=\sum_{i=1}^H g_i\st{t_i}$.
+
+\head{Theorem 2.} A pair $(E,Y)$ at offset one gives a new unit if and only if $(T,Y)$ is a key and $\abs S=1$. Thus these keys of score $\pm1$ count the new sets without multiplicity.
+
+\head{Isolated cuts.} Suppose the pair gives a new unit. A cut $t\ge y_H$ has a single possible nonzero entry in its column of (2). That entry divides the determinant, so $\binom Nt=1$. Since $t>0$, this requires $t=N$. Then $N\notin E$ and $y_H\le N$, which contradicts newness.
+
+\head{Two cuts in one gap.} Subtract their columns. Again a single remaining entry must be a signed unit, this time the difference of two signed binomials up to overall sign. Such a difference cannot have absolute value one. For $N\ge3$ the distinct positive magnitudes are separated by at least two. To see this fold at $N/2$ and use
+\[
+ \cc N{i+1}-\cc Ni=\cc Ni\frac{N-2i-1}{i+1}
+       \quad(0\le i<\lfloor N/2\rfloor).
+\]
+The first difference is $N-1$. For $i\ge1$ the coefficient is at least $N$ and $i+1\le N/2$. Equal magnitudes give zero or a sum of two positive magnitudes. For $N=2$ the signed entries are $-2,1$, and $N=1$ has only one cut.
+
+\head{Completion.} We have $H$ cuts in $H$ disjoint gaps, one in each. This is (3). Conversely a key reaches the boundary. Either $N\in E$ or $t_H=N$ and then $y_H=N+1$. The indicator block in (2) is the identity. Subtract the indicated linear combination of its columns from column zero to obtain absolute determinant $\abs S$. The complement of $T$ recovers $E$. \proofend
+\pp
+\sect{04 \quad / \quad COUNTING}{Two counts with different meanings}
+\head{Initial count.} At $m=0$ equation (2) has $H-1$ cut columns. They must be distinct coordinate vectors for a nonzero determinant. One gap is empty and the absolute determinant is its length. In particular a unit has an empty gap of length one.
+
+Put $k=H-1$ and contract this empty gap to a point. Subtract one from the cuts and endpoints on its right and erase its right endpoint. Mark the position of the deleted gap by the number $r\in[0,k]$ of gaps on its left. The remaining $k$ pairs $(x_i,b_i)$ satisfy
+\[
+       [r>0]\le x_1<b_1\le x_2<b_2\le\cdots\le x_k<b_k\le N-1 .
+\]
+For $k=0$ the pair of lists is empty. Reinsert a gap after the first $r$ pairs, translating later entries right by one. This inverse also explains why a first cut at zero is permitted precisely when $r=0$.
+
+Counting these lists by their excess spacings gives
+\[
+ I_{N,H}:=|\su0|=\cc{N+H-2}{2H-2}+(H-1)\cc{N+H-3}{2H-2}.       \tag{4}
+\]
+Here and below omit the second term for $H=1$. See [2] for the full distribution at offset zero.
+
+\head{Candidate count.} The slack variables of (3) are
+\[
+ x_1=t_1-1,\quad x_{2i}=y_i-t_i-1,\quad
+ x_{2i+1}=t_{i+1}-y_i\ (i<H),\quad x_{2H+1}=N+1-y_H .
+\]
+These are the weak compositions of $q=N-H$ into $2H+1$ parts. The number of keys before testing the score and the exact unit count are respectively
+\[
+ T_{N,H}=\cc{N+H}{2H},\qquad |\su1|=I_{N,H}+A_{N,H}.          \tag{5}
+\]
+In the second formula $A_{N,H}$ counts just the keys passing Theorem 2. The scale of the difference between the two counts is studied in [5].
+\pp
+\sect{05 \quad / \quad RIGIDITY}{One or two heavy nodes}
+\head{Theorem 3.} For $H=1$ and $H=2$ all units at every offset arise by appending $m$ ones to the initial units. The counts are respectively $1$ and $(q+1)^2$.
+
+\head{One heavy node.} Expand (1) down the first column. The factor $y$ must be one. The remaining light rows have entries $\binom{w_i}j$, $1\le j\le q$. By the Vandermonde formula their positive determinant is
+\[
+             \prod_{0\le i<j\le q}\frac{w_j-w_i}{j-i},
+                      \qquad w_0=0.
+\]
+Indeed one may adjoin the row at zero and column of ones, then use the leading coefficients $1/j!$. Each factor is at least one. Equality requires $w_j=j$ throughout, also giving the unique unit when $q=0$.
+
+\head{Two heavy nodes.} Write these as $a<b$ and set $N=q+2$. Expand (1) down the first column and combine the two cofactors by linearity. The $N-2$ light rows in columns $1,\ldots,N-1$ have a single integral completing row
+\[
+               \left(a\cc b{j+1}-b\cc a{j+1}\right)_{j=1}^{N-1}.
+\]
+For a unit the light nodes must lie in $[1,N-1]$. Here we use the integral completion criterion of [3, Theorem 1], proved independently of the present result. Adjoin the node zero and the constant column, extending the completing row by zero. A unit completion makes evaluation at these $N-1$ nodes onto in degree $N-1$ in the integer-valued polynomial basis. Hence their diameter is at most $N-1$.
+
+\head{The omission.} Exactly one node $u$ in $[1,N-1]$ is missing. The inverse of the positive Pascal matrix $(\binom ij)_{1\le i,j<N}$ has entries $(-1)^{i+j}\binom ij$. Reading the completing row at $u$ gives absolute determinant
+\[
+ \abs{aF(b)-bF(a)},\quad
+ F(y)=\sum_{j=0}^{N-1}(-1)^{j+u}\cc ju\cc y{j+1}.               \tag{6}
+\]
+The term at $j=0$ is zero. This also works when there are no light rows.
+\pp
+\sect{06 \quad / \quad EXTERIOR NODES}{Growth past the last initial node}
+For $1\le y\le N$, $F(y)=[u<y]$ by the heavy row calculation of page 3. For $y\ge N$ let
+\[
+ e=(-1)^{N-1+u},\qquad R(y)=e(F(y)-1),\qquad
+ M(y)=\cc yu\cc{y-u-1}{N-1-u}.
+\]
+We have $R(N)=0$ and $R(y+1)-R(y)=M(y)$. Indeed the difference of (6) uses $\binom yj\binom ju=\binom yu\binom{y-u}{j-u}$, followed by the alternating partial sum identity. Both factors of $M$ are nondecreasing and $M(N)=\binom Nu\ge N$.
+
+\head{Exclusion.} Suppose $b>N$. We consider three cases.
+
+\head{Case 1.} If $a\le u$, then $F(a)=0$ and $\abs{F(b)}\ge R(b)-1\ge N-1$. For $N=2$ we have $u=1$, $e=1$ and $F(b)\ge3$. In all cases (6) exceeds one.
+
+\head{Case 2.} If $u<a\le N$, then $a\ge2$, $F(a)=1$ and
+\[
+             aR(b)\ge 2N(b-N)\ge b .
+\]
+After subtracting the possible absolute contribution $b-a$, (6) is at least $a$.
+
+\head{Case 3.} If $N\le a<b$, monotonicity gives
+\[
+ \begin{aligned}
+   aR(b)-bR(a)
+    &= a(R(b)-R(a))-(b-a)R(a)\\
+    &\ge (b-a)\{aM(a)-(a-N)M(a)\}\\
+    &\ge N^2(b-a).
+ \end{aligned}
+\]
+So (6) is at least $(N^2-1)(b-a)>1$. The overlap at $a=N$ is harmless.
+
+Thus both heavy nodes and all light nodes are initial. Conversely the same nodes work at every offset by Lemma 1. Putting $H=2$ in (4) gives $\binom N2+\binom{N-1}2=(N-1)^2$. This completes Theorem 3. \proofend
+\pp
+\sect{07 \quad / \quad THREE HEAVY ROWS}{A unit with three summands}
+\head{Theorem 4.} With $H=3$ the only key of score $\pm1$, over all $N$, is
+\[
+     N=6,\qquad (t_1,t_2,t_3)=(2,3,5),\qquad Y=(3,5,6).
+\]
+We prove necessity on pages 8--13. Its score is $3\cdot15-2\cdot20-6=-1$.
+
+\head{Notation.} Write $C(i)=\binom Ni$ and suppose
+\[
+ 1\le a<u\le b<v\le c<w\le N+1,\qquad
+ u\st a+(v-u)\st b+(w-v)\st c=\sigma\in\{-1,1\}.                \tag{7}
+\]
+Each length is positive, the first at least two, and the sum is at most $N+1$. The first two cuts are interior.
+
+\head{Lemma 2.} No two summands of (7) cancel.
+
+\head{Proof.} A remaining unit summand can only be the last one. It forces $c=N$, $w=N+1$ and $v=N$. The hypothetical cancellation requires
+\[
+                     u C(a)=(N-u)C(b).
+\]
+If $a+b<N$, folding row $N-1$ around its center gives $\binom{N-1}a\le\binom{N-1}b$. Since $b<N-a$,
+\[
+     bC(a)<(N-a)C(a)=N\cc{N-1}a
+                  \le N\cc{N-1}b=(N-b)C(b).
+\]
+This contradicts $u\le b$. If $a+b>N$, apply the same comparison to $N-b<N-a$. It gives $(N-a)C(b)<aC(a)$, contradicting $u>a$.
+
+In the last case $a+b=N$ the two magnitudes $C(a),C(b)$ coincide. Equality of lengths forces $2u=N$. Now $a,b$ have the same parity and both summands have the same sign. \proofend
+
+The noncancellation is essential. It will let us bound a greatest common divisor by the absolute value of an actual nonzero sum.
+\pp
+\sect{08 \quad / \quad DIVISIBILITY}{Folding the three positions}
+Fold a cut $i$ to $\min(i,N-i)$. Its magnitude is unchanged. For $0\le i\le j\le N/2$ put $D_{ij}=\gcd(C(i),C(j))$. The identity
+\[
+ C(j)\cc ji=C(i)\cc{N-i}{j-i}
+\]
+implies $C(i)\mid D_{ij}\binom ji$ by cancellation of coprime factors. For $i>0$ this gives
+\[
+              D_{ij}\ge\frac{C(i)}{\binom ji}
+                  \ge (N/j)^i\ge 2^i .                         \tag{8}
+\]
+This is the common-divisor argument of Erd\H os and Szekeres [4].
+
+\head{Distinctness.} If two folds coincide, their common magnitude $B$ is at least $N$, since only the cut $N$ folds to zero. If the remaining cut is interior, (8) gives a common divisor of all three magnitudes greater than one. Otherwise the last cut is $N$ and its length is at most $N-2$. The other two terms have nonzero sum by Lemma 2, divisible by $B$ yet of magnitude at most $1+(N-2)$. Both cases are impossible.
+
+Sort the folds as $0\le r<s<t\le N/2$. Write $X=C(r)$, $Y_*=C(s)$, $Z=C(t)$ and $D=\gcd(Y_*,Z)$. In the rest of this argument $Y_*$ is a magnitude, distinct from the list of endpoints. The necessary conditions are
+\[
+    Z\le(N+2)Y_*,\qquad D\le(N+2)X,\qquad \gcd(X,D)=1.          \tag{9}
+\]
+The first inequality uses (7) and the total length. For the second, the two terms with unweighted magnitudes $Y_*,Z$ have a nonzero sum by Lemma 2. It is divisible by $D$ and its magnitude is at most $1+(N+1)X$. The third follows directly from the unit score.
+
+\head{A weaker test.} With $K=\binom ts$ we have $Y_*\mid D K$ and $X\mid Y_*\binom sr$. Coprimality then gives
+\[
+ Z\le(N+2)Y_*,\quad Y_*\le(N+2)KX,\quad X\le K\cc sr .         \tag{10}
+\]
+When $r>0$, also $N\le sK$ since $C(r)/\binom sr\ge N/s$.
+\pp
+\sect{09 \quad / \quad TERMINATION}{A uniform cutoff for the largest fold}
+For $i<j$ the quotient $\binom nj/((n+2)\binom ni)$ increases with $n\ge j$. The factor from one step is
+\[
+             \frac{(n+2)(n+1-i)}{(n+3)(n+1-j)}>1 .
+\]
+Consequently (10) remains true when the row $N$ is decreased to any $n\ge2t$. The last bound uses monotonicity of $\binom nr$.
+
+\head{Lemma 3.} Conditions (10) imply $t<640$.
+
+\head{Proof.} Suppose $t\ge640$ and take $n=2t$, $B=2t+2$ and $d=t-s$. The first comparison gives
+\[
+ \left(\frac{t+d}{t}\right)^d
+   \le \frac{\binom{t+d}d}{\binom td}
+   = \frac{\binom{2t}t}{\binom{2t}s}\le B.
+\]
+We have $B^9\,9^t<10^t$. The base case is the integer comparison $1282^9\,9^{640}<10^{640}$, and the induction ratio follows from $9(1284/1282)^9\le10$. If $9d\ge t$, the preceding bound would give $(10/9)^t\le B^9$. Hence $9s>8t$.
+
+On the other hand the central coefficient is at least the average in its row. The three bounds in (10), followed by $\binom sr\le2^s$, imply
+\[
+    4^t\le(2t+1)\cc{2t}t\le B^3 K^2\,2^s .
+\]
+The binomial theorem gives $8^s K\le 9^t$. Multiply the previous inequality by $32^s$ to get $4^t32^s\le B^3 9^{2t}$. This is impossible. In fact
+\[
+ (B^3 9^{2t})^9\,9^{3t}
+    <(10^3 9^{18})^t\le (4^9 32^8 9^3)^t
+    \le(4^t32^s)^9\,9^{3t}.
+\]
+The middle comparison is of fixed positive integers. \proofend
+\pp
+\sect{10 \quad / \quad INTERVALS}{Certifying many rows at once}
+\head{An extra restriction.} If $p$ is prime and $p\le N<2p$, then $r\le N-p$. Otherwise all three folded indices $j$ satisfy $N-p<j<p$. The numerator $N!$ contains $p$ and both factorials in the denominator of $\binom Nj$ avoid it. This contradicts (9). Finite prime intervals on page 12 give the first two bounds in the following table. The last follows from Lemma 3 alone.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Row range & Lower row $A$ & Cap $R$ for $r$ & Cap for $t$\\
+\midrule
+$128\le N\le255$ & 128 & 11 & 127\\
+$256\le N\le1279$ & 256 & 21 & 639\\
+$1280\le N$ & 1280 & 640 & 639\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{A certificate for $L\le t\le U$.} Take $m_*=\max(A,2L)$, abbreviated $m$ on this page only. With $1\le z\le L$ and $U\le2z$, set $K_*=\binom Uz$. It suffices to check
+\[
+       (m+2)\cc m{z-1}<\cc mL,\qquad
+       (m+2)K_* X_*<\cc mz,                                    \tag{11}
+\]
+where $X_*=1$ if $(U-1)K_*<m$. Otherwise start with $K_*2^{U-1}$ and, if $R<z$, take its minimum with $\binom mR$.
+
+\head{Proof.} The first comparison forces $s\ge z$. Otherwise $C(L)\le(N+2)C(z-1)$ by (10), and decreasing the row to $m$ contradicts (11). Thus $K\le\binom Us\le K_*$. If $(U-1)K_*<m$ we have $r=0$ by page 9. In all cases $X\le K_*2^{U-1}$.
+
+Now $C(z)\le(N+2)K_* X$. For a constant bound on $X$, decrease the row using the ratio with index zero. When $R<z$, also use $X\le C(R)$ and decrease the row with indices $R,z$. This gives $\binom mz\le(m+2)K_*X_*$, contradicting (11). \proofend
+\pp
+\sect{11 \quad / \quad CERTIFICATES}{The forty-three intervals}
+Start each column with $L=3$. A pair $(U,z)$ certifies the interval ending at $U$ by (11). Set $L=U+1$ before reading the next entry. All comparisons use integers, including the row $m=\max(A,2L)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.00}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$A=128,\ R=11$ & $A=256,\ R=21$ & $A=1280,\ R=640$\\
+\midrule
+$(4,2)$ & $(4,2)$ & $(4,2)$\\
+$(7,4)$ & $(8,4)$ & $(8,4)$\\
+$(11,7)$ & $(15,8)$ & $(16,8)$\\
+$(15,10)$ & $(24,14)$ & $(32,16)$\\
+$(20,14)$ & $(36,23)$ & $(64,32)$\\
+$(26,19)$ & $(49,34)$ & $(118,63)$\\
+$(34,24)$ & $(71,47)$ & $(189,116)$\\
+$(47,31)$ & $(107,67)$ & $(271,186)$\\
+$(61,41)$ & $(144,95)$ & $(357,267)$\\
+$(69,47)$ & $(180,117)$ & $(439,351)$\\
+$(78,52)$ & $(242,149)$ & $(513,430)$\\
+$(94,60)$ & $(353,205)$ & $(574,498)$\\
+$(120,73)$ & $(559,306)$ & $(618,547)$\\
+$(127,96)$ & $(639,498)$ & $(638,570)$\\
+ & & $(639,573)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Prime verification.} To verify coverage of a finite row range it suffices to test primes by trial division through their square root. In the first range start at 128 and use
+\[
+      127,139,151,163,173,181,193,199,211,223,233,241,251.
+\]
+Each interval $[p,p+11]$ gives the bound on page 11. For the second range one may run through $N=256,\ldots,1279$ and take the largest prime at most $N$, checking $N-p\le21$. Equivalently start at 256, take the largest prime at most the first uncovered row, cover through $p+21$, then repeat.
+
+\head{Reproduction.} The literal prime lists and all integer comparisons are kernel checked in \fref{ShiftPrime.lean} and \fref{ShiftFortyThree.lean}. The independent \fref{checks/shift.py} regenerates the table, verifies each prime and tests coverage at every row. Thus $t=2$ whenever $N\ge128$.
+\pp
+\sect{12 \quad / \quad EXHAUSTION}{From the sieve to the only key}
+\head{Intermediate rows.} For each $N=16,\ldots,127$ loop over all $0\le r<s<t\le\lfloor N/2\rfloor$. Keep a triple precisely when
+\[
+ \begin{gathered}
+  C(t)\le(N+2)C(s),\quad D=\gcd(C(s),C(t))\le(N+2)C(r),\\
+                       \gcd(C(r),D)=1.
+ \end{gathered}
+\]
+There are $1{,}353{,}828$ triples across these rows and just one survivor per row, $(0,1,2)$. The formal check discards a whole remaining range when a monotone upper bound fails, using (9) in \fref{ShiftFinite.lean}. The independent loop checks every triple without early termination.
+
+\head{The last obstruction.} By page 12 the same restriction holds for all $N\ge16$. Thus $c=N$, $w=N+1$. Set $\ell=w-v$. The gcd of $N$ and $\binom N2$ is at least $N/2$ and divides the nonzero sum of the first two terms in (7). Hence $N/2\le\ell+1$. As $b+\ell\le N$, neither $a$ nor $b$ can be $N-2$ or $N-1$. We have
+\[
+                   a=1,\quad b=2,\quad u=2.
+\]
+The middle term now has absolute value at least $\binom N2\ge4N$, while the other two together have magnitude at most $2N+\ell\le3N$. Their sum cannot be a signed unit.
+
+\head{Final rows.} For each $3\le N\le15$ take every six-element subset $j_1<\cdots<j_6$ of $[1,N+3]$ and set
+\[
+   (a,u,b,v,c,w)=(j_1,j_2,j_3-1,j_4-1,j_5-2,j_6-2).
+\]
+This lists (7) bijectively before the score test. Among $\binom{19}7=50{,}388$ chains the only success is $(N,a,u,b,v,c,w)=(6,2,3,3,5,5,6)$. Lean checks the bounded search and its coverage, including the converse. This completes Theorem 4. \proofend
+
+In particular for $H=3$ the exact count at offset one is
+$\binom{N+1}4+2\binom N4+[N=6]$.
+\pp
+\sect{13 \quad / \quad EXAMPLES}{From the score back to the words}
+\head{The six words.} Theorem 4 gives $E=(1,4,6)$, $Y=(3,5,6)$. At offset one the binary words, in the same row order, are
+\begin{center}
+\fref{11111},\quad \fref{111011},\quad \fref{111110},\qquad
+\fref{1101111},\quad \fref{1111011},\quad \fref{1111101}.
+\end{center}
+Their integer values are $31,59,62,111,123,125$. With columns $B_1,\ldots,B_6$ the matrix is
+\[
+ \bmat{
+ 31&90&65&15&1&0\\
+ 59&233&204&54&4&0\\
+ 62&270&260&75&6&0\\
+ 111&658&865&376&60&3\\
+ 123&826&1195&560&95&5\\
+ 125&872&1310&635&111&6
+ }.
+\]
+Its determinant is $+1$. The third word ends in zero. No common final one can be removed. Formula (4) gives $35+2\cdot15=65$ old units and the new one brings the count to 66.
+
+\head{A later arrival.} A profile with no addition at the first step can still change later. At $N=9$, $H=5$, $m=2$, take
+\[
+             E=(3,6,8,10),\qquad Y=(2,3,5,7,8).
+\]
+The cuts are $1,2,4,5,7,9$. The bordered matrix (2) is
+\[
+ \bmat{2&1&0&0&0&0&0\\1&0&1&0&0&0&0\\2&0&0&1&0&0&0\\
+ 2&0&0&0&1&0&0\\1&0&0&0&0&1&0\\
+ 0&9&-36&-126&126&36&1\\0&-10&45&210&-252&-120&-10}.
+\]
+Its determinant is $-1$. Node $10$ in $E$ makes the unit new. Direct enumeration at offsets $0,1,2$ gives $1155,1155,1156$ units, respectively. The last two counts here are finite computations. Theorem 4 concerns three heavy rows at the first step only.
+\pp
+\sect{14 \quad / \quad CONSTRUCTION}{Pairing cells around a central block}
+\head{Theorem 5.} Choose integers $p\ge1$, $r>2p$ and put
+\[
+   a=2pr-p-1,\qquad N=2a+2p+2r+1=2r(2p+1)-1 .
+\]
+For $d\ge0$ with $2d+1\le a-1$ and $H=2d+7$ we have
+\[
+              \boxed{\displaystyle A_{N,H}\ge(r-2p)\cc{a-1}{2d+1}.} \tag{12}
+\]
+
+\head{Outer cells.} A cell $[l,h)$ has a cut $t$ and contributes $(h-l)\st t$. Select $2d+1$ distinct integers in $[1,a-1]$. Between $0$ and $a$ read them alternately as cuts and right endpoints, using $a$ as the last endpoint. This gives $d+1$ cells and each cut is strictly interior. Reflect them into $[N-a,N)$ by
+\[
+                     (l,t,h)\longmapsto(N-h,N-t,N-l).
+\]
+Reverse their order. Strict interiority ensures validity on the reflected side. The paired contributions cancel since $N$ is odd.
+
+\head{Central block.} Choose any integer $0\le u<r-2p$ and fill $[a,N-a)$ with the four cells below.
+\begin{center}
+\begin{tabular}{@{}lll r@{}}
+\toprule
+Left endpoint & Cut & Right endpoint & Length\\
+\midrule
+$a$ & $a+p$ & $a+p+1$ & $p+1$\\
+$a+p+1$ & $a+p+1$ & $a+2p+1$ & $p$\\
+$a+2p+1$ & $a+2p+1+u$ & $a+2p+1+r$ & $r$\\
+$a+2p+1+r$ & $a+2r-u$ & $N-a$ & $r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each cut lies in its cell. For $t=a+p$ the equality $p(N-t)=(p+1)(t+1)$ cancels the first two terms by the adjacent binomial ratio. The other two cuts sum to $N$ and have equal lengths.
+
+Append the singleton $[N,N+1)$ with cut $N$. It contributes $-1$. Reading the first $d+1$ cells recovers the selected marks and the third central cut recovers $u$. Theorem 2 therefore gives (12) for distinct unordered sets. \proofend
+\pp
+\sect{15 \quad / \quad GROWTH}{Exponential lower bounds}
+\head{A short progression.} Take $p=1$ and $r=s+1$ for $s\ge2$. Then $a=2s$, and for $0\le d<s$ the construction gives
+\[
+           A_{6s+5,\,2d+7}\ge(s-1)\cc{2s-1}{2d+1}.
+\]
+At $s=10,d=4$ this yields $9\binom{19}9=831{,}402$ distinct arrivals at width $65$ with $15$ heavy rows. The first choice of marks $1,\ldots,9$ and $u=0$ gives the key
+\[
+ \begin{array}{r|rrrrrrrrrrrrrrr}
+   t&1&3&5&7&9&21&22&23&42&56&58&60&62&64&65\\
+   y&2&4&6&8&20&22&23&34&45&57&59&61&63&65&66
+ \end{array}
+\]
+with all reflected cuts in reverse order. This is a lower bound, with no completeness assertion at width $65$.
+
+\head{A base of sixteen.} Put $s=2d+1$ with $d\ge1$. Then
+\[
+ 16^d\le(4d+1)\cc{4d}{2d}
+       \le 3\cdot2d\cc{4d+1}{2d+1}
+       \le3 A_{12d+11,\,2d+7}.
+\]
+The first inequality compares the central coefficient to the row average.
+
+\head{A larger rate.} More generally if $a=4d+3$, (12) gives
+$2^{4d+2}\le(4d+3) A_{N,2d+7}$ by the same average argument. Take $p=4s$, $r=8s+1$ and $d=16s^2+s-1$ for integers $s\ge1$. Then
+\[
+ \begin{gathered}
+  N=128s^2+32s+1,\qquad H=32s^2+2s+5,\\
+  2^{64s^2+4s-2}\le (64s^2+4s-1) A_{N,H}.                       \tag{13}
+ \end{gathered}
+\]
+It follows that $\limsup_{N\to\infty}(\max_{1\le H\le N} A_{N,H})^{1/N}\ge\sqrt2$. The integer bounds, including (13), are formalized. The limiting step is a paper argument.
+\pp
+\sect{16 \quad / \quad THRESHOLD}{Four heavy rows suffice}
+\head{Theorem 6.} Fix $H\ge1$. The sequence $A_{N,H}$ for $N\ge H$ is unbounded if and only if $H\ge4$. More strongly, given integers $k,L\ge0$ there is a single width $N\ge\max(L,14k,56)$ with
+\[
+                A_{N,H}\ge k\qquad(4\le H\le\lfloor N/14\rfloor).   \tag{14}
+\]
+Theorems 3 and 4 give the bounded side. We first arrange many different keys at $H=4$, then fill a growing interval of heavy counts at the same width.
+
+\head{A variable ratio.} Choose an integer $b=4i+6$, $i\ge0$, and a positive odd integer $p$. Put
+\[
+           x=bp,\qquad N=(b+1)x-1,\qquad y=(N+x+p)/2 .
+\]
+Then $x$ is even, $N$ odd and $y$ an integer. Use
+\[
+     T=(x-1,x,N-x,N),\qquad Y=(x,y,N,N+1).                      \tag{15}
+\]
+Since $x\ge6p$ and $N+1\ge7x$, we have $x<y\le N-x$. The third cut mirrors the second, so the score before the terminal singleton is
+\[
+ x\st{x-1}+(2y-x-N)\st x
+      =p(b\st{x-1}+\st x)=0 .
+\]
+The last equality follows from $\binom Nx/\binom N{x-1}=(N+1-x)/x=b$. Thus (15) gives a new unit. At fixed $N$ the first endpoint recovers $b=(N+1)/x-1$.
+
+\head{A common width for many ratios.} Let $W=42R$ with $R$ odd and a multiple of all
+\[
+                 (2i+3)(4i+7),\qquad 0\le i<k .
+\]
+The product of the indicated odd factors, multiplied by any positive odd integer, works. For every $i<k$, $W/[b(b+1)]$ is a positive odd integer. Take it as $p$. We obtain at least $k$ different four-heavy keys at the same width $N=W-1$. Such widths are arbitrarily large, all of the form $84s+41$.
+\pp
+\sect{17 \quad / \quad EVEN COUNTS}{Moving the first central cell}
+Work at $N=84s+41$ with $s\ge1$ and $x=12s+6$. Thus $N+1=7x$. The adjacent signed entries satisfy $6\st{x-1}+\st x=0$. Unlike (15), we now leave room before the first central cell.
+
+\head{Even case.} Write $H=2d+6$, $d\ge0$, and choose
+\[
+     0\le u\le\lfloor s/2\rfloor,\qquad p=2u+1,\quad
+     a=12(s-u)=x-6p,\quad y=42s+7u+24 .
+\]
+Use the following three cells between $a$ and $N-a$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cell & Cut & Length & Contribution\\
+\midrule
+$[a,x)$ & $x-1$ & $6p$ & $6p\st{x-1}$\\
+$[x,y)$ & $x$ & $y-x$ & $(y-x)\st x$\\
+$[y,N-a)$ & $N-x$ & $N-a-y$ & $-(N-a-y)\st x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inequalities $a<x<y\le N-x<N-a$ follow from the parameter bounds. The relation $2y+a=N+x+p$ gives total contribution zero.
+
+\head{Closing the strip.} Since $a\ge6s$, choose $2d+1$ marks in $[1,6s-1]$. As on page 15 these produce $d+1$ cells on $[0,a)$, ending at $a$ regardless of the last chosen mark. Add the reflected cells on $[N-a,N)$, then the final singleton. The marks and $u$ are recoverable from the left cells and the central endpoint $y$. This proves
+\[
+ A_{84s+41,\,2d+6}\ \ge\
+     (\lfloor s/2\rfloor+1)\cc{6s-1}{2d+1}.                       \tag{16}
+\]
+Here $2d+6\le N$ is understood. The bound is zero when the mark set is too short.
+
+For fixed even $H\ge6$ this gives $A_{N,H}\ge c_H N^{H-4}$ along the whole progression once $s$ is large, for a constant $c_H>0$.
+\pp
+\sect{18 \quad / \quad ODD COUNTS}{Adding an independent cut}
+Keep $N=84s+41$, $x=12s+6$ and $p=2u+1$, $a=x-6p$. This time we allow $0\le u\le s$ and put
+\[
+       c=x+p,\qquad r=30s+5u+17,\qquad h=c+r.
+\]
+Then $N-a=c+2r$. Choose another integer $0\le w\le s$ and use four cells.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Cell & Cut & Length\\
+\midrule
+$[a,x)$ & $x-1$ & $6p$\\
+$[x,c)$ & $x$ & $p$\\
+$[c,h)$ & $c+w$ & $r$\\
+$[h,N-a)$ & $N-c-w$ & $r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first pair cancels by the adjacent ratio. The other two cuts are reflected, with $w<r$ and $r-(c-a)-w=30s-9u+10-w>0$, so both are in their cells. Their contributions cancel.
+
+\head{Five heavy rows.} Take $u=s$, so $a=0$, and append only the last singleton. The third cut distinguishes all $s+1$ choices of $w$. Therefore $A_{84s+41,5}\ge s+1$.
+
+\head{Seven or more.} For $H=2d+7\le N$ restrict $u\le\lfloor s/2\rfloor$. Add marks and reflected cells exactly as on page 18. Recover $u$ from $c$ and $w$ from the third central cut. Hence
+\[
+ A_{84s+41,\,2d+7}\ \ge\
+    (s+1)(\lfloor s/2\rfloor+1)\cc{6s-1}{2d+1}.                  \tag{17}
+\]
+This again gives a lower bound of order $N^{H-4}$ for each fixed odd $H\ge5$.
+
+\head{Simultaneity.} For $5\le H\le6s+5$ both applicable mark counts are positive whenever marks are needed. Choose the common width on page 17 with $s\ge2k+L+1$. All these heights give at least $k$ keys, and $\lfloor N/14\rfloor=6s+2$. This proves (14). Taking $L\ge14H$ establishes unboundedness for every fixed $H\ge4$. \proofend
+\pp
+\sect{19 \quad / \quad INTERPRETATION}{A shared width and two growth scales}
+\head{Two ratios at one width.} With $W=2310=42\cdot55$ we have $N=2309=84\cdot27+41$. The ratios $6$ and $10$ give two distinct keys of length four.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$b$ & $p$ & $x$ & Cuts and endpoints\\
+\midrule
+6 & 55 & 330 & $T=(329,330,1979,2309)$\\
+  &    &     & $Y=(330,1347,2309,2310)$\\
+10 & 21 & 210 & $T=(209,210,2099,2309)$\\
+   &    &     & $Y=(210,1270,2309,2310)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At this width the five-heavy construction gives at least 28 keys. For $6\le H\le167$ the even and odd formulas give at least 14 each. No search over all width-2309 word sets is needed.
+
+\head{Quantifiers.} Theorem 6 gives common widths arbitrarily far out. It does not say that the first increment tends to infinity through every width. Even at fixed height the lower bounds need not hold off the indicated progression. At width 31, for instance, the finite check on page 21 gives no first arrivals at all.
+
+\head{Relative size.} For fixed $H\ge2$, (4) implies
+\[
+                I_{N,H}\sim \frac{H}{(2H-2)!}N^{2H-2}.
+\]
+The constructions and the upper bound in the companion note [5] leave room between two powers. For fixed $H\ge5$ and large $N=84s+41$,
+\[
+           c'_H N^{-H-2}\ \le\
+           \frac{A_{N,H}}{I_{N,H}}\ \le\
+           C\,N^{-4}(\log N)^2 .
+\]
+The upper bound here uses a separate mathematical argument. A sharper asymptotic even for $H=4$ remains open in this work.
+
+\head{Absolute size.} The construction on page 16 instead lets $H$ grow proportionally to the width. Equation (13) gives exponential growth on that sequence. Thus a vanishing relative frequency and many new unordered sets are compatible.
+\pp
+\sect{20 \quad / \quad ENUMERATION}{Two ways to split a chain}
+\head{Method 1.} Fix $b=\lceil N/2\rceil$. Count keys with last endpoint at most $b$ directly. Every other key has a unique cell $[a,c)$ with $a\le b<c$. Tabulate all prefixes ending at $a$ and all suffixes starting at $c$, including empty pieces where permitted. For each cut $\max(1,a)\le t<c$, join scores $P,R$ by
+\[
+                     P+R=\pm1-(c-a)\st t .
+\]
+A search in the sorted longer list for each shorter-list entry retains multiplicities and both heights. The result has one more cell than the two pieces together. The split is unique even when the crossing cell starts at $b$.
+
+\head{Method 2.} Instead split the ordered cuts at $\lfloor N/2\rfloor$. With a sentinel $t_{H+1}=N+1$ of weight zero, summation by parts gives
+\[
+             S=\sum_{i=1}^H y_i(\st{t_i}-\st{t_{i+1}}).
+\]
+Retain the last left cut $a$ without its endpoint, and the first right cut $c$ with the complete right path. Join by all $a<y\le c$ with correction $y(\st a-\st c)$. Use the sentinel for an empty right path and count entirely right paths separately.
+
+\head{Totals.} Write $A_N=\sum_H A_{N,H}$. The two methods agree for both signs separately at all 528 profiles through $N=32$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$N$ & $A_N$ & $N$ & $A_N$ & $N$ & $A_N$ & $N$ & $A_N$\\
+\midrule
+1 & 0 & 9 & 0 & 17 & 107 & 25 & 4\\
+2 & 0 & 10 & 1 & 18 & 280 & 26 & 0\\
+3 & 0 & 11 & 18 & 19 & 506 & 27 & 1645\\
+4 & 0 & 12 & 39 & 20 & 195 & 28 & 6237\\
+5 & 0 & 13 & 2 & 21 & 253 & 29 & 14469\\
+6 & 1 & 14 & 27 & 22 & 0 & 30 & 44640\\
+7 & 0 & 15 & 14 & 23 & 1904 & 31 & 0\\
+8 & 0 & 16 & 0 & 24 & 1453 & 32 & 3710\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite computations sum to $75{,}505$. They do not enter the proofs of Theorems 1--6. In particular the zero at 31 makes no assertion about larger widths.
+\pp
+\sect{21 \quad / \quad SCOPE}{Verification and references}
+\head{Proof map.} The prefix is \fref{WordBases.Pieces.WindowPoly.Path.Shift}. Use $H=k+1$ in \fref{added 0 q k} for the units new at offset one.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Theorem 1 & \fref{window}\\
+Theorem 2 & \fref{arrival\_iff}, \fref{first\_list}, \fref{first\_count}, \fref{count}\\
+Theorem 3 & \fref{single\_all}, \fref{single\_one}, \fref{Double.all\_offsets}, \fref{Double.count}\\
+Theorem 4 & \fref{Triple.hit\_iff}, \fref{Triple.first\_words}, \fref{Triple.total}\\
+Theorem 5 & \fref{frame\_key}, \fref{lower\_bound}, \fref{six\_family}\\
+Growth & \fref{sixteen}, \fref{squares}, \fref{example\_65}\\
+Theorem 6 & \fref{RangeFamily.threshold}, \fref{RangeFamily.common\_width}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounded certificates for Theorem 4 are reduced by the kernel. The two-layer formula in [2] supplies (4). The candidate count $T_{N,H}$, limits and the enumeration on page 21 are paper or computational results.
+
+\head{Independent checks.} In \fref{checks/}, \fref{shift\_raw.py} compares the original recurrence with (2) on $4{,}184{,}818$ unordered sets for $N\le10$, $m\le5$, $N+m\le12$. Use \fref{shift.py} for the certificates and all $831{,}402$ example keys at width 65, three by direct determinant. Run \fref{shift\_threshold.py} for (15)--(17). Run \fref{shift\_counts.py --native} for both methods on page 21 and a direct traversal through width 16.
+
+{\small\raggedright
+[1] R. Ehrenborg and E. Steingr\'imsson. \href{https://doi.org/10.1006/aama.1999.0671}{The excedance set of a permutation}. \emph{Adv. Appl. Math.} \textbf{24} (2000), 284--299.\par
+[2] Companion note, \emph{Determinants of binary words on two layers}, pp. 2 and 6--9.\par
+[3] Companion note, \emph{A diameter criterion for interpolation by integer-valued polynomials}, Theorem 1.\par
+[4] P. Erd\H os and G. Szekeres. \href{https://static.renyi.hu/~p_erdos/1978-46.pdf}{Some number theoretic problems on binomial coefficients}. \emph{Austral. Math. Soc. Gaz.} \textbf{5} (1978), 97--99.\par
+[5] Companion note, \emph{How rare are first arrivals?}\par}
+
+\head{AI assistance.} AI assisted with discovery, proof design, Lean formalization, computations, literature searching, writing and typesetting. This anonymous draft makes no claim of priority or completed peer review.
+\end{document}

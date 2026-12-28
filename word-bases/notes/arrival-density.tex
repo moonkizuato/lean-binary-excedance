@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={How rare are first arrivals?},pdfauthor={},
+  pdfsubject={Uniform decay and a sparsity obstruction}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ASYMPTOTIC COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}How rare are first arrivals?\par}
+{\normalsize Sparse binomial relations and two layers of binary words\par}
+
+\head{Abstract.} Increasing the offset of a binary word basis preserves each old unit and can add exponentially many new ones. We show that at the first step the ratio of new to old nevertheless tends to zero uniformly in the two layer sizes. The proof treats the two ends of the range differently. A short relation in a Pascal row forces its large indices close together. In the middle of the range, independent changes of early cuts give exponentially many distinct scores.
+
+\head{Objects.} Take the adjacent weights and the restriction of at most one zero per word in [1]. Let $N=q+H$, with $q\ge0$ light words and $H\ge1$ heavy words. Denote the initial count by $I_{N,H}$ and the number of first arrivals by $A_{N,H}$. Page 2 gives a self-contained formulation in terms of integer lists.
+
+\head{Theorem A.} As $N\to\infty$,
+\[
+      \boxed{\displaystyle\max_{1\le H\le N}
+           \frac{A_{N,H}}{I_{N,H}}
+                 = O\!\left(\frac{(\log N)^2}{N^4}\right).}        \tag{1}
+\]
+For every fixed positive integer $K$ the same maximum restricted to $H\ge2K+6$ is $O_K(N^{-K})$. Consequently along any sequence with $H\to\infty$ the ratio tends to zero faster than any fixed inverse power of $N$.
+
+\head{Theorem B.} For fixed $q$ there are no arrivals at sufficiently large widths. More precisely along any sequence with $A_{N,H}>0$ and $N\to\infty$,
+\[
+                   q\ge(1/2-o(1))\log_2\log N .                  \tag{2}
+\]
+All unmarked logarithms are natural. The estimates are existence and rate statements. They need not be accurate at small widths.
+
+\head{Status.} These asymptotic results are mathematical arguments in this note. The formal proofs of [1] cover the exact reduction and particular constructions. Page 16 distinguishes the verification levels.
+\pp
+\sect{01 \quad / \quad MODEL}{An integer-list formulation}
+Take increasing integer lists $t=(t_i)$ and $y=(y_i)$ of length $H$ with
+\[
+              1\le t_1<y_1\le t_2<y_2\le\cdots\le t_H<y_H\le N+1.
+\]
+Such a pair is called a key. Put $y_0=0$, $g_i=y_i-y_{i-1}$ and $\st j=(-1)^j\binom Nj$. Use
+\[
+       S(t,y)=\sum_{i=1}^H g_i\st{t_i},\qquad
+       A_{N,H}=\#\{(t,y)\mbox{ keys with }|S(t,y)|=1\}.
+\]
+Theorem 2 of [1] proves the equivalence with newly appearing unordered units. The light nodes are the complement of the cuts in $[1,N]$. The heavy nodes are the endpoints. The initial unit count is
+\[
+       I_{N,H}=\cc{N+H-2}{2H-2}+(H-1)\cc{N+H-3}{2H-2},          \tag{3}
+\]
+where the second term is omitted for $H=1$.
+
+\head{Slack.} Write the excess spacings as
+\[
+ \begin{aligned}
+  x_1 &=t_1-1,& x_{2i}&=y_i-t_i-1 &&(1\le i\le H),\\
+  x_{2H+1}&=N+1-y_H,&x_{2i+1}&=t_{i+1}-y_i &&(1\le i<H).
+ \end{aligned}
+\]
+Every nonnegative integer vector $x$ of sum $q$ occurs exactly once. In fact $t_i=i+\sum_{j<2i}x_j$ and $y_i=i+1+\sum_{j\le2i}x_j$. The count of all keys is $T_{N,H}=\binom{N+H}{2H}$. Hence
+\[
+ \frac{T_{N,H}}{I_{N,H}}\le
+   \frac{(N+H)(N+H-1)}{2H(2H-1)}
+     \le4N^2.                                                     \tag{4}
+\]
+For $H\ge N/2$ this is bounded by an absolute constant.
+
+\head{Two scales.} The fraction $A/T$ is the probability of a unit score under uniform sampling of keys. The target $A/I$ compares distinct word sets at successive offsets. We retain the factor (4) when passing from one to the other.
+\pp
+\sect{02 \quad / \quad DIVISIBILITY}{A short relation in a Pascal row}
+Write $C_N(j)=\binom Nj$. Folding replaces $j$ by $\min(j,N-j)$ and keeps the magnitude. Consider a primitive relation
+\[
+          \sum_{i=1}^s a_i C_N(r_i)=0,\qquad
+   N/2\ge M=r_1>r_2>\cdots>r_s\ge0,\qquad \sum_i|a_i|\le B.       \tag{5}
+\]
+Here the coefficients are nonzero integers, $s\ge2$, and no proper nonempty collection of terms sums to zero. A minimal zero collection containing a specified term is primitive, since any zero collection omitting that term could be removed.
+
+\head{Lemma 1.} With $d_i=M-r_i$, for every $i<s$,
+\[
+ \frac{C_N(r_i)}{C_N(r_{i+1})}
+        \le B\prod_{j<i}\cc{r_j}{r_i}\le B M^{s d_i}.            \tag{6}
+\]
+
+\head{Proof.} Put $P_i=\prod_{j<i}\binom{r_j}{r_i}$ and let $V_i$ be the partial sum of the first $i$ terms. For each $j<i$,
+\[
+           C_N(r_j)\cc{r_j}{r_i}
+              = C_N(r_i)\cc{N-r_i}{r_j-r_i}.
+\]
+Thus $C_N(r_i)$ divides $P_i V_i$. Primitivity gives $V_i\ne0$ and the remaining terms give $\abs{V_i}\le B C_N(r_{i+1})$. Bound each factor of $P_i$ by $M^{r_j-r_i}$. \proofend
+
+\head{A lower bound.} If $0\le u<v\le M$ and $N\ge2M$, the ratio is smallest in row $2M$. There
+\[
+ \begin{aligned}
+  \log\frac{C_{2M}(v)}{C_{2M}(u)}
+    &= \sum_{\ell=u}^{v-1}\log\frac{2M-\ell}{\ell+1}\\
+    &\ge\sum_{\ell=u}^{v-1}\frac{2M-2\ell-1}{2M}
+     =\frac{(M-u)^2-(M-v)^2}{2M}.
+ \end{aligned} \tag{7}
+\]
+This follows from $\log z\ge1-1/z$. The product in (6) is an extension of the elementary two-index common-divisor argument in [2].
+\pp
+\sect{03 \quad / \quad BOUNDED SUPPORT}{When the relation includes an endpoint}
+\head{Lemma 2.} In (5), suppose $B\le N+2$ and $r_s=0$. Then $M$ is bounded in terms of $s$ alone.
+
+\head{Proof.} We can suppose $M\ge3$. For $u<v$ the ratio
+$C_n(v)/((n+2)C_n(u))$ increases with $n\ge v$. Its step factor is
+$(n+2)(n+1-u)/((n+3)(n+1-v))>1$. Thus the first inequality in (6) also holds at row $2M$ with $B$ replaced by $2M+2$. Using (7) gives
+\[
+    d_{i+1}^2\le d_i^2+2M\big(\log(2M+2)+s d_i\log M\big).        \tag{8}
+\]
+Let $x_i^*=\max(1,d_i)/M$. Since $d_i\le M$ and $2M+2\le M^2$ for $M\ge3$,
+\[
+          x_{i+1}^*\le(8s\log M\,x_i^*)^{1/2}.
+\]
+Starting at $x_1^*=1/M$ and summing the geometric exponents gives
+\[
+             1=x_s^*\le 8s\log M\,M^{-1/2^{s-1}} .              \tag{9}
+\]
+For fixed $s$ the right side tends to zero as $M\to\infty$. \proofend
+
+\head{Application.} For a unit score $\sigma=\pm1$ choose a minimal collection of the weighted terms and $-\sigma$, containing $-\sigma$ and summing to zero. Suppose it contains $b$ actual cuts. If all folds coincide, they are all zero. Otherwise, combine equal folds, retaining the signs in their coefficients. No group can vanish by minimality, and the resulting relation remains primitive.
+
+The total absolute coefficient sum is at most $1+\sum_i g_i\le N+2$, and there are at most $H+1$ distinct folds. Lemma 2 shows that each of the $b$ selected cuts lies a bounded distance from one end when $H$ is fixed. In particular there are only $O_H(1)$ choices for these cuts, independently of the lengths. The other cuts, if any, have zero total score.
+\pp
+\sect{04 \quad / \quad LIGHT ROWS}{A defect at a small folded index}
+We now work at the other end of the range. The following representation controls the number and size of the coefficients by $q$, even when $H$ is large. Partition $[0,N+1)$ into the cells $[y_{i-1},y_i)$ and a possible unused tail $[y_H,N+1)$. Define for $0\le j\le N$
+\[
+ e_j=\begin{cases}g_i-1 & j=t_i,\\ -1 & j\mbox{ is not a cut}.\end{cases}
+\]
+Since the full signed Pascal row sums to zero,
+\[
+             S=\sum_{j=0}^N e_j\st j,\qquad
+             \sum_j |e_j|\le2(q+1).                            \tag{10}
+\]
+Indeed there are $q+1$ noncuts and the positive mass is $y_H-H\le q+1$. Each whole cell has zero unweighted sum of its $e_j$.
+
+\head{Lemma 3.} Let $D=2q+3$, $N>2D$ and $S=\sigma\in\{-1,1\}$. Fold (10) after subtracting $\sigma$. Some resulting coefficient at index $j\le D$ is nonzero.
+
+\head{Proof.} For $j\le D$ the coefficient is
+\[
+          a_j=(-1)^j(e_j+(-1)^N e_{N-j})-[j=0]\sigma .
+\]
+Suppose all these coefficients vanish. Since $e_0=-1$ and $e_N\ge-1$, the equation $a_0=0$ forces $e_N=0$ or $2$. In particular the last position is a cut, $y_H=N+1$ and the tail is empty.
+
+At most $2(q+1)$ positions have a nonzero defect. Among $1\le j\le D$ the $D$ pairs $(j,N-j)$ are disjoint, so one pair has both defects zero. Both are singleton cells. Therefore the prefix $[0,j)$ and the suffix $[N-j+1,N+1)$ consist of whole cells. Summing the displayed coefficients gives
+\[
+ \sum_{r=0}^{j-1}(-1)^r a_r=
+       \sum_{r=0}^{j-1}e_r+(-1)^N\sum_{r=N-j+1}^N e_r-\sigma=-\sigma,
+\]
+a contradiction. \proofend
+\pp
+\sect{05 \quad / \quad OBSTRUCTION}{Fixed light count eventually forbids arrivals}
+\head{Proposition 4.} Set $D=2q+3$. If $A_{N,H}>0$ and $N>2D(D+1)$, then
+\[
+   \log\frac{N+1}{D+1}<2^{D-1}\log(16D\log N).                  \tag{11}
+\]
+
+\head{Proof.} Apply Lemma 3 and choose a primitive zero collection in the folded relation containing the specified nonzero term. Use (5), now with
+\[
+          r_s\le D,\qquad 2\le s\le D,\qquad B=D .
+\]
+The coefficient budget follows from (10) with one extra signed unit. A coefficient at the central index for even $N$ is counted only once. The largest binomial in (5) cannot exceed $D$ times the next largest. Thus
+\[
+       \frac{N-M+1}{M}=\frac{C_N(M)}{C_N(M-1)}\le D,
+       \qquad M\ge\frac{N+1}{D+1}>2D.
+\]
+Use (6) directly in row $N$ and bound its left side from below using (7). As in (8), with $\log D$ in place of $\log(2M+2)$, this yields
+\[
+ x_{i+1}^*\le (8D\log M\,x_i^*)^{1/2},\qquad
+ \frac12<x_s^*\le8D\log M\,M^{-1/2^{s-1}} .
+\]
+Taking logarithms and using $s\le D$ and $M\le N$ proves (11). \proofend
+
+\head{Proof of Theorem B.} A fixed $q$ is impossible for arbitrarily large $N$ by (11). To obtain (2) we may restrict to the case $q\le\log_2\log N$, since otherwise the desired bound already holds. Then $D=O(\log\log N)$, so the hypothesis on $N$ eventually holds. In (11) the left side is $(1-o(1))\log N$, and the final logarithm is $O(\log\log N)$. Consequently
+\[
+        2q+2=D-1\ge\log_2\log N-O(\log\log\log N).
+\]
+This proves (2). The proof gives a sufficient eventual exclusion criterion, with no claim that its numerical threshold is sharp. \proofend
+\pp
+\sect{06 \quad / \quad LOCALIZATION}{Counting comparable binomial entries}
+For row $M\ge3$ and a fixed constant $C>0$, call a collection of magnitudes comparable if the largest is at most $M^C$ times the smallest. Count indices with their original orientations, so each folded position gives at most two choices.
+
+\head{Lemma 5.} There are $O_C(M\log^2 M)$ ordered comparable pairs and $O_C((M\log M)^{3/2})$ ordered comparable triples. Any comparable pair has folded separation $O_C(\sqrt{M\log M})$. For any positive target, at most $O(\sqrt M)$ indices have magnitude within a factor two of that target.
+
+\head{Proof.} For $0\le r\le t\le M/2$, the same product as in (7) gives
+\[
+       \log\frac{C_M(t)}{C_M(r)}
+           \ge\frac{(t-r)(M-t-r)}{M}
+           =\frac{(t-r)(M-2t+t-r)}{M}.
+\]
+For fixed maximal fold $t$, the remaining comparable indices have $O_C(W_t)$ choices each, where
+\[
+  W_t=\min\left(\sqrt{M\log M},\ \frac{M\log M}{1+M-2t}\right).
+\]
+Split the sum at $1+M-2t=\sqrt{M\log M}$. A harmonic sum and the tail of the reciprocal squares give
+\[
+          \sum_t W_t=O(M\log^2 M),\qquad
+          \sum_t W_t^2=O((M\log M)^{3/2}).
+\]
+This proves the counts, allowing every ordering and even repetitions. For the final claim compare the two extreme folded indices using the constant factor four. \proofend
+
+\head{A second consequence.} For fixed $l$, let $V_l(M)$ be the largest number of ordered signed $l$-tuples of binomial entries with a prescribed sum. Then
+\[
+                   V_l(M)=O_l(M^{l/2}\log^l M).                 \tag{12}
+\]
+Indeed if a pair is within a factor $2l$, remove it at a cost $O_l(M\log^2 M)$ and recurse on $l-2$. Otherwise the largest term exceeds twice the sum of the other magnitudes, so is within a factor two of the absolute target. Remove it at cost $O_l(\sqrt M)$ and recurse on $l-1$. For a zero target the latter case is impossible. Start with $V_0=1$.
+\pp
+\sect{07 \quad / \quad FIXED HEIGHT}{Separating the unit component}
+\head{Proposition 6.} For every fixed $H\ge1$,
+\[
+              A_{N,H}/I_{N,H}=O_H(N^{-4}\log^2 N).
+\]
+
+\head{Proof.} The cases $H\le3$ follow from [1, Theorems 3--4]. Suppose $H\ge4$. Then (3) gives $I_{N,H}\sim H N^{2H-2}/(2H-2)!$. Choose the primitive component containing $-\sigma$ from page 4. We have only constantly many choices for its positions and for its $b$ cuts. Set $k=H-b$.
+
+\head{All cuts selected.} For $b=H$ all cuts lie within bounded distance of either end. Each endpoint $y_i$ lies in $(t_i,t_{i+1}]$ with $t_{H+1}=N+1$. At most one of these intervals can have unbounded length. This gives $O_H(N)$ keys, which suffice even at $H=4$.
+
+\head{Two cuts selected.} A pair of interior binomial magnitudes always has a nontrivial common divisor. Indeed, for $1\le i\le j\le N/2$ the identity on page 3 gives
+\[
+     \gcd(C_N(i),C_N(j))\ge C_N(i)/\cc ji\ge(N/j)^i\ge2.
+\]
+Thus a two-cut component must use $N$. Its length there is at most $N+2-H\le N-2$ since each other length is positive. The interior term has magnitude at least $N$, ruling out a signed unit.
+
+\head{Three or more selected, with some remaining.} For $3\le b<H$, the remaining terms sum to zero, hence $k\ge2$. Their two largest unweighted magnitudes are within a factor $N+1$ since lengths sum to at most $N+1$. By Lemma 5 there are $O_H(N^{k-1}\log^2 N)$ choices for their cuts. With all cuts fixed, one length in each of the two equations is determined by the others. Thus there are $O_H(N^{H-2})$ length vectors per cut list. The ratio is $O_H(N^{-b-1}\log^2 N)$.
+
+\head{One selected.} The only possible single term is the terminal cut $N$ with length one. This fixes $y_H=N+1$, $y_{H-1}=N$. The $k=H-1\ge3$ other lengths sum to $N$ and their weighted score is zero. We treat this last case next.
+\pp
+\sect{08 \quad / \quad ZERO SUM}{Three large terms or a fixed ratio}
+Continue the case $b=1$. Order the $k$ remaining signed coefficients by absolute value. Denote the three largest magnitudes by $X\ge Y\ge Z$, keeping the associated lengths in the same order. We have $X\le NY$. It suffices to count $O_H(N^{2k-4}\log^2 N)$ keys, since $I_{N,H}$ has order $N^{2k}$.
+
+\head{Separated third term.} Suppose $Y>2N^2 Z$. For two valid length vectors $g,g'$ on the same cuts, eliminate the term of size $X$ between their equations. Each remaining tail has magnitude at most $NZ$. It follows that
+\[
+                   Y\abs{g_1g'_2-g_2g'_1}\le2N^2 Z .
+\]
+This forces a common ratio $g_1:g_2$. If any solution exists we therefore have three independent linear conditions on the lengths. They fix the total, the score, and this ratio. In a dependence of their coefficient rows, applying the rows to a solution first forces the coefficient of the total to vanish. A third coordinate then separates the score from the ratio.
+
+There are $O_H(N^{k-3})$ length choices. Comparability of $X,Y$ gives $O_H(N^{k-1}\log^2 N)$ cut lists, as required.
+
+\head{Three comparable terms.} Otherwise $X\le2N^3Z$. Lemma 5 allows $O_H((N\log N)^{3/2}N^{k-3})$ lists. Return to cut order. Two of the largest three are on the same side of the center, within $O(\sqrt{N\log N})$ of one another. Some adjacent pair between them traps an internal endpoint in a range of that size.
+
+With $y_k=N$, the zero-sum equation has internal endpoint coefficients $\st{t_i}-\st{t_{i+1}}$. If any coefficient other than that of the trapped endpoint is nonzero, solve for that endpoint. We get $O_H(N^{k-3}\sqrt{N\log N})$ choices, sufficient upon multiplication.
+
+At most one coefficient can be zero, since equal entries at distinct indices must straddle the center. The remaining possibility thus has $k=3$ with a mirrored pair. The third cut and one member of the pair have $O(N\log^2 N)$ choices in total. The mirror is forced and at most $O(N)$ endpoint choices remain. This proves Proposition 6. \proofend
+\pp
+\sect{09 \quad / \quad RANDOM KEYS}{Independent changes at early cuts}
+\head{Proposition 7.} There are absolute constants $c,C>0$ such that
+\[
+          A_{N,H}/T_{N,H}\le C N^2 e^{-c\min(H,q)} .              \tag{13}
+\]
+
+\head{Proof.} It suffices to consider $H\ge256$ and $q>0$. Set
+\[
+         \rho=\frac q{N+H+1},\qquad p=1-\rho\ge H/N .
+\]
+Take $2H+1$ independent random variables $X_j$ with
+$\Pr(X_j=r)=p\rho^r$, $r\ge0$. Conditional on $\sum X_j=q$, these give the uniform slack vector of page 2. The conditioning event has probability
+\[
+   \cc{N+H}q p^{2H+1}\rho^q
+       = p\Pr\{\mathrm{Bin}(N+H+1,\rho)=q\}
+       \ge (N+H+2)^{-2}.
+\]
+Indeed $q$ is a mode by the successive probability ratio and $p\ge1/(N+H+1)$.
+
+\head{Early positions.} Let $m=\lfloor H/64\rfloor$. Since $e^{p/2}\le(1-p/2)^{-1}$, we have $\mathbb E e^{pX_j/2}\le2$. By Markov's inequality
+\[
+ \Pr\left\{\sum_{j\le2m}X_j>N/16\right\}
+ \le 2^{2m}e^{-pN/32}\le e^{-(1-\log 2)H/32}.
+\]
+Outside this exceptional event all first $m$ cuts lie below $N/8$, from the coordinate formulas on page 2.
+
+\head{Pairs.} For $2\le i\le m$ let $W_i=X_{2i-1}+X_{2i}$. Conditional on $W_i$, the first summand is uniform on $0,\ldots,W_i$. Divide these values into pairs $(0,1),(2,3),\ldots$, leaving one singleton when necessary. Put $b=\lfloor1/p\rfloor$. Select the index if $b\le W_i\le2b-1$ and its first summand belongs to a pair. After revealing the pair, either orientation is equally likely. Changing it moves only the cut $t_i$ by one, preserving every length and all other cuts.
+\pp
+\sect{10 \quad / \quad PROBABILITY}{Distinct scores from independent choices}
+\head{Selection probability.} We have $\Pr(W_i=w)=(w+1)p^2\rho^w$. If $b=1$, the interval has mass $2p^2\rho\ge\rho/2$. If $b\ge2$, it has mass at least
+\[
+           b^2 p^2\rho^{2b}\ge \frac14\cdot\frac1{16}.
+\]
+Here $bp\ge1/2$ and $\rho\ge1-1/b$. The function $(1-1/b)^b$ increases for $b\ge2$, as follows by differentiating its logarithm. For each allowed $W_i$ at least two thirds of the choices belong to pairs. Thus each index is selected independently with the same probability $\theta\ge\rho/96$.
+
+\head{Distinctness.} Retain the sums $W_i$, the selected pairs, and all remaining data. For a selected index let $t$ denote the lower of the two possible cuts. Its change in score has magnitude
+\[
+                     (W_i+1)\cc{N+1}{t+1}.
+\]
+Under the total constraint and the good early-position event these magnitudes more than double between successive selected indices. Indeed the lower cuts increase strictly, the ratio of consecutive binomials is $(N-t)/(t+2)>4$ in this range, and the length factors lie in $[b+1,2b]$.
+
+With $J$ selected indices, all $2^J$ scores are distinct. The largest differing change outweighs the sum of all smaller changes. At most two scores are units. Both conditioning events are unchanged by every flip.
+
+\head{Averaging.} Before fixing the total, $J$ is binomial with $m-1$ trials. The probability of obtaining a key of unit score and total $q$ is at most
+\[
+ e^{-(1-\log 2)H/32}+2\mathbb E 2^{-J}
+ \le e^{-(1-\log 2)H/32}+2e^{-(m-1)\rho/192}.
+\]
+This uses independence only before conditioning. As $m-1\ge H/128$, $\rho\ge q/(3N)$ and $Hq/N\ge\min(H,q)/2$, division by the total probability proves (13), for instance with $c=1/150000$ after adjusting $C$. \proofend
+\pp
+\sect{11 \quad / \quad SPARSE HEAVY LAYER}{Removing several lengths}
+Fix $K\ge1$, $L=2K+6$ and a constant $B>0$. Suppose $L\le H\le B\log N$. We prove $A/I=O_{K,B}(N^{-K})$.
+
+\head{Selection.} From the first $L$ cuts choose one of largest magnitude, breaking ties by index. Discard that cut and all remaining ones within a factor $D=4(N+1)$ of it. Repeat until $\ell=K+3$ cuts have been chosen or none remains. For fixed cuts, sign $\sigma$ and unselected lengths, at most one choice of selected lengths solves $S=\sigma$. The largest differing term in two candidate solutions dominates the rest by the ratio $D$, since each length difference is at most $N+1$.
+
+\head{Encoding.} Starting at each selected index $i$, take the run of endpoints from $y_i$ up to but excluding the next selected index, or through $y_H$ for the last run. Translate each run left by its minimum $y_j-t_j-1$. The resulting list still interlaces. Every unselected length remains unchanged. Each run now has a zero even slack, so we can specify $\ell$ such zeros in at most $\binom H\ell$ ways. The translated key and sign recover the original by the preceding uniqueness.
+
+If in addition $b$ specified cut values are fixed, the corresponding odd slacks are recovered successively from earlier slacks. The last slack is fixed by the total. The other $2H-\ell-b$ nonnegative entries have sum at most $q$. Thus, for fixed zero positions and those cut values, the count divided by $T$ is at most
+\[
+       \frac{\binom{N+H-\ell-b}{2H-\ell-b}}{\binom{N+H}{2H}}
+             \le \left(\frac{2H}{N+H}\right)^{\ell+b}.            \tag{14}
+\]
+
+\head{Two outcomes.} If $\ell=K+3$ take $b=0$. Multiplying by $2\binom H\ell$ and (4) gives $O_{K,B}(N^{-K-1}(\log N)^{2\ell})$. Otherwise take $b=L$. The first $L$ cuts have $O_K(N^\ell(\sqrt{N\log N})^{L-\ell})$ assignments by Lemma 5, since every discarded cut is comparable to a selected one. With (14) the saving in powers of $N$ before (4) is $\ell+(L-\ell)/2\ge K+3$. All remaining logarithmic factors are absorbed by the spare power of $N$.
+\pp
+\sect{12 \quad / \quad SPARSE LIGHT LAYER}{Removing one-unit changes}
+Fix $K\ge1$ and $B>0$. Suppose $q\le B\log N$ and put $L=2K+2$. For all sufficiently large $N$ we may assume $q\ge3L$ when arrivals exist, by Theorem B. Equation (4) gives $T/I=O(1)$.
+
+Write $c_i=x_{2i-1}+x_{2i}$. The ordinary cells are those with $i\ge2$. Their lengths are $1+c_i$, and their starting positions are
+\[
+                   b_i=i+\sum_{j<i} c_j.
+\]
+Call an ordinary cell occupied if $c_i>0$ and single if $c_i=1$. In (10) an unoccupied ordinary cell contributes zero. A single contributes
+\[
+                \pm\cc{N+1}{b_i+1}
+\]
+by subtraction of two consecutive signed entries. Its orientation fixes the sign once $b_i$ is known.
+
+\head{Fewer than $L$ singles.} The number $m$ of occupied ordinary cells is at most $(q+L-1)/2$. Erase $K+1$ slack units while keeping one unit in every occupied ordinary cell. This is possible since $q-m\ge K+1$. The resulting vector still identifies those cells. Restore units one at a time, using at most $2q+3$ positions per step, including the two first slots and the tail. The fraction of these keys among all keys is bounded by
+\[
+ (2q+3)^{K+1}\frac{\binom{N+H-K-1}{2H}}{\binom{N+H}{2H}}
+       \le \left((2q+3)q/N\right)^{K+1}=O_{K,B}(N^{-K}).
+\]
+
+\head{At least $L$ singles.} Erase the slack in the first $L$ single cells and retain their ranks among occupied ordinary cells, in at most $q^L$ ways. The vector after erasure has sum $q-L$. In each remaining occupied cell the original start is now known, since the ranks tell how many erased units precede it. The first cell and the tail are unchanged. Thus the erased cells must have a prescribed total contribution for either sign of $S$. Page 14 completes the recovery argument.
+\pp
+\sect{13 \quad / \quad ASSEMBLY}{A bound uniform in the profile}
+\head{Recovering the erased cells.} Apply (12) to the row $N+1$ with $l=L$. The ordered binomial indices determine the starting positions $b_i$ of the erased cells. Process the occupied cells in their original order, known from the ranks. At each erased cell the total of the preceding $c_j$ is known. Subtraction from $b_i$ gives its original index $i$. The signed contribution then tells which of its two slack slots was one.
+
+Each vector of total $q-L$ therefore has at most $2q^L V_L(N+1)$ preimages of unit score, including the two choices of target. The fraction of keys is bounded by
+\[
+ \begin{aligned}
+  2q^L V_L(N+1)
+       \frac{\binom{N+H-L}{2H}}{\binom{N+H}{2H}}
+    &\le 2q^L V_L(N+1)(q/N)^L\\
+    &=O_{K,B}\big(N^{-L/2}(\log N)^{3L}\big)\\
+    &=O_{K,B}(N^{-K}).
+ \end{aligned}
+\]
+Together with page 13 and $T/I=O(1)$, this proves the desired estimate for the sparse light layer.
+
+\head{Proof of Theorem A.} Fix $K$. Take $B=(K+5)/c$ with the constant from (13). If $\min(H,q)\ge B\log N$, (4) and (13) give
+\[
+            A/I\le 4C N^4\exp(-c\min(H,q))=O_K(N^{-K}).
+\]
+When $H\ge2K+6$ the remaining profiles are covered by the two encodings on pages 12--14. All constants now depend only on $K$.
+
+Use $K=4$ to obtain an $O(N^{-4})$ estimate for $H\ge14$. The finitely many smaller heights satisfy Proposition 6. This proves (1). If $H\to\infty$, for any desired exponent $a$ choose an integer $K>a$. Eventually $H\ge2K+6$, so $N^a A/I\to0$. \proofend
+
+The results concern only the increment at offset one. At a later offset the additional rows of the bordered matrix change the condition on the cuts [1, p. 14].
+\pp
+\sect{14 \quad / \quad TOTAL GROWTH}{Between two exponential rates}
+Let $A_N=\sum_{H=1}^N A_{N,H}$ and $\varphi=(1+\sqrt5)/2$.
+
+\head{Theorem C.} The absolute number of arrivals satisfies
+\[
+       \sqrt2\le\limsup_{N\to\infty} A_N^{1/N}<\varphi^2 .         \tag{15}
+\]
+The same holds for the largest individual count at each width.
+
+\head{Proof.} For the lower bound use the integer inequality of [1, (13)]. Along $N=128s^2+32s+1$, $H=32s^2+2s+5$,
+\[
+       A_N\ge A_{N,H}\ge
+            \frac{2^{64s^2+4s-2}}{64s^2+4s-1}.
+\]
+The logarithm divided by $N$ tends to $\tfrac12\log 2$ for the right side.
+
+For the upper bound the Fibonacci numbers $F_0=0,F_1=1$ give
+\[
+ \sum_{H=1}^N T_{N,H}
+       =\sum_{q=0}^{N-1}\cc{2N-q}{q}=F_{2N+1}-1.
+\]
+Indeed a tiling of length $2N$ by monomers and dominoes with $q$ dominoes has $\binom{2N-q}q$ possible arrangements. Remove the all-domino tiling.
+
+Let $0<\delta<1/2$. On $\min(H,q)\ge\delta N$, (13) bounds the sum of arrivals by $CN^2e^{-c\delta N}F_{2N+1}$. Its upper exponential rate is at most $e^{-c\delta}\varphi^2$.
+
+On the two tails use $T_{N,H}\le\binom{2N}j$ with $j=2H$ or $q$, respectively, so $j\le2\delta N$. By the binomial theorem
+\[
+          \cc{2N}j\le (1+\delta)^{2N}\delta^{-2\delta N}.
+\]
+The base tends to one as $\delta\downarrow0$. Fix $\delta$ small enough that it is less than $\varphi^2$. The extra factor $N$ from summation has no effect on the exponential rate. Finally $\max_H A_{N,H}\le A_N\le N\max_H A_{N,H}$. \proofend
+\pp
+\sect{15 \quad / \quad SCOPE}{Checks, comparisons and references}
+\head{What is proved where.} Theorems A--C and the supporting asymptotic estimates are paper proofs. The reduction in [1] from word sets to keys, the classification through $H=3$, the lower bound used on page 15 and the threshold at four heavy rows have Lean proofs. The finite experiments below test individual counting steps of the present argument.
+
+\head{Small checks.} The supplied \fref{checks/shift\_counts.py} performs the following tests on all $46{,}356$ keys with $1\le N\le11$.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Reconstruct both lists from the slack coordinates and verify the defect-sum identity, the budget, and the small-index obstruction in its range.
+\item Translate endpoint runs for the greedily separated magnitudes. Verify injectivity when the original score is recorded, even for scores other than $\pm1$.
+\item Erase up to three ordinary single changes and reconstruct them from their ranks, indices and orientations.
+\end{itemize}
+The script also visits all $5{,}702{,}870$ keys through width 16 directly and checks their counts against two algorithms through width 32. Those algorithms account for $27{,}777{,}890{,}035{,}255$ keys without visiting them individually. They agree on all $528$ profiles and both signs.
+
+\head{Related questions.} The bisection problem [3] assigns a sign to each entry of a full binomial row and asks for a zero sum. Here cuts select entries, their parity fixes signs, and interlacing constrains the positive lengths. The use of the complete signed row on page 5 is a way to bound the number of defects. No result on the number of bisections is assumed.
+
+{\small\raggedright
+[1] Companion note, \emph{First arrivals of binary word bases}, Theorems 1--6.\par
+[2] P. Erd\H os and G. Szekeres. \href{https://static.renyi.hu/~p_erdos/1978-46.pdf}{Some number theoretic problems on binomial coefficients}. \emph{Austral. Math. Soc. Gaz.} \textbf{5} (1978), 97--99.\par
+[3] E. J. Iona\c scu, T. Martinsen and P. St\u anic\u a. \href{https://arxiv.org/abs/1610.02063}{Bisecting binomial coefficients}. arXiv:1610.02063 (2016).\par}
+
+\head{AI assistance.} AI assisted in deriving and checking the arguments, searching the literature, writing the code and preparing the text and layout. The draft has no claim of priority or completed peer review.
+\end{document}

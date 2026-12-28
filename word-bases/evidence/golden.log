@@ -1,0 +1,4 @@
+OK  6227 small marked strips, 288 column comparisons and 200 parameter checks.
+OK  N=305 all 305 heights. 1441926787200863235144634997410920071168 constructed, H=91: 144193127389285171678596328710080093774
+OK  Raw B determinants and bordered matrices agree in magnitude at H=11,91,191.
+OK  1411 keys for (305,11) and 283 other score and decoding checks.

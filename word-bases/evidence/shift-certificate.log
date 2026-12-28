@@ -1,0 +1,4 @@
+OK  3 <= N <= 15: 50388 chains, one winner.
+OK  16 <= N <= 127: 1353828 folded triples, 112 survivors, none yields a unit.
+OK  Prime intervals, 43 ranges, and constants for t >= 640.
+OK  All 831402 mirror keys at (65,15), 3 direct B determinants, 538 additional sample checks.

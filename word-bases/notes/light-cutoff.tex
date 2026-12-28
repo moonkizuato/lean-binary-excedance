@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A cutoff for light rows},pdfauthor={},
+  pdfsubject={Integer bounds for short relations in a Pascal row}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad BINARY WORD BASES}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}A cutoff for light rows\par}
+{\normalsize An integer obstruction for a signed sum in a Pascal row\par}
+
+\head{Question.} An initial unit determinant can be carried to the next offset by appending one to every word. When must this operation account for the entire new list of units? With a bounded number of light rows we give an explicit sufficient width and an exact formula at all widths beyond it.
+
+\head{Setting.} Let $N=q+H$ with $q\ge0$, $H\ge1$. Use binary words with at most one zero and no leading zero, including the empty word. The coordinates start with $B_j(\eps)=[j=0]$, with $B_{-1}=0$ throughout, and obey
+\[
+           B_j(wb)=(j+1)B_j(w)+bB_{j-1}(w),\qquad b\in\{0,1\}.
+\]
+At offset $m$ use columns $m$ through $m+N-1$. A unit is an unordered set of $N$ distinct words giving determinant $\pm1$. Exactly $q$ words have $N+m-2$ ones and the other $H$ have $N+m-1$ ones. Let $\su m$ be the set of such units. Write $\iota$ for the append-one map and $A_{N,H}=\#(\su1\setminus\iota\su0)$.
+
+\head{Theorem 1.} Let $Q\ge0$ be an integer and $D=2Q+3$. If $q\le Q$ and $N\ge L(D)$, where $L$ is given on page 2, then
+\[
+  \boxed{\quad\su1=\iota\su0,\qquad
+    \#\su1=\cc{N+H-2}{2H-2}+(H-1)\cc{N+H-3}{2H-2}.\quad}        \tag{1}
+\]
+Omit the second term for $H=1$. Conversely, with $D=2q+3$, any arrival requires
+\[
+           \lg\lg N\le D+\lg(4\lg D+24),                         \tag{2}
+\]
+where $\lg n=\lfloor\log_2 n\rfloor$ for $n>0$ and $\lg0=0$.
+
+\head{Scope.} This gives a Lean proof of an effective version of the fixed-light result in [2]. The cutoff is large. Its purpose is to certify eventual equality without any search in $N$. Only the step from offset zero to one is covered.
+\pp
+\sect{01 \quad / \quad DEFINITIONS}{The recurrence and the list problem}
+For a positive integer $a$ put $\ell(a)=1+\lg(2a)$. With $D\ge1$ fixed, set
+\[
+ \begin{aligned}
+ a(k)&=(2k)^2(2D+1), & U(k)&=a(k)\ell(a(k)),\\
+ L(D)&=\max\{U^{\circ D}(2(D+1)),\,2D(D+1)\}.
+ \end{aligned}                                                     \tag{3}
+\]
+The superscript denotes iteration. For example $L(3)$ has 89 binary digits. It is a sufficient threshold, with no assertion of optimality.
+
+\head{Reduction.} By [1, Theorem 2] the arrivals correspond bijectively to pairs of strictly increasing integer lists satisfying
+\[
+  1\le t_1<y_1\le t_2<y_2\le\cdots\le t_H<y_H\le N+1,\qquad
+        \left|\sum_{i=1}^H (y_i-y_{i-1})\st{t_i}\right|=1,          \tag{4}
+\]
+where $y_0=0$, $C_N(j)=\binom Nj$ and $\st j=(-1)^j C_N(j)$. The intervals $[y_{i-1},y_i)$ are cells. Each has a cut $t_i$. The remaining interval $[y_H,N+1)$ is unused. We call a pair satisfying the inequalities a key, and the signed sum its score $S$.
+
+\head{Counting before the score test.} The successive nonnegative slacks are
+\[
+ t_1-1,\ y_1-t_1-1,\ t_2-y_1,\ y_2-t_2-1,\ \ldots,\ N+1-y_H .
+\]
+They sum to $q$ and recover the key by addition. Hence the number of keys at height $H$ is $\binom{N+H}{2H}$. Summing in $H$ gives
+\[
+         \sum_{q=0}^{N-1}\binom{2N-q}{q}=F_{2N+1}-1               \tag{5}
+\]
+for $F_0=0,F_1=1$. Count tilings of $2N$ sites by singletons and dominoes, omitting the all-domino tiling.
+
+\head{Strategy.} Subtract the complete signed row. The resulting relation has at most $D$ units of absolute coefficient mass. A defect near an end forces the relation to extend too far towards the middle.
+\pp
+\sect{02 \quad / \quad THE BOUNDARY}{A defect survives folding}
+Suppose $S=\sigma=\pm1$. Start with $e_j=-1$ at every $j=0,\ldots,N$ and add the length of each cell at its cut. Each complete cell has zero sum of its $e_j$. There are $q+1$ noncuts. The signed Pascal row has sum zero, so
+\[
+   \sum_{j=0}^N e_j\st j=\sigma,\qquad
+   \sum_{j=0}^N |e_j|=(q+1)+(y_H-H)\le2(q+1).
+\]
+Form $c_j=(-1)^j e_j-[j=0]\sigma$ and add coefficients with the same fold $\min(j,N-j)$. Call the result $f$. The central term for even $N$ occurs once. Thus
+\[
+     \sum_{j=0}^{\lfloor N/2\rfloor} f_j C_N(j)=0,\qquad
+                             \sum_j|f_j|\le D.                    \tag{6}
+\]
+
+\head{Lemma 2.} If $N>2D$, then $f_j\ne0$ for some $0\le j\le D$.
+
+\head{Proof.} Suppose these $D+1$ coefficients vanish. Because the first cut is positive, $e_0=-1$. At zero we obtain $(-1)^Ne_N=1+\sigma$. As $e_N\ge-1$, this forces $e_N\in\{0,2\}$. Hence $N$ is a cut and the tail is empty.
+
+The $D$ pairs $(j,N-j)$ for $1\le j\le D$ are disjoint. At most $2(q+1)<D$ indices have a nonzero defect. Choose a pair with both defects zero. Each position is then a singleton cell. The two outer intervals $[0,j)$ and $[N-j+1,N+1)$ consist of whole cells. It follows that
+\[
+ \begin{aligned}
+  0=\sum_{i=0}^{j-1}(-1)^i f_i
+     &=\sum_{i=0}^{j-1} e_i+(-1)^N\sum_{i=N-j+1}^N e_i-\sigma\\
+     &=-\sigma ,
+ \end{aligned}
+\]
+a contradiction. \proofend
+
+We retain this particular nonzero term when extracting a smaller relation. Extracting an arbitrary minimal relation could lose the boundary information.
+\pp
+\sect{03 \quad / \quad DIVISIBILITY}{A bound across every gap}
+A primitive relation on $T\subseteq[0,N/2]$ has nonzero integer coefficients $f_j$ and satisfies $\sum_{j\in T}f_j C_N(j)=0$ with no proper nonempty zero subsum. Take $M=\max T$ and $B=\sum_{j\in T}|f_j|$. There are at least two terms. Thus $M\ge1$.
+
+\head{Lemma 3.} One has $N+1\le(B+1)M$. For any consecutive $v<u$ of $T$,
+\[
+   C_N(u)\le B\,P\,C_N(v),\qquad
+       P=\prod_{\substack{j\in T\\j\ge u}}\binom ju.               \tag{7}
+\]
+
+\head{Proof.} By monotonicity on the folded half, $C_N(M)\le B C_N(M-1)$. Cancel the adjacent ratio to obtain the first statement. For the second, let $V=\sum_{j\in T,\ j\ge u} f_j C_N(j)$. Primitivity gives $V\ne0$. The remaining terms show $|V|\le B C_N(v)$. Each term of $PV$ is divisible by $C_N(u)$ since
+\[
+                 C_N(j)\binom ju=C_N(u)\binom{N-u}{j-u}.
+\]
+Thus $C_N(u)\le P|V|$. \proofend
+
+\head{Localization lemma.} Suppose $\#T\le D$ and the inequalities
+\[
+            C_N(u)\le (N+2)\,P\,C_N(v)                            \tag{8}
+\]
+hold at each consecutive pair. Primitivity is no longer required. For $v\in T$ with at most $d$ larger indices in $T$ and any integer $k\ge1$,
+\[
+               N\ge U^{\circ d}(k)\quad\Longrightarrow\quad
+                         k(M-v)\le N .                          \tag{9}
+\]
+
+We prove (9) on pages 5--6. The two-index identity used in (7) also occurs in the common-divisor estimates of Erd\H os and Szekeres [3]. Here it is applied simultaneously to the partial sum above a gap.
+\pp
+\sect{04 \quad / \quad POWER ESTIMATES}{A small separation controls the product}
+Use the elementary integer estimates, valid for $k,a\ge1$,
+\[
+             2 k^k\le (k+1)^k,\qquad
+             (2a+1)^a\le 2(2a)^a.                               \tag{10}
+\]
+The first keeps the constant and linear terms of the binomial expansion. For the second, Bernoulli's inequality gives
+$(1-1/(2a+1))^a\ge 1-a/(2a+1)>1/2$.
+
+\head{Local binomial estimate.} If $u\le j\le N$ and $a\ell(a)(j-u)\le N$, then
+\[
+                           \binom ju^a\le 2^{2N}.                \tag{11}
+\]
+Indeed $(2a)^u\binom ju\le(2a+1)^j$. Raise to $a$, use (10) and cancel $(2a)^{ua}$ to obtain
+\[
+           \binom ju^a\le 2^j (2a)^{a(j-u)}
+                         \le2^{j+\ell(a)a(j-u)}\le2^{2N}.
+\]
+If $N\ge a\ell(a)$, take $j=N$ and $u=N-1$. Since $2\le N$ and $a\le N$,
+\[
+                      (N+2)^a\le(2N)^a\le2^{3N}.                 \tag{12}
+\]
+
+\head{Bound for a jump.} Fix $a=a(k)$ and $N\ge U(k)$. Suppose $v<u$ are consecutive and $U(k)(M-u)\le N$. Every factor in (7) satisfies (11). At most $D-1$ factors occur, since $v$ lies below the product. Hence
+\[
+  \boxed{\quad\big((N+2)P\big)^a
+                 \le 2^{3N+2N(D-1)}=2^{N(2D+1)}.\quad}          \tag{13}
+\]
+
+The estimate applies even when $u=M$. In this case the product is one and (12) alone suffices. The recurrence in (3) absorbs the length of the unknown gap at the next stage.
+\pp
+\sect{05 \quad / \quad LOCALIZATION}{A large gap costs too much}
+For $v<u\le M$ and $\Delta=u-v$, the ratio can be written as
+\[
+     \frac{C_N(u)}{C_N(v)}
+          =\frac{\binom{N-v}{\Delta}}{\binom{u}{\Delta}}
+          \ge \left(\frac{N-v}{u}\right)^\Delta .                \tag{14}
+\]
+Here $(N-v-i)/(u-i)\ge(N-v)/u$ for $0\le i<\Delta$ because $2u\le N$.
+
+\head{One step.} Assume (8), $N\ge U(k)$ and $U(k)(M-u)\le N$. If $k(M-v)>N$, then $U(k)\ge2k$ implies $2k\Delta>N$. Therefore
+\[
+     \frac{N-v}{u}\ge 1+\frac{\Delta}{u}
+               \ge 1+\frac1{2k}.
+\]
+Using (14) and the first part of (10) gives
+\[
+     2^\Delta\le\left(\frac{C_N(u)}{C_N(v)}\right)^{2k}
+                      \le ((N+2)P)^{2k}.
+\]
+Raise to $2k(2D+1)$. The exponent on the right becomes $a(k)$, whereas the exponent of two on the left is strictly greater than $N(2D+1)$. This contradicts (13). We have proved $k(M-v)\le N$.
+
+\head{Proof of (9).} Induct on $d$. If $v=M$ the result is immediate, covering $d=0$. Otherwise take its successor $u$ in $T$. There are at most $d-1$ terms above $u$. The induction hypothesis with initial value $U(k)$ gives
+\[
+       U(k)(M-u)\le N
+        \quad\mbox{since}\quad U^{\circ(d-1)}(U(k))\le N .
+\]
+All iterates increase, so $U(k)\le N$. The preceding step proves (9). \proofend
+
+The proof used only inequalities on integers after clearing positive denominators. In particular the iteration has no logarithmic or real-valued rounding decisions beyond the exact bit length in (3).
+\pp
+\sect{06 \quad / \quad EXCLUSION}{The contradiction at the two ends}
+\head{Proof of (1).} Suppose $N\ge L(D)$ and an arrival exists. Then $N>2D$. By Lemma 2, (6) contains a nonzero term with index $v\le D$. Among the nonzero terms take a smallest zero collection containing this term. It is primitive. Indeed any proper nonempty zero subsum either contains the specified term or can be discarded while keeping it.
+
+This collection has $\#T\le B\le D\le N+2$, so (8) holds. Take $k=2(D+1)$ and $d=D$ in (9). Combining this with the first inequality in Lemma 3 gives
+\[
+ \begin{aligned}
+      2(N+1)&\le 2(D+1)M\\
+             &\le N+2(D+1)v\\
+             &\le N+2D(D+1)\le2N .
+ \end{aligned}
+\]
+This contradiction proves emptiness. The append-one inclusion and the initial count in [1] give (1). \proofend
+
+\head{An endpoint variant.} The same argument applies to relations where the number of terms is bounded but the mass can grow. Let a primitive relation contain index zero, with $\#T\le D$, $B\le N+2$. Then
+\[
+                        2M<U^{\circ D}(3).                      \tag{15}
+\]
+In fact (8) also holds in row $2M$. For fixed $u>v$ the ratio
+$C_n(u)/((n+2)C_n(v))$ increases with $n\ge u$. Its step factor is
+\[
+            \frac{(n+2)(n+1-v)}{(n+3)(n+1-u)}>1.
+\]
+The product $P$ is independent of the row. If (15) failed, (9) in row $2M$ with $v=0$ would give $3M\le2M$, impossible since $M>0$.
+
+This supplies a concrete bound in the endpoint argument of [2, Lemma 2]. Moving to the smaller row transfers inequalities only. It need not preserve a zero sum.
+\pp
+\sect{07 \quad / \quad BIT LENGTH}{The cost of the iteration}
+Let $w=1+\lg D$, $E_i=2^i(4w+20)$ and $k_i=U^{\circ i}(2(D+1))$. We claim
+\[
+                     k_i\,2^{i+2w+10}\le 2^{E_i}.               \tag{16}
+\]
+The initial case follows from $2(D+1)\le2^{w+1}$. Suppose (16) holds. With $a=a(k_i)$ and $D<2^w$,
+\[
+  2a<2^{2E_i+w+4},\qquad
+  \ell(a)\le 2E_i+w+4\le2^{i+w+6}.
+\]
+For the final inequality use $w+1\le2^w$ and $2^i\ge1$. Thus
+\[
+ \begin{aligned}
+ k_{i+1}2^{i+1+2w+10}
+   &\le (2k_i)^2\, 2^{w+1} \,2^{i+w+6}\,2^{i+1+2w+10}\\
+   &= (k_i2^{i+2w+10})^2\le2^{E_{i+1}}.
+ \end{aligned}
+\]
+This proves (16). Since $2D(D+1)\le2^{2w+1}\le2^{E_D}$,
+\[
+              L(D)\le 2^{\,2^D(4\lg D+24)} .                    \tag{17}
+\]
+
+\head{Proof of (2).} If an arrival exists, use $Q=q$ in (1). We get $N<L(D)$, and hence $\lg N<2^D(4\lg D+24)$ by (17). Taking a second floor logarithm gives (2), including $\lg N=0$. \proofend
+
+\head{Asymptotic consequence.} For growing $N$ along arrivals,
+\[
+                      q\ge(1/2-o(1))\,\log_2\log N .
+\]
+It suffices to consider $q\le\log_2\log N$, where the additive logarithm in (2) is of smaller order. Changing the base of the inner logarithm changes this estimate by a bounded additive amount. This last translation into asymptotic notation is a paper argument.
+\pp
+\sect{08 \quad / \quad EVIDENCE}{What can be checked directly}
+\head{Lean.} Work in the namespace \fref{WordBases.Pieces.WindowPoly.Path.Shift.Sparse}. The following entries are a short route through the twelve modules whose names begin with \fref{Light}. Every cutoff is evaluated in natural numbers.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declarations\\
+\midrule
+(4)--(5), candidate counts & \fref{candidate\_count}, \fref{candidate\_total}\\
+Boundary and folding & \fref{boundary}, \fref{collapse\_mass}, \fref{collapse\_sum}\\
+Products and gaps & \fref{Atoms.jump}, \fref{product}, \fref{shrink}, \fref{localize}\\
+Exclusion and (15) & \fref{exclude}, \fref{Atoms.endpoint}\\
+(1) & \fref{inherited\_only}, \fref{exact\_count}\\
+(16)--(17), (2) & \fref{radius\_bound}, \fref{limit\_bound}, \fref{necessary\_dyadic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Finite comparisons.} The independent integer script \fref{checks/sparse.py} computes the following bit lengths directly, checking (16) at every step.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$Q$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$D$ & 3 & 5 & 7 & 9 & 11 & 13 & 15 & 17\\
+Bits of $L(D)$ & 89 & 438 & 1921 & 8123 & 33804 & 139499 & 571694 & 2339239\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $2\le N\le26$ the script also checks primitive relations with two to five terms and coefficients of magnitude one or two, identifying opposite signs. The respective counts are $9,23,31,49$. It checks (7) and, when $B\le N+2$, the transferred inequalities in row $2M$. The finite checks are independent of the general proof.
+
+{\small\raggedright
+[1] Companion note, \emph{First arrivals of binary word bases}, pp.\ 2--5.\par
+[2] Companion note, \emph{How rare are first arrivals?}, pp.\ 3--6.\par
+[3] P. Erd\H os and G. Szekeres. \href{https://static.renyi.hu/~p_erdos/1978-46.pdf}{Some number theoretic problems on binomial coefficients}. \emph{Austral. Math. Soc. Gaz.} \textbf{5} (1978), 97--99.\par}
+
+\head{AI assistance.} AI assisted with the proofs, Lean implementation, numerical tests, literature checks and presentation. This is an anonymous draft for review. Priority and independent peer review are not asserted.
+\end{document}

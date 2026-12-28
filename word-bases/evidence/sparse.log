@@ -1,0 +1,4 @@
+OK  Exact cutoff bit lengths for Q=0..7, including every intermediate bound.
+OK  Primitive relations, 2..5 terms: 9 23 31 49
+OK  All 15 bands, 2.2296 < elementary rate certificate < 2.2297.
+OK  149584 labeled strips, all injective at fixed score.

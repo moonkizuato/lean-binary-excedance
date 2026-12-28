@@ -4,6 +4,10 @@
 
 Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This project encodes that set as a binary word. It connects the resulting counts to interpolation, Stirling numbers and the coefficients of a family of sparse polynomials.
 
+## Unimodular word bases and first arrivals
+
+The [research checkpoint](word-bases/README.md) contains a standalone Lean project, anonymous drafts and exact checks. It proves the threshold at four heavy rows, an exponential lower bound via displaced reflection and a sharp multiplicity theorem for pairs of marked partitions. The global upper bounds use a separate mathematical argument. The [local replay](word-bases/evidence/replay.log) covers this extension. The root workflow covers the original project.
+
 ## Sharp Gram determinants
 
 For a word $w$, let $E(w)$ count permutations with exactly the prescribed strict excedances. Let $v^*$ reverse and complement $v$. Among families of $k\ge2$ canonical words (empty or starting with 1) with maximum Hamming weight exactly $r\ge k-1$, the least positive determinant of $(E(x_a x_b^*))$ is

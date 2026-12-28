@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Concentration of signed Pascal sums},pdfauthor={},
+  pdfsubject={Sharp local multiplicities and global exponential bounds}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad COMBINATORICS AND ANALYSIS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Concentration of signed Pascal sums\par}
+{\normalsize Sharp local multiplicities and global exponential bounds\par}
+
+\head{Abstract.} We count interlacing integer lists whose signed sum lies in a specified interval. Each cut selects a binomial coefficient and the length of its cell supplies the weight. Folding a row pairs the two sides. For even rows we determine the largest number of pairs giving the same vector of coefficients. For the global count we use a small-ball estimate for self-similar measures, after proving that the local systems have exponential separation at almost every limiting position.
+
+\head{Application.} For binary words with at most one zero at two adjacent weights, let $A_N$ denote the total number of new unordered unit determinants at the first offset, summed over heights. By [1] these correspond to keys with score $+1$ or $-1$. Write $\varphi=(1+\sqrt5)/2$.
+
+\head{Theorem 1.} The numbers of arrivals satisfy
+\[
+ \boxed{
+ \begin{aligned}
+   \varphi\ \le\ \limsup_{N\to\infty} A_N^{1/N}
+            &\le \frac{5+\sqrt5}{4} < 1.810,\\
+   \limsup_{\substack{N\to\infty\\N\ {\rm even}}} A_N^{1/N}
+            &\le \frac{9-\sqrt5}{4} < 1.691 .
+ \end{aligned}}                                                    \tag{1}
+\]
+The same bounds hold with $A_N$ replaced by the largest height count. The lower bound comes from the displaced reflection in [2] along odd widths. Both upper bounds hold uniformly for any fixed target score.
+
+\head{Scope.} The exact growth rate at a unit score remains open in this analysis. We obtain a sharp rate for sufficiently wide intervals. An elementary argument on pages 17--20 independently bounds the first upper limit by $2.2297$.
+
+\head{Status.} The asymptotic upper bounds are paper arguments. The local integer theorem and the construction behind the lower bound have separate Lean proofs. Page 21 gives the evidence and external inputs.
+\pp
+\sect{01 \quad / \quad SETTING}{Keys, cells and scores}
+For a positive integer $N$ put $C_N(j)=\binom Nj$ and $\st j=(-1)^j C_N(j)$. A key of height $H\ge1$ consists of integers satisfying
+\[
+          1\le t_1<y_1\le t_2<y_2\le\cdots\le t_H<y_H\le N+1 .
+\]
+Its cells are the half-open intervals $[y_{j-1},y_j)$ with $y_0=0$. Its score is
+\[
+               S=\sum_{j=1}^H(y_j-y_{j-1})\st{t_j}.
+\]
+The tail $[y_H,N+1)$ is unused. The integer $t_j$ is the cut of cell $j$. There are $\binom{N+H}{2H}$ keys at height $H$ by distributing the $N-H$ units of slack. Necessarily $1\le H\le N$.
+
+\head{Word interpretation.} A row at offset $m$ is $(B_m(w),\ldots,B_{m+N-1}(w))$, where $B_j(\eps)=[j=0]$, $B_{-1}=0$ and
+\[
+        B_j(wb)=(j+1)B_j(w)+bB_{j-1}(w),\qquad b\in\{0,1\}.
+\]
+Allow the empty word. Each word has no leading zero and at most one zero. Use $H$ words with $N+m-1$ ones and $N-H$ with $N+m-2$ ones. At $m=1$ count unordered sets with determinant of absolute value one that are outside the image of the corresponding units at $m=0$ under appending one.
+
+The reduction in [1, Theorem 2] gives the exact count
+\[
+  A_{N,H}=\#\{\mbox{keys of height }H\mbox{ with } |S|=1\},
+          \qquad A_N=\sum_H A_{N,H}.                             \tag{2}
+\]
+
+\head{What we estimate.} Each key has weight $z^H$, where $z>0$. For $W\ge1$ set
+\[
+   P_N(z,W)=\sup_{u\in\mathbb R}
+                \sum_{\mbox{keys with }|S-u|\le W} z^H .
+\]
+Then $\sum_H A_{N,H}z^H\le P_N(z,1)$. The latter can also include keys of score zero. This direction of the inequality will be used throughout.
+\pp
+\sect{02 \quad / \quad MAIN ESTIMATE}{A bound for arbitrary intervals}
+Use natural logarithms. Write $h(x)=-x\log x-(1-x)\log(1-x)$ on $[0,1]$, with $0\log0=0$, and set
+\[
+ B(z)=\frac{2+z+\sqrt{z^2+4z}}2,\qquad
+ g(z)=\log\frac{B(z)^2}{B(z^2)},\qquad R(x)=\frac{1-x}{x}.
+\]
+
+\head{Theorem 2.} Fix $z>0$ and $0\le a\le1/2$. Suppose $W_N\ge1$ with $\limsup N^{-1}\log W_N\le h(a)$. Then
+\[
+ \limsup_{N\to\infty}\frac{\log P_N(z,W_N)}{N}\le
+        \log B(z)-\int_a^{1/2}\min\{g(z),\log R(x)\}\,dx.          \tag{3}
+\]
+For $z=1$ along even widths one may replace $g(1)$ by $\log(B(1)^2/2)$.
+
+If $N^{-1}\log W_N\to h(a)$ and $a\ge (1+\exp(g(z)))^{-1}$, the unrestricted upper limit in (3) is a limit and equals $\log B(z)-\log 2+h(a)$. Along odd widths this rate is attained even when the center is fixed at zero.
+
+\head{Unit scores.} Writing $G_N(z)=\sum_H A_{N,H}z^H$, we obtain
+\[
+     \sqrt{B(z^2)}\le\limsup_N G_N(z)^{1/N}\le
+                \frac{B(z)+B(z^2)/B(z)}{2}.                      \tag{4}
+\]
+The lower bound is [2, (10)]. With $z=1$, $B(1)=\varphi^2$ and the displayed upper bound is $(5+\sqrt5)/4$.
+
+\head{Plan.} We first replace keys by independent pairs of full blocks. For bounded block length we control the largest mass of any digit vector. The ratios of successive binomial coefficients vary slowly over a fixed number of blocks. Passing to their limiting geometric weights gives a self-similar measure. We take limits in the order width, number of blocks per group, then block length.
+\pp
+\sect{03 \quad / \quad ENUMERATION}{Independent full blocks}
+A free strip of length $L$ fills $[0,L)$ with consecutive cells $[b,c)$, each with an arbitrary cut in $[b,c)$. Its digit vector $f$ has value $c-b$ at that cut and zero at unmarked positions. The vector determines the strip. Read its positive entries in order to obtain the lengths, and use their positions as cuts.
+
+\head{Partition function.} A length $j$ cell admits $j$ choices. Thus the free strips are the familiar $n$-color compositions [5]. Let $Z_L(z)$ be the sum of their weights $z^{\#\,\mathrm{cells}}$, with $Z_0(z)=1$. Then
+\[
+      \sum_{L\ge0} Z_L(z)t^L
+            =\frac{1}{1-z\sum_{j\ge1} jt^j}
+            =1+\frac{zt}{1-(2+z)t+t^2}.
+\]
+The denominator has reciprocal roots $B(z)>1$ and $B(z)^{-1}$. For $L\ge1$,
+\[
+         Z_L(z)= z\frac{B(z)^L-B(z)^{-L}}{B(z)-B(z)^{-1}}.         \tag{5}
+\]
+In particular $Z_L(1)=F_{2L}$. The total weight of keys is between $z Z_{N-1}(z)$ and $\sum_{L=0}^{N+1} Z_L(z)$, by fixing the first cell $[0,2)$ with cut 1 for the lower bound and relaxing the first cut for the upper. It has exponential rate $B(z)$.
+
+\head{Partition.} Fix an even $L\ge2$. From each end of $[0,N+1)$ mark off $m=\lfloor(N+1)/(2L)\rfloor$ blocks of length $L$. The central remainder has length below $2L$. The right block of each pair is reflected into increasing order of the folded positions. Reflection of sites takes $j$ to $N-j$ and $[b,c)$ to $[N+1-c,N+1-b)$. It preserves lengths, weights and admissibility of free strips.
+
+Some cells cross block boundaries. Page 5 accounts for the entire cost of removing them, including long cells and an arbitrary unused tail.
+\pp
+\sect{04 \quad / \quad ENCODING}{Removing cells that cross boundaries}
+Record the tail start and every cell that contains a block boundary strictly between its endpoints. Save the entire triple of endpoints and cut. There are $k\le2m$ such cells. Within each block, including the central remainder, erase the recorded pieces and tail. Fill each nonempty connected missing interval by one cell cut at its left end.
+
+\head{Injection.} The record determines every new cell, since it specifies the union of the missing intervals and the partition is fixed. Removing the new cells and restoring the saved ones recovers the original key. The difference in scores is known from the record alone. An interval condition on the original score thus becomes an interval of the same width with a translated center.
+
+\head{Cost.} There are at most $k+1+2m$ inserted cells. Splitting the union of the holes into blocks adds at most one piece per boundary. Thus the absolute change of height is at most $4m+1$, and the ratio of the two weights in either direction is at most $\exp((4m+1)|\log z|)$.
+
+The starts, cuts and ends in a record are three increasing lists. Allowing slightly larger ranges gives at most
+\[
+                    (N+2)\sum_{k=0}^{2m}\binom{N+2}{k}^3
+\]
+records. For fixed $L$, the upper limit of their log count divided by $N$ is at most $3h(1/L)$ by the binomial bound $\binom nk\le\exp(nh(k/n))$.
+
+\head{Consequence.} Allow all free strips on the blocks, ignoring the restrictions imposed by the record. Their product weights, after division by the individual $Z_L(z)$, give independent random strips. Fix the central remainder first and use a uniform bound $p_N$ on the probability of hitting any interval of radius $W_N$ for the sum of the other blocks. Its center may depend on the record and remainder. By (5),
+\[
+ \limsup_N\frac{\log P_N(z,W_N)}{N}
+ \le\frac{\log Z_L(z)}L+\eta_L+
+                   \limsup_N\frac{\log p_N}{N},                  \tag{6}
+\]
+where $\eta_L=3h(1/L)+2|\log z|/L$ tends to zero. The remainder contributes a bounded weight for fixed $L$.
+\pp
+\sect{05 \quad / \quad FOLDING}{How much mass can one vector carry?}
+Let $f$ and $f'$ be the digit vectors of independently sampled free strips on a block and its reflected partner. At a folded position $j$ the pair contributes
+\[
+          (-1)^j C_N(j)\big(f_j+\epsilon f'_j\big),
+                   \qquad \epsilon=(-1)^N .
+\]
+Use local indices for the two vectors, in the same order on both. Write $V=f+\epsilon f'$ and $p_v=\Pr(V=v)$.
+
+\head{Lemma 3.} For either sign, $p_v\le Z_L(z^2)/Z_L(z)^2$.
+
+\head{Proof.} Each $f$ has at most one partner $f'$ for a fixed sum or difference, and conversely. If $w(f)=z^{\#\,\mathrm{cells}}$, then
+\[
+    2\sum_{f+\epsilon f'=v} w(f)w(f')
+        \le\sum_{f+\epsilon f'=v}\big(w(f)^2+w(f')^2\big)
+        \le 2\sum_f w(f)^2.
+\]
+Divide by $2Z_L(z)^2$. Equality holds for $\epsilon=-1$ and $v=0$. \proofend
+
+\head{Theorem 4.} In length $L$, the largest number of ordered pairs of free strips with a prescribed pointwise \emph{sum} of their digit vectors equals
+\[
+                 J_L=\frac{2^{L+1}+(-1)^L}{3}.                   \tag{7}
+\]
+Only the vector $(2,\ldots,2)$ attains it. The empty vector is allowed at $L=0$.
+
+Thus for even widths and $z=1$ we may use $p_v\le 2^L/Z_L(1)^2$. This strict exponential saving over Lemma 3 comes from the difference between the two signs. Theorem 4 concerns the whole digit vector. Several different vectors can still give the same numerical score.
+
+The next three pages prove Theorem 4 without any measure theory.
+\pp
+\sect{06 \quad / \quad LOCAL MULTIPLICITY}{A recurrence with two endpoints}
+Read the target vector from left to right. At position $i$, let $a$ and $b$ be the ends of the cells already specified on the two strips. Initially both equal zero. A positive next entry $x$ on the first strip means a cell $[a,a+x)$ cut at $i$. It is legal precisely if $a\le i<a+x$. A zero entry leaves $a$ unchanged, even if a cut covering position $i$ is still to come.
+
+For target digit $w$, split $w=x+y$ into nonnegative integers, subject to the two legality rules, then advance to position $i+1$ with endpoints $a+x,b+y$. The terminal rule is $a=b=i$ when the list ends. This recurrence counts the pairs exactly, since a completed legal list partitions the interval and identifies every cut.
+
+\head{Induction claim.} With $n$ target positions remaining, the number of completions is at most
+\[
+  C(n,r),\qquad r=\max(0,a-i,b-i),\qquad
+  C(n,r)=\begin{cases}J_{n-r}&r\le n,\\0&r>n.\end{cases}          \tag{8}
+\]
+Moreover, if $n$ is even and $a\ne b$, there are strictly fewer than $J_n$ completions. Use the elementary identities
+\[
+       J_0=J_1=1,\quad J_{n+2}=J_{n+1}+2J_n,\qquad
+       J_{n+1}=2J_n-(-1)^n .
+\]
+In particular $J_n$ increases strictly after $n=1$.
+
+\head{Forced positions.} The terminal condition proves the claim for $n=0$. Suppose $n\ge1$ and the claim holds for $n-1$. If $a>i$ the first entry must be zero, so there is at most one branch, and likewise for $b>i$. Its new delay is at least $r-1$. This gives (8) and, for positive even $n$, the strict inequality.
+
+Otherwise both endpoints are at most $i$. Each permissible branch has at most $C(n,\max(1,a+x-i,b+y-i))$ completions by induction. We bound the sum of these allowances.
+\pp
+\sect{07 \quad / \quad THE SPLIT}{Why the displacement two is extremal}
+Put $u=i-a$, $v=i-b$, and $d=w-u-v$, allowing negative $d$. Suppose first that $d\ge2$. If both entries are positive their values are
+\[
+              x=u+p,\quad y=v+d-p,\qquad 1\le p<d.
+\]
+If only one is positive it advances at least $d$ positions beyond $i$. Thus all branches together have at most
+\[
+       T_n(d)=\sum_{p=0}^d C(n,\max(p,d-p))
+\]
+completions. In particular $T_n(2)=J_{n-1}+2C(n,2)=J_n$.
+
+\head{Larger displacement.} Splitting the sum at the middle gives
+\[
+        T_n(d+1)-T_n(d)
+              =2C(n,d+1)-C(n,\lceil d/2\rceil).                  \tag{9}
+\]
+For example, split the two sums at the common index $\lfloor d/2\rfloor+1$. On the left a reversed list gains one term and loses its smallest index. On the right the increasing list gains one term.
+
+For $d\ge2$, the two arguments $d+1$ and $\lceil d/2\rceil$ differ by at least two. The recurrence for $J$ implies $J_{r+2}>2J_r$. Hence (9) is nonpositive. It is strictly negative at $d=2$ for every $n\ge1$, including $n=1,2$ where $C(n,3)=0$. This proves strict inequality when $d\ge3$.
+
+\head{Equality at two.} If $d=2$ and $n$ is even, $a\ne b$ implies that $u$ or $v$ is positive. At least one of the one-sided branches advances by three or more. This costs at least one completion since $C(n,3)<C(n,2)$ for positive even $n$. If equality in (8) occurs with $d=2$ at any $n\ge1$, the interior branch $p=1$ must itself achieve $J_{n-1}$ completions. Its new endpoints are both $i+1$.
+\pp
+\sect{08 \quad / \quad EQUALITY}{The unique maximizing vector}
+\head{Smaller displacement.} When $w=0$ there is at most one branch. With both endpoints at most $i$, it cannot finish if $n=1$. For $n\ge2$ it gives at most $J_{n-1}<J_n$ completions.
+
+Suppose $w>0$ and $d\le1$. Both entries cannot be positive. The two one-sided branches each have at most $J_{n-1}$ completions. If $n$ is even this gives at most $2J_{n-1}=J_n-1$. If $n$ is odd, each legal one-sided branch has unequal new endpoints, since only the positive entry moves past $i$. The number of remaining positions is even, so induction bounds the two branches together by
+\[
+                 2(J_{n-1}-1)=J_n-1.
+\]
+This includes $n=1$. The proof of (8) and its strict clause is complete.
+
+\head{Necessity.} Starting from $a=b=i=0$, any maximizing vector must begin with $w=2$ by page 8. The interior branch is aligned again and must be maximizing for the suffix. Iteration forces the entire vector to consist of twos.
+
+\head{Attainment.} For the constant vector the first split $(1,1)$ permits an arbitrary aligned continuation of length $n-1$. With split $(2,0)$ the next split must be $(0,2)$ and the two endpoints then agree. The reversed choice gives a second copy of the same length $n-2$ problem. Together with the empty and singleton cases this gives exactly the recurrence for $J_n$. \proofend
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$L$ & 1&2&3&4&5&6&7\\
+\midrule
+Free strips &1&3&8&21&55&144&377\\
+Distinct sum vectors &1&5&26&135&731&3975&21696\\
+Maximum multiplicity &1&3&5&11&21&43&85\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses exhaustive enumeration, independently of the induction. In particular at $L=7$ there are $142129$ ordered pairs.
+\pp
+\sect{09 \quad / \quad LOCAL MODEL}{The analytic input and its hypotheses}
+We use a consequence of Shmerkin's dimension theorem [3, Theorem 3.1 and Lemma 4.1]. For clarity we specify the hypotheses and deduction.
+
+\head{Small-ball principle.} Take a finite alphabet with probabilities $p_v>0$ summing to one and maps $s\mapsto t_v+\lambda s$ on the line, $0<\lambda<1$. Write $p_*=\max_v p_v$. Assume there is $\delta>0$ such that, for infinitely many $k$, any two distinct words of length $k$ give images of zero under composition separated by at least $\delta^k$. For the law $\mu$ of $\sum_{m\ge0}\lambda^m t_{V_m}$ with independent letters of this distribution, every
+\[
+       0<s<\min\left\{1,\frac{\log(1/p_*)}{\log(1/\lambda)}\right\}
+\]
+satisfies $\sup_u\mu([u-r,u+r])\le C_s r^s$ for all $r>0$.
+
+Indeed [3] gives the $L^q$ dimension for each finite $q>1$ as
+\[
+        \min\left\{1,\frac{\log\sum_v p_v^q}{(q-1)\log\lambda}\right\}.
+\]
+Its limit as $q\to\infty$ is the stated threshold. Choose $q$ large enough that multiplying the dimension by $1-1/q$ still gives more than $s$. The small-ball conclusion follows from the dyadic mass bound in [3, Lemma 4.1].
+
+\head{Our alphabet.} Use the distinct aggregate vectors of page 6 with their full probabilities, reading each block from its high index down. For $0<\rho<1$ the maps have
+\[
+      t_v(\rho)=\sum_{j=0}^{L-1} v_j(-\rho)^j,\qquad
+                          \lambda=\rho^L.
+\]
+The length $L$ is even, so signs agree at the start of successive blocks. We must prove exponential separation for almost every $\rho$. Merely checking that no two individual letters coincide would be insufficient.
+\pp
+\sect{10 \quad / \quad SEPARATION}{A uniform sublevel estimate}
+Fix $0<\alpha<\beta<1$. Consider real polynomials $P$ with integer coefficients of absolute value at most $4L$ and $P(0)\ne0$. We claim there are $C<\infty$ and an integer $d\ge1$ such that
+\[
+    |\{\rho\in[\alpha,\beta]\mid |P(\rho)|\le r\}|
+                            \le C r^{1/d},\qquad 0<r<1,           \tag{10}
+\]
+where $|\cdot|$ denotes length.
+
+\head{Uniform finite order.} There exist $d$ and $c>0$ such that at every point of the interval at least one derivative of order $0$ to $d$ has magnitude at least $c$. Otherwise choose polynomials and points at which all derivatives through order $m$ have magnitude below $1/m$ as $m\to\infty$. Passing to a subsequence, the points converge and every coefficient stabilizes, with absent coefficients taken to be zero. The limit power series has nonzero constant term. All fixed derivatives converge uniformly on this interval by the geometric bound on the coefficients. They must all vanish at the limiting point, contradicting analyticity.
+
+\head{Length estimate.} The same coefficient bound controls all derivatives through order $d+1$ on the interval. Divide the interval into a bounded number of small subintervals, so that a derivative selected at a midpoint has magnitude at least $c/2$ throughout that piece. The selected order $j$ may vary.
+
+If $j=0$, the sublevel set is empty for $r<c/2$. For $j\ge1$, suppose it has length $m>0$ in the piece. Pick $j+1$ points of this set separated by at least $m/(4j)$, using the fact that the neighborhoods removed by the first $j$ choices have total length at most $m/2$. Interpolation at those points bounds the absolute leading coefficient of the degree at most $j$ interpolant by
+\[
+                    (j+1)r(4j/m)^j .
+\]
+By repeated Rolle's theorem this equals the magnitude of the $j$th derivative at some intermediate point divided by $j!$. Thus $m=O_j((r/c)^{1/j})$. Summing the finitely many estimates and enlarging the constant for larger $r$ proves (10).
+\pp
+\sect{11 \quad / \quad SMALL BALLS}{From words to a concentration estimate}
+Let $D_L$ be the number of distinct aggregate letters at the chosen sign. For two distinct words of length $k$ the difference of their translations is a nonzero polynomial in $\rho$. Their different digit vectors occupy disjoint blocks of powers in each word. At least one coefficient differs. Every coefficient of the difference has absolute value at most $4L$.
+
+On $[\alpha,\beta]$, remove an initial factor $\rho^m$ with $m<kL$ to get a polynomial as in (10). A translation gap at most $\delta^k$ requires the remaining polynomial to have absolute value at most $(\delta\,\alpha^{-L})^k$. Over all pairs the length of the exceptional set is bounded by
+\[
+               C D_L^{2k}(\delta\,\alpha^{-L})^{k/d}.
+\]
+Choose $\delta$ small enough to make this summable. The first Borel--Cantelli lemma gives separation at every sufficiently large level for almost every $\rho$ in this compact interval. A countable exhaustion covers $(0,1)$. This proves the hypothesis on page 10.
+
+\head{A finite group of blocks.} Denote by $X_k$ the sum of the first $k$ translated letters with successive factors $1,\rho^L,\ldots,\rho^{(k-1)L}$. Let
+\[
+       D_k(\rho)=\sup_u\Pr\left(\abs{X_k-u}
+                   \le \frac{2L\rho^{kL}}{1-\rho}\right).
+\]
+The omitted part of the infinite series has absolute value bounded by the same radius, since each digit has magnitude at most $2L$. Thus the probability in this display is at most the mass for the infinite series at twice the radius. For almost every $\rho$ the small-ball principle gives
+\[
+  \limsup_{k\to\infty}\frac{\log D_k(\rho)}{kL}
+   \le-\min\left\{\frac1L\log(1/p_*),\,\log(1/\rho)\right\}.      \tag{11}
+\]
+Take $s$ up to the stated threshold after $k\to\infty$. All constants may depend on $\rho$, $L$, $z$ and the sign. We require no uniform estimate in $\rho$.
+\pp
+\sect{12 \quad / \quad ACTUAL COEFFICIENTS}{What survives the change of ratios}
+Return to the binomial row. Fix $a<b<c<1/2$ and positive integer $k$. Use one parity of $N$ at a time. Inside $[bN,cN]$ group successive full paired blocks in runs of $k$, discarding incomplete groups from this estimate. This leaves at most $O(kL)$ positions of that interval outside complete groups. All omitted blocks may be fixed first.
+
+\head{Condition on higher positions.} Read the groups from high to low folded index. For a group with largest position $j$, divide its score by $(-1)^j C_N(j)$. This gives a random variable
+\[
+      X_{N,j}=\sum_{r=0}^{kL-1}(-1)^r
+                   V_r \frac{C_N(j-r)}{C_N(j)},
+\]
+where $V_r$ are the concatenated digits of the $k$ letters. Put $\rho_{N,j}=j/(N-j+1)<1$. Each successive backward ratio is at most $\rho_{N,j}$. Hence the total as yet unassigned contribution below the group, after normalization, has magnitude at most $2L\rho_{N,j}^{kL}/(1-\rho_{N,j})$.
+
+For the group to permit a final hit, $X_{N,j}$ must therefore lie in some interval of radius
+\[
+       r_{N,j}=\frac{W_N}{C_N(j)}
+                  +\frac{2L\rho_{N,j}^{kL}}{1-\rho_{N,j}}.
+\]
+Its center can depend on previously assigned groups. Let $D_{N,j}$ be the largest probability of any such closed interval under the original independent law of the group.
+
+\head{Multiplication.} Every successful sequence satisfies this necessary condition at each group. For each fixed history the new group is sampled independently, so the conditional probability of satisfying the next necessary condition is at most $D_{N,j}$. Iterating and averaging over omitted blocks allows us to take
+\[
+                          p_N=\prod_j D_{N,j}                    \tag{12}
+\]
+in (6), with one factor per selected group. We never condition the new group on the final event of a successful hit.
+\pp
+\sect{13 \quad / \quad LIMITS}{Averaging without a uniform constant}
+For any sequence of selected groups with $j/N\to x\in[b,c]$, let $\rho=x/(1-x)$. At fixed $L,k$, every ratio $C_N(j-r)/C_N(j)$ tends to $\rho^r$. Also $\log C_N(j)/N\to h(x)>h(a)$, so $W_N/C_N(j)\to0$. The limiting radius is $2L\rho^{kL}/(1-\rho)$.
+
+The set of letter sequences for a fixed group is finite. Along a subsequence attaining the upper limit of $D_{N,j}$ we may keep the maximizing subset of sequences constant. The span of their values in the limit is at most twice the limiting radius. All of them therefore fit in one closed interval. It follows that
+\[
+                        \limsup_N D_{N,j}\le D_k(\rho).           \tag{13}
+\]
+
+\head{First limit.} Put $\log D_{N,j}/(kL)$ on the interval of length $kL/N$ corresponding to that group of positions, and zero elsewhere in $[b,c]$, trimming the interval endpoints if necessary. The integral equals $N^{-1}\log p_N$ up to $o(1)$. Every interior point is eventually in a group, apart from the immaterial choice of half-open endpoints. Its group satisfies $j/N\to x$.
+
+These functions are nonpositive and bounded below by $-\log D_L/L$ since some sequence has mass at least $D_L^{-k}$. The same bounds hold for $\log D_k/(kL)$. The latter function is measurable by maximizing over finitely many subsets subject to closed span inequalities. Applying the upper-limit form of Fatou's lemma to (13) gives
+\[
+       \limsup_N\frac{\log p_N}N\le
+           \int_b^c\frac{\log D_k(x/(1-x))}{kL}\,dx.              \tag{14}
+\]
+
+\head{Second limit.} Inequality (14) bounds the contribution in (6) for every $k$. Apply the same integral inequality as $k\to\infty$ and use (11). The map $\rho\mapsto \rho/(1+\rho)$ preserves null sets. The resulting contribution is at most
+\[
+              -\int_b^c\min\{L^{-1}\log(1/p_*),\log R(x)\}\,dx .
+\]
+\pp
+\sect{14 \quad / \quad EVALUATION}{The exponential constants}
+\head{Third limit.} By Lemma 3, for each $L$ the first argument of the minimum on page 14 is at least
+\[
+          g_L=\frac{2\log Z_L(z)-\log Z_L(z^2)}{L}.
+\]
+By (5) this tends to $g(z)$. For even widths at $z=1$, Theorem 4 permits the larger lower bound $2L^{-1}\log Z_L(1)-\log 2$. Substitute the appropriate bound into (6) and let $L$ tend to infinity through even values. We have $\eta_L\to0$, and $\log Z_L(z)/L\to\log B(z)$. The integrand with the substituted bound converges uniformly on $[b,c]$.
+
+Now take $b\downarrow a$ and $c\uparrow1/2$ to prove (3). The case $a=1/2$ follows from the total weight bound. Both signs have been treated, so the general bound holds without a parity restriction. Positivity of $g(z)$ follows from
+\[
+      B(z)^2+B(z)^{-2}=2+4z+z^2>B(z^2)+B(z^2)^{-1}.
+\]
+
+\head{Integral.} For $g>0$ set $x_g=1/(1+e^g)$. Since $h'(x)=\log R(x)$,
+\[
+ \begin{aligned}
+ \int_0^{1/2}\min(g,\log R(x))\,dx
+        &=x_g g+\log 2-h(x_g)\\
+        &=\log 2-\log(1+e^{-g}).
+ \end{aligned}
+\]
+Take $W_N=1$ and $a=0$. The resulting upper rate is $B(z)(1+e^{-g})/2$, giving (4). At $z=1$ the two bounds are
+\[
+      \frac{\varphi^2+1}{2}=\frac{5+\sqrt5}{4},\qquad
+      \frac{\varphi^2+2/\varphi^2}{2}=\frac{9-\sqrt5}{4}.
+\]
+The second applies along even widths. Since $A_N$ is within a factor $N$ of the largest height count, this proves Theorem 1. \proofend
+\pp
+\sect{15 \quad / \quad SHARPNESS}{Wide windows and a prescribed height}
+For $a\ge x_{g(z)}$ the integral in (3) equals $\log 2-h(a)$. All key scores have magnitude at most $(N+1)2^N$. The interval of possible values can be covered by at most $2+2(N+1)2^N/W_N$ intervals of radius $W_N$. One of these receives at least the total weight divided by this number. Under $\log W_N/N\to h(a)$ this matches the exponent in (3), including at $a=1/2$.
+
+\head{Center zero at odd widths.} Write $N=2m-1$ with $m\ge2$. On $[0,m)$ take full strips whose first cell is $[0,2)$ cut at 1. Their weight is $zZ_{m-2}(z)$. Group them by score into intervals of length $W_N$. For each ordered pair in the same group join the first to the reflection of the second. The resulting key is distinct for each pair because $m$ is a specified endpoint. Its score is a difference, hence lies in $[-W_N,W_N]$.
+
+If the group weights are $b_i$ and the number of groups is $K$, the resulting weight is $\sum_i b_i^2\ge(\sum_i b_i)^2/K$. We can use the same bound on $K$ as above. By (5) the squared total has exponential rate $B(z)$. This proves the centered assertion of Theorem 2. \proofend
+
+\head{At a given height.} For any sequence with $H/N\to\theta\in(0,1)$, $A_{N,H}z^H\le G_N(z)$. Therefore
+\[
+    \limsup_N A_{N,H}^{1/N}
+        \le \inf_{z>0}\frac{B(z)+B(z^2)/B(z)}{2z^\theta}.
+\]
+For example the unrestricted candidate rate is obtained by minimizing $B(z)/z^\theta$, attained at $z=4\theta^2/(1-\theta^2)$. Substitution gives a strict saving there since $g(z)>0$.
+
+The two interval results do not imply a matching lower bound at score one. At $z=1$ the wide-window proof requires $a\ge1/(1+\varphi^2)$, whereas a bounded window corresponds to $a=0$.
+\pp
+\sect{16 \quad / \quad ELEMENTARY ALTERNATIVE}{Recording long left portions}
+We now bound the number of keys at a fixed score without the dimension theorem. The proof applies to either parity. Page 20 lists finitely many bands of indices. The right boundary of a band is $\alpha N$, rounded down. All but the last band lie below $N/3$. The last band is unrestricted.
+
+\head{Separators.} Fix the tail start. At each internal boundary reserve the last $G=\lceil3\log_2(N+2)\rceil$ sites to its left, including the boundary site. Record in full the cells meeting any reserved site. There are $O(\log N)$ such cells and the cost is $\exp(O(\log^2 N))$ choices. The remaining sites before the tail form at most one interval per band because the recorded cells extend each separator to whole cells. These intervals are determined by the record.
+
+\head{Code with parameter $p\ge0$.} For a cell $[a,b)$ cut at $t$, set $e=\max(t-a-p,0)$. If $e>0$, mark the entire run $[a,t]$ as one symbol of length $t-a+1\ge p+2$. Use an unmarked symbol of length one at each other position. Thus an upper bound for the number of codes on $m$ sites is $\beta^m$ if, with $z=1/\beta$,
+\[
+                        z+\frac{z^{p+2}}{1-z}\le1 .             \tag{15}
+\]
+This follows by conditioning on the first symbol and inducting on $m$.
+
+To interpret the code, replace the first $e$ sites of each marked cell by $e$ singletons, then keep the shortened cell $[a+e,b)$ cut at $t$. All cuts of this residual strip now lie at distance at most $p$ from the left end of their cell. The change from residual to original score is known from the code. Each mark contributes
+\[
+                      e\st t-\sum_{j=a}^{a+e-1}\st j .
+\]
+Given the residual strip, undo the shortening by merging the specified singletons with the cell at $t$. This exactly restores the original strip.
+\pp
+\sect{17 \quad / \quad SEPARATION}{Distinct scores of residual strips}
+Suppose the ratios $C_N(i)/C_N(i-1)$ through a band are bounded below by a fixed number
+\[
+       R>\lambda_p=\frac{p+3+\sqrt{p^2+2p+5}}{2}.
+\]
+Consider two different residual strips on the same interval with digits $f_i$ and $f'_i$. Their lengths are known from the positive digits. Let $j$ be the largest position of disagreement and interchange the strips if needed so $\delta=f_j-f'_j\ge1$.
+
+\head{Prefix bounds.} The cells with cuts above $j$ form the same suffix, since their lengths and the common right endpoint fix them by reverse reading. Let $b$ be the endpoint preceding that suffix. In the first strip the cell at $j$ starts at $b-f_j\le j$. In the second, the cells with cuts below $j$ end at $b-f'_j\le j+\delta$, including when $f'_j=0$. For each $r\ge1$,
+\[
+        \sum_{j-r\le i<j} f_i\le p+r,\qquad
+        \sum_{j-r\le i<j} f'_i\le p+r+\delta .
+\]
+The earliest cell included in either sum starts no earlier than $j-r-p$. Missing entries count as zero.
+
+\head{Alternating signs.} To cancel $\delta\st j$, only odd backward distances for $f$ and even distances for $f'$ can help. Use $C_N(j-r)/C_N(j)\le R^{-r}$. By summation by parts at odd distances the first allowance is $p+1$ and each further allowance is 2. At even distances the first is $p+2+\delta$ and later ones are 2. Thus the total opposing contribution divided by $C_N(j)$ is at most
+\[
+             \frac{p+1}{R}+\frac{p+2+\delta}{R^2}
+                          +\frac{2}{R^2(R-1)} .                   \tag{16}
+\]
+After division by $\delta$ this is largest at $\delta=1$. There the gap from one, multiplied by $R^2(R-1)$, equals
+$(R+1)(R^2-(p+3)R+(p+1))>0$.
+Consequently the absolute score gap is at least $c_p C_N(j)$ for a positive constant depending only on the chosen band.
+\pp
+\sect{18 \quad / \quad DIMERS}{A second code near one third}
+In the band labelled D replace each cell of length two by two singletons. Record the resulting strip, whose cells may have any positive length except two. For $z=1/\beta$ its number of codes on $m$ sites is at most $\beta^m$ if
+\[
+                        \frac{z}{(1-z)^2}-2z^2\le1.              \tag{17}
+\]
+Each removed cell starting at $i$ contributes a correction $\pm C_{N+1}(i+1)$ by Pascal's identity. The sign determines which site was cut. Its starting positions are nonadjacent. Thus the correction digits in either completion belong to $\{-1,0,1\}$, with nonadjacent support.
+
+\head{Separation.} Let $j$ be the largest start with different correction digits. Assume successive ratios of $C_{N+1}(i+1)$ are at least $R>2$. If the leading difference has magnitude two, the total possible lower opposition, relative to this binomial coefficient, is at most $2/(R-1)<2$.
+
+If the leading difference has magnitude one, exactly one support is active at $j$. In the preceding $r$ sites this support has at most $\lfloor r/2\rfloor$ starts, and the other at most $\lceil r/2\rceil$. The combined prefix bound $r$ gives at most $1/(R-1)<1$ by summation by parts. In either case we obtain a gap at least $c C_{N+1}(j+1)\ge c C_N(j)$.
+
+\head{Combining bands.} The unrestricted final strip is recorded exactly. Its symbol condition is $z/(1-z)^2\le1$. For two completions agreeing on all records, take the last differing band. The estimates above give a gap $\ge c C_N(j)$ there. In every earlier band the differing sites are at least $G$ indices lower. The difference of their original scores is bounded in magnitude by $2(N+1)C_N(j-G)$ if any such sites exist. Since the Pascal ratios up to $j$ are at least two, this is $o(C_N(j))$.
+
+Thus at any fixed total score there is at most one completion for each record when $N$ is large. Specifying either of two target signs costs at most a factor of two.
+\pp
+\sect{19 \quad / \quad CERTIFICATE}{Fifteen rational bounds}
+Take $D=10000$. A row $(p,a,b)$ specifies the right edge $\alpha=a/D$ and the upper code rate $\beta=b/D$. Write $a_0=0$. Symbol F means the unrestricted final strip. Use the code of page 17 for each numerical $p$.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$p$ & $a$ & $b$ & $p$ & $a$ & $b$ & $p$ & $a$ & $b$\\
+\midrule
+108&90&10552 & 14&585&12321 & 2&1885&16181\\
+72&133&10748 & 9&826&13035 & 1&2265&17549\\
+48&196&11005 & 6&1094&13803 & 0&2763&20000\\
+32&285&11340 & 4&1390&14656 & D&3333&22857\\
+21&415&11785 & 3&1603&15290 & F&10000&26181\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read down each group of three columns, then move to the right.
+
+\head{Checking the rows.} At numerical $p$, put $r=D-a$. The checks are
+\[
+ \begin{split}
+     2r>(p+3)a,\qquad r^2-(p+3)ra+(p+1)a^2>0,\\
+     (b-D)^2 b^p\ge D^{p+2}.
+ \end{split}
+\]
+They give $R(\alpha)=r/a>\lambda_p$ and (15). For D we have $D-a>2a$. Since the Pascal ratios for the shifted row converge to $R(\alpha)>2$ at the edge, the strict separation on page 19 holds for large $N$. For D and F check $Db^3\le(b-D)^2(b^2+\nu D^2)$ with $\nu=2,0$ respectively.
+
+\head{Product.} Every band has at most $N(a_i-a_{i-1})/D+O(1)$ remaining sites. The separator cost disappears on taking $N$th roots. Exact integer multiplication gives
+\[
+        22296^D < \prod_{i=1}^{15} b_i^{a_i-a_{i-1}} < 22297^D.
+\]
+The product rate after division by $D^D$ and taking the $D$th root is below $2.2297<\sqrt5$. This supplies an independent elementary upper bound for the unweighted multiplicity at any single score. \proofend
+\pp
+\sect{20 \quad / \quad SCOPE}{Evidence and external inputs}
+\head{Formal coverage.} In \fref{WordBases.Pieces.WindowPoly.Path.Shift.Collision}, the main declarations for Theorem 4 are \fref{representation}, \fref{pairs\_count}, \fref{maximum} and \fref{maximum\_value}. They count pairs of complete marked partitions, including the equality condition. The proof uses the recurrence on page 7. The unweighted count in (5) is \fref{catalogue\_count}. For Lemma 3, \fref{mass\_bound} covers arbitrary natural weights, \fref{rational\_mass} supplies the cleared weights for a rational tilt, and \fref{difference\_peak} covers the unweighted diagonal.
+
+The transfer to real measures, limiting arguments, and elementary band estimates are mathematical proofs on paper. No numerical dimension inference is needed. The proof uses the dimension theorem of [4] through the formulation in [3].
+
+\head{Reproduction.} The supplied \fref{checks/concentration.py} tests $139068$ padding and recovery cases at three block lengths, $30$ exact weighted block distributions, $1560$ translations at $\rho=1/11$, $48$ finite product bounds and $24$ centered windows. It also checks the table on page 9, $271$ continuation states and $75$ budget rows. The independent script \fref{checks/sparse.py} checks every rational inequality on page 20 and $149584$ strip encodings. These finite tests address individual steps, with no extrapolation.
+
+{\small\raggedright
+[1] Companion note, \emph{First arrivals of binary word bases}, Theorem 2.\par
+[2] Companion note, \emph{Displaced reflection and the golden ratio}, (1) and (10).\par
+[3] P. Shmerkin. \href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}. arXiv:1907.07121 (2019), Theorem 3.1 and Lemma 4.1.\par
+[4] P. Shmerkin. \href{https://doi.org/10.4007/annals.2019.189.2.1}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}. \emph{Ann. of Math.} \textbf{189} (2019), 319--391.\par
+[5] C. Shapcott. \href{https://www.fq.math.ca/Papers1/50-4/ShapcottCcolor.pdf}{$C$-color compositions and palindromes}. \emph{Fibonacci Quart.} \textbf{50} (2012), 297--303.\par}
+
+\head{AI assistance.} AI assisted in deriving the arguments, reviewing sources, formalizing the local results, implementing the checks and preparing the text. The draft is for independent review. No priority claim is made.
+\end{document}
