@@ -1,0 +1,5 @@
+16 determinant inequalities, 2 polynomial identities, 16 pivot inequalities
+304 inputs, surviving (k,v,d,F): [(1, 1, 1, -4)]
+B columns at h=2..10: arbitrary third word through h+5, both weights, 5+4 sets
+Cumulative totals 0, 6, 8, 9. All equal triples through h+2: exactly 4.
+The unbounded claims use Lean and the proofs in the paper.

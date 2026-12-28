@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>错开一格 · 黄金比例与新增解</title>
+<style>
+:root{--sand:#f4f3ed;--panel:#fffefa;--ink:#153239;--dark:#09383d;--teal:#086f67;--muted:#526b6d;--border:#d6dfda;--fog:#e6f1ec;--orange:#aa4825;--hot:#f7ab72;--peach:#faebe1;--sky:#326183;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Songti SC",SimSun,serif;--ui:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--sand);font:15px/1.68 var(--ui)}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ol,ul{margin:0}body{padding-bottom:36px}
+h1,h2,h3{line-height:1.35}button,input,select,textarea{min-width:0;max-width:100%;font:inherit;color:inherit}input:not([type=range]),textarea,select,button{border:1px solid #c3d1ca;border-radius:8px;background:var(--panel);padding:7px 11px;line-height:1.4}input[type=range]{accent-color:var(--teal);cursor:pointer}
+button,select,summary{cursor:pointer}button{color:var(--teal);transition:background-color .14s,border-color .14s}button:hover,button[aria-pressed=true]{background:var(--fog);border-color:var(--teal)}button:disabled{opacity:.44;cursor:default}.solid{background:var(--teal);color:white;border-color:var(--teal)}.solid:hover{color:white;background:var(--dark)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--orange)}
+:focus-visible{outline:3px solid #ca6329;outline-offset:3px}::selection{background:#b5e1d4;color:var(--ink)}[hidden]{display:none!important}
+.wrap{width:min(1180px,calc(100% - 52px));margin:0 auto}header{background:var(--dark);color:#fffdf2;padding:18px 0 38px;border-bottom:4px solid #b4d5bd}
+.top,.row,.spread,.tools,.nav,.nav div,.keycaps,.smallrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,.top,.nav{justify-content:space-between}.top{border-bottom:1px solid #ffffff36;padding-bottom:14px;font-size:13px;color:#d9ece3}.top .mark{font:600 12px var(--mono);letter-spacing:1.6px;color:#a9d9c7}.mark:before{content:"";display:inline-block;width:12px;height:12px;margin-right:11px;vertical-align:-1px;background:linear-gradient(90deg,#95d0b7 0 44%,transparent 44% 56%,var(--hot) 56%);border-radius:2px}
+header a{color:#deeee8}header a:hover{color:var(--hot)}.lead{display:grid;grid-template-columns:1.3fr 1fr;gap:38px;align-items:center;padding-top:29px}
+h1{font:700 clamp(32px,4.4vw,54px)/1.18 var(--serif);letter-spacing:.018em;margin-bottom:14px}h1 i{color:var(--hot);font-style:normal}header p{color:#d7ebe2;font-size:15px;max-width:580px}
+.ratehero{border-left:1px solid #ffffff42;padding:4px 0 4px 34px}.ratehero small{font:13px var(--ui);color:#b4dacf}.eq{font:clamp(24px,2.7vw,32px)/1.5 var(--serif);font-variant-numeric:tabular-nums;padding:6px 0}.eq span{color:#ffc79c}.ratehero p{font-size:13px}
+.nav{margin:18px 0 20px}.nav div{gap:5px}.nav button{background:none;border:1px solid transparent;font-weight:600;color:var(--muted);padding:9px 16px}.nav button[aria-pressed=true]{background:#d9eae2;color:#005a52;border-color:#c0dacf}.nav button:hover{border-color:#aac9bd}.label,.meta,.detail,.foot,figcaption{font-size:13px;color:var(--muted)}.label{font-weight:550}.idx{font:700 12px var(--mono);letter-spacing:1.8px;color:var(--teal)}.pane,.box{min-width:0}.box{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:24px 27px;margin-bottom:17px;box-shadow:0 4px 10px #183b2904}
+h2{font-size:22px;letter-spacing:.015em;margin:3px 0}h3{font-size:17px}.tools{gap:7px}.tools button,.mini{font-size:13px}.topintro{max-width:650px}.reader{display:grid;grid-template-columns:278px minmax(0,1fr);gap:25px;align-items:center;border-block:1px solid var(--border);margin-top:18px;padding:19px 0}
+.total{border-right:1px solid var(--border);padding-right:18px}.big{font:600 29px/1.45 var(--serif);color:var(--teal);font-variant-numeric:tabular-nums}.big sup{font-size:.62em;color:var(--orange)}
+.line{font-size:13px;color:var(--muted);margin-top:5px}.num{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.6}.total .num{font-size:13px;display:block;color:#344f51;margin-top:4px;letter-spacing:.1px}
+.hist{display:flex;align-items:flex-end;gap:0;width:100%;height:73px;margin-top:4px;background:repeating-linear-gradient(to bottom,transparent 0 23px,#dde6e1 23px 24px)}
+.hist button{position:relative;display:flex;align-items:flex-end;height:100%;flex:1;padding:0;border:0;background:none;border-radius:0;justify-content:center;min-width:0}
+.hist button span{width:calc(100% - 1px);height:var(--ht);min-height:2px;border-radius:2px 2px 0 0;background:#89bcad}
+.hist button[aria-pressed=true] span{background:var(--orange)}.hist button:hover span,.hist button:focus-visible span{background:var(--teal)}.axis{display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono);padding-top:5px}.plothint{font-size:13px;color:var(--orange);font-weight:600}
+.form{display:grid;grid-template-columns:127px minmax(0,1fr) auto;gap:12px;align-items:end;margin:18px 0 13px}.form label,.form input,.form select{display:block;width:100%}.form .label{display:block;margin-bottom:5px}.form input{font:15px/1.45 var(--mono)}.form button{min-height:38px}.form label{min-width:0}
+#status,.ok{color:#076452;background:var(--fog);border-radius:7px;font-size:13px;padding:5px 10px;font-weight:600}#status.warn,.warn{color:#952e0a;background:#fce9dd}.statusline{min-height:35px}.smallrow{font-size:13px;color:var(--muted);gap:6px}
+#diagram{display:block;width:100%;height:auto;overflow:visible;margin:13px 0 4px}svg text{font-family:var(--ui)}svg .tick{font-family:var(--mono);font-size:13.5px;fill:var(--muted)}.keycaps{gap:5px;font-size:13px}.keycaps button{padding:6px 9px;border-color:transparent;border-radius:7px;display:flex;align-items:center;gap:7px;color:var(--ink);background:transparent}.keycaps button[aria-pressed=true]{border-color:#86aca1;background:var(--fog)}.keycaps button:hover{background:#eef4ef}.spot{width:10px;height:10px;display:inline-block;flex-shrink:0;border-radius:3px}
+.explain{background:#f4f6f0;padding:13px 16px;margin-top:14px;font-size:14px;border-left:3px solid #78ad9f;border-radius:0 7px 7px 0;overflow-wrap:anywhere}
+details{border-top:1px solid var(--border);padding-top:13px;margin-top:16px}summary{font-size:14px;font-weight:600;color:var(--teal)}details[open]>summary{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:19px}.grid2>*{min-width:0}
+textarea{width:100%;min-height:146px;padding:12px;line-height:1.7!important;font:13px var(--mono);resize:vertical}.table{overflow:auto;max-height:400px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid #e1e8e2}th{position:sticky;top:0;z-index:1;font-size:13px;color:var(--muted);background:#f0f4ef}td.num{font-size:13px}tr.selected td{background:#e7f4ed}td.long{min-width:160px;max-width:660px}
+.prose{font-size:14px;color:#3a565a}.prose p{margin:9px 0}.prose ol{padding-left:23px;margin:12px 0}.prose li{margin:5px 0}
+form{margin:0}.pairhead{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:start}.pill{background:var(--fog);border-radius:30px;font-size:12px;padding:5px 11px;color:#005950}.vector{display:flex;gap:8px;align-items:stretch;max-width:760px;margin:13px auto}.vector>div{flex:1;min-width:0}.vector label{display:block;text-align:center;font:12px var(--mono);color:var(--muted);margin:4px}.vector select{width:100%;color:var(--teal);font-weight:bold;text-align:center}.tilegrid{display:grid;gap:3px;grid-template-columns:repeat(var(--k),minmax(0,1fr));margin:8px 0}
+.tile{background:#d3e9df;display:grid;grid-template-columns:repeat(var(--span),minmax(0,1fr));border-radius:7px;min-height:59px;color:#09645a}.tile.right{background:#d9e7f2;color:#21577a}.tile b,.tile span{display:flex;align-items:center;justify-content:center;font:16px var(--mono)}.tile b{font-weight:600;background:#065c52;color:white;border-radius:6px}.tile.right b{background:#306188}.tile span{color:#6a8580}.tilecanvas{padding:20px 14px;background:#f4f6f0;border-radius:10px;margin-block:14px}
+.formula{font-family:var(--serif);font-size:22px;overflow-wrap:anywhere;color:var(--teal);padding:13px 0}.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:21px 0}.stat{padding:14px 17px;border-radius:10px;background:#eef4ee}.stat strong{display:block;font:600 26px/1.4 var(--serif);color:var(--dark)}.stat:nth-child(2){background:var(--peach)}.stat:nth-child(2) strong{color:var(--orange)}.meter{display:grid;grid-template-columns:128px minmax(0,1fr) 82px;gap:12px;font-size:14px;align-items:center;margin-top:12px}.meter b{font:14px var(--mono);text-align:right}.track{height:17px;background:#e8eee8;border-radius:4px;overflow:hidden}.track i{display:block;background:#428e7d;width:var(--pct);height:100%}.subtle{background:#f3f6f0;border-radius:10px;padding:17px 19px;margin:12px 0}.seg{height:13px;display:flex;gap:3px}.seg i{background:#9fcbbc;border-radius:4px;flex:1}.seg i:nth-child(2n){background:#d4926f}
+.footer{padding:15px 0;line-height:2;font-size:13px;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-block:6px}
+@media(max-width:895px){.wrap{width:calc(100% - 34px)}.box{padding:19px}.lead{gap:23px}.ratehero{padding-left:21px}.reader{grid-template-columns:215px minmax(0,1fr);gap:15px}.big{font-size:24px}.nav .meta{display:none}.nav button{font-size:14px;padding-inline:12px}.grid2{gap:14px}.stat strong{font-size:21px}.stat{padding:11px}}
+@media(max-width:700px){header{padding:15px 0 24px}.wrap{width:calc(100% - 24px)}.top{font-size:12px;gap:7px}.top .mark{letter-spacing:.5px;font-size:11px}.lead{grid-template-columns:1fr;gap:14px;padding-top:22px}.lead p{font-size:14px}.ratehero{padding:10px 0 0;border-left:0;border-top:1px dashed #ffffff36}.ratehero p{font-size:12px}.eq{padding:2px 0}.nav{margin:12px 0}.nav div{width:100%;gap:3px}.nav button{font-size:13px;padding:8px 5px;flex-grow:1}.box{padding:17px 14px;margin-bottom:12px;border-radius:11px}.reader{grid-template-columns:1fr;gap:13px;padding:15px 0}.total{border-right:0;padding:0}.total .num{font-size:12px;margin-top:1px}.form{grid-template-columns:1fr auto;margin-top:10px;gap:9px}.form>label:nth-child(2){grid-column:1/-1;grid-row:2}.form input{font-size:13px;padding:8px}.form>button{grid-column:2;grid-row:1}.form select{font-size:14px}.form button{font-size:14px}.tools{gap:5px}.tools button{font-size:13px;padding:7px 9px}.grid2,.pairhead{grid-template-columns:1fr}.hist{height:54px}.keycaps{gap:1px}.keycaps button{padding:5px 7px;font-size:12px;gap:5px}#diagram{margin:7px 0 0}.spread{gap:7px}.hist button span{width:calc(100% - .7px)}.axis{font-size:11px}h2{font-size:20px}.vector{gap:2px}.vector select{appearance:none;padding:7px 0;text-align:center;font:600 15px var(--mono)}.tilecanvas{padding:14px 7px}.tile{min-height:44px}.stats3{gap:5px}.stat{padding:8px 6px}.stat .meta{font-size:11px}.stat strong{font-size:18px;overflow-wrap:anywhere}.meter{grid-template-columns:84px minmax(0,1fr) 66px;gap:6px;font-size:12px}.meter b{font-size:12px}.formula{font-size:19px}.smallrow .num{max-width:100%}.footer{font-size:12px}.topintro .detail{margin-top:6px}td,th{padding:6px}.long{min-width:125px!important}}
+@media(max-width:370px){.nav button{padding-inline:3px;font-size:12px}.nav div{gap:2px}.top{gap:2px}.big{font-size:21px}.total .num{font-size:11px}.histdesc{font-size:12px}.eq{font-size:22px}.ratehero small{font-size:12px}.stats3{grid-template-columns:1fr}.stat strong{display:inline;margin-left:8px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><span class="mark">WORD BASES &ensp; / &ensp; 07</span><a href="shift.html">回看首次新增</a></div>
+<div class="lead">
+<div><h1>错开一格，留下 <i>−1</i></h1>
+<p>把一排区间翻到对面，得分正好抵消。两边的长度相差一格时，怎样让最后一格恰好贡献 −1？从宽度 305 的实例开始。</p></div>
+<div class="ratehero"><small>全部新增解的指数增长率上极限</small>
+<div class="eq"><span>1.61803…</span> ≤ Λ ≤ 1.80901…</div>
+<p>下界的有理数形式已用 Lean 验证。右端是纸面上界，精确值仍待确定。</p></div>
+</div></div>
+</header>
+<main class="wrap">
+<nav class="nav" aria-label="阅读主题">
+<div><button data-pane="mirror" aria-pressed="true">错位反射</button><button data-pane="pairs" aria-pressed="false">相加与相减</button><button data-pane="rates" aria-pressed="false">增长率与阈值</button></div>
+<span class="meta">离线可用　·　匿名审阅稿</span></nav>
+<section class="pane" id="mirror">
+<div class="box">
+<div class="spread"><div class="topintro"><div class="idx">01 &nbsp; / &nbsp; N = 305</div>
+<h2>从一个重行数出发</h2>
+<p class="detail">柱高表示构造数量，点击柱子可换重行数 H。这里统计的是已构造出的子集。</p></div>
+<div class="tools"><button id="simple">看最少格数</button><button id="peak">回到峰值</button></div></div>
+<div class="reader">
+<div class="total"><div class="label" id="countLabel"></div><div class="big" id="compact"></div><span class="num" id="fullCount"></span></div>
+<div><div class="spread"><span class="label histdesc">重行数 H &ensp; / &ensp; 91 个奇数高度</span><button id="scale" class="mini">对数刻度</button></div>
+<div class="hist" id="hist" role="group" aria-label="选择重行数"></div><div class="axis"><span>11</span><span>55</span><span>101</span><span>145</span><span>191</span></div>
+</div></div>
+<div class="form">
+<label><span class="label">重行数 H</span><select id="height"></select></label>
+<label><span class="label">例子序号，从 1 开始</span><input id="rank" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="72" aria-describedby="rankError"></label>
+<button class="solid" id="go">按序号查看</button>
+</div>
+<p id="rankError" class="warn explain" hidden role="alert"></p>
+<div class="spread statusline"><div class="tools"><button id="prev">上一组</button><button id="next">下一组</button><button id="first">首组</button><button id="mid">中间</button><button id="last">末组</button></div>
+<span id="status" role="status"></span></div>
+</div>
+<div class="box">
+<div class="spread"><h2>两种反射，三对抵消</h2><span class="label" id="shape"></span></div>
+<figure><svg id="diagram" role="img" aria-label="305 列下两侧自由段、固定区间与终点的分布"></svg>
+<figcaption>深色短线为切点，灰线表示中线。末尾的单格以橙色标出。选择下方一段查看它的贡献。</figcaption></figure>
+<div id="legend" class="keycaps"></div><div id="explain" class="explain" aria-live="polite"></div>
+<details id="tableFold"><summary>逐格查看区间、切点和带符号的得分</summary>
+<div class="table"><table id="cellTable"><thead><tr><th>序号</th><th>分段</th><th>区间</th><th>切点</th><th>得分</th></tr></thead><tbody></tbody></table></div></details>
+<details id="rawFold"><summary>取出当前例子的完整节点与检验值</summary><p class="detail">下方是可复制的 JSON。轻节点是 1 到 305 中没有被选为切点的数，重节点是各区间的右端点。</p>
+<textarea id="raw" readonly aria-label="当前构造 JSON"></textarea><button class="mini" id="selectAll">选中全部数据</button></details>
+</div>
+<div class="box grid2 prose">
+<div><h3>为什么得分刚好是 −1？</h3>
+<p>每格区间 [l, r) 选一个切点 c，贡献为 (r − l) × (−1)ᶜ × C(305, c)。因为 305 是奇数，切点 c 和 305 − c 正好一正一负，绝对值相等。</p>
+<p>对中央自由段，把端点 l、r 反射成 306 − r、306 − l。外段的端点只用 305 去减，切点必须在内部。两套端点规则之间相差一格，用三个得分为零的相邻切点对接起来。最后独留位置 305。</p>
+<p>当所有切点都在各自区间内且第一个切点大于零，这个得分的绝对值为 1 就能还原出一组首次新增的词基。</p></div>
+<div><h3>这些例子怎么编号？</h3>
+<p>外段有 m + 1 格，中央左半有 d + 1 格，重行数 H = 2(m + d) + 11。先按 m 排序，再按两组选点的字典顺序编号。编号和得分均使用任意精度整数。</p>
+<div class="formula">2¹⁶ × F<sub>166</sub> ≈ 1.442 × 10³⁹</div>
+<p class="num" id="grand"></p>
+<p>这是宽度 305 下本构造的总数。最少 11 格，最多 191 格。<a href="output/pdf/displaced-reflection.pdf">看构造证明</a></p></div>
+</div>
+</section>
+<section class="pane" id="pairs" hidden>
+<div class="box">
+<div class="pairhead"><div><div class="idx">02 &nbsp; / &nbsp; 局部计数</div>
+<h2>同一个向量，可以拆成几对？</h2>
+<p class="detail">长为 k 的区间在切点写下 k，其余位置写 0。把右侧翻转之后，偶数宽度逐位相加，奇数宽度逐位相减。</p></div><span class="pill">完整穷举 · 长度 1 至 7</span></div>
+<div class="row" style="margin-top:17px"><label for="length">长度 L</label><select id="length" aria-label="段长"></select>
+<div class="tools"><button id="plus" aria-pressed="true">相加</button><button id="minus" aria-pressed="false">相减</button></div>
+<button id="maxPair" class="mini">看最大值</button><button id="otherPair" class="mini">换一个向量</button></div>
+<div class="stats3"><div class="stat"><div class="meta">有序划分对</div><strong id="allPairs"></strong></div>
+<div class="stat"><div class="meta">最大重数</div><strong id="maxCount"></strong></div>
+<div class="stat"><div class="meta">不同向量</div><strong id="vectorCount"></strong></div></div>
+<div class="spread"><h3>组合后的向量</h3><span class="detail">逐位修改数字，查看所有可能的拆分</span></div>
+<div id="vector" class="vector"></div><div class="spread"><div class="tools"><button id="backPair">上一对</button><button id="nextPair">下一对</button></div><span class="ok" id="pairStatus" role="status"></span></div>
+<div id="tilecanvas" class="tilecanvas">
+<div class="smallrow">第一段</div><div id="leftTiles" class="tilegrid"></div>
+<div id="operation" class="smallrow">加上第二段</div><div id="rightTiles" class="tilegrid"></div>
+</div>
+<p class="explain" id="pairExplain"></p></div>
+<div class="box grid2 prose"><div><h3>相加时，只有全 2 取等</h3><div class="formula">J<sub>L</sub> = (2<sup>L+1</sup> + (−1)<sup>L</sup>) / 3</div><p>全 2 的首位可以是 (1, 1)、(2, 0) 或 (0, 2)。后两种都迫使下一位补成相反的一对，因此 J<sub>L</sub> = J<sub>L−1</sub> + 2J<sub>L−2</sub>。证明难点是排除其他向量并列最大。</p></div>
+<div><h3>相减时，零向量取等</h3><div class="formula">F<sub>2L</sub>，其中 F<sub>0</sub> = 0，F<sub>1</sub> = 1</div><p>给定差向量和第一段，第二段至多有一种选择。差为零时，任取一段与自身配对即可。这是局部系数向量的计数，不能直接当成整个矩阵的解数。</p>
+<p><a href="output/pdf/pascal-concentration.pdf">阅读局部最大值的证明</a></p></div></div>
+</section>
+<section class="pane" id="rates" hidden>
+<div class="box"><div class="idx">03 &nbsp; / &nbsp; 指数增长</div><h2>构造有多大，上界还剩多少空间？</h2>
+<p class="detail">令 A<sub>N,H</sub> 为宽度 N、重行数 H 的首次新增数。先对所有 H 加权求和，再取 N 次方根的上极限。把权重 z 设为 1，就是直接计数。</p>
+<div class="formula">G<sub>N</sub>(z) = ∑<sub>H</sub> A<sub>N,H</sub> z<sup>H</sup></div>
+<div class="row"><label for="tilt">权重 z</label><input type="range" min="-20" max="20" step="1" value="0" id="tilt"><output class="num" id="z"></output><button id="resetTilt" class="mini">还原 z = 1</button></div>
+<div id="meters"></div>
+<div id="parity" class="explain"></div>
+<div class="grid2 prose" style="margin-top:19px"><div><h3>这些数如何计算？</h3><p>记 B(z) = (2 + z + √(z² + 4z)) / 2。错位反射给出 √B(z²) 的下界。自由划分的完整候选上界为 B(z)。两者之间，带权估计给出 (B(z) + B(z²) / B(z)) / 2。</p></div><div><h3>证明到哪一步了？</h3><p>未加权的黄金比例下界有整数形式的 Lean 证明。带权极限、整体上界、偶数宽度上界是纸面推导。下界只保证有无限多个宽度达到相应增长尺度。条形图展示公式近似值。</p></div></div>
+</div>
+<div class="box">
+<h2>轻行数固定，最终只剩继承</h2>
+<p class="detail">轻行数 q ≤ Q 时，如果宽度不小于下方截止值，首次偏移就不再增加新解。截止值是充分条件，实际停止增长可能更早。</p>
+<div class="row" style="margin-top:18px"><label for="light">轻行数上限 Q</label><select id="light"></select><span class="label" id="steps"></span></div>
+<div class="stats3"><div class="stat"><div class="meta">迭代次数 D</div><strong id="iters"></strong></div><div class="stat"><div class="meta">截止值二进制位数</div><strong id="bits"></strong></div><div class="stat"><div class="meta">有新增时的双重对数上界</div><strong id="dyadic"></strong></div></div>
+<div id="threshold" class="num explain"></div>
+<details><summary>展开每次迭代的位数</summary><p class="prose">设 D = 2Q + 3，从 k = 2(D + 1) 开始。每一步先算 a = 4k²(2D + 1)，再令 k 等于 a 乘以 2a 的二进制位数。迭代 D 次后，与 2D(D + 1) 取较大值。</p><div class="table"><table><thead><tr><th>第几步</th><th>二进制位数</th><th>较上一步增加</th></tr></thead><tbody id="stepTable"></tbody></table></div></details>
+<p class="line">双重对数指 ⌊log₂ ⌊log₂ N⌋⌋，约定 0 的取整对数为 0。<a href="output/pdf/light-cutoff.pdf">见截止值证明</a></p>
+</div>
+</section>
+</main>
+<footer class="wrap footer">
+<div>从偏移 0 到 1，两个相邻权重，每个词至多一个零。所有计算在此页完成，外部材料只在点击链接时打开。</div>
+<div class="links"><a href="notes/golden.md">中文说明</a><a href="output/pdf/displaced-reflection.pdf">错位反射</a><a href="output/pdf/pascal-concentration.pdf">集中上界</a><a href="output/pdf/light-cutoff.pdf">轻行数阈值</a><a href="lean/WordBases/GoldenLimit.lean">增长下界源码</a><a href="lean/WordBases/FoldPairMaximum.lean">精确公式源码</a></div>
+</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
+const fill=(id,value)=>{$(id).textContent=String(value)};
+const C=(n,r)=>{
+ if(!Number.isInteger(n)||!Number.isInteger(r)||r<0||r>n)return 0n;
+ let c=1n;r=Math.min(r,n-r);
+ for(let j=0;j<r;j++)c=c*BigInt(n-j)/BigInt(j+1);
+ return c;
+};
+function fib(n){let a=0n,b=1n;for(let i=0;i<n;i++)[a,b]=[b,a+b];return a}
+const rowZeta=Array.from({length:306},(_,i)=>i%2?-C(305,i):C(305,i));
+function splits(h){
+ if(!Number.isInteger(h)||h<11||h>191||!(h%2))return [];
+ const w=(h-11)/2,parts=[];
+ for(let m=Math.max(0,w-82);m<=Math.min(8,w);m++){
+   const d=w-m,l=C(17,2*m+1),f=C(83+d,2*d+1);
+   parts.push({m,d,l,f,amount:l*f});
+ }
+ return parts;
+}
+const counts=Array.from({length:306},(_,h)=>splits(h).reduce((s,a)=>s+a.amount,0n));
+const total=counts.reduce((x,y)=>x+y,0n);
+check(total===(1n<<16n)*fib(166),'总数不一致');
+function unrank(n,k,r){
+ let f=C(n,k),marks=[];check(r>=0n&&r<f,'序号越界');
+ for(let a=0;a<n&&k;a++){
+   const yes=f*BigInt(k)/BigInt(n-a);
+   if(r<yes){marks.push(a);f=yes;k--}else{r-=yes;f-=yes}
+ }
+ check(k===0&&r===0n,'缺少标记');return marks;
+}
+function ordinal(n,marks){
+ let a=0,r=0n;
+ for(let k=marks.length;k;k--){
+   const c=marks[marks.length-k];
+   check(c>=a&&c<n,'标记逆序');
+   for(;a<c;a++)r+=C(n-a-1,k-1);
+   a++;
+ }
+ return r;
+}
+function decode(cells){
+ const h=cells.length,i=cells.findIndex(c=>c.r===18),j=cells.findIndex(c=>c.r===70)+1;
+ const k=cells.findIndex(c=>c.r===153),m=i,d=k-j;
+ check(j===i+5&&i>=0&&d>=0,'端点错误');
+ const outer=cells.slice(0,i+1).flatMap(c=>[c.t-1,c.r-1]).slice(0,-1);
+ const inner=cells.slice(j,k+1).flatMap((c,r)=>[c.t-70+r,c.r-70+r]).slice(0,-1);
+ let pos=1n;
+ for(const f of splits(h)){
+   if(f.m===m&&f.d===d)return pos+ordinal(17,outer)*f.f+ordinal(83+d,inner);
+   pos+=f.amount;
+ }
+ throw new Error('未找到这一组分段');
+}
+function makeExample(h,rank){
+ check(h>=0&&h<=305&&Number.isInteger(h)&&rank>=1n&&rank<=counts[h],'无此例子');
+ let r=rank-1n,part;
+ for(const p of splits(h)){
+  if(r<p.amount){part=p;break}
+  r-=p.amount;
+ }
+ const {m,d,f}=part;
+ const o=unrank(17,2*m+1,r/f).map(i=>i+1).concat(18);
+ const v=unrank(83+d,2*d+1,r%f).concat(83+d);
+ const outer=[],inner=[];
+ for(let j=0;j<=m;j++)outer.push({l:j?o[2*j-1]:0,t:o[2*j],r:o[2*j+1],group:0});
+ for(let j=0;j<=d;j++)inner.push({l:j?inner[j-1].r:70,t:70+v[2*j]-j,r:70+v[2*j+1]-j,group:3});
+ const duo=(e,w,g)=>{
+    const p=e/(306/w+1);
+    check(Number.isInteger(p)&&p>0&&p<w,'成对区间不合法');
+    return [{l:e-w,t:e-p-1,r:e-p,group:g},{l:e-p,t:e-p,r:e,group:g}];
+ };
+ const rev=(s,b,g)=>s.slice().reverse().map(c=>({l:b-c.r,t:305-c.t,r:b-c.l,group:g}));
+ const cells=[...outer,...duo(36,18,1),...duo(70,34,2),...inner,...rev(inner,306,4),
+   ...rev(duo(70,51,5),306,5),...rev(outer,305,6),{l:305,t:305,r:306,group:7}];
+ const parts=Array(8).fill(0n);
+ let next=0,score=0n;
+ for(const c of cells){
+   check(c.l===next && c.l<=c.t && c.t<c.r && c.t>0 && c.r<=306,'区间未衔接');
+   next=c.r;c.value=BigInt(c.r-c.l)*rowZeta[c.t];score+=c.value;parts[c.group]+=c.value;
+ }
+ check(cells.length===h&&next===306&&score===-1n,'得分错误');
+ check(parts[0]+parts[6]===0n && parts[3]+parts[4]===0n && [1,2,5].every(i=>parts[i]===0n),'分段和错误');
+ check(rank===decode(cells),'编号未还原');
+ return {m,d,h,rank,score,cells,parts};
+}
+function witness(ex){
+ const cuts=ex.cells.map(c=>c.t),S=new Set(cuts);
+ return {t:0,N:305,H:ex.h,ordinal:String(ex.rank),cuts,heavy:ex.cells.map(c=>c.r),score:Number(ex.score),
+    light:Array.from({length:305},(_,i)=>i+1).filter(x=>!S.has(x)),exteriorCells:ex.m+1,centralLeftCells:ex.d+1};
+}
+const btns=(key)=>Array.from(document.querySelectorAll('['+key+']'));
+function press(el,on){el.setAttribute('aria-pressed',String(!!on))}
+function button(label,cb){const el=document.createElement('button');el.textContent=label;el.onclick=cb;return el}
+function options(id,lo,hi,step=1,print=n=>n){
+ const el=$(id);el.replaceChildren();
+ for(let n=lo;n<=hi;n+=step)el.add(new Option(String(print(n)),String(n)));
+}
+function scientific(v){
+ const sign=v<0n?'−':'',raw=String(v<0n?-v:v);
+ if(raw.length<=12)return sign+fmt(BigInt(raw));
+ return sign+raw[0]+'.'+raw.slice(1,6)+'… × 10<sup>'+(raw.length-1)+'</sup>';
+}
+let H=91,rank=1n,activeGroup=-1,example,linear=false;
+const palette=['#72b7a4','#f2bd81','#dfa475','#9bcdc3','#b6d0e0','#e6ad71','#82b6aa','#de6231'];
+const names=['外段','配对 Y','配对 X','中央左','中央右','配对 Z','外段反射','末格'];
+const descriptions=[
+ '区间 [0,18) 的切点都严格在内部。外段端点用 305 去减，映到 [287,305)，两段抵消。',
+ '第一对长度为 16 和 2，切点是 33 和 34。相邻二项式系数的比值为 8，刚好抵消。',
+ '第二对长度为 27 和 7，切点是 62 和 63。二项式系数的比值 243/63 = 27/7。',
+ '在 [70,153) 自由选取每个切点，可以落在区间左端。反射后从 153 起始，与右段相消。',
+ '把中央左段端点用 306 去减，切点用 305 去减。每格长度不变，得分取反。',
+ '右边这对由 [19,70) 反射而来，切点是 245 和 246，对应长度为 10 和 41，得分之和为零。',
+ '外段只用 305 反射端点，恰好在位置 305 前结束。与中央不同的反射方式给最后一格腾出了位置。',
+ '末格 [305,306) 的长度为 1。切点 305 对应 (−1)³⁰⁵ × C(305,305) = −1。'
+];
+
+const maxHeight=counts.indexOf(counts.reduce((a,b)=>a>b?a:b));
+const atMiddle=h=>(counts[h]+1n)/2n;
+const bars=[];
+function histogram(){
+ const cap=Number(counts[maxHeight]);
+ for(let i=11;i<=191;i+=2){
+  const c=Number(counts[i]);
+  if(!bars[i]){
+   const b=button('',()=>selectHeight(i));
+   b.append(document.createElement('span'));b.title='H = '+i+' · '+fmt(counts[i])+' 组';
+   b.setAttribute('aria-label',b.title);bars[i]=b;
+   b.onkeydown=e=>{
+    const k=({ArrowLeft:i-2,ArrowRight:i+2,Home:11,End:191})[e.key];
+    if(k!==undefined){e.preventDefault();if(bars[k]){selectHeight(k);bars[k].focus()}}
+   };
+   $('hist').append(b);
+  }
+  press(bars[i],i===H);bars[i].tabIndex=i===H?0:-1;
+  const frac=linear?c/cap:Math.log(1+c)/Math.log(1+cap);
+  bars[i].style.setProperty('--ht',(frac*100).toFixed(5)+'%');
+ }
+ fill('scale',linear?'线性刻度 ⇄':'对数刻度 ⇄');
+ $('scale').title=linear?'改用 log(1 + 数量) 的刻度':'改用线性刻度';
+}
+function draw(){
+ if(!example||$('mirror').hidden)return;
+ const svg=$('diagram'),w=Math.max(233,Math.round(svg.getBoundingClientRect().width)),x=t=>10+(w-25)*t/306;
+ svg.setAttribute('viewBox','0 0 '+w+' 119');
+ let out='<title>八段拼接，末格单独贡献负一</title>';
+ const mirror=[6,-1,-1,4,3,-1,0,-1][activeGroup];
+ const ticks=w>=730?[0,18,36,70,153,236,287,306]:w>=430?[0,36,70,153,236,287,306]:[0,70,153,236,306];
+ for(const c of example.cells){
+  const on=activeGroup<0||activeGroup===c.group||mirror===c.group;
+  const a=x(c.l),b=x(c.r),p=x(c.t+.5),wide=(b-a)>2.4;
+  out+='<g opacity="'+(on?1:0.27)+'"><title>'+names[c.group]+'　['+c.l+', '+c.r+') · 切点 '+c.t+'</title>';
+  out+='<rect x="'+a+'" y="34" width="'+(b-a)+'" height="43" fill="'+palette[c.group]+'" stroke="'+(wide?'#fffefa':'none')+'" stroke-width=".8"/>';
+  out+='<path stroke="'+(c.group===7?'#b4370e':'#154b49')+'" stroke-width="'+(c.group===7?2:Math.min(1.6,(b-a)*.6))+'" d="M'+p+' 62v15"/></g>';
+ }
+ for(const t of ticks){
+  out+='<path d="M'+x(t)+' 78v6" stroke="#8c9996"/><text x="'+x(t)+'" y="101" text-anchor="middle" class="tick">'+t+'</text>';
+ }
+ out+='<path stroke="#526a6a" stroke-dasharray="3 2" d="M'+x(153)+' 23v61"/>';
+ out+='<path d="M'+x(305.5)+' 34v-11h-14" fill="none" stroke="#aa4825"/><text x="'+(x(305.5)-17)+'" y="25" font-size="16" fill="#aa4825" font-weight="700" text-anchor="end">−1</text>';
+ for(const [a,b,txt,short] of [[0,18,'外段',''],[18,70,'配对 Y + X',''],[70,153,'中央左','左'],[153,236,'中央右','右'],[236,287,'配对 Z','']]){
+  const t=x(b)-x(a)>((txt.length+1)*14)?txt:short;
+  if(t)out+='<text x="'+x((a+b)/2)+'" y="24" fill="#0b5a54" font-size="13" text-anchor="middle">'+t+'</text>';
+ }
+ svg.innerHTML=out;
+}
+function cellList(){
+ const table=$('cellTable').tBodies[0];table.replaceChildren();
+ const frag=document.createDocumentFragment();
+ example.cells.forEach((c,j)=>{
+   const tr=document.createElement('tr');
+   if(activeGroup===c.group)tr.className='selected';
+   for(const v of [j+1,names[c.group],'['+c.l+', '+c.r+')',c.t,c.value]){
+     const td=tr.insertCell();td.textContent=String(v);if(typeof v==='bigint')td.className='long num';
+   }
+   frag.append(tr);
+ });
+ table.append(frag);
+}
+function highlight(i){
+ activeGroup=i;draw();Array.from($('legend').children).forEach((el,j)=>press(el,i===j-1));
+ const desc=i<0?'两侧外段相消，两段中央相消，三对相邻切点分别给出零。把剩下的末格加上，总分为 −1。':descriptions[i];
+ const n=example.cells.filter(c=>c.group===i).length;
+ $('explain').innerHTML=desc+(i<0?'':'　<strong>'+n+' 格 · 本段得分 '+scientific(example.parts[i])+'</strong>');
+ if($('tableFold').open)cellList();
+}
+function showExample(r){
+ example=makeExample(H,r);rank=r;
+ $('rank').value=String(r);$('rank').setAttribute('aria-invalid','false');$('rankError').hidden=true;
+ $('prev').disabled=$('first').disabled=r===1n;
+ $('next').disabled=$('last').disabled=r===counts[H];
+ fill('shape','外段 '+(example.m+1)+' 格 · 中央左 '+(example.d+1)+' 格 · 总计 '+H+' 格');
+ fill('status','得分 −1　·　已还原序号');
+ $('raw').value=JSON.stringify(witness(example));highlight(activeGroup);
+}
+function selectHeight(h,r=atMiddle(h)){
+ H=h;$('height').value=String(H);
+ fill('countLabel','H = '+H+'　·　已构造的词基数');
+ $('compact').innerHTML=scientific(counts[H]);$('fullCount').innerHTML=fmt(counts[H]).replaceAll(',',',<wbr>');
+ histogram();showExample(r);
+}
+function applyRank(){
+ const v=$('rank').value.trim();
+ if(!/^[1-9][0-9]{0,71}$/.test(v)||BigInt(v)>counts[H]){
+  $('rankError').hidden=false;
+  fill('rankError','请输入 1 到 '+String(counts[H])+' 的正整数，不加前导零或分隔符。下方仍显示上次通过的例子。');
+  $('rank').setAttribute('aria-invalid','true');$('rank').focus();return;
+ }
+ showExample(BigInt(v));
+}
+options('height',11,191,2);$('height').onchange=()=>selectHeight(Number($('height').value));
+$('rank').onkeydown=e=>{if(e.key==='Enter')applyRank()};
+$('go').onclick=applyRank;
+$('first').onclick=()=>showExample(1n);$('mid').onclick=()=>showExample(atMiddle(H));$('last').onclick=()=>showExample(counts[H]);
+$('prev').onclick=()=>showExample(rank-1n);$('next').onclick=()=>showExample(rank+1n);
+$('scale').onclick=()=>{linear=!linear;histogram()};
+$('peak').onclick=()=>selectHeight(maxHeight);$('simple').onclick=()=>selectHeight(11,1n);
+$('tableFold').ontoggle=()=>{if($('tableFold').open)cellList()};
+$('selectAll').onclick=()=>{$('raw').focus();$('raw').select()};
+$('grand').innerHTML=fmt(total).replaceAll(',',',<wbr>');
+for(let i=-1;i<8;i++){
+ const b=button(i<0?'全部':names[i],()=>highlight(activeGroup===i?-1:i));
+ if(i>=0){const dot=document.createElement('span');dot.className='spot';dot.style.background=palette[i];b.prepend(dot)}
+ $('legend').append(b);
+}
+selectHeight(maxHeight);window.addEventListener('resize',draw);
+
+// Free cells can put the mark on either endpoint of the discrete segment.
+function freeStrips(n){
+ const rows=[],v=Array(n).fill(0),pieces=[];
+ function visit(a){
+   if(a===n){rows.push({digits:v.slice(),pieces:pieces.slice()});return}
+   for(let b=a+1;b<=n;b++)for(let c=a;c<b;c++){
+     v[c]=b-a;pieces.push([a,b,c]);visit(b);pieces.pop();v[c]=0;
+   }
+ }
+ visit(0);return rows;
+}
+function enumerate(n,sign){
+ const strips=freeStrips(n),radix=2*n+1,num=strips.length;
+ const encode=digits=>digits.reduce((a,v)=>a*radix+v,0);
+ const codes=strips.map(s=>encode(s.digits)),bins=new Map();
+ for(let i=0;i<num;i++)for(let j=0;j<num;j++){
+   const key=codes[i]+sign*codes[j];
+   if(!bins.has(key))bins.set(key,[]);
+   bins.get(key).push(i*num+j);
+ }
+ const getPair=serial=>[strips[Math.floor(serial/num)],strips[serial%num]];
+ const decodeKey=key=>{const [p,q]=getPair(bins.get(key)[0]);return p.digits.map((v,i)=>v+sign*q.digits[i])};
+ const bestDigits=Array(n).fill(sign===1?2:0),bestKey=encode(bestDigits);
+ const maximum=sign===1?(2**(n+1)+(-1)**n)/3:num;
+ const winners=Array.from(bins.keys()).filter(k=>bins.get(k).length>=maximum);
+ check(num===Number(fib(2*n))&&new Set(codes).size===num,'自由分段数错误');
+ check(winners.length===1&&winners[0]===bestKey&&bins.get(bestKey).length===maximum,'最大值异常');
+ return {n,sign,num,strips,bins,encode,getPair,decodeKey,bestDigits,bestKey,maximum};
+}
+let catalogue,selected=[],matches=[],pairIndex=0,altKeys=[],altIndex=0;
+function tiles(id,s){
+ const el=$(id);el.replaceChildren();el.style.setProperty('--k',catalogue.n);
+ for(const [a,b,c] of s.pieces){
+   const tile=document.createElement('div');tile.className='tile'+(id==='rightTiles'?' right':'');
+   tile.style.gridColumn='span '+(b-a);tile.style.setProperty('--span',b-a);
+   tile.title='['+a+', '+b+') · 切点 '+c;
+   for(let t=a;t<b;t++){
+     const spot=document.createElement(t===c?'b':'span');
+     spot.textContent=String(s.digits[t]);tile.append(spot);
+   }
+   el.append(tile);
+ }
+}
+function viewPair(i){
+ const {n,sign,maximum,bestKey,encode,getPair}=catalogue;
+ pairIndex=i;const size=matches.length;
+ $('backPair').disabled=i===0;$('nextPair').disabled=i+1>=size;
+ $('tilecanvas').hidden=!size;
+ if(!size){
+   fill('pairStatus','0 对');fill('pairExplain','没有这样的拆分。可以换一个向量，或回到最大值。');
+   $('leftTiles').replaceChildren();$('rightTiles').replaceChildren();return;
+ }
+ const [a,b]=getPair(matches[i]);
+ check(selected.every((t,j)=>a.digits[j]+sign*b.digits[j]===t),'逐位运算错误');
+ fill('operation',sign===1?'加上第二段':'减去第二段');
+ tiles('leftTiles',a);tiles('rightTiles',b);
+ fill('pairStatus','第 '+(i+1)+' 对，共 '+size+' 对');
+ const special=encode(selected)===bestKey;
+ const msg=special?(sign===1?'全 2 向量是唯一的最大点。':'零向量对应两段完全相同。'):
+   '与最大重数相差 '+(maximum-size)+' 对。';
+ fill('pairExplain',msg+'每一块是一个区间，深色位置标记切点。'+(sign===1?'和':'差')+'向量的各位之和为 '+(sign===1?2*n:0)+'。');
+}
+function chooseVector(d){
+ selected=d.slice();
+ const inputs=$('vector').querySelectorAll('select');
+ d.forEach((v,i)=>inputs[i].value=String(v));
+ matches=catalogue.bins.get(catalogue.encode(d))||[];
+ viewPair(0);
+}
+function loadPairs(n,sign){
+ catalogue=enumerate(n,sign);
+ const {num,maximum,bins,bestKey,bestDigits}=catalogue;
+ $('length').value=String(n);press($('plus'),sign===1);press($('minus'),sign===-1);
+ fill('allPairs',fmt(num*num));fill('maxCount',maximum);fill('vectorCount',fmt(bins.size));
+ const v=$('vector');v.replaceChildren();
+ for(let i=0;i<n;i++){
+  const el=document.createElement('div'),label=document.createElement('label'),sel=document.createElement('select');
+  label.htmlFor=sel.id='v'+i;label.textContent='x'+(i+1);el.append(label,sel);v.append(el);
+  options(sel.id,sign===1?0:-n,sign===1?2*n:n);
+  sel.onchange=()=>{const d=selected.slice();d[i]=Number(sel.value);chooseVector(d)};
+ }
+ altKeys=Array.from(bins.keys()).filter(k=>k!==bestKey).sort((a,b)=>bins.get(b).length-bins.get(a).length);
+ altIndex=0;$('otherPair').disabled=altKeys.length===0;
+ chooseVector(bestDigits);
+}
+options('length',1,7);$('length').value='7';
+$('length').onchange=()=>loadPairs(Number($('length').value),catalogue.sign);
+$('plus').onclick=()=>loadPairs(catalogue.n,1);$('minus').onclick=()=>loadPairs(catalogue.n,-1);
+$('maxPair').onclick=()=>chooseVector(catalogue.bestDigits);
+$('otherPair').onclick=()=>{
+ const key=altKeys[altIndex++%altKeys.length];
+ chooseVector(catalogue.decodeKey(key));
+};
+$('backPair').onclick=()=>viewPair(pairIndex-1);$('nextPair').onclick=()=>viewPair(pairIndex+1);
+
+const B=z=>(2+z+Math.sqrt(z*z+4*z))/2;
+function constants(z){
+ const a=B(z),b=B(z*z);
+ return [Math.sqrt(b),(a+b/a)/2,a];
+}
+function growth(){
+ const z=2**(Number($('tilt').value)/10),list=constants(z);
+ fill('z',z.toFixed(5));
+ $('meters').replaceChildren();
+ for(let i=0;i<3;i++){
+   const m=document.createElement('div');m.className='meter';
+   const label=['反射下界','整体上界','自由候选上界'][i];
+   m.innerHTML='<span>'+label+'</span><div class="track"><i style="--pct:'+(100*list[i]/list[2])+'%;background:'+['#177867','#b15a32','#a2b3aa'][i]+'"></i></div><b>'+list[i].toFixed(6)+'</b>';
+   $('meters').append(m);
+ }
+ const even=(9-Math.sqrt(5))/4;
+ fill('parity',z===1?'只取偶数宽度时，上界可降到 (9 − √5) / 4 ≈ '+even.toFixed(6)+'。目前的错位反射构造使用奇数宽度。':
+    'z '+(z<1?'< 1 时重行多的解权重较小。':'> 1 时重行多的解权重较大。')+'图中上下界相差约 '+(list[1]-list[0]).toFixed(6)+'。');
+}
+function cutoff(q){
+ const D=2*q+3,d=BigInt(D),bits=t=>t.toString(2).length;
+ let k=2n*(d+1n),steps=[bits(k)];
+ for(let i=1;i<=D;i++){
+  const a=4n*k*k*(2n*d+1n);
+  k=a*BigInt(bits(2n*a));steps.push(bits(k));
+ }
+ const t=2n*d*(d+1n),value=k<t?t:k;
+ const bound=D+Math.floor(Math.log2(4*Math.floor(Math.log2(D))+24));
+ const dyadic=Math.floor(Math.log2(bits(value-1n)-1));
+ check(dyadic<=bound,'取整对数估计失败');
+ return {D,steps,value,bits:bits(value),bound,dyadic};
+}
+function cutoffView(){
+ const q=Number($('light').value),r=cutoff(q);
+ fill('iters',r.D);fill('bits',fmt(r.bits));fill('dyadic',r.bound);
+ fill('steps','q ≤ '+q+' 时，若仍有新增，N 必须小于截止值。');
+ const top='2^'+fmt(r.bits-1)+' ≤ 截止值 < 2^'+fmt(r.bits);
+ fill('threshold',r.bits<500?'截止值为 '+String(r.value)+'。':top+'。截止值减 1 的双重对数为 '+r.dyadic+'。');
+ $('stepTable').replaceChildren();
+ r.steps.forEach((v,i)=>{
+  const tr=$('stepTable').insertRow();for(const s of [i,fmt(v),i?'+'+fmt(v-r.steps[i-1]):'起始'])tr.insertCell().textContent=s;
+ });
+}
+$('tilt').oninput=growth;$('resetTilt').onclick=()=>{$('tilt').value='0';growth()};
+options('light',0,7);$('light').onchange=cutoffView;
+let loadedRates=false;
+function switchPane(name){
+ for(const link of btns('data-pane')){
+   const on=link.dataset.pane===name;
+   $(link.dataset.pane).hidden=!on;press(link,on);
+ }
+ if(name==='pairs'&&!catalogue)loadPairs(7,1);
+ if(name==='rates'&&!loadedRates){growth();cutoffView();loadedRates=true}
+ if(name==='mirror')draw();
+}
+for(const link of btns('data-pane'))link.onclick=()=>switchPane(link.dataset.pane);
+</script>
+</body>
+</html>

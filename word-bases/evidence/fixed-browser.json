@@ -1,0 +1,25 @@
+{
+  "profileAudit": {
+    "profiles": 2055,
+    "small": 708,
+    "changes": 1,
+    "tests": 5013
+  },
+  "countAudit": 129,
+  "offsets": [
+    0,
+    1,
+    2,
+    256
+  ],
+  "widths": [
+    1380,
+    768,
+    393,
+    320
+  ],
+  "links": "file",
+  "example": "5 31 47 62 255 383 447 507",
+  "errors": [],
+  "requests": []
+}

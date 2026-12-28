@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>第四条重行 · 新增解从哪里来</title>
+<style>
+:root{--paper:#f3f3ea;--white:#fffef8;--ink:#143638;--jade:#04685f;--green:#087563;--muted:#4d6866;--line:#d7dfd4;--leaf:#e1f0e6;--amber:#9c411c;--gold:#f4af6a;--peach:#fce9d9;--serif:Georgia,"Songti SC",SimSun,serif;--mono:"Cascadia Mono",Consolas,monospace;--font:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font:15px/1.7 var(--font)}
+*{box-sizing:border-box}[hidden]{display:none!important}body,p,h1,h2,h3,figure,ul{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,select,summary{cursor:pointer}button{border-radius:8px;border:1px solid var(--line);background:var(--white);padding:7px 13px;line-height:1.45;color:var(--jade)}
+button:hover,button[aria-pressed=true],button.active{background:var(--leaf);border-color:var(--jade)}button:disabled{opacity:.46;cursor:not-allowed}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid #cd7b32;outline-offset:3px}
+h1,h2,h3{line-height:1.38}h1{font:700 clamp(32px,4.2vw,54px)/1.2 var(--serif);margin:18px 0 12px;letter-spacing:.03em}h1 i{font-style:normal;color:var(--gold)}
+h2{font-size:21px;letter-spacing:.01em}h3{font-size:16px}b,strong{font-weight:650}
+.page{width:min(1188px,calc(100% - 68px));margin:auto}
+header{background:#103d3e;color:#fcfbee;border-top:4px solid #d9884c}
+header .page{padding-top:24px}header a{color:#daeee8}header a:hover{color:var(--gold)}
+.row,.spread,.actions,.tabs,.links,.examples,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}.links{font-size:13px;gap:18px}
+.id,.eyebrow{font:600 12px/1.45 var(--mono);letter-spacing:.14em;color:#a4d6c7}.eyebrow{color:var(--green);margin-bottom:5px}
+.symbol{display:inline-flex;align-items:flex-end;gap:4px;padding-right:12px;vertical-align:middle}.symbol i{display:block;width:5px;background:#98c9b8;height:11px}.symbol i:nth-child(2){height:15px}.symbol i:nth-child(3){height:19px}.symbol i:nth-child(4){height:23px;background:var(--gold)}
+header p{color:#deebe4;max-width:740px;letter-spacing:.015em;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:center}
+.hero-art{font:500 13px/1.45 var(--mono);color:#c7ded5;text-align:right}
+.hero-art svg{display:block;width:100%;height:auto}
+.tabs{gap:7px}.tabs button{border:1px solid transparent;background:transparent;color:#dceae3;border-radius:10px 10px 0 0;padding:12px 24px;font-weight:600}
+.tabs button:hover{border-color:#81b09e}.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:transparent}
+.tabs span{font:600 13px var(--mono);padding-right:8px;color:#a0cbbd}.tabs button[aria-pressed=true] span{color:var(--amber)}
+main{padding:26px 0 35px}.layout{display:grid;grid-template-columns:316px minmax(0,1fr);gap:20px;align-items:start}.stack{display:grid;gap:16px;min-width:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:22px 24px;min-width:0;box-shadow:0 3px 9px #20372e03}
+aside .panel{padding:20px}aside .panel>p,summary+p,.panel h2+p,.panel h3+p{margin-top:8px}.sub,.small,small,.hint,label span{color:var(--muted);font-size:13px;line-height:1.72;font-weight:400}
+.sub{font-size:14px}.sample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:15px}
+.sample button,.examples button,.mini{font-size:13px;padding:7px 5px}.mini{padding:7px 10px}
+label{display:block;font-weight:650;font-size:14px;margin-top:13px}label span{float:right}
+input,select{display:block;width:100%;background:white;border:1px solid #b3c4b8;border-radius:8px;padding:8px 10px;margin-top:5px;font:16px/1.45 var(--mono)}
+select{font:15px var(--font);height:41px}input:focus,select:focus{border-color:var(--green)}
+.primary{background:var(--jade);color:#fff;font-weight:650;border:1px solid var(--jade);width:100%;padding:10px 13px;margin-top:16px}
+.primary:hover{background:#064f4b}.actions{gap:7px;margin-top:12px}.actions button{flex:1;white-space:nowrap;font-size:13px;padding:7px}
+.hint{margin-top:10px;overflow-wrap:anywhere}.warn{background:var(--peach);color:#8e3b14;padding:10px 12px;border-left:3px solid var(--amber);font-size:14px;margin-top:13px;overflow-wrap:anywhere}.warn:empty{display:none}
+.halves,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tag{max-width:100%;overflow-wrap:anywhere;font-weight:650;font-size:13px;line-height:1.5;border-radius:6px;background:var(--leaf);color:var(--jade);padding:5px 10px}
+.tag.amber,.tag.alt{color:var(--amber);background:var(--peach)}
+.rule{border-left:3px solid var(--green);padding-left:13px}.focus{border-top:3px solid var(--jade)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.metrics>div{border-left:1px solid var(--line);padding-left:18px;min-width:0}.metrics>div:first-child{padding:0;border:0}
+.metrics b,.big{display:block;font:700 32px/1.24 var(--serif);color:var(--jade);margin-top:4px;overflow-wrap:anywhere}
+.metrics .rust,.rust{color:var(--amber)}.panel input{max-width:100%}.hero-art svg text{font-variant-numeric:tabular-nums}.metrics b.long,.big.long{font:600 18px/1.6 var(--mono)}.metrics b.huge{font-size:14px}.mono,.formula,.digits{font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.formula{font-size:16px;color:var(--ink);background:#eff4eb;border-radius:8px;padding:12px 15px;margin-top:13px;line-height:1.65}
+.narrative{font-size:14px;line-height:1.85}.narrative p+p{margin-top:8px}.keyline{font:500 14px/1.75 var(--mono);margin-top:9px;overflow-wrap:anywhere}
+.dot{display:inline-block;height:10px;width:10px;border-radius:50%;margin-right:6px;background:var(--green)}.dot.alt{background:#cb6731}.dot.hollow{background:transparent;border:1.5px solid var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:10px;gap:15px}
+.track{overflow-x:auto;padding:16px 1px 12px;scrollbar-width:thin}
+.strip{display:flex;align-items:stretch;gap:5px}.cell{display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--green);border-radius:6px;background:#edf5ed;min-width:0;padding:9px 5px;text-align:center;color:var(--jade)}
+.cell.neg{border-top-color:#bd5b2d;color:var(--amber);background:#fbf0e6}.cell.none{border-top-color:#9fae9f;color:var(--muted);background:#f3f4ee}
+.cell small{font:500 12px/1.55 var(--mono);white-space:nowrap}.cell b{font:600 15px/1.6 var(--mono);margin-top:4px}
+.nodes{display:flex;justify-content:space-evenly;align-items:center;gap:3px;margin-top:7px}
+.node{border:1px solid #99b0a2;color:var(--muted);padding:0;background:var(--white);border-radius:50%;height:34px;width:34px;flex:none;font:600 14px var(--mono);display:inline-grid;place-items:center}
+.node.hit{background:var(--green);border-color:var(--green);color:white}.neg .node.hit{background:var(--amber);border-color:var(--amber)}
+button.node:hover{box-shadow:0 0 0 3px #d9a35b}button.node:focus-visible{outline-offset:1px}
+.details,.mathbox{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-width:0}summary{font-size:14px;font-weight:600;color:var(--jade)}.scroll{max-width:100%;overflow:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:14px;margin:10px 0 2px}
+th,td{border-bottom:1px solid #e0e6de;padding:8px 10px}th{font-size:13px;color:var(--muted);background:#f0f4ec;font-weight:600}td{font-family:var(--mono)}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tr:hover td{background:#f4f7ee}
+.matrix{margin:12px auto 0;width:auto;border-left:2px solid #94aa99;border-right:2px solid #94aa99}.matrix td{padding:4px 10px;text-align:right;border:0}
+.tiled{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tiled span{border:1px solid #d8e8d9;padding:5px 8px;background:#eff7ef;font:500 14px var(--mono);color:var(--jade);border-radius:6px;overflow-wrap:anywhere}
+.tiled span.neg{color:var(--amber);border-color:#f0d5c0;background:#fff0e3}
+.stack .expand{padding:14px 20px}.tight{margin-top:9px}.examples{gap:7px;margin-top:12px}.examples button{padding-inline:11px}
+.exact{overflow-wrap:anywhere;font-family:var(--mono);font-size:14px;margin-top:10px}.status{font-weight:600;font-size:14px;color:var(--jade);padding-top:10px}
+.hist{align-items:stretch;display:flex;gap:4px;height:183px;margin-top:20px;border-bottom:1px solid var(--line)}
+.hist button{flex:1;min-width:0;border:1px solid transparent;border-radius:6px 6px 0 0;padding:0;position:relative;display:flex;align-items:center;justify-content:end;flex-direction:column;background:transparent}
+.hist button::after{content:attr(data-n);font:11px var(--mono);color:var(--muted);position:absolute;top:100%;margin-top:6px}
+.hist button:hover,.hist button[aria-pressed=true]{background:#e0eee4;border:1px solid #8ab6aa}
+.bars{width:72%;border-radius:3px 3px 0 0;overflow:hidden;display:flex;flex-direction:column}.minus{background:var(--green)}.plus{background:#cb6731}.zero{background:#becdc2;height:2px}
+.histHelp{margin-top:28px}.trig{border:0;font:inherit;background:transparent;padding:2px 5px;text-decoration:underline;text-underline-offset:3px}
+.activeRow td{background:#ecf6ee}.activeRow .trig{font-weight:700}
+.foot{margin-top:22px;border-top:1px solid #cdd4c7;display:flex;gap:10px 25px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 0 10px;font-size:13px;color:var(--muted)}
+:where(aside,section,article,.stack,.layout,.duo>div,.halves>div,div,p,main,details,.spread,.row){min-width:0}
+@media(max-width:1020px){.page{width:calc(100% - 40px)}.layout{grid-template-columns:280px minmax(0,1fr);gap:14px}.panel,aside .panel{padding:18px}.hero{grid-template-columns:minmax(0,1fr) 250px}.hist{gap:1px}.hist button:nth-child(odd)::after{content:""}}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}.hero{display:block}.hero-art{display:none}.tabs{gap:2px}.tabs button{flex:1;padding:12px 10px;white-space:nowrap}.tabs span{padding-right:5px}aside .info{display:none}.page{width:calc(100% - 32px)}.sample{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics>div{padding-left:12px}.stack{gap:13px}main{padding-top:16px}.metrics b{font-size:28px}.hist{height:138px}.panel{padding:17px 18px}}
+@media(max-width:470px){.page{width:calc(100% - 24px)}.panel,aside .panel{padding:14px}.links{gap:12px}.id{font-size:11px}.tabs button{font-size:14px;padding:10px 5px}.tabs span{display:none}header p{font-size:14px}h2{font-size:19px}.sample button,.examples button{font-size:12px}.metrics>div{padding-left:7px}.metrics{gap:5px}.metrics b{font-size:25px}.metrics b.long{font-size:14px}.metrics .small,small{font-size:12px}.metrics b.huge{font-size:12px}.hist button:nth-child(2n+2)::after{content:""}.hist button:nth-child(4n+4)::after{content:attr(data-n)}.hist button,.hist button[aria-pressed=true]{border:0}.bars{width:87%}.formula{font-size:14px}.halves{gap:8px}.legend{gap:8px}.sample{gap:5px}.node{width:30px;height:30px}.hero h1{font-size:30px}.solo{display:none}.eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.sample button,.actions button{transition:box-shadow .15s}}
+@media print{header{color:var(--ink);background:white}header p,header a,header .id{color:var(--ink)}.page{width:100%}nav.tabs,aside,footer,.hero-art,.links{display:none}.layout{display:block}.panel{break-inside:avoid}.track,.scroll{overflow:visible}.stack{gap:8px}.cell{border:1px solid}.node{border:1px solid #1f6154}.node.hit{color:black;font-weight:700;border:3px solid #1f6154}}
+</style>
+</head>
+<body>
+<header>
+ <div class="page">
+  <div class="spread"><div class="id"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>WORD BASES &nbsp; / &nbsp; 06</div>
+  <div class="links"><a href="output/pdf/first-arrivals.pdf">分类稿 ↗</a><a href="output/pdf/arrival-density.pdf">密度稿 ↗</a><a href="notes/shift.md">中文推导 ↗</a></div></div>
+  <div class="hero"><div>
+   <h1>第四条<i>重行</i></h1>
+   <p>三条重行时，第一次偏移在所有宽度中只多出一组解。增加到四条，新增数量就能随宽度无界增长。</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 310 102" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke-width="1.5" stroke="#8fc3af"><path d="M10 53H300" stroke="#739e92"/><path d="M15 47v-8h134v8m5 0v-8h89v8m5 0v-8h44v8"/>
+    <circle cx="23" cy="53" r="5" fill="#103d3e"/><circle cx="69" cy="53" r="5" fill="#103d3e"/>
+    <circle cx="115" cy="53" r="7" fill="#9fcfbb"/><circle cx="161" cy="53" r="7" fill="#f4af6a" stroke="#f4af6a"/><circle cx="207" cy="53" r="5" fill="#103d3e"/>
+    <circle cx="253" cy="53" r="7" fill="#f4af6a" stroke="#f4af6a"/><circle cx="299" cy="53" r="4" fill="#103d3e"/></g>
+    <g fill="#d7ece2" font-family="Consolas, monospace" font-size="14" text-anchor="middle"><text x="82" y="26">+45</text><text fill="#f7bc7c" x="199" y="26">−40</text><text fill="#f7bc7c" x="270" y="26">−6</text>
+    <text x="23" y="79">0</text><text x="69" y="79">1</text><text x="115" y="79">2</text><text x="161" y="79">3</text><text x="207" y="79">4</text><text x="253" y="79">5</text><text x="299" y="79">6</text></g>
+   </svg>
+  </div></div>
+  <nav class="tabs" aria-label="研究主题">
+   <button id="openCalc" aria-controls="calc" aria-pressed="true"><span>01</span>验算词集</button>
+   <button id="openGen" aria-controls="gen" aria-pressed="false"><span>02</span>构造新解</button>
+   <button id="openData" aria-controls="data" aria-pressed="false"><span>03</span>查看计数</button>
+  </nav>
+ </div>
+</header>
+<main class="page">
+<section class="layout" id="calc" aria-labelledby="openCalc">
+ <aside class="stack">
+  <div class="panel">
+   <div class="eyebrow">01 / 输入</div><h2>选一组节点</h2>
+   <div id="samples" class="sample"></div>
+   <label for="light">轻节点 E <span>允许留空</span></label><input id="light" type="text" value="1 4 6" maxlength="120" autocomplete="off" spellcheck="false">
+   <label for="heavy">重节点 Y <span>至少一个</span></label><input id="heavy" type="text" value="3 5 6" maxlength="120" autocomplete="off" spellcheck="false">
+   <label for="offset">偏移 m <span>0 至 5</span></label><input id="offset" inputmode="numeric" value="1" maxlength="3">
+   <button id="apply" class="primary">计算行列式</button>
+   <div class="warn" id="calcWarn" role="alert"></div>
+   <p class="hint">用空格或逗号分隔。同一层内节点不重复，两层合计至多 14 个。页面只做本地整数运算。</p>
+  </div>
+  <div class="panel info"><h3>节点怎样变成词</h3><div class="narrative tight"><p>宽度 N 是节点总数。轻词有 m+N−2 个 1，重词多一个 1。</p><p>节点 x 大于 1 时，在第 x−1 个 1 后插入一个 0。节点 1 对应全 1 词，也可得到空词。</p><p>给每个词末尾添一个 1，节点不变。若新解中有词以 0 结尾，它就不能这样得到。</p></div></div>
+ </aside>
+ <div class="stack" id="calcResults" aria-live="polite">
+  <article class="panel focus">
+   <div class="spread"><h2 id="calcTitle"></h2><span class="tag" id="resultTag"></span></div>
+   <div class="metrics">
+    <div><span class="small">原始行列式</span><b id="raw"></b></div>
+    <div><span class="small">压缩后绝对值</span><b id="compact"></b></div>
+    <div><span class="small">首次可用偏移</span><b id="earliest"></b></div>
+   </div>
+   <p class="narrative" id="explain"></p>
+   <div class="formula" id="countLine"></div>
+  </article>
+  <article class="panel">
+   <div class="spread"><h2>让每段留下一个切点</h2><button class="mini" id="undoCut">恢复切点</button></div>
+   <p class="sub" id="trackIntro"></p>
+   <div class="track" id="track"></div>
+   <div id="legend" class="legend"><span><i class="dot"></i>正贡献</span><span><i class="dot alt"></i>负贡献</span><span><i class="dot hollow"></i>未选位置</span></div>
+   <div class="formula" id="scoreLine"></div>
+   <p class="hint" id="extra"></p>
+  </article>
+  <article class="panel">
+   <div class="spread"><h2>回到二进制词</h2><span class="tag">精确整数</span></div>
+   <div class="scroll" id="wordRows"></div>
+   <details class="details"><summary>展开原始矩阵与递推</summary>
+    <p class="sub">空词的初值为 [1, 0, …]。每读一位 b，用旧行更新 Bⱼ ← (j+1) Bⱼ + b Bⱼ₋₁，取下标 m 至 m+N−1 的 N 列。行序为先轻后重，各层内按节点递增。</p>
+    <div id="matrixA" class="scroll"></div>
+   </details>
+   <details class="details"><summary>展开压缩矩阵</summary>
+    <p class="sub" id="compactNote"></p><div id="matrixG" class="scroll"></div>
+   </details>
+  </article>
+ </div>
+</section>
+<section class="layout" id="gen" aria-labelledby="openGen" hidden>
+ <aside class="stack">
+  <div class="panel">
+   <div class="eyebrow">02 / 构造</div><h2>生成一组新增解</h2>
+   <label for="kind">选择构造</label>
+   <select id="kind"><option value="four">四条重行 · 同宽度不同解</option><option value="range">五条及以上 · 同时构造</option><option value="mirror">镜像构造 · 指数增长</option></select>
+   <div id="fourInputs">
+    <label for="fourN">宽度 N</label><select id="fourN"><option value="2309">2,309 · 两个比值</option><option value="41">41 · 直接验行列式</option></select>
+   </div>
+   <div id="rangeInputs" hidden>
+    <div class="halves"><div><label for="rs">参数 s</label><input id="rs" value="27" maxlength="3" inputmode="numeric"></div><div><label for="rh">重行数 H</label><input id="rh" value="6" maxlength="4" inputmode="numeric"></div></div>
+    <p class="hint">1 ≤ s ≤ 32，5 ≤ H ≤ 6s+5。宽度为 84s+41。</p>
+   </div>
+   <div id="mirrorInputs" hidden>
+    <div class="halves"><div><label for="ms">参数 s</label><input id="ms" value="10" maxlength="3" inputmode="numeric"></div><div><label for="md">参数 d</label><input id="md" value="4" maxlength="3" inputmode="numeric"></div></div>
+    <p class="hint">2 ≤ s ≤ 25，0 ≤ d &lt; s。宽度为 6s+5，重行数为 2d+7。</p>
+   </div>
+   <label for="ordinal">序号 <span>从 1 开始</span></label><input id="ordinal" value="1" maxlength="90" inputmode="numeric" autocomplete="off">
+   <div class="actions"><button id="prevKey">上一组</button><button id="nextKey">下一组</button><button id="lastKey">末组</button></div>
+   <button class="primary" id="generate">按序号生成</button>
+   <div class="warn" id="genWarn" role="alert"></div>
+   <p class="hint">序号只遍历所选构造。即使出现很大的组合数，也能直接跳到末组。</p>
+  </div>
+  <div class="panel info"><h3>为什么分界是 4</h3><p class="sub">一条或两条重行时，任意偏移都没有新增。三条重行在首次偏移只有宽度 6 的唯一例外。从四条起，任给目标 k，存在任意大的宽度 N，能让 4 至 ⌊N/14⌋ 条重行同时各有至少 k 组新增。</p><p class="hint"><a href="lean/WordBases/ShiftThreshold.lean">读 Lean 定理</a></p></div>
+ </aside>
+ <div class="stack" id="genResults" aria-live="polite">
+  <article class="panel focus">
+   <div class="spread"><h2 id="genTitle"></h2><span class="tag" id="genTag"></span></div>
+   <div class="metrics">
+    <div><span class="small">宽度 N</span><b id="genN"></b></div>
+    <div><span class="small">重行 H</span><b id="genH"></b></div>
+    <div><span class="small">有符号和</span><b class="rust" id="genScore"></b></div>
+   </div>
+   <div class="small">当前构造给出的新增解下界</div><div class="big" id="genBound"></div>
+   <p id="genFormula" class="hint"></p>
+  </article>
+  <article class="panel">
+   <h2>逐段抵消，最后留下 −1</h2>
+   <p id="genStory" class="sub"></p>
+   <div id="genTiles" class="tiled"></div>
+   <p class="hint">每一格显示切点及其正负号。不同颜色表示贡献方向。完整的区间、长度、贡献列在下方。</p>
+   <div class="keyline" id="genT"></div><div class="keyline" id="genY"></div>
+   <details class="details" id="termsDetail"><summary>展开每个整数项</summary><div id="termRows" class="scroll"></div></details>
+   <details class="details"><summary>计算原始行列式</summary><p id="directHint" class="sub"></p><button id="doRaw" class="mini tight">用原始递推复算</button><p class="status" id="rawAnswer"></p></details>
+  </article>
+  <article class="panel"><h3>同一宽度可以有多少种配置</h3><p class="sub">宽度 2,309 时，四条重行的两组解可以用不同比值构造。选“五条及以上”，保持 s = 27，试试从 5 到 167 的重行数。每种配置都可以在这个宽度得到多组解。</p><div class="examples"><button id="pickFour">四条重行</button><button id="pickFive">五条重行</button><button id="pickEnd">167 条重行</button><button id="pickMirror">宽度 65 的镜像</button></div></article>
+ </div>
+</section>
+<section class="layout" id="data" aria-labelledby="openData" hidden>
+ <aside class="stack">
+  <div class="panel"><div class="eyebrow">03 / 计数</div><h2>按配置查询</h2>
+   <div class="halves"><div><label for="width">宽度 N</label><select id="width"></select></div>
+    <div><label for="height">重行 H</label><select id="height"></select></div></div>
+   <div class="examples"><button id="backN">前一宽度</button><button id="forwardN">后一宽度</button></div>
+   <p class="hint">默认显示该宽度下新增最多的配置。计数含全部无序词集，每个词至多一个 0。这里仅统计第一次偏移。</p>
+  </div>
+  <div class="panel"><h3>抽查原始数据</h3>
+   <p class="sub">528 组参数，合计 75,505 个新增解。C++ 按区间拆分，Rust 按切点拆分，两套算法按正负号分别吻合。</p>
+   <p class="hint"><a href="evidence/shift-counts.csv">完整计数表</a> · <a href="checks/shift_counts.py">独立复核脚本</a></p>
+  </div>
+ </aside>
+ <div class="stack" aria-live="polite">
+  <article class="panel focus">
+   <div class="spread"><h2 id="dataTitle"></h2><span class="tag" id="totalWidth"></span></div>
+   <div class="metrics">
+    <div><span class="small">初始解数 I</span><b id="countI"></b></div>
+    <div><span class="small">新增解数 A</span><b id="countA" class="rust"></b></div>
+    <div><span class="small">偏移 1 总数</span><b id="countAll"></b></div>
+   </div>
+   <p class="narrative" id="contextCount"></p>
+   <div class="formula" id="dataFormula"></div>
+  </article>
+  <article class="panel"><div class="spread"><h2>新增数量随宽度的变化</h2><button class="mini" id="scale" aria-pressed="true">对数刻度</button></div>
+   <div class="hist" id="hist" role="group" aria-label="逐宽度新增，点击查看"></div>
+   <div class="legend histHelp"><span><i class="dot"></i>和为 −1</span><span><i class="dot alt"></i>和为 +1</span><span><i class="dot hollow"></i>灰线为零</span></div><p class="hint" id="histText"></p>
+  </article>
+  <article class="panel"><h2>该宽度的全部配置</h2><p class="sub">点重行数可以切换。本表中的正负是有符号和的符号，词的排列可能改变原始行列式的符号。</p><div id="heights" class="scroll"></div></article>
+ </div>
+</section>
+<footer class="foot"><span>二进制越位词 · 匿名审阅稿 &nbsp; / &nbsp; 离线精确计算</span><div class="links"><a href="golden.html">宽度 305 的反射构造</a><a href="path.html">初始偏移</a><a href="notes/REPLICATION.md">复现步骤</a><a href="README.md">研究包目录</a></div></footer>
+</main>
+<script>
+"use strict";
+const counts=[[[0,0]],[[0,0],[0,0]],[[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[4,0],[6,0],[7,0],[1,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[4,0],[6,0],[17,0],[7,0],[5,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,2],[0,4],[1,2],[8,2],[4,1],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[0,4],[4,1],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[12,0],[16,0],[18,0],[34,0],[20,0],[6,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[9,0],[28,0],[74,0],[100,0],[42,0],[26,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[3,0],[13,0],[37,0],[67,0],[111,0],[124,0],[84,0],[43,0],[18,0],[5,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,1],[1,3],[4,8],[2,13],[11,12],[29,8],[40,17],[28,0],[7,1],[9,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,1],[0,0],[0,0],[0,4],[1,8],[4,18],[8,36],[12,41],[10,38],[2,37],[1,22],[0,10],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[4,0],[35,0],[73,0],[141,0],[278,0],[265,0],[355,0],[251,0],[224,0],[134,0],[103,0],[37,0],[4,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[4,0],[18,0],[37,0],[85,0],[243,0],[337,0],[342,0],[283,0],[59,0],[39,0],[2,0],[4,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[15,0],[78,0],[128,0],[185,0],[266,0],[244,2],[224,3],[189,11],[109,11],[94,10],[36,1],[29,0],[8,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[13,0],[129,0],[451,0],[1018,0],[1183,0],[1239,0],[985,0],[693,0],[350,0],[144,0],[23,0],[8,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[39,0],[88,0],[300,0],[403,0],[783,0],[1139,0],[1812,0],[2091,0],[2445,0],[2084,0],[1619,0],[880,0],[513,0],[197,0],[55,0],[19,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[5,0],[24,0],[140,0],[710,0],[2155,0],[4474,0],[6875,0],[8079,0],[7895,0],[6363,0],[4361,0],[2162,0],[916,0],[389,0],[74,0],[15,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[0,0],[0,0],[0,0],[0,0],[0,0],[0,2],[0,18],[0,56],[0,112],[0,197],[4,307],[32,378],[56,445],[101,367],[158,374],[169,335],[149,255],[90,15],[66,8],[12,0],[4,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]];
+const $=id=>document.getElementById(id);
+const text=(id,v)=>{$(id).textContent=String(v)};
+const fmt=x=>x.toLocaleString("en-US");
+const sum=(arr)=>arr.reduce((a,b)=>a+b,0);
+const vals=n=>Array.from({length:n},(_,i)=>i+1);
+const signed=x=>x>0n?'+'+x:x<0n?'−'+(-x):'0';
+function metric(id,x){
+ const label=fmt(x);
+ text(id,label);
+ $(id).classList.toggle('long',label.length>7);
+ $(id).classList.toggle('huge',label.length>13);
+}
+function el(tag,s,c){
+ const e=document.createElement(tag);
+ if(s!==null)e.textContent=String(s);
+ if(c)e.className=c;
+ return e;
+}
+function selectTab(id){
+ for(const [p,b] of [['calc','openCalc'],['gen','openGen'],['data','openData']]){
+  $(p).hidden=p!==id;
+  $(b).setAttribute('aria-pressed',p===id?'true':'false');
+ }
+}
+for(const k of ['openCalc','openGen','openData']) $(k).onclick=()=>selectTab($(k).getAttribute('aria-controls'));
+function C(n,j){
+ if(j<0||n<j)return 0n;
+ let a=1n;
+ for(let k=1;k<=Math.min(j,n-j);k++)a=a*BigInt(n-k+1)/BigInt(k);
+ return a;
+}
+function initial(n,h){return C(n+h-2,2*h-2)+BigInt(h-1)*C(n+h-3,2*h-2)}
+function list(id){
+ const str=$(id).value.trim(); if(!str)return [];
+ const ss=str.split(/[，、,\s]+/);
+ if(ss.some(x=>!/^\d{1,2}$/.test(x)||Number(x)<1))throw Error('节点须为正整数，用空格或逗号分隔。');
+ const ar=ss.map(Number).sort((a,b)=>a-b);
+ if(new Set(ar).size!==ar.length)throw Error('同一层的节点不能重复。');
+ return ar;
+}
+function number(id,lo,hi){
+ const s=$(id).value.trim();
+ if(!/^\d+$/.test(s)||Number(s)<lo||Number(s)>hi)throw Error('请输入 '+lo+' 至 '+hi+' 的整数。');
+ return Number(s);
+}
+function det(A){
+ const a=A.map(r=>r.slice());
+ let n=a.length,D=1n,sign=1n;
+ for(let j=0;j<n-1;j++){
+  let p=j;
+  while(p<n&&!a[p][j])p++;
+  if(p===n)return 0n;
+  if(p!==j){[a[j],a[p]]=[a[p],a[j]];sign=-sign}
+  const e=a[j][j];
+  for(let i=j+1;i<n;i++)for(let k=j+1;k<n;k++){
+   const x=e*a[i][k]-a[i][j]*a[j][k];
+   if(x%D!==0n)throw Error('消元遇到非整除项。');
+   a[i][k]=x/D;
+  }
+  D=e;
+ }
+ return sign*a[n-1][n-1];
+}
+function word(d,x){return x===1?'1'.repeat(d):'1'.repeat(x-1)+'0'+'1'.repeat(d+1-x)}
+function rawRow(n,m,w){
+ const a=Array(n+m).fill(0n); a[0]=1n;
+ for(const bit of w)for(let j=a.length-1;j>0;j--)a[j]=BigInt(j+1)*a[j]+(bit==='1'?a[j-1]:0n);
+ return a.slice(m);
+}
+function compare(n,m,e,y){
+ const t=vals(n+m-1).filter(x=>!e.includes(x));
+ const ws=[...e.map(x=>word(n+m-2,x)),...y.map(x=>word(n+m-1,x))];
+ const A=ws.map(w=>rawRow(n,m,w));
+ const B=y.map((b,i)=>{let a=y[i-1]||0;return [BigInt(b-a),...t.map(j=>BigInt(a<=j&&j<b))]});
+ for(let j=n;j<n+m;j++) B.push([0n,...t.map(u=>((u+j)%2?-1n:1n)*C(j,u))]);
+ let d=det(A),g=det(B);
+ if(d*d!==g*g)throw Error('两次行列式未能相互核对。');
+ const first=Math.max(0,(e.at(-1)||0)+1-n,y.at(-1)-n);
+ const full=m===1&&t.every((u,i)=>(y[i-1]||0)<=u&&u<y[i]);
+ const fresh=m>0&&first===m;
+ const simple=full?pieces(n,t,y):[];
+ if(full){
+  const score=simple.reduce((a,p)=>a+p.v,0n);
+  if(!fresh||score*score!==g*g)throw Error('切点公式与矩阵不一致。');
+ }
+ return {n,m,e,y,t,A,B,d,g,first,full,fresh,simple,ws};
+}
+function pieces(n,t,y){
+ return y.map((b,i)=>{
+   let a=y[i-1]||0,u=t[i];
+   if(!(a<=u&&u<b&&u>0&&b<=n+1))throw Error('切点未落入对应区间。');
+   return {a,b,u,v:BigInt(b-a)*(u%2?-1n:1n)*C(n,u)};
+ });
+}
+function table(id,head,rows){
+ const tab=el('table',null,head?'':'matrix');
+ if(head){
+  const r=tab.createTHead().insertRow();
+  for(const h of head){let cell=el('th',h);cell.scope='col';r.append(cell)}
+ }
+ const body=tab.createTBody();
+ for(const row of rows){
+  let r=body.insertRow();
+  for(const x of row){
+   const c=r.insertCell();
+   if(x instanceof Node)c.append(x);else c.textContent=String(x);
+  }
+ }
+ $(id).replaceChildren(tab);
+ return tab;
+}
+const samples=[
+ ['六行例外',[1,4,6],[3,5,6],1],
+ ['移动一个点',[2,4,6],[3,5,6],1],
+ ['四条重行',[1,3,4,7,8,10],[3,6,9,10],1],
+ ['第二次新增',[3,6,8,10],[2,3,5,7,8],2],
+ ['继承旧解',[1,2,3],[1,5,6],1],
+ ['初始偏移',[1,2,3],[1,5,6],0]
+];
+let original=null, latest=null;
+function putKey(e,y,m){
+ $('light').value=e.join(' '); $('heavy').value=y.join(' '); $('offset').value=m;
+}
+function markSample(n=-1){[...$('samples').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n?'true':'false'))}
+samples.forEach(([title,e,y,m],i)=>{
+ const b=el('button',title); b.onclick=()=>{putKey(e,y,m);runCalc();markSample(i)};$('samples').append(b);
+});
+function paintTrack(p){
+ const {n,m,e,t,y,full,simple}=p;
+ $('undoCut').hidden=!full;
+ $('undoCut').disabled=full&&e.join()===original.e.join();
+ $('legend').hidden=!full;
+ const strip=el('div',null,'strip');let width=0;
+ const limits=[...y];if(y.at(-1)<n+m)limits.push(n+m);
+ for(let i=0;i<limits.length;i++){
+  const a=limits[i-1]||0,b=limits[i],gap=i<y.length,term=full&&gap?simple[i]:null;
+  const cell=el('div',null,'cell '+(!term?'none':term.v<0n?'neg':''));
+  const min=Math.max((b-a)*39+8,72);width+=min+5;
+  cell.style.minWidth=min+'px';cell.style.flex=String(b-a)+' 0 auto';
+  cell.append(el('small',gap?'['+a+', '+b+')':'尾部'));
+  const nodes=el('div',null,'nodes');
+  for(let j=a;j<b;j++){
+    const active=t.includes(j), selectable=term&&j!==0;
+    const node=el(selectable?'button':'span',j,'node'+(active?' hit':''));
+    if(selectable){
+     node.dataset.j=j;
+     node.setAttribute('aria-label','第 '+(i+1)+' 段，切点 '+j);
+     node.setAttribute('aria-pressed',String(active));
+     node.onclick=()=>{
+      const cuts=t.slice();cuts[i]=j;
+      putKey(vals(n).filter(v=>!cuts.includes(v)),y,1);
+      markSample();runCalc(true);
+      const next=$('track').querySelector('[data-j="'+j+'"]');if(next)next.focus({preventScroll:true});
+     };
+    }
+    nodes.append(node);
+  }
+  cell.append(nodes);
+  cell.append(el('b',term?signed(term.v):gap?'长 '+(b-a):'未覆盖'));
+  strip.append(cell);
+ }
+ const sc=$('track').scrollLeft;
+ strip.style.minWidth=(width-5)+'px';$('track').replaceChildren(strip);$('track').scrollLeft=sc;
+ text('trackIntro',full?'每段包含左端点，不含右端点。点选非零位置，改变这一段的切点，轻节点和行列式会随之更新。':'填色位置是未被轻节点占用的切点。区间由重节点确定。');
+ if(full){
+  text('scoreLine',simple.map((p,i)=>i===0?String(p.v):signed(p.v).replace(/^[+−]/,v=>v+' ')).join(' ')+' = '+simple.reduce((a,p)=>a+p.v,0n));
+  text('extra','每项等于区间长度 × (−1)ᵗ × C(N,t)。当和为 1 或 −1 时，这两个节点列表恰好给出一组首次新增解。');
+ } else {
+  text('scoreLine','切点 T = {'+t.join(', ')+'}');
+  text('extra',m===1?'这组切点没有在每段各出现一次。由首次偏移判据，它无法给出新增单位解。':m===0?'初始偏移少一个切点。恰有一段空缺且其余各有一个切点时，行列式绝对值等于空缺段的长度。':'偏移大于 1，需要保留多行二项式系数。此时使用下方的完整压缩矩阵。');
+ }
+}
+function runCalc(moved=false){
+ try{
+  const e=list('light'),y=list('heavy'),m=number('offset',0,5),n=e.length+y.length;
+  if(!y.length||n>14)throw Error('请至少填一个重节点，总节点数不超过 14。');
+  if(e.at(-1)>n+m-1||y.at(-1)>n+m)throw Error('当前轻节点最多为 '+(n+m-1)+'，重节点最多为 '+(n+m)+'。');
+  const p=compare(n,m,e,y); latest=p;
+  if(!moved)original=p;
+  $('calcResults').hidden=false;
+  putKey(e,y,m);text('calcWarn','');
+  const unit=p.d*p.d===1n;
+  text('calcTitle','宽度 '+n+' · '+e.length+' 轻 '+y.length+' 重');
+  text('resultTag',!unit?p.d===0n?'奇异矩阵':'非单位解':m===0?'初始单位解':p.fresh?m===1?'首次新增':'本次新增':'继承旧解');
+  $('resultTag').classList.toggle('alt',!unit);
+  metric('raw',p.d);metric('compact',p.g<0n?-p.g:p.g);metric('earliest',p.first);
+  const f=p.ws.find(w=>w.endsWith('0'));
+  text('explain',unit?(m===0?'这是一组初始单位解，统一追加 1 后仍保留。':p.fresh?'词 '+f+' 的末位为 0，不能从上一个偏移的词集统一追加 1 得到。':'所有词都以 1 结尾。删去这些末位，可以得到上一偏移的单位解。'):(p.d===0n?'这组词的行相互依赖。':'行列式的绝对值大于 1。')+' 相同节点下，增加偏移也不会改变绝对值。');
+  let count=initial(n,y.length),delta=BigInt(sum(counts[n][y.length]));
+  text('countLine','本配置从偏移 0 到 1　'+fmt(count)+' + '+fmt(delta)+' = '+fmt(count+delta)+' 组');
+  paintTrack(p);
+  const all=e.concat(y);
+  table('wordRows',['层','节点','二进制词','十进制'],p.ws.map((w,i)=>[i<e.length?'轻':'重',all[i],w||'ε',w?BigInt('0b'+w):0n]));
+  table('matrixA',null,p.A);table('matrixG',null,p.B);
+  text('compactNote','首列记录各段长度，其余列记录切点所属的段。末尾另有 '+m+' 行带符号的二项式系数。当前压缩行列式为 '+p.g+'，只需绝对值与原始结果一致。');
+ }catch(e){text('calcWarn',e.message);$('calcResults').hidden=true}
+}
+$('undoCut').onclick=()=>{putKey(original.e,original.y,original.m);runCalc()};
+$('apply').onclick=()=>{markSample();runCalc()};
+['light','heavy','offset'].forEach(id=>{
+ $(id).oninput=()=>{markSample();text('calcWarn','输入已改动，点击计算后显示新结果。');$('calcResults').hidden=true};
+ $(id).onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+});
+function marks(n,k,rank){
+ const out=[];
+ for(let x=1;x<=n&&k;x++){
+  const size=C(n-x,k-1);
+  if(rank<size){out.push(x);k--}else rank-=size;
+ }
+ if(k||rank)throw Error('组合序号超出范围。');
+ return out;
+}
+function plan(){
+ const mode=$('kind').value;
+ if(mode==='four'){
+  const n=Number($('fourN').value);
+  return {mode,n,h:4,total:n===41?1n:2n,title:'四条重行的分界',formula:'按相邻二项式系数的比值枚举。这里只列出选定比值给出的解。'};
+ }
+ if(mode==='mirror'){
+  const s=number('ms',2,25),d=number('md',0,s-1);
+  return {mode,s,d,n:6*s+5,h:2*d+7,total:BigInt(s-1)*C(2*s-1,2*d+1),title:'镜像与相邻项',formula:'('+s+'−1) × C('+(2*s-1)+', '+(2*d+1)+')，即分类稿第 16 页的构造。'};
+ }
+ const s=number('rs',1,32),h=number('rh',5,6*s+5),k=h-5-h%2;
+ const l=Math.floor(s/2)+1,r=h%2?s+1:1;
+ return {mode,s,h,k,n:84*s+41,l,r,total:h===5?BigInt(s+1):BigInt(l*r)*C(6*s-1,k),title:'同宽度的多种配置',
+   formula:(h===5?'s + 1':(r>1?r+' × ':'')+l+' × C('+(6*s-1)+', '+k+')')+'，见分类稿第 18 至 19 页。'};
+}
+function keyOf(p,rank){
+ const {mode,n,h,s}=p;
+ if(rank<0n||rank>=p.total)throw Error('这次构造的序号范围是 1 至 '+fmt(p.total)+'。');
+ let a,seq=[],side=[],story;
+ if(mode==='four'){
+  const b=rank===0n?6:10,x=(n+1)/(b+1),q=x/b,y=(n+x+q)/2;
+  seq=[x-1,x,x,y,n-x,n];
+  story='相邻比值为 '+b+'，前两处切点是 '+(x-1)+' 与 '+x+'。第三处切点 '+(n-x)+' 是第二处的镜像，合并后正好抵消第一项。';
+ } else if(mode==='mirror'){
+  a=2*s;
+  const r=s+1,u=Number(rank%BigInt(s-1));
+  side=marks(a-1,2*p.d+1,rank/BigInt(s-1));
+  seq=[a+1,a+2,a+2,a+3,a+3+u,a+3+r,a+2*r-u,n-a];
+  story='左侧的 '+(p.d+1)+' 个区间与右侧镜像成对。中间先用相邻的两项抵消，再用一对镜像切点抵消。中心偏移 u = '+u+'。';
+ } else {
+  const odd=h%2===1,x=12*s+6;
+  const w=Number(rank%BigInt(p.r));rank/=BigInt(p.r);
+  const u=h===5?s:Number(rank%BigInt(p.l));
+  a=12*(s-u);const q=2*u+1,c=x+q;
+  if(h>5)side=marks(6*s-1,p.k,rank/BigInt(p.l));
+  if(odd)seq=[x-1,x,x,c,c+w,(n-a+c)/2,n-c-w,n-a];
+  else seq=[x-1,x,x,42*s+7*u+24,n-x,n-a];
+  story='中心段从位置 '+a+' 开始，前两处切点的二项式系数比为 6。'+(odd?'中央另有一对等长区间，镜像偏移 w = '+w+'。':'第三处切点是第二处的镜像。')+'参数 u = '+u+'。';
+ }
+ if(side.length)seq=[...side,a,...seq,...side.slice().reverse().map(i=>n-i),n];
+ seq.push(n,n+1);
+ const t=seq.filter((_,i)=>i%2===0),y=seq.filter((_,i)=>i%2===1);
+ const terms=pieces(n,t,y);
+ const score=terms.reduce((s,e)=>s+e.v,0n);
+ if(h!==terms.length||score!==-1n)throw Error('构造未通过有符号和校验。');
+ return {...p,t,y,terms,story,score};
+}
+let activeKey;
+function gen(action='current'){
+ try{
+  const p=plan();let rank=action==='last'?'1':$('ordinal').value.trim();
+  if(!/^\d+$/.test(rank))throw Error('序号须为正整数。');
+  let ix=BigInt(rank)-1n;
+  if(action==='next')ix++;
+  if(action==='prev')ix--;
+  if(action==='last')ix=p.total-1n;
+  const k=keyOf(p,ix);activeKey=k;
+  $('ordinal').value=String(ix+1n);
+  $('prevKey').disabled=ix===0n;$('nextKey').disabled=ix+1n>=k.total;
+  text('genWarn','');$('genResults').hidden=false;
+  text('genTitle',p.title);text('genTag','第 '+fmt(ix+1n)+' 组');
+  metric('genN',p.n);metric('genH',p.h);metric('genScore',k.score);metric('genBound',p.total);
+  text('genFormula',k.formula);text('genStory',k.story);
+  $('genTiles').replaceChildren(...k.terms.map(row=>el('span',(row.v>0n?'+':'−')+' t='+row.u,row.v<0n?'neg':'')));
+  text('genT','T = '+k.t.join(' '));text('genY','Y = '+k.y.join(' '));
+  $('termsDetail').open=false;
+  $('termRows').replaceChildren();
+  $('doRaw').hidden=p.n>70;text('rawAnswer','');
+  text('directHint',p.n>70?'此处已逐项精确核对有符号和。为控制浏览器开销，原始行列式按钮只在宽度不超过 70 时显示。可选择宽度 41 或 65 试算。':'使用原始词递推和整除消元，另验这一组的原始行列式。宽度较大时可能需要几秒。');
+ }catch(e){text('genWarn',e.message);$('genResults').hidden=true}
+}
+$('termsDetail').ontoggle=()=>{
+ if(!$('termsDetail').open||!activeKey)return;
+ const tab=table('termRows',['切点','区间','长度','对有符号和的贡献'],activeKey.terms.map(c=>[c.u,'['+c.a+', '+c.b+')',c.b-c.a,signed(c.v)]));
+ for(const tr of tab.tBodies[0].rows)tr.lastChild.style.cssText='white-space:normal;word-break:break-all;min-width:155px;text-align:right';
+};
+$('doRaw').onclick=()=>{
+ const k=activeKey;if(!k||k.n>70)return;
+ const e=vals(k.n).filter(v=>!k.t.includes(v));
+ text('rawAnswer','正在计算…');$('doRaw').disabled=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  try{
+   const A=compare(k.n,1,e,k.y);
+   if(A.d*A.d!==1n)throw Error('原始矩阵未通过。');
+   if(activeKey===k)text('rawAnswer','原始行列式为 '+A.d+'，绝对值为 1，与有符号和的绝对值一致。');
+  }catch(err){if(activeKey===k)text('rawAnswer',err.message)}
+  finally{$('doRaw').disabled=false}
+ }));
+};
+function resetGen(){
+ for(const k of ['four','range','mirror'])$(k+'Inputs').hidden=$('kind').value!==k;
+ $('ordinal').value=1;gen();
+}
+$('kind').onchange=resetGen;$('fourN').onchange=resetGen;
+for(const id of ['ms','md','rs','rh','ordinal']){
+ $(id).oninput=()=>{
+  if(id!=='ordinal')$('ordinal').value='1';
+  $('prevKey').disabled=false;$('nextKey').disabled=false;
+  $('genResults').hidden=true;text('genWarn','参数已修改，点击生成后显示结果。');
+ };
+ $(id).onkeydown=e=>{if(e.key==='Enter')gen()};
+}
+$('generate').onclick=()=>gen();$('prevKey').onclick=()=>gen('prev');$('nextKey').onclick=()=>gen('next');$('lastKey').onclick=()=>gen('last');
+for(const [j,k,r] of [['pickFour','four',4],['pickFive','range',5],['pickEnd','range',167],['pickMirror','mirror',15]]){
+ $(j).onclick=()=>{
+  $('kind').value=k;$('rs').value=27;$('rh').value=r;$('ms').value=10;$('md').value=4;$('fourN').value=2309;
+  resetGen();$('kind').focus();$('kind').scrollIntoView({block:'center'});
+ };
+}
+const census=counts.map(rows=>rows.reduce(([a,b],[l,r])=>[a+l,b+r],[0,0]));
+const sums=census.map(sum);
+let logChart=true;
+function chooseN(n,h) {
+ $('width').value=n;
+ const a=counts[n].map(sum);
+ let preferred=h||Math.max(1,a.indexOf(Math.max(...a)));
+ $('height').replaceChildren(...vals(n).map(i=>new Option(i,i,false,i===preferred)));
+ $('height').value=preferred;
+ $('backN').disabled=n===1;$('forwardN').disabled=n===32;
+ paintCounts();
+}
+function switchHeight(i){
+ $('height').value=i;paintCounts();$('height').focus();
+}
+function paintCounts(){
+ const n=Number($('width').value),h=Number($('height').value);
+ let [minus,plus]=counts[n][h],I=initial(n,h),A=BigInt(minus+plus),T=C(n+h,2*h);
+ text('dataTitle','宽度 '+n+' · '+(n-h)+' 轻 '+h+' 重');
+ text('totalWidth','该宽度共新增 '+fmt(sums[n])+' 组');
+ metric('countI',I);metric('countA',A);metric('countAll',A+I);
+ text('contextCount','这一配置共有 '+fmt(T)+' 条候选链。有符号和为 −1 的有 '+fmt(minus)+' 条，为 +1 的有 '+fmt(plus)+' 条。');
+ text('dataFormula','新增 / 初始 = '+fmt(A)+' / '+fmt(I)+(A?' ≈ '+(Number(A)/Number(I)*100).toPrecision(4)+'%':' = 0'));
+ $('hist').replaceChildren();
+ const scaled=v=>logChart?Math.log1p(v):v, max=scaled(Math.max(...sums));
+ for(let j=1;j<=32;j++){
+  const [l,r]=census[j],value=l+r;
+  const b=el('button',null);
+  b.dataset.n=j;b.title='宽度 '+j+'，新增 '+fmt(value)+' 组';b.setAttribute('aria-label',b.title);
+  b.setAttribute('aria-pressed',String(n===j));
+  b.onclick=()=>{chooseN(j);$('hist').children[j-1].focus({preventScroll:true})};
+  let cover=el('span',null,'bars');
+  if(value){
+    cover.style.height='max(4px,'+(scaled(value)/max*94)+'%)';
+    for(let x of ['plus','minus']){
+     const v=el('i',null,x);v.style.height=((x==='plus'?r:l)*100/value)+'%';cover.append(v);
+    }
+  } else cover.classList.add('zero');
+  b.append(cover);$('hist').append(b);
+ }
+ $('scale').setAttribute('aria-pressed',String(logChart));
+ text('scale',logChart?'对数刻度':'线性刻度');
+ text('histText','横轴为宽度 1 至 32。柱高按'+(logChart?' log(1 + 新增总数) ':'新增总数')+'显示，颜色按两种符号的实际占比分配。点击柱子可读取精确数。');
+ const tableData=vals(n).map(i=>{
+  const b=el('button',i,'trig');b.onclick=()=>switchHeight(i);b.setAttribute('aria-label','查看 '+i+' 条重行');
+  const [u,v]=counts[n][i];
+  return [b,n-i,fmt(initial(n,i)),fmt(u),fmt(v),fmt(u+v)];
+ });
+ const t=table('heights',['重行 H','轻行 q','初始','和为 −1','和为 +1','新增'],tableData);
+ t.tBodies[0].rows[h-1].classList.add('activeRow');
+}
+$('width').replaceChildren(...vals(32).map(i=>new Option(i,i)));
+$('width').onchange=()=>chooseN(Number($('width').value));
+$('height').onchange=paintCounts;
+$('backN').onclick=()=>chooseN(Number($('width').value)-1);
+$('forwardN').onclick=()=>chooseN(Number($('width').value)+1);
+$('scale').onclick=()=>{logChart=!logChart;paintCounts()};
+$('samples').firstChild.click(); resetGen();chooseN(6,3);
+</script>
+</body>
+</html>

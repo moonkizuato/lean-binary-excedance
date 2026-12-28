@@ -1,0 +1,26 @@
+1               slots=2  classes= 2  tail= 2  patterns=  3
+1 2             slots=4  classes= 3  tail= 5  patterns=  8
+1 2 3           slots=8  classes= 4  tail=11  patterns= 18
+1 3             slots=6  classes= 3  tail= 6  patterns= 38
+1 3 3           slots=6  classes= 4  tail= 6  patterns= 18
+1 4             slots=8  classes= 4  tail= 8  patterns=163
+1 4 4 4         slots=8  classes= 4  tail= 8  patterns= 38
+2               slots=3  classes= 3  tail= 3  patterns=  7
+2 2             slots=3  classes= 3  tail= 3  patterns=  8
+2 2 3           slots=6  classes= 7  tail= 9  patterns= 18
+3               slots=4  classes= 4  tail= 4  patterns= 18
+3 3             slots=6  classes= 3  tail= 6  patterns= 38
+3 3 3           slots=4  classes= 3  tail= 4  patterns= 18
+3 3 3 4         slots=8  classes= 7  tail=14  patterns= 38
+4               slots=5  classes= 5  tail= 5  patterns= 38
+4 4 4 4         slots=5  classes= 3  tail= 5  patterns= 38
+5               slots=6  classes= 6  tail= 6  patterns= 78
+5 5 5 5 5       slots=6  classes= 3  tail= 6  patterns= 78
+6               slots=7  classes= 7  tail= 7  patterns=163
+6 6 6 6 6 6     slots=7  classes= 3  tail= 7  patterns=173
+7               slots=8  classes= 8  tail= 8  patterns=359
+7 7 7 7 7 7 7   slots=8  classes= 3  tail= 8  patterns=367
+Finite widths: 5504 determinants: 803085
+Partial patterns pruned: 4996 full patterns: 1725
+Polynomial determinants: 27865 zero: 2814 unit: 141 excluded: 24910
+Only growth at initial count <= 8: 1 4 4 4 7 7 7 7, from 8 to 9 at offset 1.

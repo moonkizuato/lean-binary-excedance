@@ -1,0 +1,42 @@
+"""Frame the short note using the same fonts as the companion draft."""
+import sys
+from pathlib import Path
+from pypdf import PdfReader, PdfWriter
+import compose
+
+TITLES = [
+    'Statement', 'Row coordinates', 'Rigidity', 'The determinant gap',
+    'Two adjacent minors', 'The exceptional piece', 'Counting profiles',
+    'Example and verification'
+]
+
+
+def build(source, target):
+    raw = PdfReader(source)
+    if len(raw.pages) != len(TITLES):
+        raise ValueError(f'Expected {len(TITLES)} pages, got {len(raw.pages)}')
+    out = PdfWriter()
+    out.add_metadata({
+        '/Title': 'One or two bases from binary words with at most one zero',
+        '/Author': '', '/Subject': 'Anonymous review draft'
+    })
+    sections = compose.SECTIONS
+    compose.SECTIONS = TITLES
+    try:
+        for i, page in enumerate(raw.pages):
+            box = page.mediabox
+            page.merge_page(compose.frame(i, float(box.width), float(box.height)))
+            out.add_page(page)
+            out.add_outline_item(TITLES[i], i)
+    finally:
+        compose.SECTIONS = sections
+    compose.math_text_maps(out, out)
+    out.write(target)
+    check = PdfReader(target)
+    print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        sys.exit('Usage: python -B notes/compose_few.py input.pdf output.pdf')
+    build(Path(sys.argv[1]), Path(sys.argv[2]))

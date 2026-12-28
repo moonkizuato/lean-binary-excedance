@@ -1,0 +1,11 @@
+m=1: 1 unique, 0 exactly six, 0 at least seven, 1 example.
+m=2: 2 unique, 0 exactly six, 0 at least seven, 2 examples.
+m=3: 3 unique, 1 exactly six, 1 at least seven, 16 examples.
+m=4: 5 unique, 1 exactly six, 8 at least seven, 67 examples.
+m=5: 8 unique, 2 exactly six, 32 at least seven, 244 examples.
+m=6: 13 unique, 3 exactly six, 116 at least seven, 984 examples.
+m=7: 21 unique, 5 exactly six, 403 at least seven, 4013 examples.
+m=8: 34 unique, 8 exactly six, 1388 at least seven, 16161 examples.
+All 2,055 profiles through arity eight and 21,488 distinct examples checked.
+The threshold bounds are sharp for the uniform triple.
+Predicted full explorer total through arity twelve: 5928784

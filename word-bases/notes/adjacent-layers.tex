@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Determinants of binary words on two layers},pdfauthor={},
+  pdfsubject={One light row, a gap statistic and partial contractions}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.0pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}Determinants of binary words on two layers\par}
+{\normalsize One light row, a gap statistic and partial contractions\par}
+
+\head{Abstract.} For binary words with at most one zero, consider consecutive columns of the counting array $B$ below. When all but one word share the same weight and the remaining word is lighter, we classify the unit determinants at every offset. For two adjacent weights at offset zero, we determine the complete distribution of the absolute determinant. Its positive levels correspond bijectively to order-preserving partial injective contractions. A marked gap counts arguments that move to the right.
+
+\head{Setup.} Omit leading zeros and include the empty word $\eps$. Let $\wt(w)$ count the ones in $w$. Define $B_{-1}=0$, $B_j(\eps)=[j=0]$ and, for $j\ge0$ and $b\in\{0,1\}$,
+\[
+           B_j(wb)=(j+1)B_j(w)+b B_{j-1}(w).
+\]
+Use $N$ distinct words and an offset $m\ge0$. A row of height $h$ has weight $m+h$ and entries $B_{m+j}(w)$ for $0\le j<N$. Count unordered sets of words. Write $\detmag$ for the absolute determinant and call a set a unit if $\detmag=1$.
+
+\head{Theorem A.} Take one row of height $0\le h<N-1$ and $N-1$ rows of height $N-1$. At every offset the exact unit count is
+\[
+                  h+1+2\max\{0,2h+2-N\}.
+\]
+The entire list at offset $m$ is obtained by appending $m$ ones to each word at offset zero.
+
+\head{Theorem B.} Write $N=q+k+1$, $q,k\ge0$. At offset zero take $q$ rows of height $N-2$ and $k+1$ of height $N-1$. For $1\le a\le N$ the number with $\detmag=a$ is
+\[
+        \binom{M+k}{2k}+k\binom{M+k-1}{2k},\qquad M=N-a .
+\]
+It equals the known count [3] of height-$k$ partial contractions of the indicated kind on $M$ points. Pages 10--12 give a statistic-preserving correspondence.
+\pp
+\sect{01 \quad / \quad COORDINATES}{From words to Pascal rows}
+The recurrence on page 1 arises in the study of excedance words [1,5]. It also has an elementary interpretation. Start with one block containing a dummy element. At each new bit the next element can join any block, or start a new block if the bit is one. The number of partitions with $j+1$ blocks is $B_j$. In particular $B_1(w)$ is the binary value of $w$.
+
+\head{Nodes.} Distinguish a word by its weight and the node $x$, one more than the number of ones before its zero. A pure word has $x=1$. At height $h$ the choices are
+\[
+     w=1^{x-1}0\,1^{m+h+1-x},\qquad 1\le x\le m+h+1.
+\]
+At $x=1$ erase the initial zero. This includes the empty word at weight zero. Appending a one preserves the node. We set $\binom xy=0$ outside $0\le y\le x$ for nonnegative $x$, and use zero for a count with negative upper argument.
+
+\head{Lemma 1.} Simultaneously replace each row by
+\[
+ v_{h,x}(j)=
+ \begin{cases}
+ \binom{x}{h+1-j}&0\le j\le h,\\
+ 0&h<j<N .
+ \end{cases}                                                       \tag{1}
+\]
+For $0\le h<N$ this preserves $\detmag$. Only the node range involves $m$.
+
+\head{Proof.} Put $R_\eps(Y)=Y$, $R_{w1}(Y)=YR_w(Y)$ and $R_{w0}(Y)=Y(R_w(Y+1)-R_w(Y))$. In rising factorials we have
+\[
+ R_w(Y)=\sum_{j=0}^{\wt(w)}(-1)^{\wt(w)+j} B_j(w)\ov Y{j+1}.
+\]
+The zero operation multiplies $\ov Ya$ by $a$. Multiplication by $Y$ gives $\ov Y{a+1}-a\ov Ya$. These identities give the recurrence. Extract powers $Y^{m+1}$ through $Y^{m+N}$. Terms below $j=m$ disappear. The change of columns is unit triangular up to signs on rows and columns.
+
+The displayed word gives $R_w(Y)=Y^{m+h+2-x}((Y+1)^x-Y^x)$. Its coefficients are precisely (1). \proofend
+\pp
+\sect{02 \quad / \quad ONE LIGHT ROW}{The missing heavy node}
+Call height $N-1$ heavy, and a smaller height light. Reverse the columns in (1) and number them $1,\ldots,N$. The heavy row at $y$ is
+\[
+            Z_y=\left(\binom yj\right)_{j=1}^N.
+\]
+The first $N$ such rows form a lower unit triangular matrix $P$. Its inverse has entries $(-1)^{j-u}\binom ju$ in row $j$, column $u$, by binomial inversion. For invertibility of other Pascal submatrices see [2].
+
+\head{A rigidity input.} For a unit as in Theorem A the $N-1$ heavy nodes belong to $[1,N]$. Indeed their rows admit the light row as a unit completion. Apply the integral completion criterion of [4, Lemma 3 and Theorem 1] to zero together with the heavy nodes. This argument places no bound on the offset. There is exactly one missing heavy node $u\in[1,N]$.
+
+\head{The light coordinate.} Set $d=N-1-h\ge1$ and let $w$ be the light node. For an integral row $V$ define
+\[
+     L_u(V)=\sum_{j=1}^N(-1)^j\binom ju V_j,\qquad
+     T_{d,w}(j)=\binom{w}{j-d}.
+\]
+Multiplication by $P^{-1}$ takes each $Z_y$ with $1\le y\le N$ to a coordinate vector. The remaining absolute determinant is $|L_u(V)|$ for the light row $V=T_{d,w}-T_{d,0}$. The subtraction cancels column $d$.
+
+\head{Lemma 2.} If $d+w\le N$, then
+\[
+      L_u(T_{d,w})=(-1)^{d+w}\binom d{u-w},\qquad
+      \detmag=\left|(-1)^w\binom d{u-w}-\binom du\right|.               \tag{2}
+\]
+
+\head{Proof.} Extract $X^u$ in the sum of $(-1)^j(1+X)^jT_{d,w}(j)$. The term at $j=0$ is irrelevant since $u>0$. With the full range present the sum is
+$(-1)^d(1+X)^d(1-(1+X))^w$. Subtract the response at $w=0$ and take absolute values. \proofend
+\pp
+\sect{03 \quad / \quad MOVING THE OFFSET}{Why exterior light nodes fail}
+Offset $m$ allows the light node to run up to $N-d+m$. Formula (2) used the untruncated binomial expansion. We now control every remaining node $w>N-d$.
+
+\head{Lemma 3.} For $1\le u\le N$, the response of the light row has absolute value at least two whenever $1\le d<N$ and $d+w>N$.
+
+\head{Proof.} Keep $u,N$ fixed and let $F_d(w)=(-1)^N L_u(T_{d,w})$. Pascal's identity gives the difference equation
+\[
+                 F_d(w+1)-F_d(w)=F_{d+1}(w).                       \tag{3}
+\]
+At $d+w=N+1$, the only missing term in the full response has index $N+1$ and coefficient one in $T_{d,w}$. Using the coefficient calculation on page 3 yields
+\[
+                     F_d(w)=\binom{N+1}u-\binom d{u-w}.             \tag{4}
+\]
+For $w\ge1$ this is at least $\binom du$. View the full binomial coefficient as counting choices from two disjoint groups of sizes $d,w$. The two subtracted or reserved terms use all or none of the second group.
+
+If $w\ge2$, some number $j$ with $1\le j\le w-1$ and $0\le u-j\le d$ exists, since $1\le u\le d+w-1$. The corresponding term $\binom wj\binom d{u-j}$ contributes at least two more choices.
+
+For $d=N$ the function $F_N(w)$ is constant and nonnegative. For $d>N$ it is zero. Descending induction on $d$ in (3), starting at (4), now gives
+\[
+           F_d(w)\ge\binom du+2
+           \qquad(1\le d<N,\ w\ge N-d+1).
+\]
+Indeed every increment in this range is nonnegative by the preceding induction step. The subtracted term $T_{d,0}$ has response of absolute value $\binom du$. This proves the claimed margin. \proofend
+
+Consequently every unit uses a light node already available at offset zero. No enumeration of the exterior nodes is needed.
+\pp
+\sect{04 \quad / \quad THE CLASSIFICATION}{Every unit with one light row}
+By pages 3--4, $1\le w\le h+1=N-d$ and $1\le u\le N$. For (2) to equal one the exact alternatives are
+\[
+   \boxed{\quad u=d+w \quad\mbox{or}\quad
+        \bigl(w>d\ \mbox{ and }\ u\in\{d,w\}\bigr).\quad}           \tag{5}
+\]
+Both the node $w$ and the omission $u$ can be recovered from the word set.
+
+\head{Proof.} If only the shifted binomial is nonzero, it must be at an endpoint, giving $u=w>d$ or $u=w+d$. If only the unshifted one is nonzero, the only possibility is $u=d<w$. If both are nonzero, then $w\le u\le d$. For odd $w$ we add two positive integers in absolute value. For even $w$ we take their difference.
+
+For $d\ge3$, any two unequal values in a row of Pascal's triangle differ by at least two. To see this, fold the row at the center. The first difference is $d-1$. For a step from index $j\ge1$ to $j+1$ on the increasing side we have $d\ge2j+2$. The difference $\binom d{j+1}-\binom dj$ increases with $d$ by Pascal's identity. At $d=2j+2$ it equals
+\[
+        \frac1{j+2}\binom{2j+2}{j+1}\ge2 .
+\]
+The last quantity starts at two and grows by the successive ratio $(4j+6)/(j+3)$. For $d=1,2$ an even $w$ in the overlap forces $d=w=u=2$, giving zero. This proves (5). \proofend
+
+\head{Counting.} The first option gives $h+1$ sets. Each $w>d$ gives two further sets, so the total is $h+1+2\max(0,h+1-d)$. Lemma 1 preserves the determinant under common final ones, and both node ranges were already available initially. This proves Theorem A.
+
+For instance $h=3$, $N=6$ gives $d=2$ and eight sets, with the extra four from $w=3,4$. The count drops to four and stays there once $N\ge8$. In general the exact threshold for the minimum $h+1$ is $N\ge2(h+1)$.
+\pp
+\sect{05 \quad / \quad THE TWO ADJACENT LAYERS}{A change to successive differences}
+We now assume $m=0$. Write $N=q+k+1$ with $q,k\ge0$. Choose $q$ distinct light nodes $E$ of height $N-2$ and $k+1$ distinct heavy nodes $Y$ of height $N-1$. Use the notation
+\[
+ \begin{split}
+   \{t_0<\cdots<t_{k-1}\}&=\{1,\ldots,N-1\}\setminus E,\\
+          Y&=\{y_0<\cdots<y_k\}\subseteq\{1,\ldots,N\}.
+ \end{split}
+\]
+Call the $t_j$ cuts. The nodes in different layers may coincide. Since the weights differ, $(E,Y)$ determines exactly one unordered word set. If $q=0$, the lower layer is empty, including when $N=1$.
+
+\head{Lemma 4.} The magnitude equals the absolute determinant of a $(k+1)$-row matrix with rows
+\[
+          \left(y_i,\ [t_0<y_i],\ldots,[t_{k-1}<y_i]\right)
+                         \quad(0\le i\le k).                       \tag{6}
+\]
+
+\head{Proof.} In the reversed columns of (1), a light node $w$ gives
+$Z_{w+1}-Z_w-Z_1$ by Pascal's identity. Regard the heavy rows as integral linear forms $Z_1,\ldots,Z_N$. Their coefficient matrix is unimodular. Pass to the new coordinates
+\[
+            z=Z_1,\qquad \delta_j=Z_{j+1}-Z_j-Z_1
+                     \quad(1\le j<N).
+\]
+This is again unimodular, with inverse
+\[
+                         Z_y=yz+\sum_{1\le j<y}\delta_j .
+\]
+For each $w\in E$ the light row is now just the coordinate $\delta_w$. Eliminate those columns with their light rows. The remaining coordinates are $z$ and $\delta_{t_j}$. This gives (6), up to row and column permutations. \proofend
+
+In particular, when every light node occurs ($k=0$), the single heavy node itself gives the magnitude.
+\pp
+\sect{06 \quad / \quad THE DETERMINANT}{One gap without a cut}
+Put $y_{-1}=0$. The $k+1$ gaps are the half-open intervals
+\[
+              I_i=[y_{i-1},y_i),\quad 0\le i\le k .
+\]
+A cut equal to a heavy node belongs to the interval starting at that node, if there is one. A cut at or beyond the last heavy node occupies no gap.
+
+\head{Lemma 5.} The magnitude is positive exactly when there is one gap $I_r$ without a cut and every other gap contains exactly one cut. In that event
+\[
+                           \detmag=y_r-y_{r-1}.                        \tag{7}
+\]
+
+\head{Proof.} Subtract each preceding row in (6) from its successor, proceeding from bottom to top. The first column becomes the list of gap lengths. Each remaining column has a single one in the gap of its cut, or is zero. A zero column or a repeated column gives determinant zero. Otherwise the $k$ cuts occupy $k$ distinct gaps. Expansion in their columns gives (7). \proofend
+
+\head{Example.} At $N=9$ take $E=\{2,4,5,6,8\}$ and $Y=\{2,4,6,9\}$. The cuts are $1,3,7$. The reduction reads
+\[
+ \bmat{2&1&0&0\\4&1&1&0\\6&1&1&0\\9&1&1&1}
+ \longmapsto
+ \bmat{2&1&0&0\\2&0&1&0\\2&0&0&0\\3&0&0&1}.
+\]
+Thus $r=2$ and $\detmag=2$. The original nine-row determinant in increasing order within each layer, light rows first, is $+2$.
+
+\head{A singular neighbor.} Replace the cut at 3 by a cut at 6, leaving $Y$ fixed. Both 6 and 7 now lie in $[6,9)$ and their two columns coincide. The magnitude drops to zero. A cut at the right endpoint 9 would also give zero if that cut were allowed.
+
+The next step records the index $r$ as well as the magnitude. Keeping this index distinguishes the first gap, whose left endpoint can never be a cut.
+\pp
+\sect{07 \quad / \quad DELETION AND INSERTION}{Shortening the line by the magnitude}
+Fix $a>0$ with $a\le N$, put $M=N-a$, and choose $r\in\{0,\ldots,k\}$. Let $L=[r>0]$. For $k=0$ all sequences of length zero below are empty.
+
+\head{Lemma 6.} Sets with $\detmag=a$ and empty gap index $r$ correspond bijectively to alternating lists
+\[
+             L\le x_0<b_0\le x_1<b_1\le\cdots\le x_{k-1}<b_{k-1}\le M .
+                                                                    \tag{8}
+\]
+\head{Proof.} Delete the gap of length $a$. Keep the cut and right endpoint of each other gap, subtracting $a$ from all points to the right of the deleted gap. Explicitly, for $0\le j<k$ take
+\[
+            x_j=t_j-a[j\ge r],\qquad
+            b_j=y_{j+[j\ge r]}-a[j\ge r].
+\]
+This gives (8). The only way to get $x_0=0$ is to delete the first gap and have the next cut at its left endpoint.
+
+Conversely, take the $k$ intervals ending at the $b_j$, starting with left endpoint zero. Insert an empty gap of length $a$ immediately after the first $r$ intervals. Put $b_{-1}=0$. The inserted right endpoint is $b_{r-1}+a$, and shift each pair $(x_j,b_j)$ with $j\ge r$ to the right by $a$. Every cut now lies in $[1,N-1]$ and its prescribed gap. Taking the complement of the cuts recovers $E$. These two constructions are inverse. \proofend
+
+\head{Counting a fixed mark.} Add $j-L$ to both entries of pair $j$. This gives a strictly increasing list of $2k$ integers in $[0,M+k-L)$. Subtracting the same shifts reverses the construction, so the count for this $r$ is
+\[
+                         \binom{M+k-[r>0]}{2k}.                   \tag{9}
+\]
+The weak separation of successive intervals in (8) accounts for the extra $k$ in the upper argument.
+\pp
+\sect{08 \quad / \quad DISTRIBUTION}{Counting every determinant}
+Sum (9) over the $k+1$ choices of $r$ to prove Theorem B. The term for $r=0$ is positive exactly when $M\ge k$. Consequently the positive support is
+$1,\ldots,q+1$. At $a=q+1$ only $r=0$ contributes, and exactly one list occurs. The corresponding cuts are $a,\ldots,a+k-1$ and the heavy nodes are $a,\ldots,a+k$.
+
+\head{Tail and singular counts.} For $1\le a\le q+2$ put $z=q+2-a$. The number with $\detmag\ge a$ is
+\[
+                T(a)=\binom{z+2k}{2k+1}+k\binom{z+2k-1}{2k+1}.    \tag{10}
+\]
+Indeed sum Theorem B over the possible magnitudes from $a$ through $q+1$. Pascal's identity telescopes each sum. For $z=0$ both terms vanish. There are $\binom{N-1}k\binom N{k+1}$ choices of the two node sets, so exactly
+\[
+                    \binom{N-1}k\binom N{k+1}-T(1)
+\]
+have determinant zero. This subtraction uses a pool of distinct words even at level zero.
+
+\head{Example.} For $N=6$, $q=3$, $k=2$ we get the following complete positive table. Each column counts a fixed index of the empty gap.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a$ & $r=0$ & $r=1$ & $r=2$ & Total & $T(a)$\\
+\midrule
+1&35&15&15&65&98\\
+2&15&5&5&25&33\\
+3&5&1&1&7&8\\
+4&1&0&0&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Out of 200 choices, $200-98=102$ are singular. The two columns with $r>0$ agree throughout. The next section identifies the same uniformity in a family of partial maps.
+\pp
+\sect{09 \quad / \quad A CORRESPONDENCE}{Partial contractions of a finite chain}
+A map of height $k$ is given by two strictly increasing lists in $\{1,\ldots,M\}$, with $d_i\mapsto e_i$ for $0\le i<k$. It is injective and order preserving. It is a contraction exactly when
+\[
+      0< e_i-e_{i-1}\le d_i-d_{i-1}\qquad(1\le i<k),
+\]
+since general pairs follow by summation. Equivalently, $d_i-e_i$ is weakly increasing. Write $r$ for the number of arguments with $e_i>d_i$. They form the first $r$ positions.
+
+\head{Theorem C.} For fixed $N,q,k$ and $1\le a\le N$, sets of magnitude $a$ correspond bijectively to these maps on $M=N-a$ points. The index of the empty gap is the number of arguments moving strictly to the right. The empty map is included.
+
+\head{Forward construction.} Take the mark $r$ and a list (8). If $k=0$, return the empty map. Otherwise put $p_{-1}=0$ and set
+\[
+  p_i=\sum_{j=0}^i(b_j-x_j),\qquad
+  g_i=x_i-p_{i-1}=b_i-p_i .
+\]
+The $p_i$ are strictly increasing positive integers. The $g_i$ are weakly increasing since $g_i-g_{i-1}=x_i-b_{i-1}$ for $i>0$. We have $g_0\ge[r>0]$. Define $c=g_0$ and $H=0$ for $r=0$, $H=g_{r-1}$ otherwise. Set
+\[
+        \boxed{\quad d_i=p_i+g_i-c[i<r],\qquad e_i=p_i+H.\quad}      \tag{11}
+\]
+Both lists are strictly increasing, because $g_i-c[i<r]$ is nonnegative and weakly increasing. Their last values are at most $b_{k-1}$ since $H\le g_{k-1}$. The difference $d_i-e_i$ is weakly increasing. It is strictly negative for $i<r$ since $g_i\le H$ and $c\ge1$ there. For $i\ge r$ it is nonnegative. Thus the resulting map has the desired mark.
+\pp
+\sect{10 \quad / \quad RECOVERING THE GAPS}{The inverse map}
+Start with the increasing domain and image lists of a contraction. If $k=0$, return the empty chain with $r=0$. Take $r=\#\{i:e_i>d_i\}$ as before. For $k>0$ put
+\[
+   H=\max(e_0-d_0,0),\qquad
+   c=\begin{cases}e_{r-1}-d_{r-1}&r>0,\\0&r=0.\end{cases}
+\]
+Set $p_{-1}=0$ and define
+\[
+ \begin{split}
+       p_i&=e_i-H,\qquad b_i=d_i+c[i<r],\\
+       g_i&=b_i-p_i,\qquad x_i=p_{i-1}+g_i .
+ \end{split}\tag{12}
+\]
+
+\head{Why the inequalities hold.} We have $p_0=\min(d_0,e_0)>0$ and $p_i$ increases strictly. For $r=0$ we have $g_i=d_i-e_i$, nonnegative and weakly increasing. For $r>0$,
+\[
+      g_0=c\ge1,\qquad g_{r-1}=H,\qquad
+      g_r=H+d_r-e_r\ge H\quad(r<k).
+\]
+On either side of the transition, monotonicity follows from that of $d_i-e_i$. Thus $g$ is weakly increasing throughout. The last endpoint $b_{k-1}$ equals $e_{k-1}$ if $r=k$ and $d_{k-1}$ otherwise. In both cases it is at most $M$. We recover (8) because $b_i-x_i=p_i-p_{i-1}>0$ and $x_i-b_{i-1}=g_i-g_{i-1}\ge0$ for $i>0$.
+
+\head{Inversion.} In (11), if $r>0$ we have $e_0-d_0=H$ and $e_{r-1}-d_{r-1}=c$. If $r=0$, $H=0$ and the term involving $c$ is unused. Hence (12) restores the original endpoints and widths. Conversely the reconstructed $g$ gives $H=g_{r-1}$ and $c=g_0$ whenever $r>0$. Substitution in (11) restores $d,e$. Lemma 6 then recovers the word set. \proofend
+
+For fixed $M,k$ each positive value of the right-move count has the same frequency $\binom{M+k-1}{2k}$ by (9). Zero right moves has frequency $\binom{M+k}{2k}$.
+\pp
+\sect{11 \quad / \quad A ROUND TRIP}{Nine words and three arrows}
+Use $N=9$, $q=5$, $k=3$ as on page 7. Here is each original row, in the order used for the signed determinant. For example, the word at height seven and node five has four ones on the left of its zero and three on the right.
+
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Height & Node & Word & Role\\
+\midrule
+7 & 2 & \fref{10111111} & light\\
+7 & 4 & \fref{11101111} & light\\
+7 & 5 & \fref{11110111} & light\\
+7 & 6 & \fref{11111011} & light\\
+7 & 8 & \fref{11111110} & light\\
+\midrule
+8 & 2 & \fref{101111111} & heavy\\
+8 & 4 & \fref{111011111} & heavy\\
+8 & 6 & \fref{111110111} & heavy\\
+8 & 9 & \fref{111111110} & heavy\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty gap $[4,6)$ has index $r=2$ and length $a=2$. Deleting it gives $M=7$. The original cuts $1,3,7$ become $1,3,5$. The retained endpoints $2,4,9$ become $2,4,7$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$i$&$x_i$&$b_i$&$p_i$&$g_i$&$d_i$&$e_i$&Motion\\
+\midrule
+0&1&2&1&1&1&3&right\\
+1&3&4&2&2&3&4&right\\
+2&5&7&4&3&7&6&left\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $c=1$ and $H=2$. The map $1\mapsto3$, $3\mapsto4$, $7\mapsto6$ contracts successive distances from $2,4$ to $1,2$. The last positive displacement is one. Adding it back to the first two domain entries gives $2,4,7$. Recover widths $1,1,2$ from the first domain entry and successive image differences. Finally insert a gap of length two after two pairs to recover the original cuts and heavy nodes.
+\pp
+\sect{12 \quad / \quad GENERATING FUNCTIONS}{Identifying the known enumeration}
+Ahmed, Aldhamri, Al-Kharousi, Klein and Umar [3, Theorem 2.4] count order-preserving partial injective contractions of height $k$ on $M$ points. For $1\le k\le M$ their formula is
+\[
+              M\binom{M+k-1}{2k-1}+(1-k)\binom{M+k}{2k}.
+\]
+It agrees with Theorem B by Pascal's identity and
+$(M+k)\binom{M+k-1}{2k-1}=2k\binom{M+k}{2k}$. The count for $k=0$ is one. Their Theorem 2.9 gives the sum over heights, sequence A094864 [6]. The word interpretation in Theorem C keeps both the determinant magnitude and a direction statistic.
+
+\head{Counting by width and number of heavy rows.} At fixed $k$ let $U_{q,k}$ denote the unit count. Summing Theorem B for $a=1$ gives
+\[
+               \sum_{q\ge0} U_{q,k}z^q=\frac{1+kz}{(1-z)^{2k+1}} .
+\]
+Weight each set by $z^Nt^{k+1}$ and put $D=(1-z)^2-tz$. The unit series is
+\[
+ \begin{split}
+  S(z,t)&=\frac{zt}{1-z}\sum_{k\ge0}
+          \left(\frac{zt}{(1-z)^2}\right)^k(1+kz)\\
+        &=\frac{zt(1-z)}{D}+\frac{t^2z^3(1-z)}{D^2}.
+ \end{split}\tag{13}
+\]
+For magnitude $a>0$ the count in width $N$ is the unit count in width $N-a+1$ with the same $k$, and zero if that width is too small. This follows either by changing the length of the marked gap or directly from Theorem B. Marking positive magnitudes by $v$ gives $vS(z,t)/(1-vz)$.
+
+\head{The total.} Putting $t=1$ yields
+\[
+               S(z,1)=\frac{z(1-z)^2(1-2z)}{(1-3z+z^2)^2}.
+\]
+The coefficient in width $N$ is A094864 at $N-1$. It begins $1,2,6,18,53,154$. The index shift comes from the deleted unit gap.
+\pp
+\sect{13 \quad / \quad LIMITS}{The size of a nonzero determinant}
+Two sampling rules illustrate the role of the number of heavy rows. In each rule we condition on $\detmag>0$ and give each eligible word set the same probability.
+
+\head{All layer sizes at a fixed width.} Pool the sets for all $0\le k<N$. The chance of a given $k$ is proportional to its number of nonsingular sets. Let $U_N=[z^N]S(z,1)$ and $\rho=(3-\sqrt5)/2$. For each fixed positive integer $a$,
+\[
+   \lim_{N\to\infty}\Pr(\detmag=a\mid\detmag>0)=(1-\rho)\rho^{a-1}.        \tag{14}
+\]
+Indeed the numerator of this probability is $U_{N-a+1}$ and the denominator is $[z^N]S(z,1)/(1-z)$. The denominator polynomial $1-3z+z^2$ has roots $\rho$ and $\rho^{-1}$. The numerator of $S(z,1)$ is positive at $\rho$. Thus the dominant partial fraction is $C/(1-z/\rho)^2$ with $C>0$. It contributes $C(N+1)\rho^{-N}$, and the remaining terms are $O(\rho^{-N})$. Multiplying the series by $1/(1-z)$ multiplies the dominant coefficient by $1/(1-\rho)$. The ratio gives (14). These limiting probabilities sum to one.
+
+\head{A fixed number of heavy rows.} Hold $k\ge0$ fixed as $q=N-k-1$ increases. For $0\le x\le1$,
+\[
+   \lim_{N\to\infty}\Pr(\detmag/N>x\mid\detmag>0)=(1-x)^{2k+1}.           \tag{15}
+\]
+For $x<1$, take $a=\lfloor xN\rfloor+1$ and use $T(a)/T(1)$ from (10) for sufficiently large $N$. As a function of $z=q+2-a$ the leading term of $T(a)$ is $(k+1)z^{2k+1}/(2k+1)!$. The ratio of the two arguments tends to $1-x$. The strict tail at $x=1$ is always zero.
+
+For $k=0$ all magnitudes from one to $N$ occur once. At fixed $k$ the conditional unit probability is asymptotic to $(2k+1)/N$, by comparing the two leading coefficients in Theorem B and (10). Under the first rule it tends to $1-\rho$.
+\pp
+\sect{14 \quad / \quad OFFSETS}{The first obstruction in a six-row example}
+A common suffix of ones preserves every node and magnitude by Lemma 1. Thus the initial unit count from Theorem B gives a lower bound for every offset. For $q=1$, Theorem A makes this bound exact. For general $q$ it can be strict.
+
+\head{Example.} Take $N=6$, $q=3$, $k=2$ and $m=1$. Use
+$E=\{1,4,6\}$ and $Y=\{3,5,6\}$. The light words have weight five and the heavy words weight six. In increasing order within each layer their binary strings are
+\begin{center}
+  \fref{11111},\quad \fref{111011},\quad \fref{111110},\qquad
+  \fref{1101111},\quad \fref{1111011},\quad \fref{1111101}.
+\end{center}
+The original block of columns $B_1,\ldots,B_6$ is
+\[
+ \bmat{
+ 31&90&65&15&1&0\\
+ 59&233&204&54&4&0\\
+ 62&270&260&75&6&0\\
+ 111&658&865&376&60&3\\
+ 123&826&1195&560&95&5\\
+ 125&872&1310&635&111&6
+ }.
+\]
+Its determinant is $+1$. An equivalent short check uses the reversed rows of (1), with determinant $-1$,
+\[
+ \bmat{
+ 0&1&0&0&0&0\\0&4&6&4&1&0\\0&6&15&20&15&6\\
+ 3&3&1&0&0&0\\5&10&10&5&1&0\\6&15&20&15&6&1
+ }.
+\]
+The third word ends in zero, which rules out a common appended one. Its node $6$ was unavailable in the light layer at offset zero. The 65 initial units on page 9 therefore grow to at least 66.
+
+The finite check in \fref{checks/paths.py} evaluates all $\binom63\binom73=700$ choices at offset one and finds exactly 66. This example is the only addition there. No classification of later changes is assumed in Theorems B and C.
+\pp
+\sect{15 \quad / \quad SCOPE}{Verification and references}
+\head{Proof map.} Use the prefix \fref{WordBases.Pieces.WindowPoly.} for the names below. The files in \fref{lean/WordBases/} give the proofs on unordered word sets. The construction at positive magnitude retains the gap index.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declarations\\
+\midrule
+Completion & \fref{Spare.completion\_iff}\\
+One light row & \fref{Edge.outside}, \fref{Edge.full\_list}, \fref{Edge.count}\\
+Distribution & \fref{Path.gap\_iff}, \fref{Path.distribution}, \fref{Path.support}\\
+Tails and zero & \fref{Path.tails}, \fref{Path.singular}, \fref{Path.unique\_max}\\
+Correspondence & \fref{Path.correspondence}, \fref{Path.preserves}\\
+Marked counts & \fref{Path.count\_gap}, \fref{Path.count\_moves}, \fref{Path.move\_uniform}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The generating functions and limits on pages 13--14 are paper arguments. The comparison of offsets on page 15 uses direct computation. The independent script \fref{checks/paths.py} checks 478,192 original determinants through width eleven, 122,349 choices with one light row, and both directions of the construction on 43,906 maps through chain size ten. These finite checks are separate from the proofs.
+
+\head{AI assistance.} AI assisted with mathematical discovery, formal proofs, literature searches, computation, drafting and typesetting. This anonymous draft makes no claim of priority or completed peer review.
+
+{\small\raggedright
+[1] R. Ehrenborg and E. Steingr\'imsson. \href{https://doi.org/10.1006/aama.1999.0671}{The excedance set of a permutation}. \emph{Adv. Appl. Math.} \textbf{24} (2000), 284--299.\par
+[2] S. N. Kersey. \href{https://arxiv.org/abs/1303.6159}{Invertibility of submatrices of Pascal's matrix and Birkhoff interpolation}. arXiv:1303.6159.\par
+[3] B. M. Ahmed, N. Aldhamri, F. Al-Kharousi, G. Klein and A. Umar. \href{https://doi.org/10.55016/ojs/cdm.v19i2.62669}{Combinatorial results for order-preserving partial injective contraction mappings}. \emph{Contrib. Discrete Math.} \textbf{19} (2024), no. 2, 1--19.\par
+[4] Companion note, \emph{A diameter criterion for interpolation by integer-valued polynomials}.\par
+[5] Accompanying drafts \fref{word-bases.pdf} and \fref{fixed-multiplicity.pdf}.\par
+[6] OEIS Foundation Inc. \href{https://oeis.org/A094864}{The On-Line Encyclopedia of Integer Sequences, A094864}.\par}
+\end{document}

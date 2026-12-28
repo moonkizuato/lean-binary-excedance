@@ -1,0 +1,28 @@
+{
+  "protocol": "file:",
+  "links": 7,
+  "viewports": [
+    320,
+    360,
+    375,
+    412,
+    640,
+    701,
+    835,
+    896,
+    1040,
+    1370
+  ],
+  "samples": 7,
+  "invalidInputs": 11,
+  "heightRows": 305,
+  "total": "1441926787200863235144634997410920071168",
+  "peak": "144193127389285171678596328710080093774",
+  "smallKeys": 1411,
+  "otherRanks": 268,
+  "localPairs": 332810,
+  "cutoffs": 8,
+  "weights": 41,
+  "requests": [],
+  "errors": []
+}

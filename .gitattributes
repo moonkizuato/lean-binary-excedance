@@ -1,0 +1,3 @@
+# Preserve the checksummed source and evidence bytes across platforms.
+word-bases/** -text
+word-bases/output/pdf/*.pdf binary

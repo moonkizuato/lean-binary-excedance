@@ -1,0 +1,5 @@
+26 row labels, 91 tests, 19 heavy sets after first pass
+Raw B determinants at offsets 0 and 1: 1400 and 7560, units: 8 and 9
+Ninth basis: 5 31 47 62 255 383 447 507
+Signed determinants (ordinary, B, T): -1 1 -1
+NineData.lean matches the regenerated integer certificate.

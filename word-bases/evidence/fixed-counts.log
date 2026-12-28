@@ -1,0 +1,10 @@
+k=1  positive polynomial [1] / 2  from n=1
+k=2  positive polynomial [-2, 1] / 32  from n=4
+k=3  positive polynomial [-4, 1] / 64  from n=6
+k=4  positive polynomial [-4, 27, 1] / 1024  from n=8
+k=5  positive polynomial [-160, 53] / 2048  from n=10
+k=6  positive polynomial [-210, 17, 8] / 8192  from n=12
+k=7  positive polynomial [-1772, 1185] / 32768  from n=14
+k=8  positive polynomial [-16746, 2947, 696, 8] / 393216  from n=16
+All 2055 earlier profiles through width 8 agree. Complete lists for each small class.
+Widths 1..10: 23713 profiles, 3688 with <=8 initial sets, 28940 checks in B, T and ordinary coordinates.

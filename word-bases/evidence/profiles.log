@@ -1,0 +1,10 @@
+m=1: 1 profiles, 1 rigid, 0 multiple, 1 block variants, 1 aligned sets
+m=2: 2 profiles, 2 rigid, 0 multiple, 2 block variants, 2 aligned sets
+m=3: 5 profiles, 3 rigid, 2 multiple, 7 block variants, 6 aligned sets
+m=4: 14 profiles, 5 rigid, 9 multiple, 23 block variants, 24 aligned sets
+m=5: 42 profiles, 8 rigid, 34 multiple, 76 block variants, 120 aligned sets
+m=6: 132 profiles, 13 rigid, 119 multiple, 259 block variants, 720 aligned sets
+m=7: 429 profiles, 21 rigid, 408 multiple, 901 block variants, 5040 aligned sets
+m=8: 1430 profiles, 34 rigid, 1396 multiple, 3180 block variants, 40320 aligned sets
+Confirmed 2055 profiles, 87 rigid profiles and 4449 block variants.
+Profile table matches, including all changed positions and witness codes.

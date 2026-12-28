@@ -1,0 +1,25 @@
+{
+  "protocol": "file:",
+  "links": 10,
+  "viewports": [
+    1370,
+    1100,
+    920,
+    780,
+    460,
+    390,
+    320
+  ],
+  "samples": 6,
+  "invalidInputs": 10,
+  "rawProfiles": 77,
+  "rawSets": 17838,
+  "rawWitnesses": 6,
+  "constructed": 1569,
+  "directConstructions": 4,
+  "largeOrdinal": "101254887427079409899614571625117232740706112975628203861550",
+  "countRows": 528,
+  "firstArrivals": 75505,
+  "requests": [],
+  "errors": []
+}

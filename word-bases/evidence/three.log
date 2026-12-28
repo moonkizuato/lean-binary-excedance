@@ -1,0 +1,17 @@
+Short counts at lengths 4 and 5, one then two light rows: 7 9 5 5
+Hole tests through 24, full matrices and volumes through 12: 23940 2912 595
+Widths and numbers of profiles: total, one, two, three, at least four
+1 1 1 0 0 0
+2 2 2 0 0 0
+3 5 4 0 0 1
+4 14 8 1 0 5
+5 42 16 3 0 23
+6 132 32 8 2 90
+7 429 64 20 6 339
+8 1430 128 48 16 1238
+9 4862 256 112 40 4454
+10 16796 512 256 96 15932
+Catalogues of size <=3 matched by labels: 359
+Late sets with at least four initial solutions: 1040
+Profiles generated: 23713 witness sets: 90727
+Three determinants through width 8 at offsets 0 and 7: 14542

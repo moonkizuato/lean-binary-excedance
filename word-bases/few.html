@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>一张权重表有几组解？ · 二进制词的幺模基</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#173138;--jade:#085c58;--light:#e0efe6;--pale:#ffefdc;--orange:#a04414;--muted:#506972;--line:#d3dcd7;--white:#fffef9;--mono:Consolas,"Liberation Mono",monospace;--serif:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.58 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}header,main,footer{width:min(1120px,calc(100% - 88px));margin:auto}header,footer,.row,.tools,.tabs,.group,.pager,.mark{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}header{padding:17px 0;letter-spacing:.075em;font-size:13px;color:var(--jade);border-bottom:1px solid #bdccc5}
+.mark{font-weight:650}.mark svg{width:31px;height:31px}.row,.tools,.tabs,.group,.pager{flex-wrap:wrap}
+.hero{padding:30px 0 24px}.hero h1{font:700 clamp(30px,4vw,46px)/1.36 var(--serif);color:#103e40;letter-spacing:-.035em}.hero p{margin-top:8px;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{background:var(--white);border:1px solid #b9ccc6;font-size:14px;font-weight:600;white-space:nowrap;border-radius:7px;min-height:38px;padding:7px 13px;color:var(--jade);transition:background .14s,border-color .14s}
+button:hover:not(:disabled){background:var(--light);border-color:var(--jade)}
+button:disabled{opacity:.35;cursor:default}
+button.on,button.primary{background:var(--jade);color:white;border-color:var(--jade)}
+button.primary:hover:not(:disabled),button.on:hover:not(:disabled){background:#084644}
+input,select{border-radius:7px;background:white;padding:10px 12px;border:1px solid #b5c7c2}
+input{font-family:var(--mono);height:45px;font-size:19px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d2793d;outline-offset:3px}
+h2{font:700 23px/1.4 var(--serif);color:#103e40}h3{font-size:16px;color:var(--jade)}
+small,.minor{font-size:13px;color:var(--muted)}
+.panel{border:1px solid #cbd7d1;border-radius:13px;background:var(--white);overflow:hidden}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:18px}
+label,.label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+#profile{width:100%;letter-spacing:.025em}#offset{width:65px;text-align:center;border-radius:0;padding:7px;appearance:textfield}
+#offset::-webkit-inner-spin-button{appearance:none}
+.stepper{display:flex}.stepper button{height:45px;min-width:40px;padding:3px;font-size:19px}
+.stepper button:first-child{border-radius:7px 0 0 7px;border-right:0}.stepper button:last-child{border-radius:0 7px 7px 0;border-left:0}
+#apply{height:45px;padding:5px 26px}
+.editor{padding:21px 24px 19px}
+.presets{margin-top:15px;gap:7px}.presets button{border:1px solid transparent;background:#edf1eb;min-height:32px;font-size:13px;padding:4px 10px}
+.presets .active{border-color:#a0bfb3;background:#dbebe2}
+#error{font-weight:550;color:#a23416;margin-top:10px;font-size:14px}
+#pending{color:var(--orange);margin-top:10px}
+.result{display:grid;grid-template-columns:270px minmax(0,1fr);border-top:1px solid var(--line)}
+.answer{padding:24px;background:#0b5351;color:#fffef3;min-height:205px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.answer small{color:#c7e8dd;letter-spacing:.06em}
+.answer strong{font-family:var(--serif);font-size:38px;line-height:1.25;overflow-wrap:anywhere}
+.answer strong.long{font-size:26px;letter-spacing:-.02em}.answer p{color:#e2f2e9;font-size:14px;line-height:1.7}
+#product{font-family:var(--mono);overflow-wrap:anywhere;font-size:16px;color:#ffd69c}
+.board{padding:18px 24px 16px;min-width:0}
+#boardTitle{font-size:14px;letter-spacing:.02em;color:var(--muted);font-weight:600}
+.scroller{overflow:auto;scrollbar-width:thin;scrollbar-color:#91b3a9 transparent}
+#ruler{display:flex;align-items:flex-end;gap:9px;padding:16px 0 12px;min-width:min-content}
+.strip{border-bottom:2px solid currentColor;padding-bottom:6px;min-width:max-content;display:grid;align-items:center;color:var(--jade)}
+.strip.twin{color:var(--orange)}.strip.triple{color:#654894}.strip.other{color:#36588b}
+.tiles{display:flex;gap:3px}.tile{display:grid;gap:4px;justify-items:center}
+.tile small{font:13px var(--mono);color:var(--muted)}
+.tile b{display:block;min-width:44px;text-align:center;background:var(--light);font:bold 22px/1.9 var(--mono);border-radius:5px}
+.twin .tile b{background:var(--pale)}.triple .tile b{background:#eee9f7}.other .tile b{background:#e6eef8}
+.strip span{text-align:center;font-size:12px;font-weight:600;line-height:1.4;margin-top:7px}
+#blocks{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:13px;color:var(--muted);margin-top:2px}
+#blocks b{font-family:var(--mono);font-weight:600;color:var(--ink);margin-left:4px}
+#details{margin:12px 0 0;color:var(--muted);font-size:14px}
+.section{margin-top:30px}.solutions .row{margin-bottom:14px}
+.pager{gap:6px}.pager button{padding:5px 11px;min-width:38px}.pager .pageN{display:flex;gap:6px;align-items:center}
+#ordinal{min-width:48px;width:55px;max-width:180px;height:38px;text-align:center;padding:4px;font-size:15px}
+#pageCount{font:15px var(--mono);overflow-wrap:anywhere}.pager label{margin:0}.jump{display:flex;gap:5px;align-items:center}
+.set{padding:18px 22px 0}
+#codes{font:600 clamp(17px,2.2vw,23px)/1.5 var(--mono);letter-spacing:.025em;color:var(--jade);word-spacing:.35em;overflow-wrap:anywhere;flex:1;min-width:140px}
+.detrow{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding-top:11px;border-top:1px solid var(--line)}
+.detrow b{font:bold 17px var(--mono);color:var(--jade);padding-left:5px}
+.detrow .valid{color:var(--jade);margin-left:auto;font-weight:bold}.tablebox{margin-top:11px}
+table{font-size:14px;border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}
+th,td{padding:9px 14px;border-bottom:1px solid #e4e8e3}
+th{font-size:13px;color:var(--muted);font-weight:500;background:#f2f4ed}td{font:15px var(--mono)}td:first-child,th:first-child{text-align:left;color:var(--muted)}
+td:nth-child(2),th:nth-child(2){text-align:left}td.bits{letter-spacing:.075em}
+mark{background:#ffdfc2;color:#8d3506;border-radius:3px;padding:1px 2px;font-weight:700}
+tr.highlight td{background:#fff4e5}tr.highlight td:first-child{color:var(--orange);font-weight:700}
+details{padding:14px 22px;font-size:14px}summary{cursor:pointer;color:var(--jade);font-weight:600}
+#matView{margin:12px 0 8px}.matrix{border-left:2px solid #6e9792;border-right:2px solid #6e9792;min-width:100%;width:auto}
+.matrix td, .matrix th{text-align:right!important}.matrix td{font-size:14px;color:var(--ink);background:white}.matrix tr:last-child td{border-bottom:0}.matrix .faint{color:#a2b2b6}
+#matDesc{margin-bottom:12px}.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding:25px 0 4px}
+#totals{margin-top:10px}
+.tot{display:flex;gap:20px;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.tot b{font:bold 18px var(--mono);color:var(--jade);text-align:right}
+.guide{padding:16px 0 0;color:var(--muted);font-size:14px}.guide p{margin:10px 0}.guide b{color:var(--jade)}
+#statsCap{margin-top:9px}footer{margin:30px auto 35px;padding-top:13px;border-top:1px solid #b7c8bd;font-size:12px;color:var(--muted);flex-wrap:wrap}
+noscript{display:block;padding:12px;color:#883c1e}
+[hidden]{display:none!important}
+@media(max-width:940px){header,main,footer{width:calc(100% - 42px)}.result{grid-template-columns:230px minmax(0,1fr)}.answer{padding:18px}.board{padding:18px}.answer strong{font-size:32px}.tile b{min-width:39px}.tabs{gap:5px}.summarygrid{gap:22px}}
+@media(max-width:740px){.result,.summarygrid{grid-template-columns:1fr}.answer{min-height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}.answer small,.answer p{grid-column:1/-1}.answer strong{font-size:29px}.answer #product{max-width:42vw;font-size:14px}.answer strong.long{grid-column:1/-1;font-size:23px}.answer strong.long+#product{max-width:100%;grid-column:1/-1}.editor,.board{padding:16px}form{grid-template-columns:1fr auto;gap:10px}.prof{grid-column:1/-1}#apply{padding:5px 18px}.hero{padding:22px 0}.hero p{font-size:14px}.set{padding:14px 14px 0}details{padding:12px 14px}.summarygrid{gap:10px}.presets{gap:5px}.presets button{padding:4px 7px;font-size:12px}.pager{max-width:100%}.section{margin-top:23px}.tablebox{margin-top:10px}th,td{padding:8px 12px}.detrow .valid{margin-left:0}.tile b{min-width:35px;font-size:20px}#ruler{gap:7px}}
+@media(max-width:480px){header,main,footer{width:calc(100% - 28px)}header{font-size:11px;letter-spacing:0}.hero h1{font-size:29px}.mark{gap:6px}.mark svg{width:24px;height:24px}.editor{padding:14px 12px}.stepper button{min-width:35px}#offset{width:53px}#apply{padding:5px 12px}.answer{padding:15px}.board{padding:13px}.summarygrid h2,h2{font-size:21px}.pager .pageN{max-width:100%;flex-wrap:wrap}.answer p{font-size:13px}#profile{font-size:17px}#boardTitle{font-size:13px}.tot{gap:8px}.tot b{font-size:15px}.tot span{min-width:75px}.tabs button{padding:5px 8px}.tabs{gap:4px}.presets small{width:100%}}
+@media print{header,main,footer{width:100%}.pager,button,#pending,.presets,footer{display:none}.scroller{overflow:visible}td.bits{white-space:normal;word-break:break-all}.answer{background:#fff;color:#133e41}.answer small,.answer p,#product{color:#133e41}.set,details{break-inside:avoid}}
+.strip.three{color:#885016}.three .tile b{background:#ffefd9}.strip.short{color:#68416a}.short .tile b{background:#f2e8f3}
+#lens{background:#fbfaf4;border-bottom:1px solid var(--line)}
+.lensrow{padding:16px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;color:#31505a;font-size:14px}
+.lensrow+.lensrow{border-top:1px solid var(--line)}.lensrow b{font-size:14px;color:var(--jade)}
+.lensrow p{font-size:13px;color:var(--muted)}.dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dots span{font:600 15px var(--mono);color:var(--jade);background:#deede6;min-width:33px;text-align:center;border-radius:5px;line-height:28px;border:1px solid transparent}
+.dots .absent{background:#fff9ef;color:#a04b14;border:1.5px dashed #b96532}
+.scalar{margin:8px 0;font:600 17px/30px var(--mono);color:#213f48;overflow-wrap:anywhere}
+@media(max-width:740px){.lensrow{grid-template-columns:1fr;gap:13px;padding:14px}.dots{gap:4px}.dots span{min-width:30px}.scalar{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5" fill="#075d5c"/><path d="M8 7v18M16 7v7m0 6v5M24 7v18" stroke="white" stroke-width="2.6"/><circle cx="16" cy="17" r="3.2" fill="#ffc590"/></svg>二进制词的幺模基</div><span>离线读本　/　单零分类</span></header>
+<main>
+<div class="hero"><h1>一张权重表有几组解？</h1><p>每个词至多含一个零。输入一张相对权重表，看它如何切段，选出一组解，再用三种坐标验算。</p></div>
+<noscript>需要启用本地 JavaScript 才能生成词和核验行列式。</noscript>
+<div class="panel">
+<div class="editor">
+<form id="entry" novalidate>
+<div class="prof"><label for="profile">相对权重 · 由小到大，最多 32 行</label><input id="profile" autocomplete="off" spellcheck="false" placeholder="0 2 4 4 4 6 6" value="2 2 5 5 5 5"></div>
+<div><label for="offset">偏移 m · 0 至 64</label><div class="stepper"><button type="button" id="minus" aria-label="偏移减一">−</button><input type="number" id="offset" min="0" max="64" step="1" inputmode="numeric" value="2"><button type="button" id="plus" aria-label="偏移加一">＋</button></div></div>
+<button id="apply" class="primary" type="submit">查看解</button>
+</form>
+<div class="tools presets" id="presets"><small>试一试</small></div>
+<div id="error" role="alert" hidden></div><div id="pending" hidden class="minor">输入有改动，点击“查看解”后更新下方结果。</div>
+</div>
+<section id="result" class="result" aria-label="当前分类">
+<div class="answer" aria-live="polite"><small id="kind"></small><strong id="number"></strong><div id="product"></div><p id="why"></p></div>
+<div class="board"><div class="row"><div id="boardTitle"></div><small>编号与权重相等时切开</small></div>
+<div class="scroller"><div id="ruler"></div></div><div id="blocks"></div><p id="details"></p></div>
+</section>
+</div>
+<div id="output">
+<section class="section solutions">
+<div class="row"><h2 id="setTitle">逐组验算</h2>
+<div class="pager" id="pager"><button id="prev" aria-label="上一组">←</button><div class="pageN"><label for="ordinal">第</label><input type="text" id="ordinal" inputmode="numeric" aria-label="解的序号" autocomplete="off"><span id="pageCount"></span></div><button id="next" aria-label="下一组">→</button><button id="last">末组</button></div></div>
+<div class="minor" id="jumpError" role="alert" hidden></div>
+<div class="panel">
+<div class="set">
+<div class="row"><div id="codes" aria-live="polite"></div><button id="copy">复制词码</button></div>
+<div class="detrow" id="proof"></div></div>
+<div id="lens" hidden></div>
+<div class="scroller tablebox" tabindex="0" aria-label="词码与二进制"><table><thead><tr><th>词码</th><th>二进制词</th><th>相对权重 i</th><th>实际权重</th><th>零前的 1 数 k</th></tr></thead><tbody id="words"></tbody></table></div>
+<details id="matViewBox"><summary>展开行列式计算矩阵</summary>
+<div class="tabs" id="matView"><button data-view="1">分块 B</button><button data-view="0">普通幂</button><button data-view="2">下降阶乘 T</button></div>
+<div id="matDesc" class="minor"></div><div class="scroller" tabindex="0" aria-label="矩阵"><table class="matrix" id="matrix"></table></div></details>
+</div>
+<p id="legend" class="minor" style="margin-top:8px"></p>
+</section>
+<section class="summarygrid"><div><h2 id="statsTitle"></h2><div id="totals"></div><p class="minor" id="statsCap"></p></div>
+<div><h2>怎么看这张表</h2><div class="guide">
+<p><b>先切段。</b>从 0 编号。每遇到权重等于编号，就在该行右边切开。每段减去起始编号，得到段内权重。</p>
+<p><b>再数解。</b>每段全相等时只有一组。长度至少为四的段，若首项是 1，其余都等于段长减一，就有两组。三行的 1、2、2 恰有四组。各段独立，组数相乘。</p>
+<p><b>认出三组。</b>段长至少为六，开头是一个或两个 2，其余全是段长减一。每行的节点是 k 加一，无零时取 1。权重为 2 的叫轻行，其余叫重行。重行数加二就是节点范围的上端。二阶验算保留行列式的绝对值，符号可能改变。</p>
+<p><b>四、五行的同形段。</b>读本用重行体积的界枚举全部候选。详细数值来自本地计算，Lean 对这四种短段分别给出了至少四组解。</p>
+<p><b>看清下界。</b>遇到其他段时，取所有可行的不同末尾 1 串分配来构造解。表中只列这些明确构造出的解，完整解数仍可能更大。</p>
+<p><b>改变偏移。</b>偏移增加一，给本页的每个词末尾追加一个 1。显示的单零解集合按词码升序排列。</p>
+</div></div></section>
+</div>
+</main>
+<footer><span>本页使用本地整数运算，所有输入都留在浏览器内。</span><span>单零限制　·　一组、两组与三组</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US');
+const names={equal:'等权',twin:'两组',triple:'三行例外',three:'三组',short:'短段枚举',other:'其余段'};
+function need(x,t){if(!x)throw new Error(t)}
+function readProfile(text){
+ const src=text.trim();
+ need(src && /^[0-9\s,，、|｜]+$/.test(src),'请用空格、逗号或竖线分隔非负整数。');
+ const c=src.split(/[\s,，、|｜]+/).filter(Boolean).map(Number);
+ need(c.length>0&&c.length<=32,'请输入 1 至 32 个相对权重。');
+ for(let j=0;j<c.length;j++){
+  need(Number.isInteger(c[j])&&c[j]>=j&&c[j]<c.length,'编号 '+j+' 的权重应在 '+j+' 至 '+(c.length-1)+' 之间。');
+  if(j)need(c[j]>=c[j-1],'权重应从小到大排列，编号 '+j+' 处发生了下降。');
+ }
+ return c;
+}
+function readOffset(text){
+ const m=Number(text);
+ need(/^[0-9]+$/.test(text)&&Number.isInteger(m)&&m<=64,'偏移必须是 0 至 64 的整数。');
+ return m;
+}
+function C(n,k){
+ if(k<0||k>n)return 0n;
+ let v=1n;
+ for(let j=1;j<=Math.min(k,n-k);j++)v=v*BigInt(n-j+1)/BigInt(j);
+ return v;
+}
+function profileCounts(n){
+ const all=C(2*n,n)/BigInt(n+1), one=1n<<BigInt(n-1);
+ const two=n<4?0n:n===4?1n:BigInt(n-2)<<BigInt(n-5);
+ const three=n<6?0n:BigInt(n-4)<<BigInt(n-6);
+ return [all,one,two,three,all-one-two-three];
+}
+
+// Direct finite computation of the four small lists. Node values are k+1.
+const shortCache=new Map();
+function* subsets(pool,size,start=0,head=[]){
+ if(size===0){yield head;return}
+ for(let i=start;i+size<=pool.length;i++)yield* subsets(pool,size-1,i+1,head.concat(pool[i]));
+}
+function shortLists(a){
+ const key=a.join();
+ if(shortCache.has(key))return shortCache.get(key);
+ const n=a.length, q=a[1]===2?2:1, s=n-q;
+ let d=s;
+ while(C(d+1,s)<=BigInt(n*(n-1)))d++;
+ const lists=[];
+ for(const light of subsets([1,2,3,6],q)){
+  for(const heavy of subsets(Array.from({length:d},(_,i)=>i+1),s)){
+   const nodes=light.concat(heavy), rows=nodes.map((t,i)=>Array.from({length:n},(_,j)=>
+     j<=a[i]?C(t,a[i]+1-j):0n));
+   const det=determinant(rows);
+   if(det===1n||det===-1n){
+    need(nodes.every((t,i)=>t<=a[i]+1),'短段出现了额外的偏移限制。');
+    lists.push(nodes.map(t=>t-1));
+   }
+  }
+ }
+ need(lists.length===(n===5?5:q===1?7:9),'短段枚举数不符。');
+ shortCache.set(key,lists);
+ return lists;
+}
+function missingWitness(p,tags){
+ const n=p.r,q=p.a[1]===2?2:1,s=n-q,d=s+2;
+ const t=tags.slice(p.start,p.start+n).map(x=>x[1]+1);
+ const light=t.slice(0,q), high=t.slice(q);
+ const nodes=Array.from({length:d},(_,i)=>i+1);
+ const holes=nodes.filter(x=>!high.includes(x));
+ need(holes.length===2,'重行节点的缺位数不符。');
+ const [a,b]=holes, prod=BigInt(b-a)*C(d,a)*C(d,b);
+ need(prod%BigInt(d)===0n,'重行体积不是整数。');
+ const volume=prod/BigInt(d);
+ need(volume>0n&&BigInt(n*(n-1))%volume===0n,'重行整除关系不符。');
+ const f=(w,j)=>BigInt(w)*C(n-2,j)-C(w,2)*C(n-1,j)+C(w,3)*C(n,j);
+ const row1=q===1?[C(d,a),C(d,b)]:[f(light[0],a),f(light[0],b)];
+ const row2=[f(light[q-1],a),f(light[q-1],b)];
+ const score=determinant([row1,row2]);
+ need(score===1n||score===-1n,'二阶子式未通过单位检查。');
+ return {nodes,holes,light,volume,row1,row2,score};
+}
+function drawHoles(){
+ const lens=$('lens');
+ lens.innerHTML='';lens.hidden=true;
+ model.pieces.forEach((p,i)=>{
+  if(p.kind!=='three')return;
+  lens.hidden=false;
+  const z=missingWitness(p,result.tags);
+  const mul=v=>v<0n?'('+String(v)+')':String(v);
+  const dots=z.nodes.map(t=>'<span class="'+(z.holes.includes(t)?'absent':'')+'">'+t+'</span>').join('');
+  const [a,b]=z.row1,[c,d]=z.row2;
+  lens.insertAdjacentHTML('beforeend','<div class="lensrow"><div><b>第 '+(i+1)+' 段 · 重行的两个缺位</b>'+
+    '<div class="dots" aria-label="缺位 '+z.holes.join('、')+'">'+dots+'</div>'+
+    '<p>浅色为重行节点，虚框标出的 '+z.holes.join('、')+' 没有被占用。</p></div>'+
+    '<div><b>二阶行列式验算</b><div class="scalar">'+mul(a)+' × '+mul(d)+' − '+mul(b)+' × '+mul(c)+' = '+showSign(z.score)+'</div>'+
+    '<p>轻行节点 '+z.light.join('、')+'　重行体积 '+z.volume+'</p></div></div>');
+ });
+}
+function plan(c){
+ const pieces=[];
+ let start=0, count=1n, exact=true;
+ for(let i=0;i<c.length;i++){
+  if(c[i]!==i)continue;
+  const r=i-start+1, a=c.slice(start,i+1).map(x=>x-start);
+  const isLight=r>=4&&a[0]===2&&(a[1]===r-1||(a[1]===2&&a[2]===r-1));
+  const kind=a[0]===r-1?'equal':a[0]===1&&a[1]===r-1?(r===3?'triple':'twin'):
+    isLight?(r>=6?'three':'short'):'other';
+  let choices=1n, groups=[];
+  for(let j=0;j<r;){
+   let end=j+1;
+   while(end<r&&a[end]===a[j])end++;
+   const size=end-j, possible=C(a[j]+1-j,size);
+   need(possible>0n,'无可用的位置。');
+   choices*=possible;
+   groups.push({h:a[j],size,possible});
+   j=end;
+  }
+  if(kind==='triple')choices=4n;
+  if(kind==='short')choices=BigInt(shortLists(a).length);
+  if(kind==='three')need(choices===3n,'长段计数不符。');
+  if(kind==='other'){exact=false;need(choices>=4n,'位置分配计数异常。')}
+  pieces.push({a,start,r,kind,choices,groups});
+  start=i+1;
+  count*=choices;
+ }
+ need(start===c.length,'最后一段不完整。');
+ return {c,pieces,count,exact};
+}
+// Choose a subset in lexicographic order. No list of all subsets is stored.
+function chooseAt(values,k,index){
+ const out=[];
+ let left=k;
+ for(let j=0;left>0&&j<values.length;j++){
+  const f=C(values.length-j-1,left-1);
+  if(index<f){out.push(values[j]);left--}else index-=f;
+ }
+ need(!left && !index,'组合序号无效。');
+ return out;
+}
+function decodePiece(p,u){
+ if(p.kind==='short')return shortLists(p.a)[Number(u)].map((k,j)=>[p.start+p.a[j],k]);
+ if(p.kind==='triple'){
+  const k=[[1,0,1],[0,0,2],[1,0,2],[1,1,2]][Number(u)];
+  return k.map((v,j)=>[p.start+p.a[j],v]);
+ }
+ const avail=Array.from({length:p.r},(_,j)=>j), labels=[];
+ for(const {h,size,possible} of p.groups){
+  const selected=chooseAt(avail.filter(x=>x<=h),size,u%possible);
+  u/=possible;
+  for(const t of selected){
+   labels.push([h+p.start,h-t]);
+   avail.splice(avail.indexOf(t),1);
+  }
+ }
+ need(!avail.length && !u,'位置尚未全部分配。');
+ return labels.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+}
+function getLabels(model,u){
+ need(u>=0n&&u<model.count,'解的序号超出范围。');
+ const ans=[];
+ for(const p of model.pieces){
+  ans.push(...decodePiece(p,u%p.choices));
+  u/=p.choices;
+ }
+ return ans;
+}
+function word(i,k,m){
+ const weight=i+m;
+ need(k>=0&&k<=weight,'零的位置越界。');
+ return (1n<<BigInt(weight+1))-(1n<<BigInt(weight-k))-1n;
+}
+const bits=x=>x===0n?'':x.toString(2);
+function determinant(rows){
+ const n=rows.length,a=rows.map(x=>x.slice());
+ let sign=1n,prev=1n;
+ for(let j=0;j<n-1;j++){
+  let p=j;
+  while(p<n && a[p][j]===0n)p++;
+  if(p===n)return 0n;
+  if(p!==j){[a[p],a[j]]=[a[j],a[p]];sign=-sign}
+  const v=a[j][j];
+  for(let r=j+1;r<n;r++){
+   const w=a[r][j];
+   for(let k=j+1;k<n;k++){
+    const z=a[r][k]*v-w*a[j][k];
+    need(z%prev===0n,'消元时除法不整除。');
+    a[r][k]=z/prev;
+   }
+  }
+  prev=v;
+ }
+ return sign*a[n-1][n-1];
+}
+const cache=new Map();
+function rowsOf(i,k,m,n){
+ const key=[i,k,m,n].join('_');
+ if(cache.has(key))return cache.get(key);
+ const w=m+n, s=bits(word(i,k,m));
+ need(s.replace(/0/g,'').length===i+m && s.length<=i+m+1,'词的权重或长度不符。');
+ const ord=Array.from({length:n},(_,j)=>j<=i?C(k+1,i+1-j):0n);
+ const b=Array(w).fill(0n), t=Array(w+1).fill(0n);
+ b[0]=t[0]=1n;
+ for(const d of s){
+  for(let j=w-1;j>0;j--)b[j]=BigInt(j+1)*b[j]+(d==='1'?b[j-1]:0n);
+  if(d==='1'){
+   for(let j=w-1;j>0;j--)t[j]=t[j-1]+BigInt(j+1)*t[j];
+  }else{
+   for(let j=0;j<w;j++)t[j]=BigInt(j+1)*(t[j]+BigInt(j+2)*t[j+1]);
+  }
+ }
+ const z=[ord,b.slice(m),t.slice(m,w)];
+ if(cache.size>=1400)cache.clear();
+ cache.set(key,z);
+ return z;
+}
+function compute(model,u,m){
+ const tags=getLabels(model,u),codes=tags.map(([i,k])=>word(i,k,m));
+ need(codes.every((v,i)=>!i||v>codes[i-1]),'词码顺序或去重检查失败。');
+ const rows=tags.map(([i,k])=>rowsOf(i,k,m,tags.length));
+ const matrices=[0,1,2].map(a=>rows.map(r=>r[a]));
+ const signs=matrices.map(determinant);
+ need(signs.every(x=>x===1n||x===-1n),'行列式未通过单位检查。');
+ return {tags,codes,matrices,signs};
+}
+function overview(c){
+ const [all,one,two,three,more]=profileCounts(c.length);
+ $('statsTitle').textContent='所有 '+c.length+' 行权重表';
+ $('totals').innerHTML=[all,one,two,three,more].map((v,j)=>'<div class="tot"><span>'+
+   ['可行表总数','恰有一组','恰有两组','恰有三组','至少四组'][j]+'</span><b>'+fmt(v)+'</b></div>').join('');
+ $('statsCap').textContent='五项统计对任意偏移都成立，按权重表计数。';
+}
+let model,offset=3,idx=0n,result,view=1;
+function board(){
+ const {c,pieces,count,exact}=model;
+ const short=pieces.some(p=>p.kind==='short');
+ $('kind').textContent=exact?(short?'精确计数 · 含短段枚举':'精确计数 · 任意偏移有效'):'构造下界 · 任意偏移有效';
+ $('number').textContent=(exact?'恰有 ':'至少 ')+fmt(count)+' 组';
+ $('number').className=count>999n?'long':'';
+ const f=pieces.map(p=>fmt(p.choices));
+ $('product').textContent=f.length===1?'共 1 段':f.join(' × ');
+ $('why').textContent=exact?(count===1n?'每段等权，各自只有一组解。': count===3n?'三解段开头有一个或两个 2，其余各行都取段内最大权重。':short?'短段逐个枚举节点并计算整数行列式，其他段按分类定理计数。':'每段都有完整名单。任取每段的一组解，就能合成一组全表的解。'):
+  '当前只列出能直接构造的解。其余段的完整计数可能更大。';
+ $('boardTitle').textContent=c.length+' 行 · '+pieces.length+' 段 · 偏移 '+offset;
+ $('ruler').innerHTML=pieces.map(p=>{
+  const tiles=p.a.map((h,j)=>'<div class="tile" aria-label="编号 '+(p.start+j)+'，权重 '+(p.start+h)+'"><small>'+(p.start+j)+'</small><b>'+(p.start+h)+'</b></div>').join('');
+  return '<div class="strip '+p.kind+'"><div class="tiles">'+tiles+'</div><span>'+names[p.kind]+'</span></div>';
+ }).join('');
+ $('blocks').innerHTML=pieces.map((p,j)=>'<span>第 '+(j+1)+' 段<b>'+(p.kind==='other'?'≥':'=')+' '+fmt(p.choices)+'</b> 组</span>').join('');
+ $('details').textContent='段内权重　'+pieces.map(p=>p.a.join(' ')).join('　|　');
+ overview(c);
+}
+const showSign=n=>n===1n?'+1':'−1';
+function matrix(){
+ const a=result.matrices[view];
+ const title=['普通幂系数','分块坐标 B','下降阶乘坐标 T'][view];
+ $('matDesc').textContent=title+'，行按词码排序，行列式为 '+showSign(result.signs[view])+'。';
+ $('matrix').innerHTML='<thead><tr><th>词码</th>'+a[0].map((_,j)=>'<th>'+['Y^','B','T'][view]+(j+offset+(view===0?1:0))+'</th>').join('')+
+  '</tr></thead><tbody>'+a.map((row,j)=>'<tr><td>'+result.codes[j]+'</td>'+row.map(v=>'<td class="'+(v?'':'faint')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ document.querySelectorAll('[data-view]').forEach(b=>{const on=Number(b.dataset.view)===view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+function renderSet(){
+ const {count,exact}=model;
+ result=compute(model,idx,offset);
+ $('pager').hidden=count===1n;
+ $('ordinal').value=String(idx+1n);
+ $('ordinal').style.width=Math.max(52,Math.min(180,String(idx+1n).length*9+16))+'px';
+ $('pageCount').textContent=' / '+fmt(count)+' 组';
+ $('prev').disabled=idx===0n;
+ $('next').disabled=$('last').disabled=idx===count-1n;
+ $('jumpError').hidden=true;
+ $('setTitle').textContent=exact?'逐组验算':'验算已构造的解';
+ $('codes').textContent=result.codes.join(' ');
+ $('copy').textContent='复制词码';
+ $('proof').innerHTML=['普通幂','分块 B','下降阶乘 T'].map((s,i)=>'<span>'+s+'<b>'+showSign(result.signs[i])+'</b></span>').join('')+'<span class="valid">✓ 三项绝对值均为 1</span>';
+ const base=new Set(getLabels(model,0n).map(([i,k])=>word(i,k,offset)));
+ $('words').innerHTML=result.tags.map(([i,k],r)=>{
+  const x=result.codes[r], s=bits(x), changed=!base.has(x);
+  return '<tr'+(changed?' class="highlight"':'')+'><td>'+x+'</td><td class="bits">'+(s?s.replace('0','<mark>0</mark>'):'ε')+'</td><td>'+i+'</td><td>'+(i+offset)+'</td><td>'+(k||'无零')+'</td></tr>';
+ }).join('');
+ $('legend').textContent='词码 0 表示空词 ε。橙色数字标出零的位置。'+(idx?'浅色行是相对第一组新增的词。':'');
+ drawHoles();matrix();
+}
+const presets=[
+ ['三解 · 双轻行','2 2 5 5 5 5',2],
+ ['三解 · 单轻行','2 5 5 5 5 5',0],
+ ['两解例题','0 2 4 4 4 6 6',3],
+ ['唯一解','1 1 4 4 4 5 7 7',0],
+ ['三行例外','1 2 2',0],
+ ['四组 × 四组','1 2 2 4 5 5',1],
+ ['短段枚举','2 3 3 3',0],
+ ['两组 × 三组','1 3 3 3 6 6 9 9 9 9',0],
+ ['只有下界','1 2 3 3',0],
+ ['十二行','2 2 2 4 7 7 7 7 11 11 11 11',4]
+];
+function classifyInput(keep=false){
+ $('pending').hidden=true;
+ try{
+  const c=readProfile($('profile').value), m=readOffset($('offset').value);
+  if(!keep||!model||c.join()!==model.c.join())idx=0n;
+  model=plan(c);offset=m;
+  $('profile').value=c.join(' ');$('offset').value=String(offset);
+  $('plus').disabled=m===64;$('minus').disabled=m===0;
+  $('error').hidden=true;$('result').hidden=$('output').hidden=false;
+  document.querySelectorAll('#presets button').forEach((b,j)=>{
+   const active=presets[j][1]===c.join(' ')&&presets[j][2]===m;
+   b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);
+  });
+  board();renderSet();
+ }catch(ex){
+  $('error').textContent=ex.message;$('error').hidden=false;
+  $('result').hidden=$('output').hidden=true;
+ }
+}
+function jump(rank){
+ try{
+  const s=String(rank).trim();
+  need(/^[0-9]+$/.test(s)&&s.length<=50,'请输入有效的组号。');
+  const q=BigInt(s);
+  need(q>=1n&&q<=model.count,'组号应在 1 至 '+fmt(model.count)+' 之间。');
+  idx=q-1n;renderSet();
+ }catch(ex){$('jumpError').textContent=ex.message;$('jumpError').hidden=false;$('ordinal').value=String(idx+1n)}
+}
+for(const [name,c,m] of presets){
+ const b=document.createElement('button');b.type='button';b.textContent=name;
+ b.addEventListener('click',()=>{$('profile').value=c;$('offset').value=m;classifyInput()});
+ $('presets').append(b);
+}
+$('entry').addEventListener('submit',ev=>{ev.preventDefault();classifyInput(true)});
+for(const id of ['profile','offset'])$(id).addEventListener('input',()=>{
+ $('pending').hidden=false;$('error').hidden=true;
+ if(id==='offset'){$('plus').disabled=$('minus').disabled=false}
+});
+for(const [id,d] of [['minus',-1],['plus',1]])$(id).addEventListener('click',()=>{
+ const raw=$('offset').value;
+ if(/^[0-9]+$/.test(raw)&&Number(raw)<=64)$('offset').value=String(Math.min(64,Math.max(0,Number(raw)+d)));
+ classifyInput(true);
+});
+$('prev').onclick=()=>jump(idx);
+$('next').onclick=()=>jump(idx+2n);
+$('last').onclick=()=>jump(model.count);
+$('ordinal').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();jump(ev.currentTarget.value)}});
+$('ordinal').addEventListener('change',ev=>jump(ev.currentTarget.value));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=Number(b.dataset.view);matrix()}));
+$('copy').onclick=async()=>{
+ const codes=$('codes').textContent;
+ try{
+  await navigator.clipboard.writeText(codes);
+  $('copy').textContent='已复制';
+ }catch(e){
+  const r=document.createRange();r.selectNodeContents($('codes'));
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+  $('copy').textContent='已选中，请手动复制';
+ }
+};
+classifyInput();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+2 rows, 2 profiles, 2 sets, cumulative: 1 2 2 2 2 2 2
+3 rows, 5 profiles, 16 sets, cumulative: 2 9 13 14 15 15 16
+4 rows, 14 profiles, 130 sets, cumulative: 9 54 93 110 120 125 130
+5 rows, 23 profiles, 176 sets, cumulative: 54 119 147 161 169 174 176
+6 rows, 47 profiles, 546 sets, cumulative: 119 347 446 502 528 530 546
+7 rows, 98 profiles, 2672 sets, cumulative: 347 1327 2046 2392 2526 2542 2672
+8 rows, 191 profiles, 5858 sets, cumulative: 1327 3562 4834 5344 5552 5682 5858
+9 rows, 383 profiles, 16720 sets, cumulative: 3562 10394 13700 15192 15998 16174 16720
+OK: 25,972 sets at arities 5-9. All 195 earlier six-row sets agree.
+Local minors checked at offsets 2-20. Completeness is a separate argument.

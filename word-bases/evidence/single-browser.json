@@ -1,0 +1,108 @@
+{
+  "version": "159.0.8154.59",
+  "offline": true,
+  "records": 320072,
+  "bytes": 2527661,
+  "totals": [
+    {
+      "w": 1,
+      "count": 1,
+      "later": 0,
+      "chart": [
+        1
+      ],
+      "profiles": 1
+    },
+    {
+      "w": 2,
+      "count": 2,
+      "later": 0,
+      "chart": [
+        2
+      ],
+      "profiles": 2
+    },
+    {
+      "w": 3,
+      "count": 8,
+      "later": 0,
+      "chart": [
+        8
+      ],
+      "profiles": 5
+    },
+    {
+      "w": 4,
+      "count": 41,
+      "later": 0,
+      "chart": [
+        41
+      ],
+      "profiles": 14
+    },
+    {
+      "w": 5,
+      "count": 306,
+      "later": 1,
+      "chart": [
+        305,
+        1
+      ],
+      "profiles": 42
+    },
+    {
+      "w": 6,
+      "count": 2619,
+      "later": 8,
+      "chart": [
+        2611,
+        7,
+        0,
+        1
+      ],
+      "profiles": 132
+    },
+    {
+      "w": 7,
+      "count": 26536,
+      "later": 70,
+      "chart": [
+        26466,
+        54,
+        14,
+        2
+      ],
+      "profiles": 429
+    },
+    {
+      "w": 8,
+      "count": 290559,
+      "later": 961,
+      "chart": [
+        289598,
+        777,
+        115,
+        58,
+        8,
+        2,
+        0,
+        1
+      ],
+      "profiles": 1430
+    }
+  ],
+  "sizes": [
+    320,
+    360,
+    390,
+    520,
+    768,
+    820,
+    950,
+    1024,
+    1320,
+    1440
+  ],
+  "errors": [],
+  "requests": []
+}

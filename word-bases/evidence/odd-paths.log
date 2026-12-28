@@ -1,0 +1,14 @@
+71 prefix extensions, 61 excluded by divisibility
+heights after 110 | threshold | nodes | seed tests | maximum depth
+7 | 16 | 29 | 5 | 3
+7,7 | 144 | 41 | 11 | 4
+7,11 | 144 | 89 | 42 | 19
+7,23 | 144 | 624 | 282 | 35
+19 | 144 | 210 | 101 | 36
+19,19 | 144 | 1412 | 677 | 32
+19,19,19 | 144 | 6371 | 3032 | 43
+19,19,23 | 144 | 10139 | 4782 | 57
+19,23 | 144 | 2322 | 1092 | 41
+19,23,23 | 144 | 15489 | 7347 | 58
+Total nodes: 36726
+Ten cases excluded. A second pair requires a zero at height at least 28.

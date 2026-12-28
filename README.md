@@ -10,7 +10,11 @@
 
 ## 二进制词幺模基与首次新增
 
-[阶段性成果与复现入口](word-bases/README.md)收录独立 Lean 项目、匿名证明稿和精确算例。对两个相邻权重、每个词至多一个零的模型，固定重行数时首次新增数无界的分界是四行。另给出黄金比例增长下界和区间划分重数的精确公式。增长率的分析上界仍是纸面证明。此扩展的[本地重放记录](word-bases/evidence/replay.log)与根目录的 Actions 验证范围分开记录。
+[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 11 篇匿名审阅稿、7 个离线读本和 3,239 条具名 Lean 定理，其中 2,404 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
+
+[![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml)　[构造证明](word-bases/output/pdf/displaced-reflection.pdf) · [中文推导](word-bases/notes/golden.md) · [本地六路重放](word-bases/evidence/replay.log) · [下载项目并解压](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
+
+解压后打开 `word-bases/golden.html`，按序号查看宽度 305 的解。独立工作流核对清单、有限计算、编译环境和一次完整的 Lean 导出重放。根目录工作流继续验证原项目。
 
 ## 本次证明了什么
 

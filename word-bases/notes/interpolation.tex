@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A diameter criterion for interpolation by integer-valued polynomials},pdfauthor={},
+  pdfsubject={A sharp degree bound and a complementary matrix}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.0pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad INTEGER-VALUED POLYNOMIALS}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}A diameter criterion for interpolation\\[2pt]by integer-valued polynomials\par}
+
+\head{Abstract.} Let $S$ consist of $N$ distinct integers. We ask when every assignment of integer values on $S$ extends to a rational polynomial of degree at most $D$ taking integer values on all of $\Z$. For $D\le N$ the answer depends only on the diameter. The main case is $D=N$, where the evaluation matrix has one extra column. The proof combines bounds at both endpoints with a product of common divisors from a single row of Pascal's triangle. An infinite family shows that this criterion stops at $N$.
+
+Write $\Int_D(\Z)=\{P\in\Q[X]:\deg P\le D,\ P(\Z)\subseteq\Z\}$, including the zero polynomial. For nonempty finite $S\subseteq\Z$ let $M=\max S-\min S$, $N=|S|$, and put $\ev_S(P)=(P(t))_{t\in S}$. All degree bounds below are nonnegative integers.
+
+\head{Theorem 1.} If $D\le N$, then
+\[
+ \boxed{\quad \ev_S\colon\Int_D(\Z)\longrightarrow\Z^S
+            \mbox{ is onto}\quad\Longleftrightarrow\quad M\le D.\quad}
+\]
+Thus degree $N-1$ permits precisely consecutive nodes. Degree $N$ also permits a single interior omission. Two or more omissions always prevent surjectivity at this degree.
+
+\head{Example.} The nodes $-1,1,2$ admit every assignment in degree three. For values $0,1,0$, fill the missing value at zero with zero. Newton interpolation gives
+\[
+               P(X)=\binom{X+1}{2}-3\binom{X+1}{3}.
+\]
+On $0,1,2,5,6$ the values $1,0,0,0,0$ are impossible even in degree five. Both elementary endpoint divisibilities hold here. The obstruction is visible modulo five on page 4.
+
+\head{Theorem 2.} Let $u=p^a$ and $v=q^b$ for distinct primes $p,q$ and $a,b\ge1$. On
+$S=\{0,\ldots,uv\}\setminus\{1,u,v\}$ the least degree allowing all assignments is $uv-1=N+1$. In particular there are arbitrarily large sets for which $D=N+1$ suffices while $M>D$.
+\pp
+\sect{01 \quad / \quad EVALUATION}{One extra column}
+Translate the nodes so that $\min S=0$. This does not change the problem, since translation by an integer preserves $\Int_D(\Z)$. Write $\Delta f(x)=f(x+1)-f(x)$. For every rational polynomial of degree at most $D$,
+\[
+            P(X)=\sum_{j=0}^D \Delta^jP(0)\binom Xj .                 \tag{1}
+\]
+Indeed $\Delta\binom Xj=\binom X{j-1}$ for $j>0$, so the differences at zero give the coordinates in this basis. Integer-valued polynomials have integral coordinates. Conversely, for $a\ge1$ the identity $\binom{-a}j=(-1)^j\binom{a+j-1}j$ proves integrality also at negative integers.
+
+\head{Sufficiency and reduction.} If $M\le D$, extend the data arbitrarily to $0,\ldots,D$. The binomial matrix there is lower triangular with unit diagonal. For necessity it suffices to prove the case $D=N$. Indeed, if $2\le D\le N$, select $D$ nodes including both endpoints. Every assignment to the subset extends to one on $S$. In degrees zero and one use constancy and the integrality of the slope, respectively, prescribing a difference of one at distinct endpoints.
+
+\head{Lemma 3.} Put $n=N-1$ and write the positive nodes as $y_1,\ldots,y_n$. In degree $N$ the map is onto precisely when there exists an integral row completing
+\[
+       P=\left(\binom{y_i}{j}\right)_{1\le i\le n,\ 1\le j\le N}
+\]
+to a square matrix with determinant $\pm1$.
+
+\head{Proof.} Subtract the value at zero from the other values. By (1) surjectivity is equivalent to an integral right inverse $Q$ of $P$. A unit completion supplies one. Conversely, with $e_i$ the $i$th standard column in $\Z^N$, put
+\[
+ A_i=\bmat{e_i^{\mathsf T}\\ P},\qquad B_i=(e_i\ \ Q).
+\]
+Eliminating the lower right identity block in $A_iB_i$ gives
+$\det A_i\det B_i=1-(QP)_{ii}$. The sum over $i$ equals $N-\operatorname{tr}(PQ)=1$. By linearity in the first row, $(\det B_i)_{i=1}^N$ completes $P$ to determinant one. \proofend
+\pp
+\sect{02 \quad / \quad NECESSARY CONDITIONS}{Bounds at both ends of the interval}
+Suppose for a contradiction that degree $N$ suffices and $M=N+s$ with $s\ge1$. In particular $N\ge2$. Order the positive nodes $y_1<\cdots<y_{N-1}=M$ and choose a unit completion $A$ as in Lemma 3.
+
+\head{Lemma 4.} We have
+\[
+       \prod_{i=1}^{N-1}y_i\ \Bigm|\ N!,
+       \qquad M\prod_{i=1}^{N-2}(M-y_i)\ \Bigm|\ N!.                 \tag{2}
+\]
+\head{Proof.} Keep the first column. For $j\ge2$ replace column $j$ by
+$jA_j+(j-1-c)A_{j-1}$, using the old columns. This multiplies the determinant by $N!$. A row indexed by $y$ becomes
+\[
+      \left(y,\ (y-c)\binom y1,\ldots,(y-c)\binom y{N-1}\right).
+\]
+Use $c=0$ for the first divisibility. For the second use $c=M$ and expand along the row of $M$. \proofend
+
+Both $1$ and $M-1$ occur in $S$. Indeed, without $1$ the first product in (2) is at least $(N-1)!\,M>N!$. Reflection gives the other endpoint neighbor.
+
+\head{Lemma 5.} Necessarily $M<2N$, or equivalently $M>2s$.
+
+\head{Proof.} If $M\ge2N$, the $i$th interior node satisfies $y_i\ge i$ and $M-y_i\ge N-1-i$. At least one lower bound can be doubled, since the two distances sum to $M$. Multiplying (2) gives
+\[
+          (N!)^2\ \ge\ M^2\, 2^{N-2}((N-2)!)^2.
+\]
+It follows that $(N-1)^2\ge2^N$, an impossibility. Check $N=2,3,4$ directly and use $(N/(N-1))^2<2$ for $N\ge4$. \proofend
+
+\head{The missing nodes.} Let $T=\{0,\ldots,M\}\setminus S$. It contains $s+1$ points and lies in $[2,M-2]$. Dividing $M!$ by each product in (2), we get
+\[
+ F:=\frac{M!}{N!}\ \le\ \min\left\{\prod_{t\in T}t,\ \prod_{t\in T}(M-t)\right\}. \tag{3}
+\]
+\pp
+\sect{03 \quad / \quad THE COMPLEMENTARY MATRIX}{Working only with missing points}
+Temporarily allow any $N-1\le D<M$. Write $\ell=M-D$ and $T=\{0,\ldots,M\}\setminus S$. The number of rows in the next matrix is $\ell$. Its columns are indexed by $T$.
+\[
+       W_{i,t}=(-1)^{i-t}\binom it,\qquad D<i\le M,\quad t\in T.       \tag{4}
+\]
+Zero entries occur for $t>i$. In particular, if $D=N$, the matrix has $s$ rows and $s+1$ columns.
+
+\head{Lemma 6.} The cokernel of $\ev_S$ is isomorphic to $\Z^\ell/W\Z^T$. In particular, arbitrary interpolation is possible precisely when $W$ maps onto $\Z^\ell$.
+
+\head{Proof.} On full data vectors $f=(f(0),\ldots,f(M))$, the integral map
+\[
+ f\longmapsto \left(\Delta^i f(0)\right)_{i=0}^M,\qquad
+ \Delta^i f(0)=\sum_{t=0}^i(-1)^{i-t}\binom it f(t)
+\]
+is unit triangular. Its last $\ell$ coordinates give an onto map $L$. By (1), $\ker L$ consists exactly of restrictions of polynomials in $\Int_D(\Z)$. Projection to the visible points has kernel $\Z^T$, regarded as vectors supported on $T$. Thus both cokernels are naturally the quotient
+\[
+                   \Z^{M+1}/(\ker L+\Z^T),
+\]
+since $L$ on the missing coordinates is exactly $W$. \proofend
+
+\head{The five-point obstruction.} For $S=\{0,1,2,5,6\}$ we have $N=5$. The products in (2) are 60 and 120. For $D=5$ the missing points are $3,4$ and $W=(-20,\ 15)$. Assigning the value one at zero and zero at the other visible points would require
+\[
+                        1-20f(3)+15f(4)=0.
+\]
+The equation is impossible modulo five. The cokernel has order five and the least degree is six. This example also illustrates why looking only at the two ends of $S$ can miss an obstruction.
+\pp
+\sect{04 \quad / \quad A PRODUCT OF COMMON DIVISORS}{Folding Pascal's triangle}
+Return to $D=N$ and $s=M-N>0$. Order $T$ as $t_0,\ldots,t_s$ so that
+\[
+  u_i=\min(t_i,M-t_i),\quad 2\le u_0\le\cdots\le u_s\le M/2,
+  \qquad b_i=\binom M{t_i}=\binom M{u_i}.
+\]
+Each folded value occurs at most twice. Define
+\[
+ g_i=\gcd(b_i,b_{i+1}),\qquad G=\prod_{i=0}^{s-1}g_i,\qquad
+ R=\prod_{j=0}^{s-1}\binom Mj .
+\]
+
+\head{Lemma 7.} If degree $N$ suffices, $G$ divides $R$.
+
+\head{Proof.} Index the rows of (4) by $M-j$, $0\le j<s$. Scale each such row by $\binom Mj$. After ignoring row and column signs its entry at $t_i$ is
+\[
+          \binom Mj\binom{M-j}{t_i}=b_i\binom{M-t_i}{j}.
+\]
+Every maximal minor omits one column, say $r$. In the other columns take the divisor $g_i$ from $b_i$ for $i<r$, and from $b_{i+1}$ for $i\ge r$. These columns are distinct, so $G$ divides every scaled minor. Since $W$ has an integral right inverse, Cauchy--Binet expresses one as an integral combination of its maximal minors. Scaling multiplies this combination by $R$. \proofend
+
+\head{The pairwise bound.} For $1\le u\le v\le M/2$ we use the argument of Erd\H os and Szekeres [1, (2)--(3)]. Put $g=\gcd(\binom Mu,\binom Mv)$. The identity
+$\binom Mu\binom{M-u}{v-u}=\binom Mv\binom vu$ gives a common multiple. Hence
+\[
+ g\ \ge\ \frac{\binom Mu}{\binom vu}
+   =\prod_{j=0}^{u-1}\frac{M-j}{v-j}\ \ge\ (M/v)^u\ \ge\ 2^u.       \tag{5}
+\]
+For the five-point example the holes $3,4$ fold to $3,2$. Thus $G=\gcd(15,20)=5$ and $R=1$, so Lemma 7 already fails. For larger $s$ the individual divisors can each be smaller than $R$. The use of distinct columns makes their product available.
+
+The next three pages show that (3) forces the product $G$ to exceed $R$.
+\pp
+\sect{05 \quad / \quad SIZE OF THE INTERVAL}{A lower bound from the endpoints}
+For the rest of this page suppose $s\ge4$. Recall $M>2s$ and
+$F=M(M-1)\cdots(M-s+1)$. Multiplying the two bounds (3) gives
+\[
+ F^2\le\prod_{i=0}^s u_i(M-u_i)\le(M^2/4)^{s+1}.
+                                                                    \tag{6}
+\]
+\head{Lemma 8.} We have $M\ge3\cdot2^{s-1}$ and $F\ge3M^s/4$.
+
+\head{Proof.} Pair the factors of $F$ other than the first with their reverse order in a second copy of $F$. Since $(M-j)(M-s+j)\ge M(M-s)$ for $1\le j<s$, we have
+\[
+       F^2\ge M^2[M(M-s)]^{s-1}>M^{2s}/2^{s-1}.
+\]
+Combining with (6) yields $M>2^{(s+3)/2}>2s(s-1)/3$. For the last inequality check $s=4,5,6$, then observe that $(s+1)/(s-1)\le7/5<\sqrt2$ for $s\ge6$.
+
+Set $a=2^{s-1}$. The elementary inequality $\prod_j(1-x_j)\ge1-\sum_j x_j$ for $0\le x_j\le1$ gives, together with (6),
+\[
+    \frac M{4a}\ge\frac F{M^s}\ge1-\frac{s(s-1)}{2M}.
+\]
+The right side exceeds $1/4$, so $M>a$. Also $4s(s-1)\le3\cdot2^s$ by induction from $s=4$. Thus $M^2-4aM+2a s(s-1)\ge0$ implies $(M-a)(M-3a)\ge0$. We get $M\ge3a$ and $s(s-1)/(2M)\le1/4$. \proofend
+
+\head{Corollary 9.} The first $s$ folded distances satisfy
+\[
+                       \prod_{i<s}u_i\ge \tfrac94 M^{s-2}.          \tag{7}
+\]
+Indeed the last factor in (6) is at most $M^2/4$. Bound each of the first $s$ factors by $M u_i$, then insert the lower bound for $F$.
+\pp
+\sect{06 \quad / \quad AT MOST FOUR STEPS}{Short products of common divisors}
+For a pair $u=u_i$, $v=u_{i+1}$, equation (5) gives the useful choice
+\[
+            g_i\ge M^a\,2^{u-a}/v^a,\qquad 0\le a\le u.             \tag{8}
+\]
+We will pay for the denominator using the power of two contributed by the next pair. The elementary numerical bounds are
+\[
+                 v^2\le\tfrac54\,2^v,\qquad v^3\le4\cdot2^v .
+\]
+For $v^2/2^v$ check through $v=3$ and for $v^3/2^v$ through $v=4$. Each sequence then decreases, by the ratio of successive terms.
+
+\head{One step.} Since $u_0\ge2$, (5) gives $G\ge4>1=R$.
+
+\head{Two steps.} Take $a=2,0$ in (8). Then
+\[
+       G\ge M^2\,2^{u_0-2}\frac{2^{u_1}}{u_1^2}
+          \ge \tfrac45 M^2>M=R .
+\]
+
+\head{Three steps.} With $a=2,2,0$ we get
+\[
+       G\ge M^4\,2^{u_0-4}\prod_{i=1}^2\frac{2^{u_i}}{u_i^2}
+          \ge \tfrac4{25} M^4>\tfrac12 M^3\ge R ,
+\]
+where $M>2s=6$.
+
+\head{Four steps.} We have $u_2\ge3$, because at most two holes can have folded distance two. Take $a=2,2,3,0$ to obtain
+\[
+ G\ge M^7\,2^{u_0-7}\frac{2^{u_1}}{u_1^2}
+             \frac{2^{u_2}}{u_2^2}\frac{2^{u_3}}{u_3^3}
+       \ge\frac{M^7}{200}>\frac{M^6}{12}\ge R .
+\]
+Here $M\ge24$ by Lemma 8, and the denominator 12 in the upper bound for $R$ is $0!\,1!\,2!\,3!$. Thus every short product contradicts Lemma 7.
+\pp
+\sect{07 \quad / \quad FIVE OR MORE STEPS}{The long products}
+Assume $s\ge5$. By Lemma 8 we may take $r=\lfloor\log_2 M\rfloor\ge s$. Write $b=(r+1)(s-1)$. The inequalities (5) and $G\mid R$ give
+\[
+        2^{\sum_{i<s}u_i}\le G\le R\le M^{s(s-1)/2}<2^{sb/2}.
+\]
+The arithmetic--geometric mean inequality and (7) now imply
+\[
+                 9\cdot 2^{s-2} M^{s-2}\le\prod_{i<s}(2u_i)<b^s.    \tag{9}
+\]
+
+\head{Lemma 10.} Under these hypotheses $b^s\le9\cdot2^{s-2}M^{s-2}$.
+
+\head{Proof.} If $s=r=5$, use $M\ge48$ and $24^5=72\cdot48^3$. In the remaining cases it is enough to prove
+\[
+              ((r+1)(s-1))^s\le9\cdot2^{s-2}\,(2^r)^{s-2}.          \tag{10}
+\]
+For fixed $s$, increasing $r$ by one multiplies the left side by at most $(4/3)^s\le2^{s-2}$, the multiplier on the right. The latter comparison holds at $s=4$ and persists by induction.
+
+For $s=5$ start at $r=6$, and for $s=6$ start at $r=6$ too. The two checks are
+\[
+           28^5\le72\cdot64^3,\qquad 35^6\le144\cdot64^4.
+\]
+For $s\ge7$ start at $r=s$. Then $(s+1)(s-1)\le2^{s-1}$ by induction from $s=7$, since $(s+2)s<2(s+1)(s-1)$. This bounds the left side of (10) by $2^{s(s-1)}$, while the right side equals $\tfrac94\,2^{s(s-1)}$. \proofend
+
+\head{Conclusion.} Lemma 10 contradicts (9). The cases on page 7 already rule out $1\le s\le4$. Thus an integral completion forces $M\le N$. Conversely, for distinct positive $y_i\le N$, inserting the one missing row of the Pascal matrix gives a unit completion. This proves Theorem 1 by page 2. \proofend
+\pp
+\sect{08 \quad / \quad BEYOND THE CUTOFF}{An index formula and three missing points}
+Return to an arbitrary $N-1\le D<M$, with $\ell=M-D$. For an $\ell$-element subset $U\subseteq T$, put $V(U)=\prod_{u<v,\ u,v\in U}(v-u)$. The order of the cokernel is
+\[
+ I_D(S)=
+ \gcd_{\substack{U\subseteq T\\ |U|=\ell}}
+ \left(\frac{V(U)\prod_{u\in U}\binom Mu}
+ {\prod_{j=0}^{\ell-1} j!\binom Mj}\right).                         \tag{11}
+\]
+All arguments of the gcd are positive integers. Indeed, as on page 5, scale each row of $W$ by $\binom Mj$ and extract the column factors $\binom Mu$. The remaining determinant on $U$ has entries $\binom{M-u}j$ up to signs. Its absolute value is $V(U)/\prod_j j!$ by the leading coefficients of the binomial polynomials. Thus the terms of (11) are the absolute maximal minors of $W$. Smith normal form and Lemma 6 prove the formula. Thus the index can be computed from $\binom{M+1-N}{M-D}$ products even when the original evaluation matrix has $\binom{D+1}N$ maximal minors.
+
+\head{Proof of Theorem 2.} For $D=M-1$, the only row has coefficients $\pm\binom Mt$ at the missing points. Arbitrary interpolation holds exactly when these coefficients have gcd one. Put $u=p^a$, $v=q^b$ with $p,q$ distinct primes and $a,b\ge1$. Now $M=uv$ and $T=\{1,u,v\}$. Any common prime divisor divides $\binom M1=M$. Yet
+\[
+                 \binom M{u}\equiv v\pmod p,\qquad
+                 \binom M{v}\equiv u\pmod q .
+\]
+For the first congruence, compare coefficients of $X^u$ in $(1+X)^{uv}\equiv(1+X^u)^v\bmod p$. The second follows symmetrically. Hence neither prime divides the gcd. Degree $M-1$ suffices. Since $N=M-2$, Theorem 1 rules out every degree at most $M-2$. Taking $u=2^a$ and $v=3$ gives unbounded sizes. \proofend
+
+\head{A smaller set.} On $\{0,6\}$ the integer-valued polynomial
+$\binom X1+\binom X2-\binom X3$ gives $0,1$ since $6+15-20=1$. Scaling and translating the values produces every pair in degree three. This is another failure of the diameter test when $D=N+1$.
+\pp
+\sect{09 \quad / \quad SCOPE}{Verification and references}
+\head{Context.} Frisch [2] studies arbitrary data and describes least degrees over a discrete valuation ring in terms of distributions in residue classes. Here the conclusion for $D\le N$ over $\Z$ is expressed solely in terms of diameter. A related testing problem [3] starts with a polynomial integral on a finite set and asks whether it is integral everywhere. The two quantifiers lead to different problems. This note makes no claim of priority.
+
+\head{Formal statements.} In the accompanying Lean library the common namespace is \fref{WordBases.Pieces.WindowPoly.Spare}. The two main entry points are \fref{degree\_iff} and \fref{power\_sharp}. The latter has a separate unboundedness corollary \fref{unbounded}. The cubic example is \fref{beyond}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Selected declarations\\
+\midrule
+Integral completion & \fref{closing\_det}, \fref{eval\_iff}, \fref{completion\_iff}\\
+Endpoints & \fref{Rows.left}, \fref{Rows.right}, \fref{Span.diameter}\\
+Binomial factors & \fref{Holes.divides}, \fref{link\_ratio}, \fref{link\_trade}\\
+Size comparison & \fref{Folded.too\_large}, \fref{Rows.rigidity}\\
+Difference equations & \fref{system\_iff}, \fref{repair\_iff}, \fref{last\_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal divisibility argument pads the completion and uses inverse Pascal columns. The formal mean inequality uses integer powers. Lemma 6 is formalized at the level of surjectivity. The cokernel isomorphism and (11) are proved here on paper. The independent script \fref{checks/interpolation.py} checks 16,384 normalized grids through diameter 14 and compares (11) with direct minors through diameter nine.
+
+\head{AI assistance.} AI assisted with discovery, proof construction, the Lean and Python implementations, literature searching, and writing. These checks do not establish priority or constitute peer review.
+
+{\small
+[1] P. Erd\H os and G. Szekeres. \href{https://static.renyi.hu/~p_erdos/1978-46.pdf}{Some number theoretic problems on binomial coefficients}. \emph{Austral. Math. Soc. Gaz.} \textbf{5} (1978), 97--99.\par
+[2] S. Frisch. \href{https://doi.org/10.1006/jabr.1998.7741}{Interpolation by integer-valued polynomials}. \emph{J. Algebra} \textbf{211} (1999), 562--577.\par
+[3] V. Volkov and F. Petrov. \href{https://doi.org/10.1016/j.jnt.2013.06.010}{On the interpolation of integer-valued polynomials}. \emph{J. Number Theory} \textbf{133} (2013), 4224--4232.\par}
+\end{document}

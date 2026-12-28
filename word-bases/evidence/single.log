@@ -1,0 +1,28 @@
+width,pool,subsets,profiles,initial,stable,last_offset,arrivals
+1,1,1,1,1,1,0,1
+2,3,3,2,2,2,0,2
+3,7,35,5,8,8,0,8
+4,13,715,14,41,41,0,41
+5,25,53130,42,305,306,1,305 1
+6,37,2324784,132,2611,2619,3,2611 7 0 1
+7,61,436270780,429,26466,26536,3,26466 54 14 2
+8,93,101841441273,1430,289598,290559,7,289598 777 115 58 8 2 0 1
+Direct Python enumeration through width 6 agrees.
+Exact determinants checked: 320072
+Rust-only modular candidate rejected over Z: -188673618258125
+cpp 1 exact list agrees
+cpp 2 exact list agrees
+cpp 3 exact list agrees
+cpp 4 exact list agrees
+cpp 5 exact list agrees
+cpp 6 exact list agrees
+cpp 7 exact list agrees
+cpp 8 exact list agrees
+rust 1 exact list agrees
+rust 2 exact list agrees
+rust 3 exact list agrees
+rust 4 exact list agrees
+rust 5 exact list agrees
+rust 6 exact list agrees
+rust 7 exact list agrees
+rust 8 exact list agrees

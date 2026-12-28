@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={One or two bases from binary words with at most one zero},pdfauthor={},
+  pdfsubject={Binomial determinants and the multiplicities of prescribed weights}]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.23}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\nm}[1]{\textsc{#1}}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{U}
+\newcommand{\V}{V}
+\newcommand{\rising}[1]{Y^{\overline{#1}}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\lab}[1]{\textsf{\small\color{mute}#1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}One or two bases from binary words\\[2pt]with at most one zero\par}
+\vspace{3pt}
+{\normalsize A classification by cuts, valid at every offset\par}
+
+\head{Abstract.} We count the ways in which binary words of prescribed weights can give a unimodular matrix of consecutive block coefficients. Each word may contain at most one zero. We classify the profiles with exactly one or exactly two unordered solutions. Both classes have the same description at every offset, although the number of solutions of a general profile can increase. The main step is a sharp gap for binomial determinants coupled to an adjacent minor identity. We give Lean 4 proofs of the classification and the counts.
+
+\head{The problem.} For a word $w$, start with $B_j(\eps)=[j=0]$, put $B_{-1}=0$, and on appending a bit $d$ use
+\[
+                 B_j(wd)=(j+1)B_j(w)+d B_{j-1}(w).
+\]
+Fix $n\ge1$ and $m\ge0$. A profile $c_0\le\cdots\le c_{n-1}$ is feasible if $i\le c_i<n$. Row $i$ is a word with $m+c_i$ ones and at most one zero. Leading zeros are omitted, and the word of weight zero is empty. Write $\J_m(c)$ for the sets of $n$ such words for which
+\[
+                   \left|\det\big(B_{m+j}(w_i)\big)_{0\le i,j<n}\right|=1 .
+\]
+Order within an equal-weight group is immaterial. All indices start at zero.
+
+\head{Theorem A.} Cut after every $i$ with $c_i=i$. In a piece of length $r$, subtract its starting index from each weight. Call the piece constant if all entries equal $r-1$. Call it exceptional if $r\ge4$ and it has the form $(1,r-1,\ldots,r-1)$.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}
+\item One solution occurs precisely when every piece is constant.
+\item Two occur precisely when one piece is exceptional and all others are constant.
+\item Every other feasible profile admits at least three solutions.
+\end{itemize}
+These assertions hold simultaneously for all $m$. In the first two cases one obtains the entire set $\J_m(c)$ by appending $m$ ones to every word of every set in $\J_0(c)$.
+
+\head{Counting profiles.} For $n\ge5$ the first two classes have $2^{n-1}$ and $(n-2)2^{n-5}$ members. Thus among the 1430 profiles of length eight, 128 have one solution and 48 have two. Page 7 gives the full formula, including the small cases.
+\pp
+\sect{01 \quad / \quad LOCAL COORDINATES}{A row determined by two labels}
+A row of relative weight $i$ has $m+i$ ones. Use $k=0$ for the pure word and $1\le k\le m+i$ for a word with a zero just after the first $k$ ones. A uniform expression is
+\[
+       1^k\,0\,1^{m+i-k},\qquad
+       \mathrm{code}(i,k)=2^{m+i+1}-2^{m+i-k}-1.
+\]
+For $k=0$ the leading zero is silent. A label therefore describes one word, including at $m=i=k=0$.
+
+\head{Lemma 1.} The absolute determinant is unchanged if each row is replaced, in ascending column order, by
+\[
+              v_{i,k}(j)=
+       \begin{cases}\displaystyle\binom{k+1}{i+1-j}& 0\le j\le i,\\
+                   0&j>i .
+       \end{cases}
+\]
+In particular the entries do not depend on $m$ once the labels are available.
+
+\head{Proof.} Begin with $R_\eps=Y$ and use the operations
+\[
+    R_{w1}=YR_w,\qquad R_{w0}=Y\big(R_w(Y+1)-R_w(Y)\big).
+\]
+For a word of weight $h$, induction on the bits gives
+\[
+          R_w=\sum_{\ell=0}^{h}(-1)^{h+\ell} B_\ell(w)\rising{\ell+1},
+ \qquad \rising{d}=Y(Y+1)\cdots(Y+d-1).
+\]
+Indeed the zero operation multiplies $\rising{d}$ by $d$, and multiplication by $Y$ gives $\rising{d+1}-d\rising{d}$. In degrees $m+1,\ldots,m+n$, the terms with $\ell<m$ vanish. The others change the signed block matrix by a triangular column map with diagonal one. The signs split by row and column.
+
+For the displayed word we get $Y^{m+i-k+1}\big((Y+1)^{k+1}-Y^{k+1}\big)$. Its coefficient of $Y^{m+j+1}$ is the asserted entry. \proofend
+
+\head{Example.} At $m=1$ the label $(3,3)$ describes $11101$. Its row is $(1,4,6,4)$ followed by zeros if needed. At $m=2$ the same label describes $111011$, with exactly the same row in the new window.
+
+\head{Cuts.} After a cut with $p$ rows on the left, these rows are zero in columns $p,\ldots,n-1$. The determinant factors across the cut. The right factor uses offset $m+p$ and relative weights reduced by $p$. All weights on the two sides are separated, so taking unions is reversible. Hence the numbers of unordered solutions multiply. This also explains why proving an assertion only at offset zero would be insufficient.
+\pp
+\sect{02 \quad / \quad RIGIDITY}{When the determinant forces every row}
+\head{An explicit solution.} Assign a relative weight $h$ to slot $j$ with $j\le h$ and use the label $(h,h-j)$. Its first nonzero entry is the one in column $j$. The sorted assignment is valid by feasibility and gives a triangular matrix of determinant one. Conversely, any unit matrix of these rows must admit the stated feasibility inequalities. Otherwise the first $j+1$ rows for some $j$ are supported in fewer than $j+1$ columns.
+
+\head{Swapping two slots.} If $i<j\le c_i<c_j$, exchange the weights assigned to slots $i,j$. The result is again feasible for this construction. The trailing run of each word has length $m+j$ in slot $j$, so the unordered set recovers the assignment. Distinct pairs of exchanged unequal weights yield distinct solutions because exactly the two exchanged slots change value.
+
+\head{Lemma 2.} A constant piece has exactly one solution at every offset.
+
+\head{Proof.} Let its length be $r$ and sort the $r$ distinct labels as $k_0<\cdots<k_{r-1}$. Reverse the column order in Lemma 1. For $0\le i,j<r$ write
+\[
+         H_{ij}=\binom{k_i+1}{j+1},\qquad
+         P_{ij}=\binom{k_i}{j}.
+\]
+Scale column $j$ of $H$ by $j+1$ and row $i$ of $P$ by $k_i+1$. The resulting matrices agree, giving
+\[
+             \boxed{\quad r!\det H=\bigg(\prod_{i=0}^{r-1}(k_i+1)\bigg)\det P.\quad} \tag{1}
+\]
+If $|\det H|=1$, the product on the right divides $r!$. Each $k_i\ge i$, so equality of the products is forced and $k_i=i$ for every row. The explicit assignment above supplies this set. \proofend
+
+\head{The converse.} Inside any piece without internal cuts, each position $i$ before the last satisfies $i<c_i$. For every submaximal entry $c_i<r-1$, set $j=c_i$. Then $c_j>j$, so $(i,j)$ is a valid swap. In particular any nonconstant piece has a second solution. By the product rule this proves the first assertion of Theorem A.
+
+We have also narrowed the next question. A nonconstant piece admitting only two solutions must have exactly one submaximal entry, necessarily the first. If that entry exceeds one, both $(0,1)$ and $(0,2)$ work. Only $(1,r-1,\ldots,r-1)$ can remain, with $r\ge3$.
+
+\head{All slot assignments.} For each distinct weight $h$ let $f_h$ count its occurrences and $p_h$ count the smaller entries. Assign weights in increasing order. Exactly $h+1-p_h$ slots at most $h$ remain available, so the number of assignments is $A(c)=\prod_h\binom{h+1-p_h}{f_h}$. For instance $(2,3,3,3)$ gives three assignments.
+\pp
+\sect{03 \quad / \quad BINOMIAL DETERMINANTS}{A gap above absolute determinant one}
+Keep $H$ and $P$ from (1), now with $s$ rows. For strictly increasing nonnegative labels $k$ put $D(k)=|\det H|$.
+
+\head{Lemma 3.} If $0<D(k)\le s+1$, one of the following holds.
+\[
+\begin{array}{lll}
+ D(k)=1   & k=(0,1,\ldots,s-1),\\
+ D(k)=s+1 & k=(1,2,\ldots,s),\\
+ D(k)=s+1 & k=(0,1,\ldots,s-2,s).
+\end{array}
+\]
+The last two lists coincide at $s=1$. In particular no integer strictly between $1$ and $s+1$ can occur.
+
+\head{Proof.} For $s=1$ we have $D=k_0+1$. Proceed by induction for $s\ge2$. The initial list $k_i=i$ gives a triangular matrix with unit diagonal. Suppose henceforth that the list differs from it.
+
+If $k_0>0$, then $k_i\ge i+1$. The product in (1) is at least $(s+1)!$. Since $\det P$ is a nonzero integer, the assumed upper bound forces equality, so every $k_i=i+1$.
+
+If $k_0=0$, the first row of $P$ is $(1,0,\ldots,0)$. Deleting it and column zero leaves the matrix $H$ for
+\[
+                    k'=(k_1-1,\ldots,k_{s-1}-1).
+\]
+This list is strictly increasing and differs from the initial list of length $s-1$. Its determinant is nonzero by (1). The induction hypothesis gives $D(k')\ge s$, whether or not the upper bound in that hypothesis applies. Since the labels are distinct and the list is noninitial, $k_{s-1}\ge s$. Consequently
+\[
+     s!D(k)=\bigg(\prod_i(k_i+1)\bigg) D(k')
+                \ \ge\ (s-1)!(s+1)\,s .
+\]
+Equality forces $k_i=i$ for $i<s-1$ and $k_{s-1}=s$. \proofend
+
+\head{Sharpness.} The last list has determinant $s+1$ by triangularity. For the shifted list, the columns of $P$ are successive binomial polynomials evaluated at $1,\ldots,s$. Pascal's rule expresses these columns as the corresponding columns at $0,\ldots,s-1$ plus their predecessors. This triangular change preserves the determinant one, so (1) gives $s+1$ again.
+
+\head{Relation to the Vandermonde determinant.} Put $x_0=0$ and $x_{i+1}=k_i+1$. Adjoining a constant column and the row for $x_0$ gives $\big(\binom{x_i}{j}\big)_{0\le i,j\le s}$. Changing from the power basis by the leading coefficients $1/j!$ yields
+\[
+               D(k)=\prod_{0\le i<j\le s}\frac{x_j-x_i}{j-i}.
+\]
+The argument above avoids division by factorials in the formal proof.
+\pp
+\sect{04 \quad / \quad AN ADJACENT MINOR}{A scalar equation for the light row}
+Consider a piece of length $s+1$ with relative weights $(1,s,\ldots,s)$, $s\ge2$. Sort the $s$ heavy labels $k_0<\cdots<k_{s-1}$ and put
+\[
+             d=\sum_{i=0}^{s-1}(k_i-i),\qquad D_0=\det H.
+\]
+Write $C_j$ for the column with entries $\binom{k_i+1}{j}$ and $E$ for the determinant of $C_1,\ldots,C_{s-1},C_{s+1}$. In particular $D_0$ uses columns $C_1,\ldots,C_s$.
+
+\head{Lemma 4.} The two minors satisfy
+\[
+                         (s+1)E=dD_0. \tag{2}
+\]
+This signed identity also holds for arbitrary labels, including repeated ones.
+
+\head{Proof.} Let $A_{ij}$ denote the cofactor of the entry in row $i$ and column $C_j$, with $j$ starting at one. Sum
+\[
+           \sum_{j=1}^{s}\sum_{i=0}^{s-1}(k_i+1-j)
+                      \binom{k_i+1}{j} A_{ij}.
+\]
+For the part weighted by $k_i+1$, expand along row $i$. For the part weighted by $j$, expand along column $j$. The difference is $dD_0$. Alternatively replace the factor multiplying $A_{ij}$ by $(j+1)\binom{k_i+1}{j+1}$. All terms with $j<s$ sum to zero because they give determinants with a repeated column. The remaining term is $(s+1)E$. \proofend
+
+\head{The light word.} Denote its label by $u$. In reversed columns its row is $(0,\ldots,0,b,a)$ with $b=u+1$ and $a=\binom{u+1}{2}$. A common divisor of $a,b$ divides the determinant by expansion in the light row. As $b$ divides both $2a$ and $2b$, the unit condition forces $b\mid2$. Thus
+\[
+        u=0,\quad(a,b)=(0,1),\qquad u=1,\quad(a,b)=(1,2).
+\]
+With the light row first, expansion gives $(-1)^{s-1}(bE-aD_0)$. By (2) the full determinant has absolute value one exactly when
+\[
+                 \boxed{\quad D(k)\,\big|bd-(s+1)a\big|=s+1.\quad} \tag{3}
+\]
+In particular $D(k)$ is positive and at most $s+1$. Lemma 3 leaves only three lists of labels, independently of the offset.
+\pp
+\sect{05 \quad / \quad THE CLASSIFICATION}{The exceptional piece and the third solution}
+In (3) write $r=s+1$. For the three rows of the following table, the last two columns give the absolute value of the \emph{full} determinant after adding the light word. Every displayed label is available at offset zero.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Heavy labels $k$ & $D(k)$ & $d$ & $u=0$ & $u=1$\\
+\midrule
+$0,1,\ldots,s-1$    & $1$ & $0$ & $0$ & $1$\\
+$0,1,\ldots,s-2,s$  & $r$ & $1$ & $1$ & $r-2$\\
+$1,2,\ldots,s$      & $r$ & $r-1$ & $r-1$ & $r-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{When $r\ge4$.} Exactly two entries are units. One uses $u=1$ and the initial heavy list. The other uses $u=0$ and the list with only the last label increased. For instance at $r=4$ and offset zero these give $\{2,7,11,13\}$ and $\{1,7,11,14\}$. No new labels at a positive offset can give a third set.
+
+\head{When $r=3$.} Four entries are units. The sets of decimal word codes at offset zero are
+\[
+              \{1,3,6\},\quad \{2,3,5\},\quad
+              \{2,3,6\},\quad \{2,5,6\}.
+\]
+At offset $m$ replace each code $x$ by $2^m(x+1)-1$. For example, $\{2,3,6\}$ has two words ending in zero. Permuting a slot assignment cannot produce this set at offset zero.
+
+\head{Completion of Theorem A.} Each piece contributes a positive integer. Their product is two precisely when one factor is two and all others are one. Page 3 reduces a single such factor to the table above. The slot assignments realizing one and two solutions work already at offset zero. Appending ones preserves labels, and the classification rules out further solutions at every offset. \proofend
+
+\head{Corollary.} Suppose there are $a$ exceptional pieces, $b$ pieces of type $(1,2,2)$ and $e$ other nonconstant pieces. At every offset the number of solutions is at least
+\[
+                          2^a\,4^b\,3^e .
+\]
+This is exact if $e=0$. Each of the $e$ pieces permits at least two swaps on page 3, hence at least three assignments. In fact, using all slot assignments and the two additional choices in every $(1,2,2)$ piece produces $2^b A(c)$ solutions. Rows to the left of a cut fill exactly the slots on that side. Choices therefore factor, and the union recovers each choice. \proofend
+\pp
+\sect{06 \quad / \quad ENUMERATION}{Counting the two classes}
+\head{Theorem B.} Let $\U_n$ and $\V_n$ be the numbers of feasible sorted profiles of length $n$ with, respectively, exactly one and exactly two solutions. At every offset,
+\[
+\begin{aligned}
+      \U_n &= 2^{n-1} && (n\ge1),\\
+      \V_1 &=\V_2=\V_3=0,\qquad \V_4=1,\\
+      \V_n &=(n-2)2^{n-5} && (n\ge5).
+\end{aligned}
+\]
+Thus for $n\ge5$ exactly $(n+14)2^{n-5}$ profiles have at most two solutions.
+
+\head{Proof.} Put $\U_0=1$ and $\V_0=0$. For one solution, choose any subset of the $n-1$ gaps as cuts. Fill each piece with the index of its last row. The cuts are recovered from the fixed positions, so no two choices coincide.
+
+For two solutions the first piece is either constant, followed by a profile with two solutions, or exceptional, followed by a profile with one. For each permitted length the first piece of the specified kind is unique. Thus
+\[
+            \V_n=\sum_{j=0}^{n-1}\V_j+\sum_{j=0}^{n-4}\U_j,
+\]
+where an empty sum is zero. Subtracting two consecutive instances yields
+$\V_{n+1}=2\V_n+\U_{n-3}$ for $n\ge4$. The initial values and the formula above follow by induction. \proofend
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Width & Feasible profiles & One & Two & At least three\\
+\midrule
+3 & 5 & 4 & 0 & 1\\
+4 & 14 & 8 & 1 & 5\\
+5 & 42 & 16 & 3 & 23\\
+6 & 132 & 32 & 8 & 92\\
+7 & 429 & 64 & 20 & 345\\
+8 & 1430 & 128 & 48 & 1254\\
+10 & 16796 & 512 & 256 & 16028\\
+12 & 208012 & 2048 & 1280 & 204684\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read $c_i+1$ as the height of east step $i$ in a north-east path from $(0,0)$ to $(n,n)$. Feasibility is exactly the condition of staying weakly above the diagonal. Reflecting each bad path up to its first step below the diagonal gives a path to $(n-1,n+1)$. The number of feasible profiles is therefore $\binom{2n}{n}-\binom{2n}{n-1}$.
+\pp
+\sect{07 \quad / \quad EXAMPLE AND VERIFICATION}{From a profile to a certificate}
+Take the seven-row profile
+\[
+                 0\ \big|\ 2,4,4,4\ \big|\ 6,6 .
+\]
+Subtracting the starting index of each piece gives $(0)$, $(1,3,3,3)$ and $(1,1)$. Only the middle piece is exceptional. At offset three, the two sets of decimal codes in increasing order and their determinants are
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Codes & Ordinary & Block $B$\\
+\midrule
+$7,\ 47,\ 127,\ 191,\ 223,\ 511,\ 767$ & $1$ & $-1$\\
+$7,\ 31,\ 127,\ 191,\ 239,\ 511,\ 767$ & $-1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The blocks start in columns $3,4,8$. The ordinary and block signs differ in this example because the change of basis includes row and column signs.
+
+\head{Scope.} Every solution first appearing at a positive offset belongs to a profile with at least three solutions at offset zero. The converse need not hold. For instance, the four solutions for $(1,2,2)$ are present from the start. This paper imposes the zero bound on every word. Allowing two or more zeros changes the problem.
+
+{\raggedright\head{Formal proofs.} The Lean declarations are in \fref{WordBases.Pieces.WindowPoly}. For Theorem A see \fref{single\_unique\_iff}, \fref{single\_two\_iff}, \fref{few\_stable} and \fref{late\_needs\_three}. The proof in \fref{twin\_three} uses a three-row descent. For the determinant calculation see \fref{pascal\_gap}, \fref{skip\_minor}, \fref{light\_abs} and \fref{twin\_list}. Theorem B uses \fref{unique\_count}, \fref{twin\_initial}, \fref{two\_count} and \fref{few\_count}. The statements do not require a finite catalogue as an assumption.\par}
+
+\head{Reproduction.} Run \fref{python -B checks/few.py} in the supplement. It checks both classes against the catalogues through width eight. Adding \fref{-{}-through 12} tests all 290\,511 feasible nonempty profiles through width twelve, constructing up to three witnesses for each. The proofs do not rely on the range of this check.
+
+\head{Related material.} The anonymous companion draft \emph{Unimodular bases of binary excedance words}, pp.~58--60, gives the first-zero restriction and the general stabilization bound.
+
+\head{AI assistance.} An AI system assisted with exploration, proofs, implementation, tests and writing. This draft makes no claim of historical priority or external peer review.
+\end{document}

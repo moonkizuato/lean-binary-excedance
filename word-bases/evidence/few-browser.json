@@ -1,0 +1,92 @@
+{
+  "version": "159.0.8154.59",
+  "offline": true,
+  "countsThrough": 64,
+  "totals": [
+    {
+      "width": 1,
+      "profiles": 1,
+      "complete": 1,
+      "completeSets": 1,
+      "sets": 1,
+      "sha256": "e654df09a3a274b9cbe36cc0954a6fe58b118185e8e450a378388e6a83d22e1a"
+    },
+    {
+      "width": 2,
+      "profiles": 2,
+      "complete": 2,
+      "completeSets": 2,
+      "sets": 2,
+      "sha256": "27ce5d9ca0b0df96b0b075439b6ed7c00cb2415ea6b953f8d0dd4db3b1e6dae5"
+    },
+    {
+      "width": 3,
+      "profiles": 5,
+      "complete": 5,
+      "completeSets": 8,
+      "sets": 8,
+      "sha256": "164a3feee29db59c7eaa88d265622a3afe9c3894da684a428cdade12d66885d3"
+    },
+    {
+      "width": 4,
+      "profiles": 14,
+      "complete": 13,
+      "completeSets": 34,
+      "sets": 38,
+      "sha256": "97a069753228a3a6d3c635a39a47c9da2f064b7f427d7014a69b17215dbcbecb"
+    },
+    {
+      "width": 5,
+      "profiles": 42,
+      "complete": 30,
+      "completeSets": 84,
+      "sets": 154,
+      "sha256": "a8da586884c05d43d9152adf19256f3daecb64d6ec8871fce64c86dbe606782f"
+    },
+    {
+      "width": 6,
+      "profiles": 132,
+      "complete": 69,
+      "completeSets": 218,
+      "sets": 814,
+      "sha256": "5dcf779b83ef27a4c05fd02b8e2879459a18ed8b04e0f4ca1fa3c79b668403d8"
+    },
+    {
+      "width": 7,
+      "profiles": 429,
+      "complete": 161,
+      "completeSets": 668,
+      "sets": 5400,
+      "sha256": "6224f8b8e35b1a966ce68e5cfcdaaed80c269ad1306bb01759d12a9b5b09a542"
+    },
+    {
+      "width": 8,
+      "profiles": 1430,
+      "complete": 378,
+      "completeSets": 2092,
+      "sets": 41920,
+      "sha256": "11393e0f5aba68791dd650698c56589dfab34a58655de4a4e0e30261e80086ae"
+    }
+  ],
+  "invalidInputs": 12,
+  "endChecks": 162,
+  "shortLists": 26,
+  "largeCount": "8862938119652501095929",
+  "sizes": [
+    320,
+    360,
+    390,
+    480,
+    520,
+    740,
+    741,
+    768,
+    790,
+    940,
+    1024,
+    1320,
+    1440
+  ],
+  "errors": [],
+  "requests": []
+}

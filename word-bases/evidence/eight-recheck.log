@@ -1,0 +1,79 @@
+Repeat of the two height-eight searches with a fresh 16-way partition.
+Each implementation used a separate process with eight worker threads.
+The first invocation stopped after 9 C++ and 8 Rust batches. Completed
+batches were reused on restart. Each of the 32 batches was computed once
+to completion in this repeat. The captured output below includes both
+invocations. The following commands use a placeholder for the scratch path.
+
+python -B -u checks/eight.py --cpp --parts 16 --threads 8 --native --resume scratch
+OK: 128 C++ and 128 Rust batches, same totals and sorted lists
+height 8 mixed: 4 after step 10, 0 after step 11, zero after step 12
+height 8 equal: 197 after step 10, 52 after step 11, zero after step 12
+OK: first stage, all periods, Lean literals and exact residues modulo 5601312
+cpp batch 1/16 recomputed
+cpp batch 2/16 recomputed
+cpp batch 3/16 recomputed
+cpp batch 4/16 recomputed
+cpp batch 5/16 recomputed
+cpp batch 6/16 recomputed
+cpp batch 7/16 recomputed
+cpp batch 8/16 recomputed
+cpp batch 9/16 recomputed
+Run interrupted. Resuming completed batches from the same scratch directory.
+OK: 128 C++ and 128 Rust batches, same totals and sorted lists
+height 8 mixed: 4 after step 10, 0 after step 11, zero after step 12
+height 8 equal: 197 after step 10, 52 after step 11, zero after step 12
+OK: first stage, all periods, Lean literals and exact residues modulo 5601312
+cpp batch 1/16 cached
+cpp batch 2/16 cached
+cpp batch 3/16 cached
+cpp batch 4/16 cached
+cpp batch 5/16 cached
+cpp batch 6/16 cached
+cpp batch 7/16 cached
+cpp batch 8/16 cached
+cpp batch 9/16 cached
+cpp batch 10/16 recomputed
+cpp batch 11/16 recomputed
+cpp batch 12/16 recomputed
+cpp batch 13/16 recomputed
+cpp batch 14/16 recomputed
+cpp batch 15/16 recomputed
+cpp batch 16/16 recomputed
+cpp all stages and both lists agree
+
+python -B -u checks/eight.py --rust --parts 16 --threads 8 --native --resume scratch
+OK: 128 C++ and 128 Rust batches, same totals and sorted lists
+height 8 mixed: 4 after step 10, 0 after step 11, zero after step 12
+height 8 equal: 197 after step 10, 52 after step 11, zero after step 12
+OK: first stage, all periods, Lean literals and exact residues modulo 5601312
+rust batch 1/16 recomputed
+rust batch 2/16 recomputed
+rust batch 3/16 recomputed
+rust batch 4/16 recomputed
+rust batch 5/16 recomputed
+rust batch 6/16 recomputed
+rust batch 7/16 recomputed
+rust batch 8/16 recomputed
+Run interrupted. Resuming completed batches from the same scratch directory.
+OK: 128 C++ and 128 Rust batches, same totals and sorted lists
+height 8 mixed: 4 after step 10, 0 after step 11, zero after step 12
+height 8 equal: 197 after step 10, 52 after step 11, zero after step 12
+OK: first stage, all periods, Lean literals and exact residues modulo 5601312
+rust batch 1/16 cached
+rust batch 2/16 cached
+rust batch 3/16 cached
+rust batch 4/16 cached
+rust batch 5/16 cached
+rust batch 6/16 cached
+rust batch 7/16 cached
+rust batch 8/16 cached
+rust batch 9/16 recomputed
+rust batch 10/16 recomputed
+rust batch 11/16 recomputed
+rust batch 12/16 recomputed
+rust batch 13/16 recomputed
+rust batch 14/16 recomputed
+rust batch 15/16 recomputed
+rust batch 16/16 recomputed
+rust all stages and both lists agree

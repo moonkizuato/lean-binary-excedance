@@ -1,0 +1,3 @@
+Direct counts at arity 12 by number of parameters: [(0, 14842), (1, 166136), (2, 26740), (3, 293), (4, 1)]
+Full direct counts agree through arity 12. At arity 20: 20 6564120420 786431 6547835003 6547950604 15383385 1767263190 1767260905 2285
+Mean length 3371/229, bonus 17961/234496, rate 252457/3451904 (0.073135580)

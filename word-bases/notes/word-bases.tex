@@ -1,0 +1,1870 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Unimodular bases of binary excedance words},pdfauthor={},
+  pdfsubject={Combinatorics and exponential Diophantine equations}]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.12}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\nm}[1]{\textsc{#1}}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad COMBINATORICS}
+\vspace{4pt}
+{\LARGE\bfseries\color{ink}Unimodular bases of binary\\[2pt]excedance words\par}
+\vspace{4pt}
+{\normalsize Prescribed weights, rigidity and growth\par}
+
+\head{Abstract.} We study binary words whose coefficient rows form a lattice basis. We classify all sixteen three-word bases and prove finiteness at arity four, with exactly 130 bases through $10^{498}$ bits per word. Equal weights give $1,1,7,21$ bases and then infinitely many. Each feasible weight profile has one, six or at least seven bases. The proportion with infinitely many tends to one. Three-row pieces are finite at every height. We classify pairs of first gaps through height 27. We count all triples through height eight and classify equal triples with at most two zeros per word at every height. We prove stabilization at one zero per word in arbitrary width. Local counts also determine growth and length laws.
+
+\head{The objects.} Let $\N$ include zero. Encode the empty word $\eps$ by zero and every other word by its ordinary binary expansion starting in 1. Write $\wt(w)$ for its number of ones. Start with $T(\eps)=(1,0,\ldots)$ and append bits by
+\[
+ T_j(w1)=(j+1)T_j(w)+T_{j-1}(w),\qquad
+ T_j(w0)=(j+1)\bigl(T_j(w)+(j+2)T_{j+1}(w)\bigr),
+\]
+where $T_{-1}=0$. The row vanishes beyond its weight. Write $\B_m$ for the unordered sets of $m$ words of weight less than $m$ with
+\[
+                  \left|\det (T_j(w_i))_{0\le i,j<m}\right|=1.
+\]
+Repeated weights are allowed. Identical words give zero determinant.
+
+\head{Theorem 1.} The following table holds for all positive arities.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$m$ & $|\B_m|$ & Equal weights & Description\\
+\midrule
+1 & 1 & 1 & $\{\eps\}$\\
+2 & 2 & 1 & $\{\eps,1\}$ and $\{1,10\}$ in binary\\
+3 & 16 & 7 & Complete list on page 4\\
+4 & $130\le |\B_4|<\infty$ & 21 & Residual equation on page 12\\
+$\ge 5$ & infinite & infinite & Constructions on pp. 5, 9, 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Proof status.} Lean checks density one, the multiplicity gap, length tests, triples, 130 witnesses and infinite constructions. For four equal weights and the four six-word lists, Lean reduces the upper bounds to finite tests. We run them separately and cross-check with two other implementations. Finiteness of $\B_4$ uses the sieve and the multiplicative-group theorem of Evertse, Schlickewei and Schmidt. The further reduction uses a real logarithmic estimate. We leave open whether $|\B_4|=130$.
+\pp
+
+\sect{01 \quad / \quad COORDINATES}{From words to the integer lattice}
+For $i\ge0$ let $B_i(\eps)=[i=0]$ and set $B_{-1}=0$. For $d\in\{0,1\}$ use
+\[
+              B_i(wd)=(i+1)B_i(w)+d B_{i-1}(w).
+\]
+Here $B_0=1$ and $B_1$ is the word's binary value. Starting with a dummy element, $B_i$ counts partitions into $i+1$ blocks, ordered by first appearance, where a new block may start only at a one. A zero can only join a current block.
+
+\head{Lemma 2.} For an $m$-tuple of weights below $m$, the first $m$ columns of $B$ and of $T$ have equal squared determinant.
+
+\head{Proof.} In $\Z[Y]$ start at $R_\eps=Y$, then use $R_{w1}=Y R_w$ and $R_{w0}=Y(R_w(Y+1)-R_w(Y))$. With descending and ascending factorials of length $a$ denoted by $Y^{\underline a}$ and $Y^{\overline a}$, respectively, one has
+\[
+ R_w=\sum_{i=0}^{\wt(w)} T_i(w)Y^{\underline{i+1}}
+     =\sum_{i=0}^{\wt(w)}(-1)^{\wt(w)+i}B_i(w)Y^{\overline{i+1}} .
+\]
+Indeed multiplication by $Y$ takes the descending polynomial of length $a$ to that of length $a+1$ plus $a$ times itself. For ascending factorials the sign of the last term reverses. The zero operator takes the descending polynomial to $aY^{\underline a}+a(a-1)Y^{\underline{a-1}}$ and acts on the ascending one by $a$. These are precisely the displayed recurrences. Both bases are monic and triangular in $Y,Y^2,\ldots,Y^m$. The signs factor over rows and columns. \proofend
+
+This also proves the first two lines of Theorem 1. Two admissible word codes are each zero or a power of two, and must differ by one.
+
+\head{The Gram problem.} Let $E(w)$ count permutations of length $|w|+1$ having strict excedances exactly at the positions of ones. Let $v^*$ reverse and complement the bits of $v$ without dropping leading zeros. For $k\ge2$ and attained maximum weight $r$, consider the least positive value of
+\[
+                   G(W)=\det\bigl(E(w_iw_j^*)\bigr)_{i,j<k}.
+\]
+At maximum weight $r=k-1$, $G(W)=\prod_{j<k} j!(j+1)!$ times the square of the $T$ determinant. In particular the triples on page 4 have $G=24$ and the four-word witnesses on page 6 have $G=3456$.
+
+The companion equality theorem [1] identifies the minimizers with $\B_k$ at $r=k-1$. For $r\ge k$ one instead adjoins $1^r$ to any member of $\B_{k-1}$. Consequently the number of minimizers is infinite exactly when $k\ge5$ on the boundary or $k\ge6$ above it. For $r<k-1$ the rank is insufficient. All these counts identify row permutations.
+\pp
+
+\sect{02 \quad / \quad STRUCTURE}{Infinite solution sets contain rays}
+A word of weight $h$ is uniquely $Z(a_1,\ldots,a_h)=10^{a_1}\cdots10^{a_h}$, with $Z()=\eps$. Fix the ordered weights below $m$, and let $x\in\N^d$ collect the $d$ gaps. For a path to state $i$, choose $i$ of the ones as new blocks. Starting at $b=1$, a chosen one increments $b$, while an unchosen one contributes a factor $b$. The following gap $a$ contributes $b^a$. Thus the $B$ determinant is
+\[
+            D(x)=\sum_j c_j \prod_{\ell=1}^d u_{j\ell}^{x_\ell},
+       \qquad c_j\in\Z,\quad 1\le u_{j\ell}\le m .
+\]
+The sign in each summand comes from the permutation of endpoints.
+
+\head{Theorem 3.} For either sign $s=\pm1$, the solutions of $D(x)=s$ form a finite union of translates of finitely generated submonoids of $\N^d$. If this set is infinite it contains a ray $x_0+t v$ for all $t\in\N$, where $v\in\N^d$ is nonzero and primitive.
+
+\head{Proof.} Subtract $s$, discard zero coefficients, and split a vanishing sum into minimal nonempty vanishing subsums. There are finitely many partitions of the term indices. In a block, divide by the negative of a chosen term. The remaining ratios of monomials satisfy a nondegenerate linear equation with fixed nonzero rational coefficients. They belong to a finite-rank group generated coordinatewise by primes at most $m$. Theorem 1.1 of [2] leaves finitely many possible ratio tuples. A block of two terms needs only division.
+
+Each such tuple prescribes linear equations $Ax=b$ over the integers, by taking each prime valuation. Conversely these equations recover all prescribed ratios, since the monomials are positive. A subset of $\N^d$ has finitely many coordinatewise minimal elements. Indeed an infinite sequence admits an infinite nondecreasing subsequence in each coordinate successively. Hence the nonnegative solutions are a finite union of minimal solutions plus $H=\{v\in\N^d:Av=0\}$. Subtracting minimal nonzero elements of $H$ proves by descent that these finitely many elements generate it. Any nonzero direction can be divided by its coordinate gcd in $H$. The identically zero equation has the same conclusion. \proofend
+
+\head{A finite test for a proposed ray.} Group the terms of $D(x_0+t v)-s$ by the integer base $\prod_\ell u_{j\ell}^{v_\ell}$. The ray works exactly when each grouped coefficient vanishes, by Vandermonde independence. The constant group also has a direct interpretation. In each varying word erase its prefix through the last varying gap. A contributing path must still have one block at that gap. Thus the shortened family remains a basis. Theorem 3 supplies no numerical height bound for isolated solutions.
+
+\head{Why primitivity matters.} A single periodic family with a very large step might escape a residue test. Dividing by the coordinate gcd guarantees that some coordinate moves by an odd amount. This is the ingredient used on page 6.
+\pp
+
+\sect{03 \quad / \quad SMALL ARITY}{Exactly sixteen triples}
+Use the point $(B_1,B_2)$ for words of weight at most two. Besides the origin the points are
+\[
+ P(a,b)=\big((2p(a)+1)2^b,\ p(a)3^b\big),\qquad
+ p(0)=0,\quad p(a+1)=2^a .
+\]
+The absolute determinant is twice the area. A unit triangle has three distinct residues in $\mathbb F_2^2$. Testing the four possible sets of three residues permits an order with first point of odd abscissa, second of odd ordinate and third of even abscissa. Write these as $P(a,0),P(1,b),A$.
+
+\head{Edge.} For $b=0$ the absolute area test is
+\[
+                   |p(a)-1|\cdot|2A_y+1-A_x|=1 .
+\]
+The first code is 1 or 5. The origin works for $A$. Otherwise $A=P(v,c)$ with $c\ge1$. If $p(v)=0$ one gets $c=1$. If $p(v)\ge1$, the second factor before taking absolute value is at least $2\cdot3^c-3\cdot2^c+1\ge1$, with equality only for $c=1,\ p(v)=1$. This gives six triples.
+
+\head{Interior.} For $b\ge1$ the origin is excluded modulo 3. Write $A=P(v,c)$ with $c\ge1$. Track $(a,b-1,v,c-1)$ in boxes. A representative $e$ below a cutoff $h$ is exact, otherwise it covers $e+d\N$ at period $d$. Start at $h=0,d=1$. To refine to $H,kd$, keep an exact entry, or try $e+di$ for $0\le i<k$ with $e'$ extra indices if $e<H$. Here $H\le h+de'$. Every possible exponent is covered. Both bases $z=2,3$ satisfy $z^{H-1+kd}\equiv z^{H-1}\pmod M$. Thus a failed unit test modulo $M$ rejects the whole box.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule $H$ & $kd$ & $e'$ & $M$ & tested & retained\\
+\midrule
+4&2&4&24&1296&135\\
+5&4&1&240&765&94\\
+5&12&0&65\,520&1174&35\\
+7&48&1&432\,169\,920&1038&14\\
+8&96&1&166\,817\,589\,120&32&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every final coordinate is less than eight. The ten isolated interior triples and the six edge triples give the following list in decimal word codes. Direct substitution checks sufficiency. The Lean proof checks both directions and absence of duplicate orbits.
+\[
+\begin{array}{rrrr}
+(1,3,0)&(1,3,2)&(1,3,6)&(5,3,0)\\
+(5,3,2)&(5,3,6)&(3,6,2)&(3,6,10)\\
+(3,12,2)&(5,6,2)&(5,6,4)&(5,6,10)\\
+(5,6,20)&(9,12,10)&(9,12,136)&(9,48,10)
+\end{array}
+\]
+\head{A long witness.} The triple $(9,12,136)$ corresponds to $1001,1100,10001000$. Its points are $(9,4),(12,9),(136,216)$. The signed double area is $3\cdot212-5\cdot127=1$. A search through length five would miss this triple and $(9,48,10)$.
+\pp
+
+\sect{04 \quad / \quad CONSTRUCTION}{Freely varying runs of zeros}
+Write juxtaposition for concatenation. The five binary words
+\[
+            W_t=(10,\ 10^t11,\ 1101,\ 1111,\ 11110),\qquad t\in\N,
+\]
+have maximum weight four. In particular the moving word is $111$ at $t=0$. The ordinary coefficients of $R_w$ in powers $Y$ through $Y^5$, with $p=2^t$, give
+\[
+                    \bmat{1&2&0&0&0\\
+                              0&0&p-1&p&0\\
+                              0&1&3&3&0\\
+                              0&0&0&0&1\\
+                              1&5&10&10&5}.
+\]
+Subtract column three from column four, numbering from one. The result is supported only on the moving row. Expansion gives determinant $-1$ for every $t$. Changing back to $T$ preserves this signed determinant. The moving code $4\cdot2^t+3$ is the unique code of weight three congruent to 3 modulo 4. Thus the parameter survives passage to sets.
+
+\head{Proposition 4 (product law).} For ordered families $U,V$ of sizes $m,n$, with respective weights below $m,n$, put
+\[
+             U\star V=(U,\ (v1^m)_{v\in V}).
+\]
+Then $\det T(U\star V)=\det T(U)\det T(V)$. In particular this is a basis if and only if both factors are bases.
+
+\head{Proof.} In ordinary powers each appended one multiplies the polynomial by $Y$. The first $m$ rows occupy the first $m$ columns and the last $n$ rows occupy the last $n$ columns. Triangular monic changes preserve the determinant. The factors are recovered even as sets, by separating weights below $m$ from those at least $m$ and stripping the common suffix from the latter. \proofend
+
+\head{Growth.} For $m=r+5k$ with $0\le r<5$, concatenate the all-ones staircase $\eps,1,\ldots,1^{r-1}$ (empty for $r=0$) with $k$ successive five-word factors using $\star$. Choosing $0\le t_i\le N$ independently gives $(N+1)^k$ distinct bases. No word has length greater than $m+N$. In particular arity five already admits infinitely many bases.
+
+\head{A general restriction.} In any translate from Theorem 3, sum its generating directions to make every varying coordinate increase. Erasing prefixes as on page 3 removes at least one one for each varying gap. Any basis has total weight at least $0+1+\cdots+(m-1)$ by triangular support, and at most $m(m-1)$. Thus at most $\binom m2$ gaps vary in one translate. With a length cutoff $L'$ this gives $O_m((1+L')^{\binom m2})$ bases.
+\pp
+
+\sect{05 \quad / \quad ARITY FOUR}{A finite sieve without a length cutoff}
+For weight at most three the nonconstant columns of $B$ start at $(0,0,0)$. Appending a one followed by a gap $a$ updates the triple by
+\[
+             (x,y,z)\longmapsto\big((2x+1)2^a,(3y+x)3^a,(4z+y)4^a\big).
+\]
+Subtract one row from the other three to compute a signed volume. At cutoff $h$ and period $l$, represent $a$ by itself for $a<h$ and by $h+((a-h)\bmod l)$ otherwise.
+
+\head{The sieve.} At $(1,1)$ there are $1+2+4+8=15$ representatives. Two identical rows modulo 2 force an even volume. Take the $\binom{15}4$ subsets and keep odd volume. At each transition $(h,l)\to(H,L)$, exact gaps stay fixed. For other gaps $r$ try every $r+li<H+L$ with $i\ge0$. Here $h\le H$ and $l\mid L$. This is the full inverse image under reduction. For each modulus $q$ used in the new test, $z^{H+L}=z^H\bmod q$ for $z=2,3,4$. At period two record the volume's sign modulo 24. All later tests require the same sign.
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$H$ & $L$ & retained & New moduli (products permitted)\\
+\midrule
+1 & 1 & 286 & 2\\
+3 & 2 & 27\,854 & 24\\
+4 & 4 & 113\,464 & 240\\
+4 & 12 & 72\,200 & 65\,520\\
+4 & 36 & 1\,249 & 51\,319,\ 27\\
+6 & 144 & 351 & 951\,473,\ 64\\
+7 & 288 & 304 & 193,\ 128\\
+7 & 1\,440 & 300 & 852\,841,\ 25,\ 181,\ 241\\
+7 & 4\,320 & 227 & 47\,197,\ 81,\ 271,\ 541,\ 2161,\ 8641,\ 15121\\
+8 & 8\,640 & 221 & 1153,\ 3457,\ 256\\
+8 & 25\,920 & 209 & 331777,\ 243,\ 163,\ 811,\ 1297,\ 1621,\\
+&&&2593,\ 3889,\ 6481,\ 10369\\
+9 & 51\,840 & 209 & 641,\ 512,\ 769\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two implementations agree on the signed output. In the first, cached row lifts and scalar products accelerate the tests. The other starts at period two with all $1+5+25+125=156$ words and enumerates four-subsets directly.
+
+\head{Finiteness.} In the 209 final classes each gap is either below 9 or in $[51840-6,51840+5]$. Thus every actual gap lies in $[-6,8]$ modulo 51840. Were there infinitely many four-word bases, some ordered weight pattern and sign would admit a primitive ray by Theorem 3. One component of its direction is odd. Advancing the ray by 25920 changes that gap by exactly half a period modulo 51840. Two allowed residues cannot differ by this amount. This proves finiteness, independently of the estimates below. \proofend
+\pp
+
+\sect{06 \quad / \quad ARITY FOUR}{A certified gap after the 130 examples}
+Exactly 130 classes have every entry below the cutoff. Their largest word code is 276. Every one has the required volume, and a separate Lean calculation verifies the 130 unordered sets against the original definition.
+
+In each remaining class replace a large entry $a$ by $x+(a-51840)$ with $x$ an independent positive multiple of 51840. Expand $D-s$ using page 3. Absorb the offsets into the coefficients, collect equal monomials and clear denominators, which only involve 2 and 3. The result has the form
+\[
+      F(x)=\sum_u c_u\prod_i u_i^{x_i},\qquad
+      u_i\in\{1,2,3,4\},\quad c_u\in\Z,\quad 0<\sum_u |c_u|\le10^5.
+\]
+In 70 classes there is one componentwise maximal $u$. Every other monomial loses a factor at least $(4/3)^{51840}>10^5$. Thus $F\ne0$.
+
+\head{The nine remaining shapes.} Each row of the table gives four gap lists, in order, and its required $B$ determinant sign. A digit is a fixed gap. Each occurrence of \texttt{A,B,C,D} represents a \emph{fresh} variable plus $-1,0,1,2$ respectively. Thus \texttt{0C0} denotes $(0,x+1,0)$. Name the variables $A,B,C,\ldots$ in reading order, independently of these typewriter labels.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}crccccr@{}}
+\toprule Case & $s$ & first & second & third & fourth & variables\\\midrule
+1&$-1$&\texttt{A}&\texttt{C0}&\texttt{0A0}&\texttt{B01}&4\\
+2&$-1$&\texttt{B00}&\texttt{0C0}&\texttt{1B0}&\texttt{B01}&4\\
+3&$-1$&\texttt{B1}&\texttt{B00}&\texttt{0C0}&\texttt{1B0}&4\\
+4&$1$&\texttt{C}&\texttt{B00}&\texttt{0C0}&\texttt{1B0}&4\\
+5&$-1$&\texttt{A}&\texttt{C0}&\texttt{0A0}&\texttt{B0C}&5\\
+6&$-1$&\texttt{B1}&\texttt{0C0}&\texttt{1B0}&\texttt{B0B}&5\\
+7&$1$&\texttt{C}&\texttt{0C0}&\texttt{1B0}&\texttt{B0B}&5\\
+8&$1$&\texttt{A}&\texttt{0C0}&\texttt{AD0}&\texttt{D0A}&6\\
+9&$1$&\texttt{CB}&\texttt{0D0}&\texttt{1C0}&\texttt{A0A}&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Successive divisibility.} Suppose $l\mid x_i$ for all $i$. A certificate step gives a multiplier $k$ and moduli $q$ coprime to 6 with $2^{kl}=3^{kl}=1\bmod q$. For each shape in $d$ variables, test all nonzero vectors $z\in\{0,\ldots,k-1\}^d$. Each fails $F(lz)=0\bmod q$ for some listed $q$. Hence $kl\mid x_i$ for all $i$. Primality of the moduli is immaterial.
+
+Starting at 51840, the 560 steps exclude 5,591,139 nonzero vectors. The final period is $L_*=2^{278}3^{175}5^{119}>2\cdot10^{250}$. Thus no additional basis has all words of length at most $10^{250}$. All finite checks use exact integers.
+\pp
+
+\sect{07 \quad / \quad A COMPLETE SUBCASE}{All words of the same weight}
+Let $\mathcal U_m\subseteq\B_m$ require equal weights. They must all equal $m-1$ since a smaller common weight would leave the last column zero.
+
+\head{Theorem 5.} The cardinalities of $\mathcal U_m$ are $1,1,7,21$ for $1\le m\le4$, and infinite for all $m\ge5$.
+
+The first three values follow from pages 2 and 4. For arity four the implementations of the sieve on page 6 leave 37 signed classes with all four weights equal to three. Exactly 21 are fixed. Their sorted decimal codes are
+\[
+\begin{array}{lll}
+(7,11,13,14)&(7,11,14,22)&(7,13,14,21)\\
+(7,14,21,22)&(11,13,14,21)&(11,13,14,22)\\
+(11,13,14,26)&(11,13,14,41)&(11,13,14,50)\\
+(11,13,26,28)&(11,13,28,44)&(11,14,26,49)\\
+(13,14,21,22)&(13,14,21,26)&(13,14,21,50)\\
+(14,19,21,25)&(14,19,21,97)&(14,19,25,273)\\
+(21,25,26,28)&(25,35,38,74)&(41,42,44,49).
+\end{array}
+\]
+Fifteen of the other sixteen classes are excluded by a single maximal term as on page 7. This leaves only case 2. It admits a short elementary exclusion at period $l=51840$, independent of the later lifts.
+
+\head{The last class.} Write its gaps as $(A,0,0),(0,B+1,0),(1,C,0),(D,0,1)$ with positive multiples of $l$. The maximal terms of the signed equation after subtracting the target are
+\[
+     2^D\bigl(24\cdot2^B3^C-30\cdot2^C3^B
+                -8\cdot2^A3^C+12\cdot2^A3^B\bigr).
+\]
+Let $M$ be the largest monomial without its coefficient. If $B>C$, the first and third monomials lose factors at least $(3/2)^l$ to the second and fourth respectively. The latter pair have the same power of 3. They are separated by a factor at least $2^l$ or tied with total coefficient $-18$.
+
+If $C>B$, the first and third instead dominate and their tied coefficient is 16. If $B=C$, combine the first two and the last two to obtain coefficients $-6,4$. Tying both leaves $-2$. In every case the coefficient at $M$ is nonzero, and every smaller monomial is at most $M(3/4)^l$. The coefficient bound on page 7 finishes the proof for $m=4$. No logarithmic estimate is needed for this count. \proofend
+
+\head{How the formal check works.} The Lean proof separates the thirteen weak orderings of $A,B,C$. Each ordering replaces positive successive gaps by fresh exponents. After collecting ties, the leading base vector dominates every other vector coordinatewise. The kernel checks the polynomial identities, the strict inequalities and the reduction from arbitrary words to one finite sieve test.
+\pp
+
+\sect{08 \quad / \quad A COMPLETE SUBCASE}{Uniform bases in every higher arity}
+Fix an $s$-bit suffix with code $r<2^s$, retaining all leading zeros when it is appended. Write $w(t)=2^s 2^t+r$, so that the word is a one, $t$ zeros and the suffix. Fix the other rows and put the variable row first. If $V(a)$ is the signed determinant in $B$ coordinates at first word $a$, then
+\[
+                   V(w(t))=V(r)+2^t\bigl(V(2^s+r)-V(r)\bigr).
+\]
+Indeed the row of $10^t$ is $(1,2^t,0,\ldots)$. Reading the suffix acts linearly, so the identity follows by linearity in one row.
+
+\head{Rigidity.} If the family is a basis at $u,v$ with $2^v-2^u\ge3$, then it is a basis for every $t\ge0$. The difference of two unit determinants has absolute value at most two, forcing the integral slope to vanish. The weight stays fixed.
+
+\head{A uniform example.} Take $s=5$, $r=22$, and use the four fixed codes $27,29,30,58$. In decimal the five words are
+\[
+                     (32\cdot2^t+22,\ 27,\ 29,\ 30,\ 58).
+\]
+Each word has weight four. In the block-count matrix the cofactor row is $(20,-6,7,-15,47)$, and the moving row, with $p=2^t$, is
+\[
+                 (1,\ 22+32p,\ 33+141p,\ 8+100p,\ 15p).
+\]
+The scalar product is $-1$. Equivalently $V(22)=V(54)=-1$. The code congruent to 22 modulo 32 identifies the variable word, so distinct $t$ give distinct sets.
+
+\head{Raising the common weight.} For $m$ words of weight $m-1$ define
+\[
+                    W^+=\{1^m0\}\ \cup\ \{w1:w\in W\}.
+\]
+All $m+1$ words now have weight $m$. Appending a one multiplies the ordinary polynomial by $Y$. The new first row has polynomial
+\[
+                R_{1^m0}=Y\big((Y+1)^{m+1}-Y^{m+1}\big).
+\]
+Its linear coefficient is one. Expanding the ordinary coefficient determinant down the first column therefore recovers the old determinant. The even code identifies the new word, and removing the last bit of each odd code recovers the original family. This completes Theorem 5. \proofend
+
+By the boundary equality theorem, these are also infinitely many minimizers with \emph{every} row attaining the prescribed maximum weight, for each order at least five.
+\pp
+
+\sect{09 \quad / \quad LOGARITHMIC ESTIMATE}{Two centers cannot balance}
+Set $\alpha=\log_2 3$ and $G(R)=10^{25}(1+\log R)$ with natural logarithm inside $G$. Write a monomial as $2^{p_i}3^{q_i}$, where $p_i,q_i$ are linear forms in $d\le6$ positive multiples of $L_*$. Their coefficients lie in $\{0,\ldots,6\}$. Let
+\[
+ w_i=p_i+\alpha q_i,\qquad M=\max_i w_i,\qquad g_i=M-w_i .
+\]
+Assume integral coefficients of total absolute value at most $10^5$.
+
+\head{Lemma 6.} Suppose the coefficients at weight $M$ sum to a nonzero integer. Suppose each $q_i$ lies within $10g_i$ of one of two centers $r,t$, themselves multiples of $L_*$. Then the sum cannot vanish. If $R=|r-t|>0$, the same conclusion holds when the condition is imposed only for $g_i\le100 G(R)^{d+1}$.
+
+\head{Proof.} Within gap 100, each $q_i$ equals its center. Terms at the same center there have identical $p_i$, since differences are multiples of $L_*$. A lone nonzero group at the top cannot be canceled by a relative tail of at most $10^5\cdot 2^{-100}$. Thus in a zero sum $R>0$ and each center has a nonzero group within gap 100. Choose one reference monomial per center, the first at gap zero. Assign nearby terms to their nearer center. Relative to its reference a term with $g_i\le u$, $u\ge100$, has exponent differences bounded by $20u$.
+
+For $u_j=100G(R)^j$ take the rational span of the coefficient vectors of both difference forms for terms with $g_i\le u_j$. Among the $d+1$ inclusions up to $u_{d+1}$ some consecutive spans agree. Put $u=u_j$ at such a step. Every difference through gap $G(R)u$ is a linear combination of at most $d$ earlier ones. A nonsingular minor has integer determinant of absolute value at least 1. By Cramer's rule each multiplier has absolute value at most $6!\cdot 6^6$. Hence the corresponding exponent differences are below $10^{10}u$ in absolute value.
+
+Factoring out each reference leaves rationals $U,V$. Both have absolute value at least $1/2$. Indeed through gap 1000 each group agrees with its reference, and the relative tail beyond 1000 is at most $10^5\cdot 2^{-900}$. Clearing common powers of 2 and 3 bounds the logarithmic height of $|V/U|$ by $10^{11}u$. Here height on reduced rationals is the log of the larger absolute numerator or denominator.
+
+The two reference groups must have opposite signs. Cancellation implies
+\[
+ 0<\big|\,|V/U|\,2^a3^{\pm R}-1\big|\le 2\cdot10^5\cdot2^{-G(R)u},
+ \qquad |a|\le3R .
+\]
+The strict lower inequality follows from the 3-adic valuation, since $10^{11}u_{d+1}<R$ for $R\ge10^{250}$ (check the endpoint and monotonicity). The real bound [3, Thm.~9.4] makes the logarithm of the left expression greater than $-10^{24}(1+\log R)u$, a contradiction. Use degree one, at most three factors, heights $1,2,10^{11}u$ and exponent bound $3R$. \proofend
+\pp
+
+\sect{10 \quad / \quad APPLICATION}{Reduction to one possible shape}
+Order the componentwise maximal base vectors lexicographically, starting at index one. A nonmaximal term is dominated by some maximal term. If the loss in log weight is $b$, the change in $q_i$ is at most $3b$, since a strict increase in a base contributes at least $\log_2(4/3)$ per unit of the corresponding variable. It suffices to analyze these maximal vectors.
+
+\head{Centers.} In cases 1 through 8 the maximal vectors involve at most two distinct forms $q_i$. In case 9 put $P=\max(C,D)$, $Q=\min(C,D)$, $h=\alpha-1$ and $X=E+2F$. Pair indices $(1,2),(3,4),(5,7),(6,9),(8,10)$. Subtract the common weight $A+B+C+D+E+2F$. The larger weights of these pairs, and the corresponding $q_i$, are
+\[
+\begin{array}{rll}
+ 1,2 & hP-A-B & P\\
+ 3,4 & hP-Q & P\\
+ 5,7 & hB-Q & B\\
+ 6,9 & h(B+P)-Q-F & B+P\\
+ 8,10& h(B+P)-X & B+P .
+\end{array}
+\]
+A drop of $b$ from the larger weight of a pair changes $q_i$ by at most $b/h$. Take centers $\max(P,B)$ and $B+P$. For $P\ge B$ the third line loses $h(P-B)$ to the second. For $P<B$ the first line is below the second, which loses $h(B-P)$ to the third. Hence distance to a center is at most $10g_i$ in every case, including dominated terms.
+
+\head{Cancellations.} Equal log weights of integer powers imply equality of both exponents. The finite checks enumerate all nonempty zero-sum subsets of the maximal coefficients. Only the following cases occur.
+\[
+\begin{array}{cl}
+6 & \{3,4\}\\
+7 & \{1,2,5\},\ \{1,2,3,6\}\\
+9 & \{1,2,4\},\ \{6,7,9\},\ \{1,8,9,10\},\ \{1,2,4,6,7,9\}.
+\end{array}
+\]
+In case 7, equality of weights 1 and 2 forces $B=C$. Either proposed tie then forces $A=B$, including both 3 and 5. In case 9, indices 1 and 8 have different $q_i$, as do 6 and 7. Also a tie of 1 and 2 forces $C=D$, tying 3 and 4. No listed subset in either case can be the full set of leading terms.
+
+For reference, the maximal base vectors used by these comparisons are
+\[
+\begin{array}{c@{\quad}l}
+6,7&12324,\ 13224,\ 21324,\ 22311,\ 23124,\ 23211\\
+9&112324,\ 113224,\ 221324,\ 223124,\ 231224,\\
+ &231322,\ 232124,\ 232311,\ 233122,\ 233211 .
+\end{array}
+\]
+Lemma 6 therefore forces case 6 with precisely 3 and 4 leading. Their base vectors are $21324$ and $22311$, respectively, with coefficients $-24$ and $24$. Equality forces $B=D+2E$. Strict dominance over indices 1 and 6 gives $A>B$ and $C>B$, respectively.
+\pp
+
+\sect{11 \quad / \quad RESIDUAL EQUATION}{Where a further example would have to lie}
+\head{Theorem 7.} Every four-word basis outside the 130 verified sets must have the form
+\[
+ \boxed{\big\{Z(B+P,1),\ Z(0,B+1,0),\ Z(1,B+Q,0),\ Z(D,0,E)\big\}}
+\]
+where $P,Q,D,E$ are positive multiples of $L_*$ and $B=D+2E$. In this order the determinant of the block-count matrix must be $-1$. Conversely this equation suffices for such a set to be a new basis.
+
+\head{A thinner region.} Write $h=\log_2(3/2)$, $k=\log_2(4/3)=1-h$. After substitution in case 6, the polynomial for $\det B+1$ has just three componentwise maximal monomials. Their bases in the order $P,Q,D,E$ and their coefficients are
+\[
+\begin{array}{rrrr|r}
+1&3&12&144&72\\
+2&3&12&108&40\\
+2&2&12&144&-30
+\end{array}
+\]
+Divide by $2^P3^Q12^D144^E$. The three terms become $72\,2^{-P}$, $40\,2^{-kE}$ and $-30\,2^{-hQ}$. Their original 3-exponents are $B+Q,B+Q+E,B$, all distinct. A dominated term lies within $10g_i$ in 3-exponent of a maximal term dominating it, as checked coordinatewise in the supplement. If the worst of the three gaps exceeded $100G(Q+E)^5$, all terms within that cutoff would descend from the other two maxima. Their centers differ by at most $Q+E$. Lemma 6 in dimension four would preclude a zero. Thus
+\[
+  \max(P,kE,hQ)-\min(P,kE,hQ)\le 100G(Q+E)^5 .
+\]
+The right hand side is below $10^{-90}(Q+E)$ for $Q+E\ge10^{250}$, by monotonicity of the ratio. Using $1.5849<\alpha<1.5850$ gives
+\[
+                 0.41E<P<0.42E,\qquad 0.70E<Q<0.72E .
+\]
+
+\head{Bounding the fourth variable.} Write the residual polynomial as $12^D S$ plus terms with $D$-bases at most eight. The integer $S/36^E$ is congruent to $-108$ modulo 81. Terms with $3^Q$ or $3^E$ vanish. Remaining powers of two are one modulo 81, since $54\mid L_*$. Thus $|S|\ge36^E$. For $D\ge4E$ the other terms combined have smaller magnitude. To see this, those of base 8 have size at most $10^5\cdot 8^D 2^{P+Q}64^E$ and the rest at most $10^5\cdot 6^D 2^P3^Q144^E$. Divide each bound by $12^D36^E$ and use the preceding strict inequalities. Hence $D<4E$.
+
+\head{Open question.} Does this residual equation have any solution? There are only finitely many by page 6. The three leading terms can compete, so the two-center argument alone does not decide the question.
+\pp
+
+\sect{12 \quad / \quad AN ELEMENTARY LENGTH BOUND}{A longer certified range}
+The divisibility certificate alone rules out new examples of length at most $10^{250}$. A rational approximation gives a stronger bound. This argument uses the cancellation analysis on page 11 and the algebraic substitution on page 12. It does not require the real logarithmic estimate on page 10.
+
+\head{Theorem 8.} Put $N=10^{498}$. If every word has length at most $N$, then the 130 sets exhaust $\B_4$ in this range.
+
+\head{A spacing certificate.} With $L=L_*$ and $\alpha=\log_2 3$, the supplied calculation produces coprime $u,v$ such that
+\[
+       48v\le L,\qquad 4(N+1)<Lv,\qquad
+       |\alpha-u/v|<v^{-2}.
+\]
+These are exact rational checks. For $j=2,3$ and $n=900$ use
+\[
+ S_j=2\sum_{i=0}^{n-1}\frac1{(2i+1)j^{2i+1}},\qquad
+ 0<\log\frac{j+1}{j-1}-S_j<
+ \frac{2}{(2n+1)(j^2-1)j^{2n-1}} .
+\]
+The upper error follows from a geometric tail. Divide the two intervals to enclose $\alpha$. The verifier finds a rational approximation to the lower endpoint with denominator at most $\lfloor L/48\rfloor$ and checks the three displayed inequalities against the whole interval. Both integers are printed in the log. For scale, $2.58\cdot10^{248}<v<2.59\cdot10^{248}$.
+
+\head{Proof.} Among the componentwise maximal terms on page 11 each 3-exponent is a sum of at most two gap variables, each at most $N+1$. For the three maxima on page 12 the 3-exponents, after subtracting $B$, are $0,Q,Q+E$, with $Q,E\le N+1$. In either situation the difference in log weights is $L(p+\alpha q)$ with $p,q\in\Z$ and $|q|\le 2(N+1)/L<v/2$. For $q\ne0$,
+\[
+  L|p+\alpha q|\ \ge\ L\left(\frac1v-\frac{|q|}{v^2}\right)
+                   \ >\ \frac{L}{2v}\ \ge\ 24 .
+\]
+For $q=0$ the gap is either zero or at least $L$. Every nonmaximal term lies more than 24 below the top in log weight, since even $(144/143)^L>2^{24}$. Total absolute coefficient mass after clearing denominators is below $2^{24}$. Consequently the sum of coefficients tied at the top must be zero.
+
+Page 11 leaves only the exact cancellation in case 6. Make the indicated substitution. The three new maxima have different 3-exponents and cannot tie, contradicting the same spacing argument. \proofend
+\pp
+
+\sect{13 \quad / \quad RIGIDITY}{A finite test for replacing a prefix}
+Fix all but the first row. Write its word as $p0^t v$, where $p$ has $k$ ones, $v$ is a fixed suffix and $t\in\N$. Keep the width of $v$, including any leading zeros. Discard leading zeros of the entire word. Such zeros leave the initial row unchanged.
+
+\head{Theorem 9.} For any $u\ge2$ the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The family is a basis for $t=u,u+1,\ldots,u+k$.
+\item It is a basis for infinitely many values of $t$.
+\item Replacing the first word by $qv$ gives a basis for every prefix $q$ of weight at most $k$. The signed $B$ determinant is the same for all these replacements.
+\end{enumerate}
+
+\head{Proof.} A successful test forces $k+\wt(v)<m$. Appending $v$ acts linearly on the first $m$ block counts. Expanding in the first row gives integers $c_i$ independent of the prefix such that
+\[
+              F(t)=\det B=\sum_{i=0}^k c_i B_i(p)(i+1)^t.
+\]
+Every $B_i(p)$ in this range is positive, since any $i$ of its $k$ ones may create new blocks. In particular, $B_0(p)=1$.
+
+Put $a_i=c_iB_i(p)$. If the largest index $n$ with $a_n\ne0$ is positive, then $F(t)/(n+1)^t$ tends to $a_n$. This excludes condition 2. To test condition 1, let $E$ shift a sequence forward by one. The operator $\prod_{j=1}^n(E-j)$ kills all terms of smaller index. At $u$ it gives
+\[
+          |a_n|(n+1)^u n!
+              \le \prod_{j=1}^n(1+j)=(n+1)! .
+\]
+Indeed each difference increases the available bound by at most $1+j$ and shortens the interval by one. Since $n\le k$, only sampled values are used. For $u\ge2$ this contradicts integrality.
+
+Thus either hypothesis forces $c_1=\cdots=c_k=0$ and $c_0=\pm1$. Any allowed prefix gives the same determinant $c_0$, proving 3. Taking $q=p0^t$ gives both 1 and 2. \proofend
+
+\head{The starting point is sharp.} In decimal take $(2^t,5,6)$, so $p=1$ and $v=\eps$. The three points are $(2^t,0),(5,2),(6,3)$. The determinant $3-2^t$ takes the values $1,-1,-5$ at $t=1,2,3$. Testing the two lengths starting at one would give the wrong conclusion.
+\pp
+
+\sect{14 \quad / \quad SIX ROWS}{Two free positions in a single word}
+\head{Theorem 10.} With decimal word codes the ordered family
+\[
+                \boxed{(8q+7,\ 11,\ 22,\ 45,\ 61,\ 62)}
+\]
+is a basis exactly when $\wt(q)\le2$. In that case $\det B=-1$. Distinct admissible $q$ give distinct unordered sets.
+
+\head{Proof.} Append $111$ to the prefix $q$. The five fixed rows in block coordinates are
+\[
+ \bmat{1&11&11&2&0&0\\
+       1&22&33&8&0&0\\
+       1&45&121&65&8&0\\
+       1&61&255&235&65&5\\
+       1&62&270&260&75&6}.
+\]
+The signed first-row cofactors are $(-11,6,-9,22,-75,329)$. Their scalar product with the block row at each of $7,103,199,391$ is $-1$. The last three are $11\,0^t\,111$ at $t=2,3,4$, so Theorem 9 applies with $k=2$. The first code fixes the sign. A heavier prefix violates the weight bound. The moving word is the only one congruent to 7 modulo 8. \proofend
+
+As an independent check, pulling the cofactor vector back through three one-bit transitions gives
+\[
+                         (-1,0,0,1768,20564,71064).
+\]
+A prefix of weight at most two has no support in the last three columns and its first entry is one. This explains why the determinant remains $-1$.
+
+In particular $q=2^b(2^{a+1}+1)$ gives the word $1\,0^a\,1\,0^b\,111$ with independently chosen $a,b\ge0$. Allowing zero, one or two ones among $s$ prefix bits gives exactly $H(s)=1+s+\binom{s}{2}$ sets from this construction.
+
+\head{Growth under a length cutoff.} Write $N_m(L)$ for the number of members of $\B_m$ with every word of length at most $L$. Proposition 4 gives
+\[
+             N_{m+n}(m+L)\ge N_m(m+L)N_n(L).
+\]
+The second block gains exactly $m$ bits, and both blocks can be recovered. For $m=r+5h+6k$, with all parameters nonnegative, it follows that
+\[
+             N_m(m+L)\ge (L+3)^h H(L+3)^k .
+\]
+Start with the staircase of size $r$. In each five-row block on page 5 use $0\le t\le L+2$. Its moving word has length $t+3$. Each six-row block allows $L+3$ prefix bits. Appended ones contribute the total size of the preceding blocks.
+
+For example, with at most 100 bits per word the displayed six-row block alone gives $H(97)=4754$ distinct bases. This counts a subfamily only.
+\pp
+
+\sect{15 \quad / \quad COUNTING}{What the length cutoff measures}
+\head{Theorem 11.} For every fixed $m\ge1$, $N_m(L)$ is eventually a quasi-polynomial in the integer $L$. Its constituent polynomials have the same degree $d_m$ and the same positive rational leading coefficient. Moreover $d_m$ is the largest dimension of the rational span of the directions in any one translate of Theorem 3, over all ordered weight profiles and both signs.
+
+\head{Proof.} For fixed weights each word length is its weight plus the sum of its gaps. By page 3 the allowed gap vectors form a finite union of sets defined by integer linear equations in nonnegative variables. The length bounds are linear inequalities with parameter $L$. These are Presburger formulas and their fibers at fixed $L$ are finite. Theorem 1.10 of Woods [4] gives a piecewise quasi-polynomial count. In one parameter only a final interval matters for sufficiently large $L$. Sum over ordered weights and signs and divide by $m!$, since the rows are distinct.
+
+For clarity, the one-parameter argument can also be seen directly. Apply inclusion-exclusion to the systems of equations, adding a slack variable for each length bound. In each intersection include $L$ among the unknowns. Page 3 gives solutions
+\[
+                  z_j+\sum_{\ell=1}^a n_\ell v_\ell,\qquad n_\ell\in\N ,
+\]
+where $z_j$ range over finitely many minimal solutions and the $v_\ell$ generate the common homogeneous monoid. Each nonzero generator increases $L$, since zero change in $L$ forces all gap and slack increments to vanish. Retain only the lexicographically first representation $(j,n)$ of each solution. For fixed $j$ the discarded $n$ form an upward closed set, with finitely many minimal elements. Inclusion-exclusion over their upper orthants gives a generating function with denominator $\prod_\ell(1-z^{(v_\ell)_L})$, where $(v_\ell)_L$ denotes the increment of the cutoff. Each gap vector has unique slacks. Passing to a common period yields a polynomial numerator over $(1-z^T)^b$, hence eventual polynomial behavior on each residue class.
+
+Monotonicity sandwiches successive classes between a class and its shift by a period. The staircase ensures eventual positivity. Thus all leading terms agree. A translate of rank $d$ has $O((1+L)^d)$ points, by projection onto $d$ independent coordinates. Conversely, independent nonnegative generators with coefficients from 0 to $\lfloor cL\rfloor$ for small fixed $c>0$ give order $L^d$ points. This proves the dimension assertion. \proofend
+
+In particular $d_{m+n}\ge d_m+d_n$ and $d_{r+5h+6k}\ge h+2k$ at positive arity. The first four degrees are zero. These conclusions supply neither the period nor the onset of the quasi-polynomial.
+\pp
+
+\sect{16 \quad / \quad A RANK RESTRICTION}{Directions forced by neighboring rows}
+Fix a translate from Theorem 3, parametrized by $t\in\N^a$. Let $b_i$ denote the weights in its shortened basis, obtained by erasing every prefix through the last varying gap as on page 3. A row with no varying gap stays intact. Call row $i$ paired if its shortened word is $1^j$ and $1^{j+1}$ also occurs in the shortened basis. Here $1^0=\eps$.
+
+\head{Lemma 12.} The rank of the translate is at most
+\[
+                         \sum_{i\ \mathrm{unpaired}}(m-1-b_i).
+\]
+
+\head{Proof.} In each row list its varying gaps in order, writing them as constants plus $v_\ell\cdot t$, where $v_\ell\in\N^a$ is nonzero. Use the cumulative vectors $u_\ell=v_\ell+\cdots+v_f$ up to the last such gap $f$. These vectors span the same rational space as the $v_\ell$. We show that the cumulative vectors of the unpaired rows suffice.
+
+Expand the determinant in block paths and group terms by their exponential bases in the $a$ parameters. All nonconstant grouped coefficients vanish by successive univariate Vandermonde independence. The constant group is the determinant of the shortened basis, of sign $s$.
+
+Consider terms with bases all powers of two. At each varying gap the number of blocks must itself be a power $2^{e_\ell}$, since the direction is nonnegative and nonzero. Within each row $0\le e_1\le\cdots\le e_f$. The exponent vector contributed by that row is
+\[
+        \sum_{\ell=1}^f e_\ell v_\ell
+            =\sum_{\ell=1}^f(e_\ell-e_{\ell-1})u_\ell,
+            \qquad e_0=0 .
+\]
+Let $u$ be indecomposable in the monoid generated by all cumulative vectors. Thus $u$ is nonzero and cannot be expressed as a sum of two nonzero elements of this monoid. Then exponent vector $u$ requires exactly one jump from 0 to 1, in a row at an occurrence of $u_\ell=u$. Every other row stays at one block through its varying gaps.
+
+For a paired row, the paths up to the last varying gap with this one jump have positive total constant multiplier. At least the path opening a block at the one directly before the selected gap is available. The remaining suffix $1^j$ acts on the second state instead of the first. Its row is the difference of the ordinary block rows of $1^{j+1}$ and $1^j$, since reading a one from the first state gives the sum of the first two states. Replacing the row therefore contributes $-s$ times that positive multiplier.
+
+If every occurrence came from a paired row, these contributions could not sum to zero. Each indecomposable must thus occur in an unpaired row. They generate the monoid by descent on coordinate sum. An unpaired row has at most $m-1-b_i$ varying gaps, proving the lemma. \proofend
+\pp
+
+\sect{17 \quad / \quad TRAILING ONES}{A factorial family with a precise converse}
+Write $\tau(w)$ for the number of consecutive ones at the end of a word, with $\tau(\eps)=0$. A pure word is $1^i$ for some $i\ge0$. Since $\tau(w)\le\wt(w)<m$, distinct values of $\tau$ must run from 0 to $m-1$.
+
+\head{Theorem 13.} There are exactly $m!$ members of $\B_m$ with all final run lengths distinct. In order of increasing $\tau$, they are obtained by choosing independently
+\[
+ 0\le a_i<m-i,\qquad
+ w_i=\begin{cases}
+    1^i & a_i=0,\\
+    1^{a_i}\,0\,1^i & a_i>0.
+ \end{cases}
+ \qquad 0\le i<m .
+\]
+In particular $\wt(w_i)=i+a_i$. The decimal code is $2^{i+a_i+1}-2^i-1$.
+
+\head{Proof.} With this ordering any candidate row has the form $x_i\,0\,1^i$, using an ignorable leading zero for a pure word. In the ordinary polynomial coordinates on page 2,
+\[
+        R_{x_i\,0\,1^i}(Y)=Y^{i+1}\big(R_{x_i}(Y+1)-R_{x_i}(Y)\big).
+\]
+Its first nonzero coefficient occurs at $Y^{i+1}$ and equals $R_{x_i}(1)=T_0(x_i)$. Indeed $T_0$ starts at one, is unchanged by appending one, and increases by $2T_1$ on appending zero. The entry $T_1$ is positive after the initial one and stays positive. Thus $T_0(x_i)=1$ exactly for pure $x_i$.
+
+The ordinary matrix is upper triangular. Its signed determinant, also that of $T$, is $\prod_i T_0(x_i)$. Each factor must be one. The weight bound gives exactly the choices displayed above. The final runs recover the order from an unordered set, giving $\prod_{i=0}^{m-1}(m-i)=m!$. \proofend
+
+\head{Consequences.} Each of these bases has every word of length at most $m$. On the common level $\wt=m-1$, this class has exactly one member. Its words are all the binary expansions with $m$ bits after padding and with exactly one zero in those $m$ positions.
+
+A nonconstant translate on page 17 cannot shorten to this class. In the ordinary coordinates of the proof, an activation in a row of final run $i$ replaces the block row for $v$ by that for $1v$ minus that for $v$. In the signed coordinates $P_w(Y)=(-1)^{\wt(w)+1}R_w(-Y)/Y$, the rows are the $B$ rows in the common basis $(Y-1)^{\underline j}$. For pure $v$ the row for $1v$ has zero in column $i$ of the ordinary power basis. Otherwise it has the opposite diagonal sign, since the final run is unchanged and the weight increases by one. The replacement therefore multiplies that diagonal entry by $-1$ or $-2$. Hence every contribution at an indecomposable exponent has the same nonzero sign, contradicting page 17.
+\pp
+
+\sect{18 \quad / \quad PRESCRIBED WEIGHTS}{Which weight lists occur?}
+Let $b_0\le\cdots\le b_{m-1}$ be nonnegative integers. A profile is \emph{feasible} if these are the sorted weights of a member of $\B_m$. A profile is \emph{rigid} if exactly one unordered basis realizes it.
+
+\head{Theorem 14.} The feasible profiles are exactly those satisfying
+\[
+                     i\le b_i<m\qquad(0\le i<m).
+\]
+There are $C_m=\binom{2m}{m}/(m+1)$ of them. All can be realized with at most $m$ bits per word.
+
+\head{Proof.} The first $i+1$ rows are supported in the first $b_i+1$ columns. Independence forces $i\le b_i$. Conversely set $a_i=b_i-i$ in Theorem 13. This gives the reference basis of $b$, with $\tau(w_i)=i$. Its word codes are
+\[
+                      c_i=2^{b_i+1}-2^i-1 .
+\]
+In particular there is no search in this construction.
+
+For $m=n+1$ let $k$ be the first index with $b_k=k$. Such an index exists since $b_n=n$. Subtract 1 from each entry before $k$, drop $b_k$, and subtract $k+1$ from each entry after it. The results are feasible lists of lengths $k$ and $n-k$. Conversely these two lists reconstruct $b$ with first equality at $k$. Thus the counts satisfy the Catalan recurrence
+\[
+                 C_0=1,\qquad C_{n+1}=\sum_{k=0}^n C_k C_{n-k}.
+\]
+For the closed form, take the path whose successive east steps are at heights $b_i+1$. These are exactly the paths in the $m$ by $m$ square staying weakly above the diagonal. Reflecting the initial segment through the first step below the diagonal counts the excluded paths by $\binom{2m}{m-1}$ for $m>0$. \proofend
+
+\head{Multiplicity inside Theorem 13.} Let $\nu_j$ count the entries equal to $j$. The number of bases for this profile with distinct final runs is
+\[
+               A(b)=\frac{\prod_{i=0}^{m-1}(b_i+1-i)}
+                                {\prod_{j=0}^{m-1}\nu_j!}.
+\]
+Assign the weights in sorted order to unused final run lengths. At step $i$, all $i$ previously used lengths are among the $b_i+1$ allowed ones. Equal weights can be assigned in any order. Theorem 13 then determines the words uniquely.
+
+For instance $A(2,3,3,3)=3$. Of the 130 four-word witnesses, 34 have that profile. For $L\ge m$ exactly $\mu_L(b)-A(b)$ solutions within the length cutoff repeat a final run.
+\pp
+
+\sect{19 \quad / \quad UNIQUENESS}{A Fibonacci classification}
+Cut a feasible list just after every index $i$ with $b_i=i$. Each piece ends a diagonal block in the $B$ matrix, because the rows through $i$ vanish past column $i$. Every diagonal block must have determinant $\pm1$.
+
+\head{Theorem 15.} A feasible profile is rigid precisely when each block has size one or two. There are $F_{m+1}$ rigid profiles, where $F_0=0$ and $F_1=1$. All other feasible profiles number $C_m-F_{m+1}$.
+
+\head{Singletons.} A singleton at index $i$ has weight $i$ and must be $1^i$. Indeed the last nonzero block count of a weight-$i$ word is $\prod_{j=1}^i(j+1)^{g_j}$ in terms of its gaps. All gaps must vanish for this entry to be one.
+
+\head{A pair of equal weights.} A block of size two ending at $h$ has both weights $h$, and uses columns $B_{h-1},B_h$. For any two words of weight $h\ge1$, the absolute determinant in these columns is one exactly for
+\[
+                          \{1^h,\ 10\,1^{h-1}\}.
+\]
+To see necessity write $A=B_h$, $T=h(h+1)/2$ and $D=TA-B_{h-1}$. Appending a one leaves $A,D$ unchanged, using the new weight in their definitions. Appending a zero changes them to $(h+1)A$ and $hD+TA$. They start at $(1,0)$.
+
+If the first zero follows $k\ge2$ ones, the first update gives $A=k+1$ and $D=k(k+1)/2$. Both are divisible by $(k+1)/\gcd(2,k+1)>1$. This persists under both updates, which is impossible for a row of a unit minor. Thus every nonpure word of the pair has its first zero immediately after the first one, so $A$ is even. Both cannot be nonpure. The pure word has $(A,D)=(1,0)$, forcing $D=1$ for the other. Its first zero gives $(2,1)$ and any further zero increases $D$. This proves the claim, including sufficiency.
+
+\head{Counting.} For blocks of size one or two the preceding argument forces the reference set. A singleton starting at $i$ contributes weight $i$. A pair starting there contributes $i+1,i+1$. Every tiling by such blocks is feasible. The counts start at one for sizes zero and one and add the two previous counts, by the final block. The converse is proved on the next page.
+\pp
+
+\sect{20 \quad / \quad A SHARP CUTOFF}{One changed word certifies nonuniqueness}
+\head{Theorem 16.} Every feasible nonrigid profile has a second basis obtained from the reference basis by changing just one word. The replacement has at most two zeros, so all words have length at most $m+1$. For every $m\ge3$ this common length bound is best possible.
+
+\head{Construction.} Take any block of size at least three ending at $h$ and put $k=h-2$. The last three weights minus $k$ are either $(1,2,2)$ or $(2,2,2)$. Indeed $b_{h-2}>h-2$ and $b_{h-1}=b_h=h$. Strip the final $k$ ones from each of the three reference words. The following table gives their decimal codes before and after changing the middle entry. Each determinant is computed in block coordinates in the displayed order.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}ccrcr@{}}
+\toprule Local weights & Reference & $\det B$ & Replacement & $\det B$\\
+\midrule
+$(1,2,2)$ & $(2,5,3)$ & $1$ & $(2,6,3)$ & $1$\\
+$(2,2,2)$ & $(6,5,3)$ & $-1$ & $(6,10,3)$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Append the same $k$ ones again. Only the middle word changes, and its new code is $(v+1)2^k-1$ with $v=6$ or $10$. It now has final run length $k$ instead of $k+1$, so it differs from the original set.
+
+\head{Why this works.} Use ordinary polynomial coordinates. Appending $k$ ones multiplies each of the three polynomials by $Y^k$. They are supported in the three columns of degrees $k+1,k+2,k+3$. Every unchanged row $i$ starts at degree $i+1$ with coefficient one by page 18. The resulting matrix is block upper triangular. The new three-row block has determinant of absolute value one, so the entire set is a basis. This finishes Theorem 15.
+
+The changes can be made independently at the ends of all long blocks. If there are $a$ such blocks, the $2^a$ choices give distinct sets, since each change removes its own final run length $k+1$. This simultaneous version follows by the same triangular argument.
+
+\head{Sharpness.} On the common level $m-1$, padding to $m$ bits leaves just $m$ candidate words, each with one zero. They form the reference set, the only possibility through length $m$. The profile has one block of size $m$. For $m\ge3$ the second line of the table gives a word of length exactly $m+1$. \proofend
+\pp
+
+\sect{21 \quad / \quad DEGREE BOUNDS}{How many directions can survive?}
+\head{Theorem 17.} For $m\ge1$ the growth degree satisfies
+\[
+ \max_{5h+6k\le m}\,(h+2k)\ \le\ d_m\
+           \le\ \binom{m}{2}-\lfloor m/2\rfloor ,
+ \qquad h,k\in\N .
+\]
+In particular $d_6\ge2$. The bounds leave open the exact degrees from arity five onwards.
+
+\head{Proof.} The lower bound is on page 16. For the upper bound order the shortened weights as $b_0\le\cdots\le b_{m-1}$. Triangular support gives $b_i\ge i$. Write $C=\binom m2$, $s=\sum_i(b_i-i)$ and let $J$ be the set of paired rows on page 17. Lemma 12 bounds the rank by $C-s-|J|$, since each paired row has $b_i\le m-2$. We prove $|J|\ge m-1-2s$.
+
+Cut the shortened profile into blocks as on page 20. In a singleton at $i$ the word is $1^i$. A block of size two ending at $h$ contains the pure word $1^h$ by the two-column result on page 20.
+
+\head{Counting adjacent pairs.} Start with the $m-1$ pairs $(1^j,1^{j+1})$. A block of size two can remove at most two pairs, since only its lower pure word can be absent. A block of size $\ell+1\ge3$ can affect at most $\ell+2\le2\ell$ pairs, including both neighbors. Every nonsingleton block of size $\ell+1$ accounts for $\ell$ strict inequalities $b_i>i$. Their total number is at most $s$. Hence $|J|\ge m-1-2s$, as claimed. Now $s+|J|\ge\max(s,m-1-s)\ge\lfloor m/2\rfloor$. \proofend
+
+\head{An explicit lower bound.} Each pair of units of degree costs at least six rows in the maximum above. An odd degree requires at least one five-row block, costing two more rows than three times its degree. Taking as many six-row blocks as possible and then a five-row block if it fits shows that the maximum is
+\[
+        2\lfloor m/6\rfloor+[m\equiv5\pmod 6].
+\]
+\head{Examples and open directions.} The bounds and the two profile counts are compared below. All profile counts are exact. The last two columns are lower and upper bounds on a degree.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Feasible profiles & Rigid profiles & Lower & Upper\\
+\midrule
+5&42&8&1&8\\
+6&132&13&2&12\\
+7&429&21&2&18\\
+8&1430&34&2&24\\
+9&4862&55&2&32\\
+10&16796&89&2&40\\
+11&58786&144&3&50\\
+12&208012&233&4&60\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even the first open case asks whether the five-row examples can vary in more than one independent direction. A separate question is which nonrigid profiles admit infinitely many bases.
+\pp
+
+\sect{22 \quad / \quad MULTIPLICITY}{No profile has two to five bases}
+Write $\mu(b)$ for the number of unordered bases of a feasible profile $b$, allowing infinity. As on page 20, cut just after each equality $b_i=i$. Call a piece long if it contains at least three entries.
+
+\head{Theorem 18.} Each feasible profile has one, six or at least seven bases. Exactly six occur if and only if the first piece is $(1,2,2)$ and all later pieces have size one or two. The numbers of profiles in the three classes are
+\[
+   \begin{array}{c|ccc}
+    \mu(b)& 1 & 6 & \ge7\\ \hline
+    \mathrm{profiles} & F_{m+1} & F_{m-2} & C_m-F_{m+1}-F_{m-2}.
+   \end{array}
+\]
+Use zero in the middle column for $m<3$. At arity six the counts are $13,3,116$.
+
+\head{Proof.} A final singleton or pair preserves the exact number of solutions. The preceding rows form a basis by triangular support, and the final words are forced by page 20. Conversely the prescribed singleton or pair extends every shorter basis. Disjoint weight ranges allow unique recovery.
+
+Remove such final pieces until none remains. An empty list gives one solution. Otherwise the reduced list has length $r\ge3$, ends in a long piece and has last three entries
+\[
+               (r-2,r-1,r-1)\quad\mathrm{or}\quad(r-1,r-1,r-1).
+\]
+For $r=3$ the catalogue on page 4 gives six and seven solutions respectively.
+
+\head{Inserting an initial row.} For any feasible list of size $d+1$ with first weight $a$, drop this entry and subtract one from the remaining weights. The resulting list is feasible. Every basis for it lifts by appending a one to each word and adjoining the even code $2(2^a-1)$. Its polynomial has linear coefficient one, so page 9 applies also for $0\le a\le d$. The even word and the old basis can be recovered. In particular the solution count cannot decrease under lifting.
+
+For $r\ge4$ the equal last three entries therefore give at least seven solutions. In the other case reduce to the last four entries by this operation. The resulting list is $(a,2,3,3)$, with $a=0,1,2$. Lift the six solutions for $(1,2,2)$ once. A seventh solution, in the same order of weights, is given in each case by
+\[
+  \begin{array}{c|ccc}
+     a &0&1&2\\ \hline
+    \mathrm{codes} &(0,9,7,22)&(1,6,7,11)&(6,10,7,11)\\
+    \det B &-1&-1&1
+  \end{array}
+\]
+Each set has an even code different from $2(2^a-1)$. Lift back and restore the forced pieces. This proves the classification. After $(1,2,2)$ there are $F_{m-2}$ tilings of the remaining $m-3$ entries. Theorems 14 and 15 give the other counts. \proofend
+\pp
+
+\sect{23 \quad / \quad LENGTH TESTS}{How soon can seven bases be seen?}
+Let $\mu_L(b)$ count bases of profile $b$ with every word of length at most $L$.
+
+\head{Theorem 19.} For each $1\le j\le7$, every feasible profile of length $m$ satisfies
+\[
+      \mu(b)\ge j\quad\Longleftrightarrow\quad
+      \mu_{m+e_j}(b)\ge j,\qquad
+      \begin{array}{c|rrrrrrr}
+        j&1&2&3&4&5&6&7\\ \hline
+        e_j&0&1&1&1&2&3&5
+      \end{array}
+\]
+For $2\le j\le7$ the excesses are best possible uniformly in $m$.
+
+\head{Proof.} The reverse implication is immediate. For $j=1$ use the reference basis. For a multiple profile repeat the argument on page 23, retaining the maximum length of each witness. The relevant part of the triple catalogue, sorted by maximum length, is as follows. Each entry gives a set of decimal codes, followed by its maximum bit length.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}crcrc@{}}
+\toprule
+$j$ & Profile $(1,2,2)$ & Bits & Profile $(2,2,2)$ & Bits\\
+\midrule
+1 & $(2,5,3)$ & 3 & $(6,5,3)$ & 3\\
+2 & $(2,6,3)$ & 3 & $(6,10,3)$ & 4\\
+3 & $(1,3,6)$ & 3 & $(5,6,10)$ & 4\\
+4 & $(2,5,6)$ & 3 & $(9,12,10)$ & 4\\
+5 & $(4,5,6)$ & 3 & $(5,6,20)$ & 5\\
+6 & $(2,3,12)$ & 4 & $(9,48,10)$ & 6\\
+7 & & & $(9,12,136)$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+An initial lift increases each old length by one and gives a new word no longer than the new arity. Each of the extra four-word witnesses on page 23 uses at most five bits per word. Restoring a final singleton or pair leaves the old words unchanged and uses at most the new arity in bits. These steps preserve the stated excesses. The seven entries of the right column exhaust the profile $(2,2,2)$ by page 4. Their lengths attain every bound and prove uniform sharpness. \proofend
+
+\head{Corollary 20.} Suppose $a$ long pieces have a final triple of the first type in the table and $d$ have one of the second type, after subtracting the index of the first row of each triple. Then
+\[
+                        \mu_{m+5}(b)\ \ge\ 6^a7^d.
+\]
+\head{Proof.} As on page 21, strip $k$ final ones from each such triple and use any solution in its column above. Append the $k$ ones again. The three rows occupy their own three columns in the ordinary polynomial coordinates. Every local determinant has absolute value one. Different pieces have disjoint weight ranges, so removing the unchanged words in each piece and stripping the suffix recovers every choice. Equivalently, scan the profile from the left, using the product on page 5 at a terminal triple and the initial lift on page 23 at other positions. \proofend
+
+For instance $(1,2,2\mid5,5,5)$ gives at least 42 bases through 11 bits per word. With four pieces $(2,2,2\mid5,5,5\mid8,8,8\mid11,11,11)$ we get at least 2401 through 17 bits.
+\pp
+
+\sect{24 \quad / \quad FIXED PROFILES}{When few excess ones force finiteness}
+For a feasible $b$, let $d(b)$ be the degree in Theorem 11 with the ordered weights fixed at $b$. The same proof applies after division by $\prod_j \nu_j!$, the number of labelings of rows of equal weight. In particular, $d(b)=0$ exactly when the unrestricted count is finite.
+
+For each piece $I=[l,h]$ of $b$ put
+\[
+                       e(I)=\sum_{i=l}^h(b_i-i).
+\]
+\head{Theorem 21.} Every feasible profile satisfies
+\[
+          d(b)\ \le\ \sum_{I=[l,h],\ h\ge4}\max\{0,e(I)-2\}.
+\]
+In particular the count is finite if every piece ending at or beyond index four has area $e(I)$ at most two.
+
+\head{Proof.} In block coordinates take for each piece the square minor on rows and columns $l,\ldots,h$. All entries above this block diagonal vanish. Each minor must be a unit, and these conditions suffice. Weight ranges of different pieces are disjoint. Thus even with a length bound the number of unordered solutions is the product of the local counts, with each minor using the original weights. If $h<4$, complete the minor with the pure staircase on the first $l$ rows. This injects its solutions into $\B_{h+1}$, finite by pages 2--6.
+
+For another piece fix the other rows at their reference values. Apply the argument of Theorem 3 with only the gaps in $I$ variable, for each order and sign. In any nonconstant translate of rank $r$ sum its generators. At least $r$ gap coordinates now increase. Shortening as on page 3 preserves the unit determinant and removes at least one digit 1 per increasing gap.
+
+The earlier rows span the first $l$ columns. A shortened row in $I$ with weight below $l$ would be dependent on them. Sorting the new weights inside $I$ therefore gives another feasible list there, with area at most $e(I)-r$. If that area were at most one, all its new pieces would be singletons or pairs. By page 20 their final runs fill $l,\ldots,h$ exactly once. All other rows were canonical. This contradicts the last paragraph of page 18. Thus $r\le e(I)-2$. Projection as on page 16 bounds the local count by a constant times $(1+L)^{\max\{0,e(I)-2\}}$. Multiply the bounds. \proofend
+
+\head{Examples.} Two successive mixed triples $(1,2,2\mid4,5,5)$ give a finite count of at least 36. For $(1,2,2\mid5,5,5)$ the degree bound here is one. Of its at least 42 bases through 11 bits, at least 40 repeat a final run, since $A(b)=2$ by page 19. The more detailed analysis on pages 31--45 gives exact counts for both examples.
+\pp
+\sect{25 \quad / \quad INSERTION}{Infinite families inside a weight list}
+A feasible profile $p$ of size $k$ fits at offset $j$ if $0\le j\le m-k$ and the multiset of entries of $b$ contains all entries of $j+p$, with multiplicity. The columns reserved for this occurrence have indices $j$ through $j+k-1$.
+
+\head{Theorem 22.} Suppose a feasible profile contains fitting profiles $p^{(1)},\ldots,p^{(a)}$ on disjoint column intervals. There is an injection from the product of their solution sets into the solutions of $b$. In particular an infinite family fits wherever its shifted weights occur, even away from the ends of pieces.
+
+\head{Proof.} Select the rows required by each occurrence. Their weight ranges are disjoint. Delete their weights and reserve their slots. Match unused slots to the remaining weights in increasing order. Each assigned weight is at least its slot index. Indeed, at any height $u$ outside the intervals, deletions at or below $u$ remove the same number of weights and slots. Within an interval ending at $h$, the number of available slots through $u$ equals that through $h$, and the count of remaining weights through $u$ is no larger than that through $h$.
+
+Fill an unused slot $i$ of weight $w$ with the word of code $2^{w+1}-2^i-1$. Its ordinary row begins at column $i$ (the coefficient of $Y^{i+1}$) with entry one. For a reserved interval at $j$, append $j$ ones to every word of the chosen solution. These rows are supported on that interval alone and give a unit minor there. Expansion along the reserved rows leaves an upper triangular matrix with diagonal one. This proves the unit property. Remove the known filler words and separate the remaining words by weight range. Stripping the appended ones recovers every chosen set. \proofend
+
+\head{Eight five-row certificates.} For $t\ge0$ the first code is $2^{s+t}+r$. The four other codes are fixed. Signs are in this row order.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lrrlr@{}}
+\toprule
+Profile & $r$ & $s$ & Fixed codes & $\det B$\\
+\midrule
+$(1,3,3,4,4)$ & 3 & 2 & $(2,13,15,30)$ & $-1$\\
+$(1,4,4,4,4)$ & 22 & 5 & $(2,15,30,45)$ & $1$\\
+$(2,2,3,4,4)$ & 1 & 1 & $(6,7,30,45)$ & $1$\\
+$(2,3,4,4,4)$ & 13 & 4 & $(3,14,23,30)$ & $-1$\\
+$(2,4,4,4,4)$ & 13 & 4 & $(3,23,30,46)$ & $1$\\
+$(3,3,4,4,4)$ & 6 & 3 & $(7,15,30,45)$ & $-1$\\
+$(3,4,4,4,4)$ & 26 & 5 & $(13,29,30,43)$ & $1$\\
+$(4,4,4,4,4)$ & 22 & 5 & $(27,29,30,58)$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinant is $a+c2^t$ with integral $a,c$ by page 9. Substitution at $t=0,2$ gives the same displayed sign, so $c=0$. In particular any weight occurring at least five times forces infinity.
+\pp
+\sect{26 \quad / \quad COVERAGE}{A finite catalogue of sufficient patterns}
+Call a feasible list a single piece if $b_i>i$ before the last position. Normalize a piece by subtracting its starting index. The supplement gives 47 single pieces with infinite families, including the eight on page 26. We call these the markers. Their sizes and counts are
+\[
+ \begin{array}{c|rrrrrrr}
+ k & 5&6&7&8&9&10&11\\ \hline
+ \mathrm{markers}&8&11&11&6&5&1&5 .
+ \end{array}
+\]
+For each marker, integer right inverses certify both tests on page 26. The two signs must agree since their difference is divisible by three. The increasing first code makes the union of all words unbounded, so there are infinitely many sets.
+
+\head{Proposition 23.} A single piece of size at least eleven has infinitely many solutions unless its last eleven weights, after subtracting their starting index, are
+\[
+                    (2,2,4,4,6,6,8,8,10,10,10).
+\]
+\head{Proof.} Drop the first entry and subtract one from the rest. A single piece of size at least two becomes a smaller single piece $q$. All inverse steps prepend a value from 1 through $q_0+1$ to $q+1$. Start with $(0)$ and perform these steps, omitting markers. Every discarded list stays infinite under extension by page 23. The successive numbers remaining at sizes 1 through 11 are
+\[
+                          1,1,2,5,6,5,3,2,1,2,1 .
+\]
+The last remaining list is the one displayed. The supplement checks every extension in Lean. Apply the reduction down to eleven entries. \proofend
+
+\head{Counting interior occurrences.} A fitted marker cannot straddle a cut at $u$ inside its interval $[j,h]$. At most $j$ unselected weights are at most $h$, and at most $u-j$ selected ones are at most $u$ by strictness. A cut would require $u+1$ weights through $u$. Hence the count of profiles avoiding all markers is obtained by concatenating unmarked single pieces. For their counts $v_k$ repeat the preceding recursion, discarding every fit of Theorem 22. Avoiders have counts $U_0=1$ and $U_n=\sum_{k=1}^n v_k U_{n-k}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & All feasible & Proved finite & Infinite by fits & Undecided\\
+\midrule
+5 & 42 & 23 & 8 & 11\\
+9 & 4862 & 383 & 3782 & 697\\
+12 & 208012 & 3071 & 193170 & 11771\\
+20 & 6564120420 & 786431 & 6547950604 & 15383385\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite column counts the short profiles of Theorem 29 on page 46. Theorem 26 handles both kinds of three-row endings at every height. Neither test claims a converse.
+\pp
+\sect{27 \quad / \quad DENSITY}{Almost every profile has infinite fiber}
+Give each of the $C_m$ feasible sorted weight lists the same probability. Let $E_m$ count those with only finitely many bases. We first prove a result that needs only the equal-weight five-word construction.
+
+\head{Theorem 24.} For every $m\ge1$,
+\[
+ \boxed{\quad \frac{E_m}{C_m}\ \le\
+   (2m+1)(m+1)\left(\frac{5261}{5488}\right)^m .\quad}
+\]
+For $m\ge451$ at least the fraction $m/(m+1)$ of the lists have infinitely many bases. In particular this fraction tends to one.
+
+\head{Proof.} Let $\nu_h$ be the multiplicity of $h$, for $0\le h<m$. If $\nu_h\ge5$ then $h\ge4$, since at most $h+1$ entries are at most $h$. Insert the last pattern on page 26 at offset $h-4$. Consequently every profile counted by $E_m$ has all multiplicities in $\{0,1,2,3,4\}$.
+
+The multiplicities recover the sorted list. Give each histogram the product weight $\prod_h a^{4-\nu_h}d^{\nu_h}$ for positive integers $a,d$. Since $\sum_h\nu_h=m$, each exceptional profile contributes $(a^3d)^m$. Summing over the whole box of histograms gives
+\[
+       E_m(a^3d)^m\le(a^4+a^3d+a^2d^2+ad^3+d^4)^m .
+\]
+Take $a=7,d=4$. The left factor is $1372^m$ and the right side is $5261^m$. On the other hand,
+\[
+ 4^m=\sum_{r=0}^{2m}\binom{2m}{r}
+     \le (2m+1)\binom{2m}{m}=(2m+1)(m+1)C_m .
+\]
+These inequalities give the claimed exponential bound.
+
+For the explicit threshold, put $P(m)=(2m+1)(m+1)^2$. Direct integer comparison gives $P(451)5261^{451}\le5488^{451}$. For $m\ge451$ one has
+\[
+                    5261P(m+1)\le5488P(m)
+\]
+by expanding in $m-451$ and comparing coefficients. Induction gives $E_m(m+1)\le C_m$. \proofend
+
+\head{Interpretation.} At 451 the guarantee is at least $451/452$. This threshold belongs to the estimate. The table on page 27 is much stronger at small sizes. Every size has a finite example, since the staircase weights $0,1,\ldots,m-1$ give exactly one solution.
+
+\head{Verification.} The proof through the integer form of density one is checked by the Lean kernel. It uses neither the four-word sieve nor a numerical approximation to the Catalan numbers.
+\pp
+\sect{28 \quad / \quad MANY PARAMETERS}{A linear number of free gaps}
+The previous result can be strengthened from one moving parameter to many. We retain the uniform distribution on feasible sorted weight lists.
+
+\head{Theorem 25.} Fix any real number
+\[
+                    0<\gamma<\frac{252457}{3451904}=0.07313557\ldots .
+\]
+Outside a fraction exponentially small in $m$, a profile has an injective family of unordered solutions depending on at least $\gamma m$ independent nonnegative integer gap lengths. In particular $d(b)\ge\gamma m$ for those profiles. One may take $\gamma=1/14$.
+
+\head{Sampling.} Start with independent counts $X_0,X_1,\ldots$ having $\Pr(X_i=r)=2^{-r-1}$ for $r\ge0$. A feasible histogram of length $m$ has total $m$, so each has probability $4^{-m}$. Conditioning on feasibility gives the required law. By page 28 the conditioning event has probability at least $1/((2m+1)(m+1))$.
+
+\head{Packing rule.} Read the counts from left to right. Starting at the first unused position, wait until at least five positions have been read. At each possible end $h$ test whether the five positions ending there contain a translated row of the table on page 26. Only the last four counts matter, since weight zero is absent in each row of that table.
+
+Stop the cycle at the first success. Award one parameter for its five-row construction. If the cycle has length at least six and the last three counts are at least $2,1,3$ respectively, use the six-row construction on page 15 instead, awarding two parameters. Indeed its two-gap profile is
+\[
+                         (3,3,4,5,5,5).
+\]
+Its last five slots also admit $(2,2,3,4,4)$ after translation. Start the next cycle immediately after $h$. Reserved intervals are disjoint. A cycle has length $T$ and reward $R$ in $\{1,2\}$. Success is guaranteed whenever the newly tested count is at least five, an event of probability $1/32$ independent of the past.
+
+\head{Why the parameters survive.} Theorem 22 lets us combine all completed cycles and fill every unused slot. Each five-row family has only one moving code and the other codes are fixed, so different parameters give different sets. Page 15 gives the same assertion for the two gaps in a six-row block. With $b$ fixed, restricting every gap to $0,\ldots,\lfloor L/3\rfloor$ keeps every word within $L$ bits for all sufficiently large $L$. Thus $r$ parameters give order at least $L^r$ sets under the length cutoff. It remains to estimate the sum of rewards.
+\pp
+\sect{29 \quad / \quad RENEWAL CALCULATION}{The rate and its error probability}
+\head{Proof of Theorem 25, continued.} Successive cycles use disjoint independent counts, so their length and reward pairs are independent and identically distributed. Before a test record the previous three counts, capped respectively at $1,2,2$, as $s=(a,b,c)$. Let $x$ be the fresh count capped at 5. These caps retain every test. Write $\pi_j(r)=2^{-\min(r+1,j)}$ for the law on $0,\ldots,j$ obtained by capping at $j$.
+
+Define $Q$ on functions of the 18 states by
+\[
+ (Qf)(s)=\sum_{x\ \mathrm{failing}}\pi_5(x)
+          f(\min(1,b),c,\min(2,x)).
+\]
+Here success means that $(a,b,c,x)$ dominates the multiplicities at weights 1 through 4 of some profile on page 26. Put $g(s)=1/8$ when $b=2,c\ge1$ and zero otherwise. This is the probability of the two-parameter event at the present test if a sixth slot is available.
+
+Let $u$ count the expected number of further tests including the current one, and $v$ the probability of a bonus when already eligible. Then
+\[
+                   u=1+Qu,\qquad v=g+Qv .
+\]
+All row sums of $Q$ are at most $31/32$, giving uniqueness. For reproducibility the following arrays are in lexicographic state order, reading across each line.
+\begin{align*}
+229u={}&(2738,2544,2304,2582,2368,2304,2582,2112,2048,\\
+        &\phantom{(}2666,2544,2048,2582,2368,2048,2582,2112,2048),\\
+117248v={}&(9615,8366,12416,8469,7214,12416,8469,20694,24064,\\
+        &\phantom{(}9227,8366,9408,8469,7214,9408,8469,20694,24064).
+\end{align*}
+With $\pi=\pi_1\otimes\pi_2\otimes\pi_2$, the first four positions precede the first test. The first test cannot earn a bonus. Substitution gives
+\[
+ \mathbb E T=4+\pi u=\frac{3371}{229},\qquad
+ \mathbb E R=1+\pi Qv=1+\frac{17961}{234496}.
+\]
+Divide the mean reward by the mean length to get the rate on page 29. Choose $\gamma/\mathbb E R<\alpha<1/\mathbb E T$ and take $n=\lfloor\alpha m\rfloor$ cycles. For sufficiently small fixed $t>0$, the probabilities that their total length exceeds $m$ or their reward falls below $\gamma m$ are bounded respectively by
+\[
+      e^{-tm}(\mathbb E e^{tT})^n,\qquad
+      e^{t\gamma m}(\mathbb E e^{-tR})^n .
+\]
+Apply Markov’s inequality to the two exponentials. Both bounds decay exponentially, since the limiting logarithms per $m$ have derivatives $-1+\alpha\mathbb E T$ and $\gamma-\alpha\mathbb E R$ at zero, both negative. The geometric tail of $T$ justifies differentiation. Conditioning costs only the polynomial factor on page 29. \proofend
+\pp
+\sect{30 \quad / \quad PROJECTED TRIPLES}{Three rows at arbitrary height}
+A piece of size three ending at index $h$ uses columns $h,h-1,h-2$ of $B$, here written in decreasing order. Its weights are $(h-1,h,h)$ or $(h,h,h)$. We call a triple a solution when the absolute value of this minor is one.
+
+\head{Theorem 26.} For every $h\ge2$ each of these two problems has only finitely many solutions, with no length cutoff.
+
+\head{Reduction.} The first type has area two, so page 25 suffices. The second has area three. Complete the piece with the pure staircase before it. Infinitely many solutions would yield a ray of fixed sign by page 3. Shortening as on page 25 must leave area at least two. Thus only one row varies and only its first gap can grow. In fact shortening at the last varying gap deletes as many ones as the index of that gap, starting at one.
+
+Write the varying row as $10^t x$, with $x$ starting in 1. Denote the signed minor with this row by $H(t)$, and the one with $x$ in its place by $Q$. By page 9,
+\[
+               H(t)=Q+2^t(P-Q),\qquad P=H(0).
+\]
+Constancy on a ray would give $P=Q=\pm1$. We exclude this algebraically.
+
+\head{Two coordinate systems.} In descending $B$ coordinates, appending a one to reach height $k$ or a zero at height $k$ acts respectively by
+\[
+ F_k(a,b,c)=(a,ka+b,(k-1)b+c),\quad
+ D_k(a,b,c)=((k+1)a,kb,(k-1)c).
+\]
+In particular a common final one preserves the minor. Instead take the coefficients of $Y^{h+1},Y^h,Y^{h-1}$ in $R$ from page 2. The triangular change has diagonal $1,-1,1$ for weight $h$, with an extra sign for the lighter row. A one now leaves the triple unchanged. A zero after $k$ ones acts by
+\[
+ Z_k(a,b,c)=\left((k+1)a,\binom{k+1}2 a+kb,
+ \binom{k+1}3a+\binom k2 b+(k-1)c\right).
+\]
+Let $U,V$ be the ordinary rows of $x,1x$ at the common height and let $Y_1,Y_2$ be the fixed rows. Start the pair at $(0,1,0),(1,0,0)$ and apply the same $Z_k$ at every zero of $x$, using the height of the longer word, so $k\ge2$. Reorder the fixed rows to obtain
+\[
+        \det(U,Y_1,Y_2)=1,\qquad \det(V,Y_1,Y_2)=-1. \tag{*}
+\]
+\pp
+\sect{31 \quad / \quad ROW RESTRICTIONS}{A pure row is forced}
+\head{Shapes.} Each full-weight row $(a,b,c)$ starts at $(1,0,0)$. If its zeros occur only at height one, its form is $(a,a-1,0)$ with $a$ a power of two. Otherwise
+\[
+         a\le b<a+c,\qquad b\ne5,\qquad
+         b=a\ \Longrightarrow\ (a,b,c)=(3,3,1).
+\]
+Indeed all entries remain nonnegative, $a\ge1$, and $a=1$ occurs only for the pure row $(1,0,0)$. At $k=2$, the new $b-a$ is $2b$, the quantity $a-b+c$ is unchanged and the new $b$ is $3a+2b$, either 3 or at least 6. At $k\ge3$ the new $b$ is at least 6 and strictly exceeds the new $a$. The coefficients of the new $a-b+c$ are
+\[
+          (k+1)(k^2-4k+6)/6,\qquad k(k-3)/2,\qquad k-1.
+\]
+The first is positive and the others are nonnegative. This proves the assertions.
+
+\head{No zero in the suffix.} If $U,V$ are still the initial pair, (*) forces $Y_1\times Y_2=(-1,1,t)$ for some integer $t$. Each fixed row satisfies $b-a=-tc$. The first shape is impossible. In the second, $0\le b-a<c$ forces $b=a$. Both rows would be $(3,3,1)$, contradicting (*).
+
+\head{First zero in the suffix.} After the first paired step at height $k$ the row $U$ is $(0,k,\binom k2)$. Its double is divisible by $k$ entrywise, and this persists. Thus (*) gives $k\mid2$, hence $k=2$. Now $V=(3,3,1)$ and its first two entries stay divisible by three.
+
+Suppose a fixed row has odd first entry and contains a zero. Let its first zero have height $r$. Immediately afterwards its entries are $r+1,\binom{r+1}2,\binom{r+1}3$. All sixfold entries remain divisible by $r+1$. By (*) we get $r+1\mid6$. It is odd and exceeds one, so $r=2$. Its first two entries, like those of $V$, stay divisible by three. This contradicts the second determinant in (*).
+
+Thus each fixed row is pure or has even first entry. The first entry of $U$ vanishes, so the odd determinant in (*) forces a pure fixed row.
+\pp
+\sect{32 \quad / \quad GAP BOUND}{Excluding the moving pair}
+Write $U=(0,u,p)$ and $V=(v,b,c)$. For the other fixed row $W=(A,B,C)$ put
+\[
+                   D=pb-uc,\qquad E=D-u-b .
+\]
+By expanding (*) along the pure fixed row, $pB-uC=\sigma$ and $cB-bC=-\sigma$ for one sign $\sigma$. Elimination gives $DB=\sigma(u+b)$.
+
+\head{Growth.} After the first zero, $u\ge2$, $p\ge1$, $v\ge3$ and $D=1$, $E=-4$. The three lower bounds persist. Put $T=\binom{k+1}2 v$ and $J=3(k-1)p+\binom k2 u$. Another paired step gives
+\[
+ \begin{aligned}
+  3D'&=3k(k-1)D+TJ,\\
+  3E'&=3kE+3k(k-2)D+T(J-3).
+ \end{aligned}
+\]
+These follow by substitution into $Z_k$. In particular $D>0$, so $DB=u+b$ and $B\ge1$. Any $E>0$ gives a contradiction and remains positive under further steps. From $E\ge-4$ a step $k\ge3$ gives $E'>0$ since $J-3\ge9$ and $T\ge3k$.
+
+Only initial repetitions of $k=2$ remain. The first three states give
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Steps & $(u,p)$ & $(v,b,c)$ & $D$ & $u+b$ & $E$\\
+\midrule
+1 & $(2,1)$ & $(3,3,1)$ & 1&5&$-4$\\
+2 & $(4,3)$ & $(9,15,7)$ & 17&19&$-2$\\
+3 & $(8,7)$ & $(27,57,31)$ & 151&65&86\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first would force $B=5$, hence $C=0$ by page 32, contrary to $pB-uC=\pm1$. The second would require $17B=19$. The third has positive $E$. This excludes (*) and finishes the proof of Theorem 26. \proofend
+
+\head{A quantitative consequence.} For a fixed suffix and fixed other rows, any unit $H(i)$ now has $P\ne Q$, hence $2^i\le |Q|+1$. If $H(i)$ and $H(j)$ are units with $i<j$, their difference has absolute value two. Thus
+\[
+                2^i(2^{j-i}-1)|P-Q|=2 .
+\]
+It follows that $(i,j)=(0,1)$ or $(1,2)$ and $Q=2H(i)-H(j)=\pm3$. Thus there are at most two such gaps. This is sharp at every height. For $x=1$ and fixed decimal codes $6,10$ the first two values are $-1,+1$. Append $h-2$ ones to all three words to preserve these values.
+\pp
+\sect{33 \quad / \quad TWO GAPS}{When do the first two gaps both work?}
+Keep the notation of page 31. The first zero run has length $t$ and the suffix $x$ starts with a one. The height of a zero in $x$ counts the initial one of the full word, even when we discuss the lighter row.
+
+\head{Theorem 26A.} Suppose $h\ge2$ and two distinct gaps give units. Exactly one of the following alternatives applies.
+\begin{enumerate}
+\item The gaps are $0,1$. The suffix is $1^{h-1}$ and the two fixed words are the decimal codes $6,10$ with $h-2$ ones appended. Conversely these data give both gaps, with
+\[
+                       H(t)=2\cdot2^t-3
+\]
+in the displayed order of the fixed words.
+\item The gaps are $1,2$. The suffix begins with $110\,1^{k-3}0$, where $k\equiv7\bmod 12$. Pages 37--39 give further restrictions and force $h\ge28$. Existence in this alternative is open.
+\end{enumerate}
+
+\head{Signs.} Orient the fixed rows $Y,Z$ so that $Q=3$. Then $P=\alpha$ with $\alpha=1,2$ respectively, by page 33. In ordinary coordinates
+\[
+          \det(U,Y,Z)=3,\qquad \det(V,Y,Z)=-\alpha .\tag{1}
+\]
+The two right sides are coprime. Thus $Y,Z$ are primitive. At least one first entry is odd since $U$ has first entry zero. By page 32 that fixed row is pure or its first two entries are multiples of three.
+
+\head{The first suffix zero.} If it occurs at height $a$, twice $U$ is divisible by $a$, so $a\mid6$. The choice $6$ makes $V$ divisible by seven. At $3$ the row $V$ becomes $(4,6,4)$ so $\alpha=2$.
+
+At $a=2$, the first two entries of $V$ remain divisible by three, forcing a pure fixed row by (1). Use $D,E,u,b$ from page 33 and call the other fixed row $(A,B,C)$. Elimination gives $DB=\pm(3b+\alpha u)$. Since $D>0$, only the plus sign works. This places the pure row first, so $cB-bC=-\alpha$ and $C>0$. Consequently $B\ge3$.
+
+In fact $B$ cannot be $11$ or $13$. At a last zero of height two it is $5a'-2$ for a previous low row $(a',a'-1,0)$ with $a'$ a power of two, or at least $15$ otherwise. At heights three and four it is respectively a multiple of three or even, and from height five it is at least $15$. The first state on page 33 would require $11$ or $13$, the second $17B=49$ or $53$. Every other state has $D>u+b$, again impossible.
+\pp
+\sect{34 \quad / \quad THE PURE SUFFIX}{A plane determines the two fixed words}
+Assume first that $x$ contains no zero. By (1), $Y\times Z=(-\alpha,3,-3t)$ for some integer $t$. Indeed neither row can be pure by the second equation, so some fixed row has both leading entries divisible by three. Hence each fixed row $(A,B,C)$ satisfies
+\[
+                         3B=\alpha A+3tC. \tag{2}
+\]
+The low shape $(A,A-1,0)$ is impossible since $3\nmid A$. Otherwise $B\ge A$ forces $t\ge1$. For a last zero at height at least four, $B\le C$ by comparing coefficients in $Z_k$, a contradiction. At height three we have $B\le2C$ and $3\mid B$, giving $t=1$.
+
+\head{A last zero at height two.} Write $(a,b,c)$ for the previous row. Then
+\[
+    (A,B,C)=(3a,3a+2b,a+b+c),\qquad A-B+C=1 .
+\]
+The invariant holds on the low rows and is preserved by $Z_2$. When $t=1$, (2) gives $(3-\alpha)A=3$, forcing $\alpha=2$ and $(A,B,C)=(3,3,1)$. When $t\ge2$, use
+\[
+         \alpha A+3(t-2)C=3(B-2C)=A-6c.
+\]
+This forces $\alpha=1$, $t=2$ and $c=0$.
+
+\head{Recovery.} If $t=1$, both middle entries are multiples of three, contradicting the determinant with $V=(1,0,0)$. Thus $t=2$ and both fixed rows have the form
+\[
+                  (3a,5a-2,2a-1),\qquad a=2^i,\ i\ge0 .
+\]
+They come from a word $10^i10$ before the final ones. For parameters $a,a'$ in this order the determinant with $U=(0,1,0)$ is $3(a-a')$. The two consecutive powers of two are $2,1$. This gives the codes $10,6$ in our orientation. Reverse their order and apply page 33 to obtain the asserted formula and its converse.
+
+\head{What remains.} The only other possible first suffix zero is at height three, which gives $\alpha=2$. Divide $U$ by three and $V$ by two. By linearity these normalizations commute with all later steps. We now start with
+\[
+       X=(0,1,1),\qquad W=(2,3,2),\qquad
+       \det(X,Y,Z)=1,\quad \det(W,Y,Z)=-1 . \tag{3}
+\]
+The equations refer to the final rows after applying any remaining steps. We next rule out stopping here.
+\pp
+\sect{35 \quad / \quad THE NEXT ZERO}{Why the height is seven modulo twelve}
+If there is no further zero, a pure fixed row would require the other row to have middle and last entries $\pm(4,3)$. This violates page 32. Put $N=Y\times Z$. As before $3\mid N_3$, indexing coordinates from one. Substitution in (3) gives $N=(3t-2,1-6t,6t)$ for an integer $t$. Each fixed row lies on the plane
+\[
+                     3t(A-2B+2C)=2A-B .\tag{4}
+\]
+Check the last zero of each fixed word, ignoring final ones.
+
+\head{Low rows.} Equation (4) gives $3t(2-A)=A+1$. It fails for $A=1,2$, and $3(A-2)>A+1$ for $A\ge4$.
+
+\head{Height two.} We have $A-B+C=1$, $A\ge3$ and $A\le B<3A$, the last inequality by iterating $Z_2$ from a low row. Thus $3t(2-A)=2A-B$ gives only $t=-1$ with $(3,3,1)$, or $t=0$ with $B=2A$. In the latter case the previous first entry is even since $2b=3a$.
+
+\head{Height three.} Substituting $Z_3(a,b,c)$ gives $12tc=2a-3b$. For a low row we would need $a=3$. Otherwise $a\le b<a+c$ and $a\le3c$, so $-12c<2a-3b<0$. The bound $a\le3c$ follows by comparing the first and third coefficients of the last zero step of height at least two.
+
+\head{Height at least four.} Here $0\le B-2A<3(A-2B+2C)$. Indeed the coefficients of $5A-7B+6C$ on $(a,b,c)$ are
+\[
+  5(k+1)-7\binom{k+1}2+6\binom{k+1}3,\quad 6\binom k2-7k,\quad 6(k-1),
+\]
+all positive for $k\ge4$. Hence $t=0$, forcing height four immediately after a pure row. The result is divisible by five.
+
+We have either two identical rows or two even first entries after discarding the nonprimitive option. Both contradict (3).
+
+\head{A further step.} Let $k$ be its height. In the notation of page 33 the normalized initial pair has $D=1,E=-3$. At $k\ge3$, $T\ge2k$ and $J\ge9$, so $E'>0$ and stays positive. A pure fixed row would require $DB=\pm(u+b)$. Thus $3\mid N_3$ and (3) forces $3\nmid u$. The first two entries of $W$ cannot both be divisible by three. This rules out $k\equiv0,2\bmod3$. An even $k$ makes one row even. At $k\equiv1\bmod4$ the rows agree modulo four, impossible in (3). All these obstructions persist, leaving $k\equiv7\bmod12$. \proofend
+\pp
+\sect{36 \quad / \quad INTEGRAL COMPLETIONS}{A test at every prefix of the suffix}
+The restrictions on a possible second pair can be applied before the end of the word. For an integer row $R$, let $\operatorname{cont}(R)$ denote the nonnegative gcd of its three coordinates.
+
+\head{Lemma 26B.} For $X+W\ne0$ there exist integer rows $Y,Z$ satisfying (3) if and only if
+\[
+                   \operatorname{cont}(X\times W)\mid X+W
+\]
+entrywise. This tests existence of integer rows. Realization by words imposes additional constraints.
+
+\head{Proof.} The normal $N=Y\times Z$ satisfies $X\cdot N=1$ and $W\cdot N=-1$. Thus $(X\times W)\times N=X+W$, proving necessity even for an arbitrary integral normal. Conversely put $g=\operatorname{cont}(X\times W)$. Divisibility gives $X+W=gY$ with $g\ne0$. Choose $Z$ by B\'ezout so that $(X\times W)\cdot Z=g$. Expanding the determinants with $gY$ gives $g$ and $-g$, respectively. \proofend
+
+\head{Corollary 26C.} Consider the second alternative of Theorem 26A. Write $k,l,j,\ldots$ for all zero heights after the initial $110$, with repeated heights allowed. Every prefix of the normalized pair passes Lemma 26B, since each remaining integer map pulls a final normal back by its transpose. The middle entry of $X$ is the product of these heights. Thus none is divisible by three, by the last paragraph of page 36. After an even height all further heights are even, since an odd step on $(0,u,p)$ with $u$ even would make the whole row even.
+
+\head{The third zero.} If $l$ exists it is odd. Just after $k\equiv3\bmod4$ the two nonzero coordinates of $X$ are odd and
+\[
+                      X-W\equiv(0,2,0)\pmod4 .
+\]
+If $l\equiv2\bmod4$, $Z_l X$ is even. If $4\mid l$, $Z_l(X-W)$ is divisible by four. The normal would have to give it the value two.
+
+\head{A stronger branch.} If $k\equiv7\bmod8$, then $l\equiv3\bmod4$ and $4\mid j$ whenever these heights occur. Indeed, just after $k$ the first two entries of $3X-W$ are $-2(k+1),-k(k+1)$ and its last entry is even. A step $l\equiv1\bmod4$ or two successive odd steps would make the entire difference divisible by eight, contradicting its required value four. Thus $l\equiv3\bmod4$ and $j$ is even. Both nonzero coordinates of $Z_l X$ are again odd, excluding $j\equiv2\bmod4$. \proofend
+\pp
+\sect{37 \quad / \quad THE SECOND PAIR}{A zero must occur at height 28 or later}
+\head{Theorem 26D.} If the first gap can take both lengths $1,2$, then some zero of the moving word \emph{after} the initial $110$ of its suffix has height at least $28$. In particular, for $2\le h\le27$ the only two-gap example, up to exchanging the fixed words, is the first alternative of Theorem 26A. This result uses no external enumeration.
+
+\head{Ten possible lists.} Suppose all the indicated heights are at most 27. By Theorem 26A there is at least one. Generate nondecreasing lists, starting with $7$ or $19$, omitting multiples of three and allowing repetitions. Start $X,W$ as in (3). At each extension $k$, replace the two rows by $Z_k X,Z_k W$ and apply the divisibility test of Lemma 26B. Discard a failing prefix together with all its continuations. This tests 71 extensions of the empty or surviving lists. Exactly ten pass, listed on page 39. Lean checks that every allowed extension of the empty list or a listed prefix either fails the test or appears in the table.
+
+\head{A necessary plane.} Write the final pair as $X=(0,u,p)$ and $W=(v,b,c)$. For the fixed words let $N=Y\times Z=(n_1,n_2,t)$. Orient them as in (3). Put
+\[
+          F=(pb-uc,-pv,uv),\qquad G=(u+b,-v,0).
+\]
+Solving $X\cdot N=1$, $W\cdot N=-1$ gives $uvN=tF-G$. Thus for either fixed row $R$ we have
+\[
+                  t(F\cdot R)=G\cdot R. \tag{5}
+\]
+For each listed pair choose $M$ from the table. For $-M\le t\le M$, either $u\nmid1-pt$ or $uv\nmid (pb-uc)t-(u+b)$, by direct integer checks. In particular $|t|\ge M$.
+
+\head{The odd row.} Since $X$ starts with zero and its determinant is one, at least one fixed row $R=(A,B,C)$ has odd $A$. It is primitive and cannot be pure by page 36. Its first zero has height two by page 32. Thus it starts at $(3,3,1)$ after this zero, ignoring ones. Later zeros have even heights $k$ since $A$ remains odd. Also $3\mid A,B$ persists, so $k\equiv1\bmod3$ would make all three entries divisible by three. Consequently every further step has $k\equiv0,2\bmod6$.
+
+If all heights used so far are at most $s$, put
+\[
+      H_s=\binom{s+1}2,\qquad J_s=\binom{s+1}3+\binom s2 H_s .
+\]
+Then $1\le B/A\le H_s$ and $0\le C/A\le J_s$. Indeed both upper bounds increase with $s$. At a step of height $k$ the new middle and last entries are at most $(k+1)H_k A$ and $kJ_k A$ respectively, by direct substitution in $Z_k$.
+\pp
+\sect{38 \quad / \quad REVERSE SEARCH}{Checking the odd row from its last zero}
+\head{High steps.} For each of the ten cases and for both vectors $MF\pm G=(a,b,c)$ we check
+\[
+ c>0,\qquad 2b+64c\ge0,\qquad 6a+195b+4160c>0 .
+\]
+It follows that $Z_k^{\mathsf T}(a,b,c)$ has positive first entry and nonnegative others for $k\ge65$. Indeed $6a+3kb+k(k-1)c$ is positive at 65 and increasing thereafter. Thus if the last height of the odd row is at least 65, both forms are positive on it, contradicting (5).
+
+\head{Reverse steps.} Start at $s=64$ with the forms $F,G$. On the rectangle $[1,H_s]\times[0,J_s]$, evaluate $MF+G$ and $MF-G$ on $(1,x,y)$. If both forms are strictly positive throughout, or both strictly negative, then $M|F\cdot R|>|G\cdot R|$ for every possible remaining row $R$. Discard this node. It suffices to check the four corners.
+
+Otherwise test the seed $R=(3,3,1)$. In each case either the same strict inequality holds or $F\cdot R$ does not divide $G\cdot R$. For every $2\le k\le s$ with $k\equiv0,2\bmod6$, recurse at $s=k$ with $Z_k^{\mathsf T}F,Z_k^{\mathsf T}G$. This covers every possible last step, including repetitions, and preserves (5) on removing that step.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Heights after $110$ & $M$ & Nodes & Seed tests & Depth\\
+\midrule
+$7$ & 16 & 29 & 5 & 3\\
+$7,7$ & 144 & 41 & 11 & 4\\
+$7,11$ & 144 & 89 & 42 & 19\\
+$7,23$ & 144 & 624 & 282 & 35\\
+$19$ & 144 & 210 & 101 & 36\\
+$19,19$ & 144 & 1412 & 677 & 32\\
+$19,19,19$ & 144 & 6371 & 3032 & 43\\
+$19,19,23$ & 144 & 10139 & 4782 & 57\\
+$19,23$ & 144 & 2322 & 1092 & 41\\
+$19,23,23$ & 144 & 15489 & 7347 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Termination and verification.} The root has depth zero. At depth 64 the checker returns failure even for a node that could be discarded. The maximum depth reached is 58, so all branches close with strict inequalities or failed divisibility. This contradicts existence of the odd row and proves Theorem 26D. \proofend
+
+The Lean theorem \fref{Window.late\_zero} includes the high-step argument. The separate matrix calculation counts 36,726 nodes and 17,371 seed tests. The conclusion concerns a single varying gap. The full three-row classification below reaches height eight.
+\pp
+\sect{39 \quad / \quad EXACT LOCAL COUNTS}{Seven or eight ways to fill three rows}
+For a set $A$ write $A1^j$ for the result of appending $j$ ones to each word. Let $M$ and $U$ be the two columns of unordered triples on page 24, giving six mixed and seven equal-weight sets. Apply the same suffix notation to each member of a collection.
+
+\head{Theorem 27 (with finite computation).} For $2\le h\le8$ the solutions on the last three columns are exactly
+\[
+\begin{array}{c|l}
+ (h,h,h)& U1^{h-2}\\
+ (h-1,h,h)& M1^{h-2}\quad\mathrm{and,\ if\ }h\ge3,\quad
+  \{9,7,22\}1^{h-3},\ \{9,7,38\}1^{h-3}.
+\end{array}
+\]
+At $h=2$ this is the triple catalogue. The extra codes are decimal. Direct substitution in columns $3,2,1$ at height three gives determinants $+1,-1$ respectively. Appending ones preserves these units. The two extra sets have an even word before the common suffix, so neither belongs to the first six. We prove necessity at height five and descend to it from heights six through eight. Heights three and four also follow by appending up to height five and stripping the same suffix.
+
+\head{Test A.} For three equal weights five, a failure to end in $111$ means that some word has a positive gap after its third, fourth or fifth one. Put this word first and order the others to obtain sign $+1$. We exclude all such triples.
+
+\head{Test B.} For weights $(4,5,5)$ put the lighter word first and again choose sign $+1$. We keep all cases initially. The goal is to force the common suffix $111$ or one of the two extra sets.
+
+\head{Reduction.} For cutoff $H$ and period $P$ represent a gap $a$ by itself below $H$, and otherwise by $H+((a-H)\bmod P)$. A step with modulus $q$ checks
+\[
+                    d^{H+P}\equiv d^H\pmod q,\qquad 0\le d\le6 .
+\]
+Consequently the representatives give the exact row residues using $F_k,D_k$ on page 31. For the lighter word calculate at its own height four, then replace $(a,b,c)$ by $(0,a,b)$. Every actual signed unit survives the determinant test.
+
+Initially all gaps have representative zero with $P=1,H=0$. At each stage the period is a multiple of its predecessor and the cutoff never decreases. A fixed gap stays fixed. For a representative $r$ in the periodic range of the old period $P_0$, list all $r+tP_0<H+P$ with $t\ge0$. One of these is the new representative of the actual gap. Take the Cartesian product over the gaps. In test A the positive-gap restriction is safe from the first stage because $H\ge1$. This proves that no actual solution can be lost.
+\pp
+\sect{40 \quad / \quad LOCAL SIEVE}{Twelve refinements and two extra sets}
+The entries in A and B count signed classes surviving at each stage. A repeated period with a larger cutoff separates short gaps from the periodic range. A later row of the table may contain more classes than an earlier one.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Step & $P$ & $H$ & Modulus $q$ & A & B\\
+\midrule
+1&1&1&2&1052&496\\
+2&2&1&6&3257&865\\
+3&4&1&30&5275&829\\
+4&4&4&48&20162&1547\\
+5&12&4&819&5288&212\\
+6&36&4&18981&688&27\\
+7&72&5&2336&358&34\\
+8&144&6&1088&420&14\\
+9&432&6&3822957&14&22\\
+10&864&7&12416&26&22\\
+11&1728&8&28508416&26&20\\
+12&5184&8&133209859689&0&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reading the output.} Test A leaves nothing. For B, ten of the twelve classes have all final three gaps zero in each row. Four of these ten still have free coordinates. Strip $111$ first. The remaining triple has weights $(1,2,2)$ and determinant of absolute value one, by the identity for $F_k$. The complete classification on page 4 now applies even to those free coordinates. The other two classes have all gaps below eight, so they are fixed. Their sets are
+\[
+                   \{39,31,91\},\qquad \{39,31,155\}.
+\]
+Removing $11$ gives the two additional triples on page 40. The same stripping argument reduces A to the seven equal triples.
+
+\head{Independent arithmetic.} In ordinary coordinates let $(a,b,c)$ denote the three leading coefficients of $R$. Appending one leaves them unchanged. A zero at weight $k$ multiplies the column vector by
+\[
+               \bmat{k+1&0&0\\ \binom{k+1}{2}&k&0\\
+                         \binom{k+1}{3}&\binom{k}{2}&k-1}.
+\]
+The change from $B$ to these coordinates has determinant $-1$ on the three columns for equal weights. For the lighter row the additional sign cancels this factor. The ordinary tests thus use signs $-1,+1$ respectively. Matrix powering gives the same table.
+
+\head{Height six.} The two external programs repeat the calculation with bases through seven and one more gap per word. The last counts are again zero and twelve. Ten mixed classes have the common suffix $1111$ and the two others give $\{79,63,183\},\{79,63,311\}$. Pages 42--44 give an independent check at six and the steps to eight. The six-word applications need only height five.
+\pp
+\sect{41 \quad / \quad ONE-BIT DESCENT}{When must every word end in one?}
+At heights six through eight we test only the obstruction to a single descent. At each height $h$, a common final one gives a bijection with solutions of the same type at $h-1$. Indeed deleting it in each word inverts $F_h$ from page 31. The lighter row obeys the same matrix after placing a zero in the first column. Appending restores the words uniquely.
+
+\head{Orientation.} List the gaps from left to right. Gap $k$ is the number of zeros after the $k$th one and before the next one or the end. In the lighter row add a dummy gap zero at the start, so indices count the ambient height. We seek ordered triples $x,y,z$ with signed $B$ determinant $+1$ and
+\[
+\begin{array}{ll}
+ \mathrm{equal}& x_h>0,\\
+ \mathrm{mixed}& x_h+y_h+z_h>0,\quad x\ \mathrm{lighter}.
+\end{array}
+\]
+In the equal case move any offending row to the first position by cyclic permutation. In either case exchanging the last two rows can fix the sign.
+
+\head{Excluding impossible initial zeros.} At its first zero at height $k$ a full row in ordinary coordinates becomes
+\[
+ \left(k+1,\binom{k+1}{2},\binom{k+1}{3}\right).
+\]
+Its sixfold multiple is divisible by $k+1$ entrywise. The corresponding row for a lighter word is $(0,k,\binom k2)$, whose double is divisible by $k$. These divisibilities persist under the integer matrices $Z_i$. A unit therefore requires $k\in\{1,2,5\}$ in a full row and $k=2$ in a lighter one. A row without a zero passes. The same restrictions hold for a determinant congruent to a unit modulo a multiple of $2\cdot3\cdot5\cdot7$, since $2\le k+1\le9$ and $k\le8$.
+
+\head{Refinement.} Apply the partition on page 40 with the parameters on page 43. Each child has exactly one parent by reduction to the old cutoff and period. The two restrictions above depend only on which gaps vanish, a distinction preserved from step one. Check the power congruences for every base from zero through nine, including the endpoints. Thus all first ten tests together are equivalent, on a representative at step ten, to the signed test modulo their least common multiple
+\[
+        M=220717563218181944430616803502800.
+\]
+\pp
+\sect{42 \quad / \quad FINAL RESIDUES}{Nineteen classes and one last test}
+Each column counts surviving ordered triples of gap representatives. The subscripts give the height. Here $E$ means equal and $M_h$ means mixed.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Step & $P$ & $H$ & Modulus & $E_6$ & $M_6$ & $E_7$ & $M_7$\\
+\midrule
+1&1&1&2&1624&396&2332&550\\
+2&2&1&6&1160&398&3294&606\\
+3&4&1&30&7779&1486&98063&7043\\
+4&4&4&48&50404&4738&1450393&37210\\
+5&12&4&819&26662&1292&3045531&18415\\
+6&60&4&520025&4971&65&8918406&3503\\
+7&180&4&3435561&18&1&323570&22\\
+8&360&4&2993&0&1&51199&8\\
+9&720&4&4097&0&1&6050&4\\
+10&2160&4&6919599367&0&1&14&4\\
+11&2160&5&2592&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The last lift.} Raising $H$ from four to five would split a representative $4$ into $4$ and $2164$. No gap of the nineteen survivors equals four. All five mixed determinants are $17$ modulo $32$. The fourteen equal ones are $28$ or $55$ modulo $81$. None is $1$ modulo $2592$. Every solution therefore ends in a common one. This proves Theorem 27 through height seven.
+
+\head{How to check coverage.} The C++ search enumerates lifts with a counter and evaluates the $B$ columns. The Rust search grows each row recursively, tests the gcd at its first zero and uses powers of $Z_k$ and the signs on page 41. Both begin with no saved candidates. The supplement records the visit and survivor counts, a checksum after each step and the nineteen ordered triples. Checksums serve only to compare runs.
+
+\head{Formal boundary.} In \fref{Window.Descent}, the premise \fref{Cover} states that every target triple with gaps below 2165 passing the test modulo $M$ is listed. Steps 1--10 and the last lift supply this premise externally. The Lean kernel checks both periods at $(P,H)=(2160,5)$, reduction from arbitrary gaps, the nineteen exclusions and the implication from coverage to descent. Lean stores gaps in reverse order without the dummy.
+\pp
+\sect{43 \quad / \quad HEIGHT EIGHT}{A further descent and the last 52 classes}
+Use the same first eleven steps. The last column below adds the number of equal-weight and mixed representatives tested before determinant pruning. At step one this also precedes the final-gap test. It counts the full products even when a whole group can be rejected at once.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Step & $P$ & $H$ & $E_8$ & $M_8$ & Visited, both types\\
+\midrule
+1&1&1&18744&2942&10746666\\
+2&2&1&31792&6438&18581832\\
+3&4&1&2455933&197724&14433184\\
+4&4&4&60706967&2565283&530820776\\
+5&12&4&212161972&898477&90907461156\\
+6&60&4&2648471409&637850&278170019684657\\
+7&180&4&278988242&8106&106894931451885\\
+8&360&4&86479295&696&259113672264\\
+9&720&4&20514880&44&84308446456\\
+10&2160&4&197&4&1171951285320\\
+11&2160&5&52&0&201\\
+12&2160&5&0&0&52\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Grouping the products.} In steps 6 and 7 use $(D,R)=(5,5)$ and $(9,3)$ respectively. A lift of a periodic digit changes the row by a multiple of $D$. For bases coprime to $D$ the old period is a power period modulo $D$. The remaining bases have fourth power zero modulo $DR$. This also holds for powers of the ordinary coordinate matrices by the integral triangular change of basis. Since $DR\mid D^2$, the determinant change modulo $DR$ is the sum of its three single-row changes. Divide by $D$ and group by residue modulo $R$.
+
+The Rust program evaluates the change for each lifted row. The C++ program adds contributions of individual digits. This works since, for a unit base, raising $1+Dz$ to a power $i$ gives $1+iDz$ modulo $DR$ and products of two changes vanish. Both searches still test the other required factors.
+
+\head{Last test.} None of the 201 triples contains a gap four. At cutoff five, 52 pass modulus 2592. Their residues modulo 2161 with multiplicities are
+\[
+       601^{(16)},\ 688^{(8)},\ 748^{(8)},\ 1096^{(4)},\
+       1415^{(4)},\ 1506^{(8)},\ 1957^{(4)} .
+\]
+Thus all fail the combined test modulo $5601312=2592\cdot2161$. The Lean kernel checks its period, all 201 exclusions and the descent from the external list-coverage premise \fref{Cover8}. Stripping the final one now reaches height seven, completing Theorem 27. \proofend
+\pp
+\sect{44 \quad / \quad SIX-WORD LISTS}{Four complete six-word catalogues}
+A vertical bar denotes a cut after the first three rows. All entries of the next table count unordered sets of words. Let $L$ bound the number of bits in every word.
+
+\head{Theorem 28 (with finite computation).} The complete counts for the following four profiles are
+\begin{center}\small
+\renewcommand{\arraystretch}{1.33}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Profile & $L=6$ & $7$ & $8$ & $9$ & $10$ & $11$ & Unrestricted\\
+\midrule
+$(1,2,2\mid5,5,5)$ & 6&24&30&36&36&42&42\\
+$(1,2,2\mid4,5,5)$ & 30&42&48&48&48&48&48\\
+$(2,2,2\mid5,5,5)$ & 6&24&35&42&42&49&49\\
+$(2,2,2\mid4,5,5)$ & 30&42&56&56&56&56&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four counts vanish below six bits. In particular eleven bits are necessary and sufficient for the first and third lists, and eight for the second and fourth.
+
+\head{Proof.} Take the product of the two diagonal minors as on page 25. The first three rows use the ordinary triple catalogue. By Theorem 27 the last three rows have exactly seven or eight choices. The two parts are recovered by their weight ranges.
+
+For the first part the cumulative counts at $L=6,7,8$ are $6,6,6$ for the mixed triple and $6,6,7$ for the equal one. No later value changes these. For the second part the equal-weight counts at $L=6$ through 11 are $1,4,5,6,6,7$ by shifting the lengths on page 24 by three. The mixed part contributes five choices at six bits, seven at seven bits and eight thereafter. Indeed its six inherited sets are supplemented by the two sets of lengths seven and eight on page 41. Multiply the corresponding entries. \proofend
+
+\head{Consequences.} The 42 examples on page 24 exhaust their entire profile. Exactly two have distinct final runs, so precisely 40 repeat a final run. For $(1,2,2\mid4,5,5)$ the lower bound on page 24 gives 36 examples. The remaining twelve arise from the six initial choices paired with the two extra sets.
+
+\head{Verification boundary.} The two lists ending in $(5,5,5)$ use the premise \fref{Window.cleared = true}. Those ending in $(4,5,5)$ use \fref{Window.checkedMix = true}. Lean checks the reductions, the set identities and the cumulative counts for every $L$ under those respective premises. A separate execution returns both values as true. Two further implementations agree at all twelve stages. The 195 rows in the supplement use weight order, with equal weights sorted by increasing code. Their signed determinants use that order.
+\pp
+\sect{45 \quad / \quad SHORT PIECES}{Counting profiles of finite multiplicity}
+Call a feasible profile \emph{short} if its first piece has size at most four and all later pieces have size at most three. Equivalently, for each $3\le i<m$, at least one of $i-2,i-1,i$ is a cut index $t$ with $b_t=t$. Indeed, before the first cut only the window starting at zero is exempt. After a cut the next three positions must contain a cut if all three positions exist.
+
+\head{Theorem 29.} Every short profile has finitely many bases. The number $D_m$ of short profiles satisfies, for $m\ge2$,
+\[
+       \boxed{\quad D_m=3\cdot2^{m-2}-1+3[m\equiv1\pmod3].\quad}
+\]
+In particular $D_m\le E_m$ in the notation of page 28. The condition is sufficient. We do not classify the profiles outside it.
+
+\head{Proof.} In the product on page 25 the first factor is finite by Theorem 1. Every later factor is finite by the singleton and pair tests or Theorem 26. This proof uses no upper bound on any gap or on the final height.
+
+The empty profile is counted once. The numbers through size four are the Catalan numbers $1,1,2,5,14$. If $m\ge5$, the last piece starts at some $j\ge2$ and has one of four forms
+\[
+       (j),\quad (j+1,j+1),\quad
+       (j+2,j+2,j+2),\quad (j+1,j+2,j+2).
+\]
+Each extension of a short prefix gives a short profile. The last cut before the end and the first weight of the last piece distinguish the four classes. Consequently
+\[
+                D_m=D_{m-1}+D_{m-2}+2D_{m-3}.
+\]
+The claimed formula matches $m=2,3,4$. Its exponential part satisfies the recurrence, as does the periodic part with values $-1,2,-1$ starting at $m=3$. \proofend
+
+\head{Two examples.} The profile
+\[
+                     (2,2,2\mid5,5,5\mid8,8,8)
+\]
+has exactly $7^3=343$ bases by the triple catalogue and Theorem 27. Append a fourth piece $(11,11,11)$. Now Theorem 26 still gives finiteness, and appending ones to the seven equal triples gives at least $7^4=2401$ bases. Theorem 27 does not settle the new total.
+\pp
+\sect{46 \quad / \quad CONSTRUCTIVE COUNT}{Many short witnesses in finite fibers}
+Let $S_m(L)$ count unordered bases in all short profiles of size $m$ with each word of length at most $L$. Define $W_2=2$, $W_3=16$, $W_4=130$ and
+\[
+               W_m=W_{m-1}+W_{m-2}+15W_{m-3}
+               \qquad(m\ge5).
+\]
+\head{Theorem 30.} For $m\ge2$ and $L\ge m+5$ we have $S_m(L)\ge W_m$. Moreover
+\[
+    W_m=\frac{43}{45}\,3^m+O(5^{m/2}).
+\]
+This lower bound on the number of bases requires no finiteness theorem.
+
+\head{Proof.} The catalogues at sizes two to four attain the initial lower bounds with respectively at most 7, 8 and 9 bits. The last piece of size one or two has its unique filling within $m$ bits. For a triple after $j=m-3$ rows, take the seven and six triples on page 24, appending $j$ ones to every word. Also take $\{7,9,22\}$ and $\{7,9,38\}$ with $j-1$ appended ones. The latter have a shorter common suffix of ones than the first thirteen. All fifteen work by the determinant identity on page 31. Their maximum lengths are at most $j+8=m+5$.
+
+Two different last pieces cannot produce the same set since the sorted weights recover the profile. Within each product the prefix is exactly the set of words of weight below $j$, where $j$ denotes the start of the last piece. This proves the lower bound by induction.
+
+The generating function starting at size two is
+\[
+       \sum_{m\ge2} W_m z^{m-2}
+         =\frac{2+14z+112z^2}{(1-3z)(1+2z+5z^2)} .
+\]
+For a direct error estimate put $R_m=45W_m-43\cdot3^m$. The recurrence gives $R_{m+2}+2R_{m+1}+5R_m=0$ for $m\ge2$. Indeed the left side is zero at $m=2$ and triples at each step. Thus
+\[
+   (R_{m+1}+R_m)^2+4R_m^2=897480\cdot5^{m-2}
+\]
+by substitution from $R_2=-297,R_3=-441$. This proves the estimate. \proofend
+
+In particular, the mean over the $D_m$ short profiles is at least $W_m/D_m\sim(172/135)(3/2)^m$. The unrestricted mean over these same profiles is finite.
+\pp
+\sect{47 \quad / \quad EXACTNESS}{How an extra solution would propagate}
+For $j\ge2$ let $T_j(L)$ be the sum of the counts for the two three-row endings at height $j+2$, using the original column indices and the common length bound. We have $T_j(L)\ge15$ if $L\ge j+8$.
+
+\head{Theorem 31.} For $m\ge4$ and $L\ge m+5$, equality $S_m(L)=W_m$ holds if and only if
+\[
+        S_4(L)=130\quad\mathrm{and}\quad
+        T_j(L)=15\quad(2\le j\le m-3).
+\]
+The same equivalence holds without length bounds.
+
+\head{Proof.} At $m\ge5$, split by the last piece as on page 46. The exact product formula gives, with the argument $L$ suppressed,
+\[
+                 S_m=S_{m-1}+S_{m-2}+S_{m-3}T_{m-3}.
+\]
+All factors are positive in this range. Each term dominates its counterpart for $W_m$, so equality forces equality in all three prefix counts and in the last coefficient. Iterate, using the exact counts at sizes two and three. Conversely the stated equalities give equality throughout. Without a cutoff all counts here are finite and the same argument applies. \proofend
+
+\head{Corollary 32 (with finite computation).} Write $\delta=|\B_4|-130$. The unrestricted counts on short profiles of sizes five through nine are
+\[
+                 176+\delta,\quad546+2\delta,\quad2672+18\delta,\quad5858+35\delta,\quad16720+83\delta .
+\]
+Indeed Theorem 27 gives $T_2=T_3=T_4=T_5=T_6=15$. The last coefficient is $35+18+15\cdot2$. Thus completeness at any one of these sizes is equivalent to the four-word question on page 1.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$m$ & $D_m$ & $L=m-1$ & $m$ & $m+1$ & $m+2$ & $m+3$ & $m+4$ & $m+5$\\
+\midrule
+5 & 23 & 54 & 119 & 147 & 161 & 169 & 174 & 176\\
+6 & 47 & 119 & 347 & 446 & 502 & 528 & 530 & 546\\
+7 & 98 & 347 & 1327 & 2046 & 2392 & 2526 & 2542 & 2672\\
+8 & 191 & 1327 & 3562 & 4834 & 5344 & 5552 & 5682 & 5858\\
+9 & 383 & 3562 & 10394 & 13700 & 15192 & 15998 & 16174 & 16720\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives $S_m(L)$. For $m+5\le L\le10^{498}$ the last column stays exact by Theorems 8, 27 and 31. Filtering those complete lists by length gives the earlier columns. The supplement verifies all 25,972 sets and also computes the counts by separate products for each profile.
+\pp
+\sect{48 \quad / \quad EXPONENTIAL GROWTH}{Local counts determine the growth rate}
+Let $S_m$ count all bases on short profiles without a length bound. Write
+\[
+       T_j=\sup_L T_j(L),\qquad T=\sup_{j\ge2} T_j .
+\]
+Each $T_j$ is finite by Theorem 26. Appending a one injects a local catalogue into the next one and adds exactly one bit to each word. Consequently
+\[
+                  T_j(L)\le T_{j+r}(L+r) \qquad (r\ge0).
+\]
+In particular $15\le T_2\le T_3\le\cdots$. No uniform upper bound is assumed.
+
+\head{Theorem 33.} For \emph{every} sequence $L_m\ge m-1$,
+\[
+ \lim_{m\to\infty} S_m(L_m)^{1/m}
+ =\lim_{m\to\infty} S_m^{1/m}
+ =\begin{cases}
+    \lambda,\quad \lambda^3=\lambda^2+\lambda+T,\quad\lambda\ge3,& T<\infty,\\
+    +\infty,& T=\infty .
+   \end{cases}
+\]
+The smallest cap $m-1$ is forced by the last weight. In fact for $m\ge5$,
+\[
+                   S_m(m-1)=S_{m-1}(m-1).
+\]
+Only the all-one word can have weight $m-1$ at that length. An ending of two or three rows would need at least two distinct words of this weight. The singleton ending contributes one extension per prefix.
+
+\head{Upper bound.} For $T$ finite, $x^3-x^2-x$ increases strictly on $[3,\infty)$ from 15. Induction in the unrestricted recurrence on page 48 gives $S_m\le C\lambda^m$, starting with the three finite initial counts.
+
+\head{Lower bound.} Take any $15\le t\le T_j(L)$ and $x\ge1$ with $x^3\le x^2+x+t$. Set $a=j+2$. At a common cap $M\ge a+n$ with $M\ge L+2+n$, all coefficients $T_{a+i}(M)$ for $0\le i<n$ are at least $t$. Hence
+\[
+                   S_{a+n}(M)\ \ge\ x^{n-2}S_a(M).
+\]
+For $n=0,1,2$ use the singleton extensions, then induct with the recurrence. For $m=a+L+8+n$ take $M=m-1$. Append singletons to size $m$ using the shortest-cap identity at the final step. Since $S_a(M)\ge1$, we obtain $S_m(L_m)\ge x^{n-2}$. Let $t$ run through all available totals. A finite supremum is attained, and unbounded totals allow arbitrarily large $x$. \proofend
+\pp
+\sect{49 \quad / \quad STABILIZATION}{When the rate is finite}
+Call an ending new at height $h\ge5$ if it does not arise by appending one to a solution of the same type at height $h-1$. Equivalently, at least one of its three words ends in zero.
+
+\head{Corollary 34.} The following are equivalent.
+\begin{enumerate}
+\item There exists $R>0$ with $S_m(m-1)=O(R^m)$.
+\item The numbers $T_j$ are bounded.
+\item Only finitely many new endings occur over all heights.
+\item The generating function of $(S_m)_{m\ge2}$ is rational.
+\end{enumerate}
+In this case there is a fixed $b\ge0$ such that every short-profile basis of size $m\ge2$ has all word lengths at most $m+b$. For some $C>0$,
+\[
+ S_m=C\lambda^m+O(\rho^m),\qquad
+ \rho=\sqrt{T/\lambda}<\lambda .
+\]
+Every fixed offset $d\ge-1$ also has an expansion $S_m(m+d)=C_d\lambda^m+O(\rho^m)$ with $C_d>0$.
+
+\head{Proof.} Theorem 33 gives the first equivalence. The increment $T_{j+1}-T_j$ counts new endings exactly. Thus a bounded monotone sequence stabilizes, with every later catalogue a copy of one fixed catalogue followed by ones.
+
+The finitely many catalogues up to stabilization have a maximum excess of word length over the local ending size $j+3$. Appending ones preserves that excess. Take $b$ at least zero and at least this maximum and the analogous maximum for the first two to four words. Every shorter prefix also fits the final budget.
+
+Once the coefficients stabilize, the unrestricted recurrence has constant coefficients, so the generating function is rational. Conversely a rational power series at the origin has an exponential coefficient bound, proving condition 1. The characteristic polynomial has roots $\lambda$ and a nonreal conjugate pair, since both critical values at $-1/3$ and $1$ are negative. The common modulus of the latter roots is $\rho$ by the product of the roots. The leading constant is positive, since the minimum of three consecutive positive ratios $S_i/\lambda^i$ cannot decrease in the constant recurrence.
+
+Finally, for each $d\ge0$ the coefficient $T_{m-3}(m+d)$ is eventually constant by length reflection under appending one. Starting at $d\ge b$, use the recurrence with offsets $d+1,d+2,d+3$ in decreasing order of $d$. The positive leading coefficient persists by the singleton term. Use the shortest-cap identity for $d=-1$. \proofend
+\pp
+\sect{50 \quad / \quad LEADING TERM}{How the constant detects completeness}
+Write $A=|\B_4|=130+\delta$. The growth threshold $3$ distinguishes a change at size four from a change in any later three-row catalogue.
+
+\head{Theorem 35.} If $T=15$, then for $m\ge2$
+\[
+  S_m=\frac{A+42}{180}\,3^m+O_A(5^{m/2}),
+  \qquad S_m(m+5)=S_m\quad\mbox{for all sufficiently large }m .
+\]
+If $T>15$, then $S_m(m-1)/3^m\to+\infty$. In particular
+\[
+ \boxed{\quad \lim_{m\to\infty}\frac{S_m(m+5)}{3^m}=\frac{43}{45}
+   \quad\Longleftrightarrow\quad
+   S_m(L)=W_m\ \mbox{for every }m\ge2,\ L\ge m+5 .\quad}
+\]
+
+\head{Proof.} When $T=15$, every three-row factor has exactly the fifteen choices of page 47. Thus the cap $m+5$ contains all of them. The finite initial collections eventually fit as well. The recurrence for $S_m$ has initial values $2,16,A$. Put $R_m=180 S_m-(A+42)3^m$. Direct substitution at $m=2$ and the recurrence give $R_{m+2}+2R_{m+1}+5R_m=0$. Consequently
+\[
+ (R_{m+1}+R_m)^2+4R_m^2
+      =1620\bigl((A-38)^2+400\bigr)5^{m-2} .
+\]
+Indeed the left side multiplies by five at each step, with $R_2=-18-9A$ and $R_3=1746-27A$. This proves the first estimate. The assertion for $T>15$ follows from Theorem 33. At $T=15$ the required limit is $43/45+\delta/180$. Thus the displayed limit forces $\delta=0$. Theorem 31 gives the conclusion, and Theorem 30 gives the converse. \proofend
+
+\head{Returning to the two gaps.} If the second alternative of Theorem 26A occurs, then $T\ge17$. The two varying words begin with $10^t110$, so each has fewer than $h-2$ trailing ones. Both sets are outside the seven inherited equal triples, and they are distinct since the other two rows are fixed and no word repeats. Together with the eight mixed sets this gives the claim. In particular it requires $h\ge28$ by Theorem 26D, and
+\[
+                S_m(m-1)/(3.09)^m\longrightarrow+\infty
+\]
+since $3.09^3-3.09^2-3.09<17$. Existence of such a pair is not needed for the other implications.
+\pp
+\sect{51 \quad / \quad LENGTH DISTRIBUTION}{A finite calculation at the last seven caps}
+Fix $n\ge2$, use the common cap $L=n+7$, and put $F_i=S_{n+i}(L)$ for $0\le i\le8$. Thus $F_8$ uses the minimum possible cap, and $F_2$ has five spare bits beyond the number of rows.
+
+\head{Proposition 36.} If $T_{n+4}(n+12)=15$, the last six counts are linear combinations of $F_0,F_1,F_2$ as follows. The stronger hypothesis $T=15$ is unnecessary for this finite statement.
+\[
+             F_i=a_iF_0+b_iF_1+c_iF_2,\qquad
+             v_i=a_i+3b_i+9c_i .
+\]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$i$ & $L-(n+i)$ & $a_i$ & $b_i$ & $c_i$ & $v_i$\\
+\midrule
+0 & 7 & 1 & 0 & 0 & 1\\
+1 & 6 & 0 & 1 & 0 & 3\\
+2 & 5 & 0 & 0 & 1 & 9\\
+3 & 4 & 14 & 1 & 1 & 26\\
+4 & 3 & 14 & 15 & 2 & 77\\
+5 & 2 & 28 & 16 & 16 & 220\\
+6 & 1 & 196 & 42 & 29 & 583\\
+7 & 0 & 308 & 148 & 57 & 1265\\
+8 & $-1$ & 308 & 148 & 57 & 1265\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Proof.} For $2\le j\le n+4$ the inequality on page 49 forces $T_j(j+8)=15$. Thus every triple within that cap belongs to the fifteen explicit choices. Their maximum lengths relative to $j+3$ are independent of $j$ by the one-bit extension. Direct inspection at $j=2$ gives
+\[
+\begin{array}{c|rrrrrr}
+ d & 0&1&2&3&4&5\\ \hline
+ T_j(j+3+d) &6&11&13&14&14&15.
+\end{array}
+\]
+Hence for $i=3,\ldots,7$ in order we have
+\[
+        F_i=F_{i-1}+F_{i-2}+t_i F_{i-3},\qquad
+           (t_3,t_4,t_5,t_6,t_7)=(14,14,13,11,6).
+\]
+The last coefficient $6$ is unconditional by Corollary 39. Also $F_8=F_7$ by the last-weight argument. Substitution gives the table. \proofend
+
+For example $n=2$ gives $(F_0,F_1,F_2)=(2,16,130)$, and $F_7=F_8=10394$. The equality at size ten here concerns only the nine-bit cap.
+\pp
+\sect{52 \quad / \quad THE LIMITING LAW}{The longest word in a random short basis}
+Take a uniformly random member of the $W_m$ constructed sets and write $D$ for the maximum word length minus $m$. Its support is contained in $\{-1,0,\ldots,5\}$.
+
+\head{Theorem 37.} The limiting distribution is given below. Under the hypothesis $T=15$ exactly the same limit holds for a uniformly random short-profile basis among \emph{all} $S_m$ sets, for every possible value of $A$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$d$ & $6561\lim\Pr(D=d)$ & $6561\lim\Pr(D\le d)$ & Cumulative\\
+\midrule
+$-1$ & 1265 & 1265 & 19.28\%\\
+0 & 2530 & 3795 & 57.84\%\\
+1 & 1452 & 5247 & 79.97\%\\
+2 & 693 & 5940 & 90.53\%\\
+3 & 297 & 6237 & 95.06\%\\
+4 & 81 & 6318 & 96.30\%\\
+5 & 243 & 6561 & 100.00\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Proof.} Among the constructed sets take the same $F_i$ as on page 52, counting only this construction. Its products always have the stated fifteen choices, so the table applies directly and the initial values are $W_n,W_{n+1},W_{n+2}$. For the full collection with $T=15$, the initial counts similarly agree with $S_n,S_{n+1},S_{n+2}$ for large $n$. Theorems 30 and 35 show that dividing $F_i$ by the unrestricted count in the corresponding collection gives the limit $v_i/3^i$. Put $i=7-d$, $n=m-i$ and take differences to get the stated probabilities. \proofend
+
+\head{A converse at any single cap.} For $-1\le d\le5$, let $p_d$ denote the limiting cumulative probability in the table. Then
+\[
+ \lim_{m\to\infty}\frac{S_m(m+d)}{3^m}=\frac{43}{45}p_d
+ \quad\Longleftrightarrow\quad
+     A=130\ \mbox{and}\ T=15 .
+\]
+Indeed when $T>15$ the ratio diverges even for $d=-1$. When $T=15$ the limit is $(A+42)p_d/180$ and $p_d>0$. A single asymptotic coefficient therefore detects the entire catalogue. This is an equivalence. The finite data on page 48 alone do not establish its left side.
+\pp
+\sect{53 \quad / \quad TWO SHORT WORDS}{Nine triples at every height}
+Return to the three-row problem on page 31. A full word has weight $h$. A short full word has at most one zero. We allow the remaining word to have either weight $h$ or weight $h-1$ and place \emph{no length bound} on it.
+
+\head{Theorem 38.} At each height $h\ge2$, exactly nine unordered solutions contain at least two short full words. Each is obtained by appending $1^{h-2}$ to all three words of one set in the following table. We use decimal codes before appending.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Weights at height two & Sets of codes\\
+\midrule
+$(1,2,2)$ & $(2,3,5),\ (2,3,6),\ (1,3,6),\ (2,5,6),\ (4,5,6)$\\
+$(2,2,2)$ & $(3,5,6),\ (3,6,10),\ (5,6,10),\ (5,6,20)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Proof.} In ordinary coordinates put $P=(1,0,0)$. A short full row is $P$ or $Z_kP$ for some $k\ge1$. Each row of a unit determinant is primitive. As on page 32, $k+1\mid6$. The three nontrivial possibilities are
+\[
+ A=Z_1P=(2,1,0),\quad B=Z_2P=(3,3,1),\quad C=Z_5P=(6,15,20).
+\]
+The cross products of $C$ with $P,A,B$ have contents $5,4,9$, respectively. Thus the designated pair consists of two distinct rows among $P,A,B$. Both words end in one for $h\ge3$. Up to sign the determinant on the remaining row $(a,b,c)$ is one of
+\[
+                    c,\qquad 3c-b,\qquad a-2b+3c.
+\]
+If a third full word ends in zero at height $h\ge3$, substitute $Z_h(a_0,b_0,c_0)$ from page 31. In all three forms the coefficient of $a_0$ is at least two and both other coefficients are nonnegative. Since $a_0\ge1$ this is impossible.
+
+For a lighter word take the sign giving $(0,u,p)$, initially $(0,1,0)$. A zero at ambient height $k$, one more than the number of preceding ones, gives
+\[
+         (u,p)\longmapsto\left(ku,\binom k2u+(k-1)p\right).
+\]
+Here $k\ge2$. Always $u\ge1$ and $p\ge u-1$. At a final zero with $k=h\ge3$ the new values satisfy $p'\ge u'\ge3$. None of $p',3p'-u',3p'-2u'$ can be a unit.
+
+So all words end in one whenever $h\ge3$. Removing these bits preserves the determinant magnitude and the zero counts. Iteration reduces to the nine entries of page 4 with the required weights and two short full words. Reversing the steps proves sufficiency. \proofend
+\pp
+\sect{54 \quad / \quad THE SHORTEST CAPS}{An unconditional last coefficient}
+Write $h=j+2$. At a cap $L$ we keep only triples whose longest word has length at most $L$. For the class in Theorem 38 the cumulative counts are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Weights & $L\le h$ & $h+1$ & $h+2$ & $L\ge h+3$\\
+\midrule
+$(h-1,h,h)$ & 0 & 5 & 5 & 5\\
+$(h,h,h)$ & 0 & 1 & 3 & 4\\
+\midrule
+Total & 0 & 6 & 8 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cap $h+3$ is sharp because code 20 has five bits. If every full word is short, the three equal-weight entries involving 10 or 20 drop out. The other six remain, even with no cap on the lighter word. One can also see the automatic cap directly. From $p\ge u-1$, each unit test on page 54 forces $u\le4$. Each zero multiplies $u$ by at least two, so the lighter word has at most two zeros.
+
+\head{Corollary 39.} For every $j\ge2$ one has $T_j(j+3)=6$. Consequently for every $m\ge5$ the actual counts at a common cap of $m$ bits satisfy
+\[
+ \boxed{\quad S_m(m)=S_{m-1}(m)+S_{m-2}(m)+6S_{m-3}(m).\quad}
+\]
+In particular the last two steps $F_7=F_6+F_5+6F_4$ and $F_8=F_7$ on page 52 hold without the hypothesis of Proposition 36.
+
+\head{Proof.} When $L=h+1$, every full word is short. Both profiles have at least two full words. The first nonzero column of the table therefore counts the entire local problem at this cap. In the exact last-piece recurrence, the singleton and pair endings each fit and the triple coefficient is six. Take $m=j+3$. The second equality for the $F_i$ follows from page 49. \proofend
+
+\head{Example.} At $m=9$ the three prefix counts from page 48 are $4834,2392,528$, all at nine bits. Hence
+\[
+                  4834+2392+6\cdot528=10394 .
+\]
+The same number counts the ten-row solutions at the nine-bit cap on short profiles. The recurrence makes no assumption that the earlier prefix counts have reached their unrestricted values.
+
+At $L=h+2$ a solution can have fewer than two short full words. The next result treats the entire equal-weight problem at this larger cap.
+\pp
+\sect{55 \quad / \quad TWO ZEROS PER WORD}{Four equal triples at every height}
+\head{Theorem 40.} For $h\ge2$, the solutions of weight $(h,h,h)$ with every word of length at most $h+2$ are exactly the following four sets extended by $1^{h-2}$.
+\[
+          (3,5,6),\qquad (3,6,10),\qquad (5,6,10),\qquad (9,10,12).
+\]
+In particular, every further equal solution outside the seven inherited triples must have a word with at least three zeros.
+
+\head{Proof.} Theorem 38 gives the first three sets when at least two words are short. Otherwise two or three words have exactly two zeros. Primitivity holds also at each earlier zero since the next step is an integer linear map. The first zero must have height $1,2$ or $5$. By page 54 the double-zero rows are
+\[
+ X_k=Z_k A\ (k\ge1),\qquad Y_l=Z_l B\ (l\ge2),\qquad W_l=Z_l C\ (l\ge5).
+\]
+At most one row belongs to $B,C,Y_l,W_l$ since the first two entries of each are multiples of three. At least one row is $P,B$ or $Y_l$ since all others have even first entry. Thus the following table and the case $X_k,X_{k+d},Y_l$ exhaust the possibilities. The signs refer to the order displayed.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rows & Determinant $\ge2$ & Determinant $\le-2$\\
+\midrule
+$P,X_k,X_l$ with $k<l$ & always & never\\
+$B,X_k,X_l$ with $k<l$ & $k\ge2$ or $l\le3$ & $k=1,\ l\ge4$\\
+$P,X_k,Y_l$ or $A,X_k,Y_l$ & $k\le l$ & $k>l$\\
+$P,X_k,W_l$ & $k\le l+2$ & $k>l+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are polynomial inequalities by substitution. For example the first determinant is $kl(l-k)(2kl+4k+4l+11)/6$. In the second row treat $k=1$ separately. Otherwise set $k=2+x,\ l=k+1+y$. In the last two rows $k=1$ gives a positive multiple of the third coordinate of the last vector, with multiplier two or three. For $2\le k\le l$ put $k=2+x,\ l=k+y$. For $k>l$ use $l$ at its minimum plus $x$, with $k=l+1+y$ in the third row. In the fourth use $k=l+1,l+2,l+3+y$ separately. After orienting the sign and subtracting two, all coefficients in $x,y$ are nonnegative.
+
+It remains to take $X_k,X_{k+d},Y_l$ with $d>0$. Scale columns by $1,2,6$. The first two entries of either scaled $X$ are even. Every entry of the scaled $Y$ is divisible by three. Subtract the two scaled $X$ rows and extract $d$ by polynomial division. The first two entries of the quotient are still even. Thus $6d$ divides the scaled determinant $\pm12$, so $d=1$ or $2$.
+\pp
+\sect{56 \quad / \quad AN INTEGER PIVOT}{The remaining three rows}
+Put $v=l-k$. The following identity uses an integral quadratic $K$. For $d=1,2$,
+\[
+\begin{aligned}
+ F&=(4/d)\det(X_k,X_{k+d},Y_{k+v})=(K-k)G+R,\\
+ K&=2v^2+(3-2d)v+1-2d,\\
+ G&=2(k+1)(k+1+d)(k+1+v)+6(k+1)+2d+2v+3,\\
+ R&=(4d+2-8v)k^2+(4d^2+12d-3-(8d+20)v)k\\
+  &\hspace{14pt}{}+8d^2+10d-27-(10d+23)v .
+\end{aligned}
+\]
+Expand both sides using $Z_k$ to verify the identity. We have $G>0$ from $k\ge1$, $k+v\ge2$. A unit requires $-4\le F\le4$.
+
+\head{Positive offsets.} If $v\ge2$ and $k\ge4v$, then $R\le-5$ and $G+R\ge5$. Indeed put $k=4v+y,\ v=2+x$ and expand $-R-5$ and $G+R-5$. Every coefficient is nonnegative for either $d$. Since $K-k$ is an integer, $F$ lies outside the required interval. For $k<4v$ and $v\ge5$ one has
+\[
+                  F-2k^3(4v-k)-5\ge0
+\]
+by the same check in $k$ and $v-5$.
+
+\head{Negative offsets.} For $v\le-1$ one has $R\ge5$ by expansion in $k-1,-1-v$. Thus $k\ge K+1$. Now $G-R\ge5$ in either of the following ranges, by expansion in the indicated nonnegative variables.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range & Variables for $G-R-5$\\
+\midrule
+$v\le-4,\ k\ge K+1$ & $-4-v,\ k-K-1$\\
+$v\ge-3,\ k\ge20$ & $v+3,\ k-20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both ranges give $F\le-5$. For $v=0,1$ and $k\ge20$, expand $-F-5$ directly in $k-20$ with the same conclusion.
+
+\head{Finite remainder.} Loop over $1\le k\le19$, $-3\le v\le4$, $d\in\{1,2\}$. Retain $k+v\ge2$ and $|F|\le4$. Of the 304 inputs only $(k,v,d)=(1,1,1)$ remains, with $F=-4$. Thus the three zero-height pairs are $(1,1),(1,2),(2,2)$, giving precisely the last triple of Theorem 40. Every later bit is a one. \proofend
+
+The supplement proves the sign tests and the finite remainder in Lean. This argument has no height cutoff and uses neither of the external covers on pages 42--44.
+\pp
+\sect{57 \quad / \quad ARBITRARY WIDTH}{Where can the first zero occur?}
+\head{A product of triples.} In the $3a$-row profile
+\[
+                    (2,2,2\mid5,5,5\mid\cdots\mid3a-1,3a-1,3a-1)
+\]
+put a bound on the number of zeros \emph{in each word}. A bound of one gives a unique basis. A bound of two gives exactly $4^a$ bases, by Theorems 38 and 40 and the block product. The two-zero sets counted by their total number of zeros have generating polynomial $(z^2+z^3+z^4+z^6)^a$. The exponents are the zero counts in the four sets of Theorem 40, unchanged by appending ones.
+
+\head{A general row constraint.} Fix a width $n\ge1$ and an offset $m\ge0$. Use columns $B_m,\ldots,B_{m+n-1}$ and $n$ words with respective weights $m+i$, where each relative weight $i$ lies in $0,\ldots,n-1$. Require the determinant to be a unit. No condition is imposed on internal cuts. Write
+\[
+          L_r=\operatorname{lcm}(1,\ldots,r).
+\]
+
+\head{Theorem 41.} Suppose one of the words has relative weight $i$ and begins with $1^k0$. Then
+\[
+                            \boxed{\ k+1\mid L_{i+1}\ }.
+\]
+The rest of that word and all other words may have arbitrarily many zeros.
+
+\head{Proof.} In place of the block columns use the coefficients of $Y^{m+1}$ through $Y^{m+n}$ in the ordinary polynomials $R$ on page 2. The triangular basis change and row signs preserve absolute determinant. In particular each restricted row is primitive.
+
+Put $r=i+1$. Immediately after the initial zero we have
+\[
+                   R=Y\big((Y+1)^{k+1}-Y^{k+1}\big).
+\]
+The top $r$ coefficients, read from degree $k+1$ downwards with zero padding, are $\binom{k+1}t$ for $1\le t\le r$. Multiplying each by $L_r$ gives a multiple of $k+1$, since $t\binom{k+1}t=(k+1)\binom{k}{t-1}$.
+
+Each subsequent one shifts the degrees by one. A zero preserves the degree bound and acts on the top $r$ coefficients by an integer triangular matrix. Indeed the image of $Y^s$ has degree at most $s$. Thus the divisibility persists up to the final word. The top $r$ positions then reach exactly down to degree $m+1$. The other block entries are zero. Expanding the determinant along this row gives $k+1\mid L_r$. \proofend
+\pp
+\sect{58 \quad / \quad ONE ZERO PER WORD}{A finite catalogue for every width}
+Write $c=(c_1,\ldots,c_n)$ for a fixed relative weight list. At offset $m$ let $J_m(c)$ consist of the unordered local solutions with at most one zero per word. Write $U$ for the operation of appending one to every word.
+
+\head{Theorem 42.} For every $q\ge0$,
+\[
+ J_{m+q}(c)=U^q J_m(c) \quad\mbox{if}\quad
+ m\ \ge\ \max_{1\le s\le n}\big(L_{c_s+1}-(c_s+1)\big).
+\]
+More precisely, $U J_m(c)\subseteq J_{m+1}(c)$. The inclusion can be strict only when $m+1+(i+1)$ divides $L_{i+1}$ for some relative weight $i$ in the list.
+
+\head{Proof.} A common final one shifts the ordinary window by one column without changing its entries. If every word of a solution at offset $m+1$ ends in one, delete these bits to obtain its unique preimage. Otherwise some word is $1^{m+1+i}0$, and Theorem 41 gives exactly the stated divisibility. Beyond the displayed bound a divisor would exceed the positive integer it divides. Iterate. \proofend
+
+\head{The finite problem.} Denote a pure word by $(i,0)$ and a word $1^k0\,1^{m+i-k}$ by $(i,k)$. The complete candidate pool, for all offsets at once, consists of
+\[
+       0\le i<n,\qquad  k\ge0,\qquad k+1\mid L_{i+1}.
+\]
+Use the following row in ascending order, independent of $m$,
+\[
+      v_{i,k}(j)=
+      \begin{cases}
+         \binom{k+1}{i+1-j}, &0\le j\le i,\\
+         0,&i<j<n .
+      \end{cases}
+\]
+For a pure word this is the unit vector at $i$. For the other words it follows from the expansion on page 58 and the subsequent degree shift. Thus an unordered $n$-subset of the pool with determinant $\pm1$ gives one solution at every offset starting at
+\[
+                         m_0=\max\big(0,\max_{(i,k)}(k-i)\big).
+\]
+Conversely the words at a given offset recover their row labels uniquely. This proves the finite reduction and gives a way to compute the exact last change.
+
+\head{Strict growth.} For $c=(2,2,3,4,4)$ the codes $(11,13,23,31,62)$ at offset one have determinant $+1$ in the $B$ columns. The even code 62 ends in zero. Thus $|J_1(c)|>|J_0(c)|$. Lean checks the strict inequality directly.
+\pp
+\sect{59 \quad / \quad COUNTING BY OFFSET}{A pause before the last increase}
+\head{Proposition 43 (with finite computation).} Count unordered sets in Theorem 42 over all relative weight lists in nondecreasing order. The last column gives the numbers \emph{first} visible at offsets $1,2,\ldots$ up to the last change. A dash means the count is already final at zero.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$n$ & Pool & Profiles & At zero & Eventual & Later arrivals\\
+\midrule
+1 & 1 & 1 & 1 & 1 & ---\\
+2 & 3 & 2 & 2 & 2 & ---\\
+3 & 7 & 5 & 8 & 8 & ---\\
+4 & 13 & 14 & 41 & 41 & ---\\
+5 & 25 & 42 & 305 & 306 & 1\\
+6 & 37 & 132 & 2611 & 2619 & 7, 0, 1\\
+7 & 61 & 429 & 26466 & 26536 & 54, 14, 2\\
+8 & 93 & 1430 & 289598 & 290559 & 777, 115, 58, 8, 2, 0, 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At width six the count is $2618$ at both offsets one and two. At three a set appears with codes $62,95,111,247,383,447$. At width eight the sole new set at offset seven has labels
+\[
+ (3,3),\ (4,11),\ (5,4),\ (5,5),\ (6,3),\ (6,6),\ (7,2),\ (7,4).
+\]
+Its word of weight eleven ends in zero. In both examples the previous stationary step is insufficient to conclude stabilization.
+
+\head{Verification.} Order the pool on page 59. Enumerate increasing $n$-subsets, discarding each prefix dependent modulo two or three. An integral unit determinant stays invertible modulo both. At width eight this test reduces $\binom{93}{8}=101841441273$ subsets to $466566802$.
+
+The first implementation uses the binomial rows, with the last determinant test modulo $2^{64}$ using odd pivots. The second works at offset 840, where every label fits. It constructs the $B$ columns by bit recurrence, uses a different ordering and tests the determinant modulo $2^{31}-1$ by cross multiplication. Both tests preserve every unit. Recompute every surviving determinant over the integers.
+
+The second test at width eight retains one additional set. Its ordinary determinant in increasing label order is $-188673618258125$, congruent to one modulo $2^{31}-1$. Rejecting it gives identical lists. The supplement records all $320072$ sets across the eight widths and checks all $1040$ later arrivals in both $B$ and $T$ coordinates. A separate Python search repeats the enumeration through width six. \proofend
+\pp
+\linespread{1.00}\selectfont
+\setlength{\parskip}{3pt}
+\sect{60 \quad / \quad REPRODUCIBILITY}{Evidence and scope}
+\head{Formal layer.} Selected statements in namespace \fref{WordBases} are listed below.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Statements\\
+\midrule
+\fref{Coordinates} & \fref{det\_block}, \fref{unit\_iff\_blocks}\\
+\fref{Triples}, \fref{Four} & \fref{three\_iff}, \fref{examples4\_unit}, \fref{examples4\_count}\\
+\fref{Transfer}, \fref{Sizes} & \fref{Large.run\_census}, \fref{uniform\_counts}, \fref{uniform\_gram}\\
+\fref{Prefix}, \fref{Six} & \fref{Prefix.window\_iff}, \fref{six\_iff}, \fref{six\_count}\\
+\fref{Runs}, \fref{Factorial} & \fref{Runs.distinct\_count}, \fref{Runs.profile\_iff}\\
+\fref{Catalan}, \fref{Spectrum} & \fref{Profiles.closed\_count}, \fref{Profiles.cutoff\_iff}\\
+\fref{Gap}, \fref{Seeds} & \fref{Multiplicity.gap}, \fref{Multiplicity.six\_iff}\\
+\fref{Products} & \fref{Multiplicity.blocks\_bound}, \fref{Multiplicity.forty\_two}\\
+\fref{Rays}, \fref{Cover}, \fref{Insertion} & \fref{Rays.certified}, \fref{Rays.long}, \fref{Rays.interior}, \fref{Rays.five}\\
+\fref{Density} & \fref{Rays.exponential}, \fref{Rays.typical}, \fref{Rays.density\_one}\\
+\fref{NoMotion}, \fref{GapBudget} & \fref{Window.no\_slide\_all}, \fref{Window.first\_gap\_count}\\
+\fref{Chart}, \fref{FourLists} & \fref{Window.all\_lengths}, \fref{Window.mixed\_lengths}\\
+\fref{ShortCount}, \fref{ShortFinite} & \fref{Pieces.closed\_at}, \fref{Pieces.Short.finite\_fiber}\\
+\fref{VisibleCount}, \fref{VisibleError} & \fref{Pieces.witness\_lower}, \fref{Pieces.error\_identity}\\
+\fref{VisibleSharp}, \fref{NineExcess} & \fref{Pieces.tight\_iff}, \fref{Pieces.total\_nine}\\
+\fref{Schedules}, \fref{SliceLaw} & \fref{Pieces.along\_three} and the cap limits\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean checks Theorems 9, 10, 13--16, 18, 19, 24, 38 and 40--42, Corollaries 20 and 39, Proposition 23, the triples, $A(b)$ and the single-interval infinity implication of Theorem 22. All 47 families use integer certificates.
+
+\head{Finite computations.} The equal-weight four-row upper bound has an explicit premise \fref{Large.finiteCheck = true}. A separate Lean run returned true. The 37 signed residues agree with the equal-weight subset of the 209 results of both the C++ and Rust sieves. The Python verifier checks the expansions, lifts and rational bounds.
+
+\head{Scope.} Theorems 3, 7, 8, 11, 17, 21, 25 and 26, simultaneous insertions and coverage use arguments outside Lean. Lean checks the obstruction and gap bounds of Theorem 26, the gap tests on pp. 34--39 and the reductions in Theorems 27--31 and Corollary 32. Pages 41--45 and 60 explain the external checks. The finite-fiber theorem assumes finiteness of the local factors. For pp. 49--53 Lean checks rational growth bounds, recurrences and integer limit criteria (\fref{AtRate}). Real limits, Corollary 34 and probability ratios are argued here.
+
+\head{AI assistance.} An AI system assisted with the mathematical exploration, proofs, implementation, tests and preparation of this anonymous draft. No referee endorsement, acceptance or historical priority is claimed.
+
+\head{References.}\par
+\small\raggedright
+[1] \emph{Sharp Gram determinants for prescribed excedance sets}. Companion manuscript. The equality results appear in the supplement as \fref{Sharp.equality\_edge} and \fref{Sharp.equality\_above}.
+
+[2] J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt. \href{https://arxiv.org/abs/math/0409604}{Linear equations in variables which lie in a multiplicative group}. Annals of Mathematics 155 (2002), 807--836, Theorem 1.1.
+
+[3] Y. Bugeaud, M. Mignotte and S. Siksek. \href{https://annals.math.princeton.edu/2006/163-3/p05}{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}. Annals of Mathematics 163 (2006), 969--1018, Theorem 9.4 (real case of Matveev's bound).
+
+[4] K. Woods. \href{https://arxiv.org/abs/1211.0020}{Presburger arithmetic, rational generating functions, and quasi-polynomials}. arXiv:1211.0020, Theorem 1.10.
+\end{document}

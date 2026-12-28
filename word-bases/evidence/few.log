@@ -1,0 +1,16 @@
+1 1 1 0 0
+2 2 2 0 0
+3 5 4 0 1
+4 14 8 1 5
+5 42 16 3 23
+6 132 32 8 92
+7 429 64 20 345
+8 1430 128 48 1254
+9 4862 256 112 4494
+10 16796 512 256 16028
+Catalogue profiles through width 8: 2055
+All one/two catalogues agree, including row labels: 335
+Profiles generated: 23713 witness sets: 68645
+Ordinary, B and T checks at offsets 0 and 7: 11150
+Columns are width, all, exactly one, exactly two, at least three.
+Signed skipped minors and both light rows: 12869

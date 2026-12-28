@@ -1,0 +1,14 @@
+Constructed family only. No completeness hypothesis used.
+Local ending counts from length offsets 0 through 5: 6 11 13 14 14 15
+All 140 browser totals and all 25,972 listed maximum lengths agree.
+Transfer rows checked for n=2..150. Four energy tests through index 199.
+d,exact_mass_numerator,cumulative_numerator,cumulative_percent
+-1,1265,1265,19.28
+0,2530,3795,57.84
+1,1452,5247,79.97
+2,693,5940,90.53
+3,297,6237,95.06
+4,81,6318,96.30
+5,243,6561,100.00
+Common denominator: 6561
+All seven probabilities and cumulative probabilities agree within 10^-15 at m=150.

@@ -1,0 +1,21 @@
+{
+  "protocol": "file:",
+  "widths": [
+    1390,
+    920,
+    760,
+    390,
+    320
+  ],
+  "sets": 33098,
+  "maps": 5523,
+  "edge": 4920,
+  "grids": 512,
+  "indices": 2305,
+  "randomCases": 37009,
+  "longest": 14,
+  "ledgerRows": 1067,
+  "links": 4,
+  "errors": [],
+  "requests": []
+}

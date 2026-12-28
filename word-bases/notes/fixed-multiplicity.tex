@@ -1,0 +1,660 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Fixed multiplicity for unimodular bases of binary words},pdfauthor={},
+  pdfsubject={Stability, exact degree and the first offset change}]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.0pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\nm}[1]{\textsc{#1}}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{U}
+\newcommand{\V}{V}
+\newcommand{\rising}[1]{Y^{\overline{#1}}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\lab}[1]{\textsf{\small\color{mute}#1}}
+\newcommand{\Vn}{\mathcal V}
+\newcommand{\gapset}{\mathcal G}
+\newcommand{\Ln}{\mathcal L}
+\newcommand{\Vol}{D}
+\newcommand{\caseA}{\mathrm A}
+\newcommand{\caseB}{\mathrm B}
+\newcommand{\node}{x}
+\newcommand{\F}{F}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\oc}{\Omega}
+\newcommand{\llcm}{\mathop{\rm lcm}}
+\newcommand{\fr}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\uc}{\mathcal U}
+\newcommand{\E}{\mathcal E}
+\newcommand{\JP}{\mathcal J}
+\newcommand{\st}{\star}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{7pt}
+{\LARGE\bfseries\color{ink}Fixed multiplicity for unimodular bases\\[2pt]of binary words\par}
+{\normalsize Stability, exact degree and the first change of offset\par}
+
+\head{Abstract.} Prescribe the numbers of ones in binary words with at most one zero. We ask how many unordered sets give a unit determinant in a consecutive block of a counting matrix. At fixed multiplicity the number of admissible profiles is eventually a polynomial times $2^n$. Its degree counts prime factors with multiplicity. The proof bounds a Pascal minor by a polynomial whose degree is controlled by the number of solutions. A separate computer-assisted classification finds the first possible growth in the list of solutions.
+
+\head{Problem.} Start with $B_j(\eps)=[j=0]$, set $B_{-1}=0$ and append a bit $d$ by
+\[
+                    B_j(wd)=(j+1)B_j(w)+d B_{j-1}(w).
+\]
+A profile of width $n$ is a nondecreasing integer list $c$ with $i\le c_i<n$ for $0\le i<n$. At offset $m\ge0$, row $i$ uses a word with $m+c_i$ ones. Allow at most one zero per word and omit leading zeros. Write $J_m(c)$ for the unordered sets with $|\det(B_{m+j}(w_i))_{i,j<n}|=1$, and $f_{k,m}(n)$ for the number of profiles with $|J_m(c)|=k$.
+
+\head{A. Uniform stability.} If $|J_0(c)|\le K$, then from offset $K!$ onward, the entire list at the next offset is obtained by appending one final 1 to every word. The bound is independent of $n$. Page 7 gives a second bound.
+
+\head{B. Exact degree.} Fix $k\ge1$. For all sufficiently large $n$, uniformly in $m$,
+\[
+            f_{k,m}(n)=2^n P_{k,m}(n),\qquad
+            \deg P_{k,m}=\oc(k)=\sum_p \nu_p(k).
+\]
+The leading coefficient is positive and independent of $m$.
+
+\head{C. Sharp threshold.} A new solution requires at least eight initial solutions. For growth from eight, the first piece must be $(1,4,4,4,7,7,7,7)$ and the remaining pieces must be constant. Exactly one solution appears at offset one. This last classification uses two exact computations. The example itself and Theorem A are proved in Lean.
+\pp
+
+\sect{01 \quad / \quad COORDINATES}{The word and its node}
+The excedance word of a permutation records its strict excedances by ones [1]. The companion work [3] uses the array $B$ to study determinants from these words. The recurrence on page 1 suffices here. For example, $B_0=1$ and $B_1$ is the binary value of a word. The entry $B_j$ also counts partitions into $j+1$ blocks, starting with a dummy element. At a new bit the next element may join any existing block. A new block may start only at a one.
+
+\head{Conventions.} Integers $m,n$ are nonnegative. The empty profile has one solution, the empty set. The weight of a word counts its ones. For a relative weight $h$ write $k$ for the number of ones before the zero, with $k=0$ for a pure word. Put $x=k+1$, the \emph{node}. At weight zero the word is empty. In general
+\[
+    w=1^k0\,1^{m+h-k},\qquad 1\le x\le m+h+1,
+    \qquad \mathrm{code}(w)=2^{m+h+1}-2^{m+h+1-x}-1.
+\]
+The initial zero when $k=0$ is silent. A common final 1 preserves all nodes.
+
+\head{Lemma 1.} Replace all rows of the block simultaneously, using $h=c_i$ and the corresponding node $x$ in row $i$. The following matrix has the same absolute determinant. Only the range of $x$ depends on $m$.
+\[
+ v_{h,x}(j)=
+   \begin{cases}\binom{x}{h+1-j}&0\le j\le h,\\
+                  0&j>h.
+   \end{cases}                                                   \tag{1}
+\]
+In particular appending a final 1 gives an injection $U:J_m(c)\to J_{m+1}(c)$.
+
+\head{Proof.} Set $R_\eps(Y)=Y$, $R_{w1}(Y)=YR_w(Y)$ and
+$R_{w0}(Y)=Y(R_w(Y+1)-R_w(Y))$. In rising factorials we have
+\[
+ R_w(Y)=\sum_{\ell=0}^{\wt(w)}(-1)^{\wt(w)+\ell}B_\ell(w)\,\ov{Y}{\ell+1}.
+\]
+Indeed the zero operation multiplies $\ov{Y}{a}$ by $a$, while multiplication by $Y$ gives $\ov{Y}{a+1}-a\ov{Y}{a}$. Read off degrees $m+1$ through $m+n$. Terms with $\ell<m$ disappear. The remaining change of columns is triangular with unit diagonal, up to row and column signs.
+
+For the displayed word $R_w(Y)=Y^{m+h-k+1}((Y+1)^{k+1}-Y^{k+1})$. Its coefficient in degree $m+j+1$ gives (1). Deleting the common last bit in the image recovers the original words. \proofend
+\pp
+
+\sect{02 \quad / \quad DECOMPOSITION}{Cuts and a lower bound on the count}
+Cut after every index $i$ with $c_i=i$. In each piece subtract the number of preceding rows from the weights and add that number to the offset. Call a nonempty piece \emph{whole} if it has no internal cut. By (1) a cut after $r$ rows makes the upper right block zero. The other diagonal blocks use disjoint weight ranges. Thus the union map is a bijection of solution sets from the Cartesian product, and
+\[
+          |J_m(c)|=|J_m(a)|\,|J_{m+r}(b)|                       \tag{2}
+\]
+for the prefix $a$ and normalized suffix $b$. Conversely any ordered sequence of whole pieces gives a unique profile by undoing the shifts.
+
+\head{Slots.} In a whole piece of width $N$, assign each weight $h$ to a distinct slot $j\le h$. Take node $h+1-j$. Then the first nonzero entry of (1) occurs at $j$ and is 1. The matrix is triangular after ordering by slots. The node and weight recover the slot, even among equal weights. If $f_h$ is the number of occurrences of $h$ and $p_h$ the number of smaller weights, we get
+\[
+             A=\prod_{h:f_h>0}\binom{h+1-p_h}{f_h}              \tag{3}
+\]
+distinct sets at every offset. Each factor chooses unused slots. Feasibility gives $A\ge1$. The maximum weight is $N-1$ and its factor is 1.
+
+\head{Light rows.} Suppose the piece is nonconstant. Let $P$ be its prefix of $q$ entries below $N-1$, and let $H$ be the largest entry of $P$. The other $s=N-q$ rows are called heavy. Wholeness gives $q\le H\le N-2$. Write
+\[
+                      t=H+1-q,\qquad e=qt .
+\]
+\head{Lemma 2.} We have $A\ge1+e\ge H+1$.
+
+\head{Proof.} Start with each weight at its own slot. For $0\le i<q$ and $q\le j\le H$, move the weight at $j$ to $i$, shift the weights originally at $i,\ldots,q-2$ one slot to the right, and put the weight $H$ from $q-1$ at $j$. Every shifted weight fits since $c_u>u$ before the final index of a whole piece. Among the first $q$ slots, $i$ alone is heavy. Among the remaining slots, $j$ alone is light. These $qt$ assignments and the original one are distinct. Finally $qt+1-(H+1)=(q-1)(t-1)\ge0$. \proofend
+\pp
+
+\sect{03 \quad / \quad THE HEAVY MINOR}{Measuring a missing node}
+Reverse the columns of (1) and number them from 1. The heavy rows are $\binom{x_i}{j}$ for $1\le j\le N$. We order the nodes $1\le x_1<\cdots<x_s$. Equality of two nodes at the same weight would give equal rows. Out-of-range lower arguments of binomial coefficients give zero. See [2] for the related nonsingularity question for Pascal submatrices.
+
+\head{Lemma 3.} The first $s$ heavy columns have determinant
+\[
+ D_s(x)=\det\left(\binom{x_i}{j}\right)_{i,j=1}^s
+       =\frac{\prod_i x_i\prod_{i<j}(x_j-x_i)}{\prod_{j=1}^s j!}
+       \ \ge\ \binom{x_s}{s}.                                    \tag{4}
+\]
+If a missing positive integer has exactly $g$ nodes below it, then
+\[
+                          D_s(x)\ge\binom{s+1}{g+1}.             \tag{5}
+\]
+
+\head{Proof.} Multiply column $j$ by $j!$, factor $x_i$ from row $i$ and use the Vandermonde determinant for monic polynomials of degrees $0,\ldots,s-1$. The product is nondecreasing when any gap increases, including the first gap from zero. With $g<s$, compress to $1,\ldots,s+1$ with $g+1$ missing. Cancelling the factors involving $g+1$ in the full determinant gives (5). For $g=s$ the bound is 1.
+
+For the last inequality of (4), cancellation in the product gives
+\[
+    s!D_s(x)=\bigg(\prod_i x_i\bigg)
+           D_{s-1}(x_2-x_1,\ldots,x_s-x_1).
+\]
+The result is immediate for $s=1$. Put $a=x_1-1$ and $b=x_s-s-a$. Both are nonnegative. By induction and $x_i\ge i+a$,
+\[
+  s!D_s(x)\ge x_s\prod_{i=1}^{s-1}(i+a)\binom{s-1+b}{s-1}
+             \ge x_s\prod_{i=1}^{s-1}(i+a+b).
+\]
+The second step uses $(i+a)(i+b)\ge i(i+a+b)$. The last product with $x_s$ is $s!\binom{x_s}{s}$. \proofend
+
+\head{Uniqueness.} If every row is heavy, $D_N=1$ forces $x_N=N$. Exactly one solution exists, with nodes $1,\ldots,N$. Lemma 2 gives the converse on whole pieces. By (2) a profile has one solution precisely when all its pieces are constant.
+\pp
+
+\sect{04 \quad / \quad INTEGER DIVISIBILITY}{A common bound for all heavy minors}
+Keep the notation of page 3. A light row with weight $h$ and node $w$ has only its final $h+1$ entries possibly nonzero, in order
+\[
+                        w,\binom w2,\ldots,\binom w{h+1}.
+\]
+Let $L_a=\llcm(1,\ldots,a)$ with $L_0=1$. Multiplication by $L_{h+1}$ makes every entry divisible by $w$, since $j\binom wj=w\binom{w-1}{j-1}$. A unit determinant therefore requires $w\mid L_{h+1}$. This gives a finite set of light tuples even if the offset varies without bound.
+
+\head{Lemma 4.} Let $C_j=(\binom{x_i}{j})_{i=1}^s$. For any increasing positive indices $j_1,\ldots,j_s$,
+\[
+        D_s(x)\ \bigg|\ \left(\prod_{i=1}^s\frac{j_i!}{i!}\right)
+                   \det[C_{j_1},\ldots,C_{j_s}].                    \tag{6}
+\]
+\head{Proof.} Divide each falling factorial $\fall X{j_i}$ by the monic polynomial $X\prod_{a=1}^s(X-x_a)$. The remainder is integral with zero constant term and degree at most $s$. Subtract monic falling factorials in decreasing degree. Evaluating at all nodes now expresses $j_i! C_{j_i}$ as an integral combination of $1! C_1,\ldots,s! C_s$. Take determinants and cancel $\prod i!$. \proofend
+
+\head{Corollary 5.} Any unit basis satisfies
+\[
+ D_s(x)\mid Q(N),\qquad
+ Q(N)=\prod_{i=s-t+1}^s\frac{(i+q)!}{i!}
+       =\prod_{a=0}^{t-1}\prod_{b=0}^{q-1}(N-a-b)\le N^e.           \tag{7}
+\]
+Expand along the light rows. In every potentially nonzero term the retained heavy columns satisfy $i\le j_i\le i+q$. The first $s-t=N-H-1$ are forced, so $j_i=i$ there. The multiplier in (6) divides $Q(N)$ in every term. Thus $D_s$ divides $Q(N)$ times the full determinant, proving (7).
+
+\head{An immediate consequence.} For any one width, (4) and (7) bound every heavy node. A complete list at all offsets follows by testing finitely many node sets. A set first appears at the maximum of zero and its row excesses $x-h-1$. This is also the least number of common offset steps needed for its words to exist.
+\pp
+
+\sect{05 \quad / \quad UNIFORM STABILITY}{Bounding a node independently of width}
+The upper estimate in (7) grows with $N$. We compare the exact divisor there with a moving binomial coefficient. This gives a uniform offset for all widths.
+
+\head{Lemma 6.} Let $q,t$ be nonnegative integers. Put $K=q+t$ and
+\[
+    Q_s=\prod_{i=\max(1,s-t+1)}^s\frac{(i+q)!}{i!}.
+    \qquad\mbox{Then}\qquad Q_s\le\binom{s+K!}{s}.                \tag{8}
+\]
+\head{Proof.} Both quantities start at 1. We show
+$(s+1)Q_{s+1}/Q_s\le s+1+K!$. For $s<t$ the left side is
+$(s+1+q)!/s!\le K!$. For $s\ge t$, let $a=s-t$ and write
+\[
+      R_j=\prod_{i=0}^{j-1}\frac{s+2+i}{a+2+i},
+      \qquad E_j=(s+1)(R_j-1).
+\]
+Then $Q_{s+1}/Q_s=R_q$. We claim $E_j\le(t+j)!$. The claim is clear for $j=0$, and
+\[
+             E_1=\frac{t(s+1)}{a+2}\le t(t+1)\le(t+1)! .
+\]
+For $j\ge1$, set $F=(t+j)!$. We have $F\ge t+1$, so $s+1+F\le F(a+2+j)$. The induction step follows from
+\[
+       E_{j+1}=E_j+\frac{t(s+1+E_j)}{a+2+j}
+                    \le (1+t)F\le(t+j+1)! .
+\]
+The ratio bound is exactly the ratio of consecutive binomial coefficients in (8). \proofend
+
+\head{Proof of Theorem A.} Assume $|J_0(c)|\le K$ with $K\ge1$. Every piece at local offset zero has at most $K$ solutions by monotonicity and (2). In a nonconstant piece $q+t=H+1\le K$. A light node is at most $(h+1)!\le K!$. By (4), (7) and (8), a heavy node is at most $s+K!$. At offset $K!$ all these nodes are available, since $s\le N$. Constant pieces have a unique solution.
+
+A piece at starting index $r$ already uses offset $m+r\ge K!$ when $m\ge K!$. All choices at any later offset therefore have the same nodes as choices available at $m$. By Lemma 1, $J_{m+u}(c)=U^u J_m(c)$ for every $u\ge0$. \proofend
+\pp
+
+\sect{06 \quad / \quad A SECOND ESTIMATE}{Quadratic excess for large pieces}
+\head{Theorem 7.} In Theorem A one may replace $K!$ by
+\[
+               M(K)=\min\{K!,\ \max\{L_{2K},2K^2\}\}.             \tag{9}
+\]
+In every whole piece with $s\ge K$ heavy rows the heavy nodes are at most $s+2K^2$. In particular the offset need never exceed an exponential in $K$.
+
+\head{Proof.} A constant piece meets the assertion immediately. For a nonconstant piece, $q\le K$ and $e<K$ by Lemma 2. If $s<K$ then $N<2K$ and the row divisor on page 5 bounds every node by $L_{2K}$. This also handles the light nodes when $s\ge K$.
+
+For $v\ge K\ge1$,
+$\binom vK\ge(v/K)^K$ by multiplying $(v-i)/(K-i)\ge v/K$ for $0\le i<K$. With $s\ge K$, one term of the binomial convolution gives
+\[
+ \binom{s+2K^2}{s}\ \ge\ \binom sK\binom{2K^2}K
+            \ \ge\ (2s)^K\ \ge\ (s+q)^K\ \ge\ Q(N).
+\]
+Now use (4) and (7). As before, once every allowed node is available locally, the whole profile lifts by a common suffix. This proves (9).
+
+\head{Size of the common multiple.} For completeness, $L_v\le4^v$. Write $a=\lfloor v/2\rfloor$ and $b=\lceil v/2\rceil$. For $v\ge2$,
+\[
+                          L_v\ \big|\ \binom va L_b .
+\]
+Indeed for each prime power $p^j$ in $(b,v]$, $p^{j-1}\le b$ and $p$ divides the binomial coefficient. In the factorial valuation the $p^j$ term is 1 and all other terms are nonnegative. This proves the divisibility prime by prime. For even $v$, use $\binom va\le2^v$. For odd $v$ the two middle coefficients are equal, giving $\binom va\le2^{v-1}$. Induction completes the estimate. \proofend
+
+\head{Effective use.} The bound is for uniformity. For small $K$, enumerating actual first offsets can give much shorter delays. For example, (9) gives $40\,320$ at $K=8$, whereas the classification on pages 16--18 gives the sharp bound 1. The case $K=0$ is vacuous by the slot construction.
+\pp
+
+\sect{07 \quad / \quad FIXED PREFIX}{A finite set of patterns at both ends}
+For fixed $K$, only finitely many nonconstant light prefixes can occur in a whole piece with at most $K$ solutions at any offset. Indeed $q\le H<K$ by Lemma 2. Fix one such $P$ and allow $N\ge H+2$ to vary. We use $s=N-q$ and $e=q(H+1-q)$ throughout. The light nodes are already bounded independently of $N$.
+
+\head{Lemma 8.} There are effectively computable constants $r\ge q$ and $N_0$ such that for $N\ge N_0$ every possible set of heavy nodes is contained in $[1,d]$, $d=s+r$. Each of the $r$ missing indices belongs to a fixed finite list of constants $a$ and translated indices $d-b$.
+
+\head{Proof.} Take any $r\ge e$. For all sufficiently large $N$,
+\[
+                  s\ge 2r+1,\qquad \binom{s+1}{r+1}>Q(N).          \tag{10}
+\]
+The degree on the left of the second comparison exceeds that of $Q$. A threshold follows, for instance, by translating the polynomial difference by an integer until its constant term is positive and all other coefficients nonnegative. This terminates because its leading coefficient is positive.
+
+Since $\binom{s+r+1}{s}\ge\binom{s+1}{r+1}$, (4) forces $x_s\le d$. Write the missing indices in increasing order as $t_1,\ldots,t_r$. The numbers
+\[
+                           g_i=t_i-i
+\]
+count the heavy nodes strictly below each hole. They are weakly increasing and lie in $[0,s]$. If $r\le g_i\le s-r-1$, unimodality and symmetry give $\binom{s+1}{g_i+1}\ge\binom{s+1}{r+1}$, contradicting (5) and (7). Consequently
+\[
+     g_i\in\{0,\ldots,r-1\}\ \cup\ \{s-r,\ldots,s\}.
+\]
+In the first case $t_i=i+g_i$ is fixed on choosing a pattern. In the second, $d-t_i=r-i+(s-g_i)$ is fixed. These choices are disjoint for all $N$ in the stated range. Holes at the very end, above the last actual node, are included. \proofend
+
+\head{Offset of a pattern.} The number of consecutive terminal holes is fixed. Thus $x_s-N$ is constant on the pattern, as are all light excesses. Its first offset is the same for every width at which its determinant is a unit.
+\pp
+
+\sect{08 \quad / \quad PASCAL INVERSION}{A determinant on the holes}
+\head{Lemma 9.} Fix a light tuple $(w_i)$ and a set of $s$ heavy nodes in $[1,d]$ with $d\ge N$. Set $r=d-s$ and denote the holes by $T$. The absolute determinant equals that of an $r$-square matrix with columns $u\in T$. Its first $q$ rows, for $(h,w)=(P_i,w_i)$, and its remaining rows are
+\[
+ \begin{aligned}
+ F_{h,w}(u)&=\sum_{j=0}^h(-1)^j\binom w{h+1-j}\binom{N-j}u,\\
+ G_a(u)&=\binom{N+a}u \qquad (1\le a\le d-N).
+ \end{aligned}                                                   \tag{11}
+\]
+
+\head{Proof.} Start in reversed columns. Extend each heavy row to the first $d$ binomial columns, extend light rows by zeros and append coordinate rows $e_{N+1},\ldots,e_d$. The absolute determinant is unchanged. The Pascal matrix $(\binom xj)_{1\le x,j\le d}$ has inverse $((-1)^{j+u}\binom ju)_{j,u}$. This follows by expanding $\binom xj\binom ju=\binom xu\binom{x-u}{j-u}$ and summing with alternating signs. Right multiplication turns the heavy rows into distinct coordinate rows. Remove their rows and columns. Extracting column signs $(-1)^{N+u}$ and the extra row signs $(-1)^a$ gives (11). \proofend
+
+\head{Polynomial dependence.} On the patterns of Lemma 8, for a constant hole $a$ the entries have degree at most $a$ in $N$. For $u=d-b$, use the complementary lower argument. For instance, the order for $\binom{N-j}{d-b}$ becomes $b-(r-q)-j$, independent of $N$. Negative orders give zero. The order is always at most $b$, also in the padding rows. A determinant degree bound is therefore
+\[
+                \sum_{\rm fixed}a+\sum_{\rm translated}b.         \tag{12}
+\]
+This applies to the signed polynomial in (11), regardless of the discarded signs.
+
+\head{Consequence.} A pattern contributes at all sufficiently large widths exactly when its polynomial is identically $1$ or $-1$. Otherwise the equations with those right sides have finitely many roots. All exceptions are effective by applying the translation test of page 8 to each nonzero polynomial difference, changing its sign if necessary. The threshold is independent of the offset.
+\pp
+
+\sect{09 \quad / \quad VOLUME OF A PATTERN}{Why heavy nodes eventually stay inside}
+The determinant $D_s$ has a second formula that is especially useful when almost all the nodes are present. Here $d\ge x_s$ is arbitrary, $i=d-s$, and $T$ is the set of holes in $[1,d]$.
+
+\head{Lemma 10.} With the empty product interpreted as 1,
+\[
+            D_s=\frac{\displaystyle\prod_{u\in T}\binom du
+                   \displaystyle\prod_{u<v\;\in T}(v-u)}
+                  {\displaystyle\prod_{j=0}^{i-1}\fall dj}.        \tag{13}
+\]
+\head{Proof.} Apply the inversion in Lemma 9 to the first $s$ columns alone and append $i$ coordinate rows. Up to signs and row order, the resulting determinant has entries $\binom{d-j}u$, $0\le j<i$. Use
+$\binom{d-j}u=\binom du\fall{d-u}j/\fall dj$.
+The remaining determinant is Vandermonde. \proofend
+
+\head{Polynomiality.} For fixed low holes $a$ and high holes $d-b$ with $d-N$ fixed, (13) is rational in $N$ and integral at every sufficiently large integer. It is a polynomial over $\Q$. To see this, divide over $\Q$ and clear the constant denominators in the polynomial quotient. The remaining proper fraction, multiplied by the same constant, is then integral at large integers and tends to zero. It vanishes identically. For $\ell$ low and $i-\ell$ high holes the degree is
+\[
+                  \sum a+\sum b+\ell(i-\ell)-\binom i2.           \tag{14}
+\]
+
+\head{Proposition 11.} For fixed $P$, all unit sets eventually have $x_s\le N$, uniformly in the offset.
+
+\head{Proof.} If $x_s=N+c$ for a fixed $c>0$ on a pattern, discard all terminal holes and take $d=x_s$. There are $i=q+c$ holes. Each is a fixed positive $a$ or $d-b$ with fixed $b\ge1$. Each binomial in the numerator of (13) contains a factor $d$ in $\Q[d]$, whereas the denominator has exactly $i-1$ such factors at zero. Thus $N+c$ divides the volume polynomial over $\Q$. For a fixed integer $C>0$ clearing denominators, $N+c$ divides $C D_s(N)$ at integral widths. By (7) it must divide $C Q(N)$, hence $C Q(-c)$. This is a fixed nonzero integer since all roots of $Q$ are nonnegative. Only finitely many widths are possible. \proofend
+\pp
+
+\sect{10 \quad / \quad A SOURCE OF ALL COUNTS}{One light row}
+\head{Proposition 12.} For every fixed $h\ge1$ and all sufficiently large $N$, the whole profile
+\[
+                          (h,N-1,\ldots,N-1)
+\]
+has exactly $h+1$ solutions, simultaneously at every offset. For each $w=1,\ldots,h+1$ take light node $w$ and every heavy node in $[1,N]$ except $N-(h+1-w)$.
+
+\head{Proof.} There are finitely many light choices because $w\mid L_{h+1}$. Proposition 11 allows $d=N$ in (11). There is one hole. By Lemma 8, for a sufficiently large width it is either a fixed $a\ge1$ or $N-b$ for fixed $b\ge0$. Only the constant polynomials $1$ and $-1$ can survive for infinitely many widths.
+
+For a high hole $N-b$, the summand with index $j$ involves $\binom{N-j}{b-j}$. The first possible index is $j_0=\max(0,h+1-w)$. If $b<j_0$ the entry vanishes. Otherwise it has degree $b-j_0$, contributed by that first term alone. For $b=j_0$ its absolute value is
+\[
+                         \binom{w}{h+1-j_0}.
+\]
+This is one precisely for $w\le h+1$, yielding the stated list.
+
+For a low hole $a$, define $p(z)=\sum_{j=0}^h\binom{w}{h+1-j}z^j$. The coefficient of $N^a$ in $F_{h,w}(a)$ is
+\[
+             \frac{p(-1)}{a!}
+              =\frac{\binom{w-1}{h+1}-(-1)^{h+1}}{a!}.
+\]
+The identity follows by Pascal's rule and cancellation. The coefficient can vanish only when $h$ is odd and $w=h+2$. In that case
+\[
+       p(z)=\frac{(1+z)^{h+2}-1-z^{h+2}}{z},\qquad p'(-1)=h+2 .
+\]
+The coefficient of $N^{a-1}$ is then $p'(-1)/(a-1)!$, by expanding the product for $\binom{N-j}a$. This gives a nonconstant polynomial if $a>1$ and a constant of magnitude greater than 1 if $a=1$. The low holes yield no further eventual units. \proofend
+
+In particular, for every integer $p\ge2$ there are whole profiles of every sufficiently large width with exactly $p$ solutions at all offsets. This supplies the positivity needed for the leading coefficient.
+\pp
+
+\sect{11 \quad / \quad COUNTING PROFILES}{An exact first-cut recurrence}
+For $a\ge1$, let $h_{a,m}(N)$ count whole profiles of positive width $N$ with exactly $a$ solutions at offset $m$. Set $h_{a,m}(0)=0$. Use the ordinary generating functions
+\[
+   H_{a,m}(z)=\sum_{N\ge1}h_{a,m}(N)z^N,\qquad
+   F_{k,m}(z)=\sum_{n\ge0}f_{k,m}(n)z^n .
+\]
+\head{Lemma 13.} For fixed $a$, $(1-z)H_{a,m}$ is a polynomial, with a computable degree bound uniform in $m$. Also $H_{1,m}=z/(1-z)$.
+
+\head{Proof.} Only the constant piece contributes to $h_{1,m}$, by page 4. In every other case we need consider only the finitely many $P$ of page 8 with $A\le a$. Lemma 9 and its degree bound give finitely many patterns, each eventually contributing a unit for all widths or for none. Their first offsets are fixed. After the maximum of the finitely many thresholds, each $P$ thus contributes either zero or one whole profile to $h_{a,m}$, independently of the width. Page 5 gives all earlier lists. Take first differences to finish. \proofend
+
+\head{The first cut.} By (2), for all $k\ge1$, summing over ordered pairs of positive integers,
+\[
+ F_{k,m}=[k=1]+\sum_{ab=k}\sum_{r\ge1}
+                h_{a,m}(r) z^r F_{b,m+r}.                          \tag{15}
+\]
+A positive offset in the suffix is essential even when the full profile starts at zero. For instance the eight-row example in Theorem C has nine choices when it follows a one-row constant piece.
+
+\head{Stable offsets.} Fix a target $K\ge k$ and put $M=M(K)$. All counts of multiplicity at most $K$ are independent of $m$ for $m\ge M$. Indeed, a profile reaching a count at most $K$ at such an offset already had at most $K$ initially. Apply Theorem A with (9). Denote these common series by the subscript $\st$. Solving for the term $a=1$ in (15) gives
+\[
+ U(z)=F_{1,\st}=\frac{1-z}{1-2z},\qquad
+ F_{k,\st}=U(z)\!\!\sum_{\substack{ab=k\\a>1}} H_{a,\st}F_{b,\st}\quad(k>1).
+                                                                    \tag{16}
+\]
+Here $U(z)$ counts arbitrary stretches of constant pieces, including the empty stretch. Its argument distinguishes the series from the operation $U$ on words.
+\pp
+
+\sect{12 \quad / \quad THE DEGREE LAW}{Why prime factors control the answer}
+\head{Proof of Theorem B.} Write $L=\oc(k)$. Expanding (16) gives a sum over all ordered factorizations $k=a_1\cdots a_j$ with $a_i>1$. A summand is
+\[
+                        U(z)^{j+1}\prod_{i=1}^j H_{a_i,\st}(z).
+\]
+For $k=1$ take the empty factorization. The denominators $1-z$ cancel by Lemma 13. The only possible pole is at $1/2$ and its order is at most $L+1$. The factorizations of length $L$ consist exactly of primes. Multiplying by $(1-2z)^{L+1}$ and setting $z=1/2$ gives
+\[
+                 \frac{L!}{2^{L+1}}\prod_{p\mid k}
+                  \frac{H_{p,\st}(1/2)^{\nu_p(k)}}{\nu_p(k)!}>0,     \tag{17}
+\]
+where $p$ runs over primes. Proposition 12 ensures strict positivity.
+
+\head{Early offsets.} Put $E_{k,m}=F_{k,m}-F_{k,\st}$. For $k=1$ it is identically zero. Subtract (15) at a stable offset from its value at $m<M$. Add and subtract the terms with the actual heads and stable suffixes. Then
+\[
+\begin{aligned}
+ E_{k,m}={}&\sum_{\substack{ab=k\\a>1}}
+          (H_{a,m}-H_{a,\st})F_{b,\st}\\
+           &+\sum_{ab=k}\,\sum_{1\le r<M-m}
+                      h_{a,m}(r)z^r E_{b,m+r}.
+\end{aligned}                                                   \tag{18}
+\]
+Every stable $F_{b,\st}$ has a numerator divisible by $1-z$ over its power of $1-2z$, by the displayed summands above. Thus the first line has denominator dividing $(1-2z)^L$ since $\oc(b)\le L-1$. Descend on $m$ simultaneously for all $k\le K$. The second line has the same bound. No early offset affects (17).
+
+\head{Coefficients.} Expanding $(1-2z)^{-L-1}$ gives coefficients $2^n\binom{n+L}{L}$. Hence $f_{k,m}(n)=2^nP_{k,m}(n)$ eventually, of exact degree $L$, with
+\[
+              [n^L]P_{k,m}=\frac{1}{2^{L+1}}
+                 \prod_{p\mid k}\frac{H_{p,\st}(1/2)^{\nu_p(k)}}{\nu_p(k)!}.
+\]
+Only finitely many offsets precede $M$. All polynomials and a common starting width are computable from (15)--(18) and Lemma 13. \proofend
+\pp
+
+\sect{13 \quad / \quad A LIMIT LAW}{Where the nonconstant pieces occur}
+Choose a profile uniformly among those counted by $f_{k,m}(n)$, for fixed $k>1$. Put $L=\oc(k)$. Record the multiplicities of its nonconstant pieces in order, their lengths, and their starting positions divided by $n$. The starting position is the number of preceding rows.
+
+\head{Corollary 14.} With probability $1-O_k(1/n)$ there are exactly $L$ such pieces. In the limit their multiplicities are a uniform ordering of the multiset of prime factors of $k$. Conditional on that order, the lengths are independent and the length attached to $p$ has distribution
+\[
+             \Pr(R_p=r)=\frac{h_{p,\st}(r)\,2^{-r}}{H_{p,\st}(1/2)}
+             \qquad(r\ge1).
+\]
+The scaled starts converge jointly to the order statistics of $L$ independent uniforms on $[0,1]$, independently of the limiting order and lengths. All statements hold uniformly in the initial offset.
+
+\head{Proof.} First take a stable offset. Shorter factorizations contribute $O_k(2^n n^{L-1})$ by (16). In a prime ordering, fix lengths $r_i$ and write $R=\sum r_i$. The $L+1$ intervening stretches of constant pieces, including both ends, have total length $n-R$. A stretch of positive length $v$ has $2^{v-1}$ choices. When all are positive the number of profiles for this order and these lengths is
+\[
+       \binom{n-R-1}{L}\,2^{n-R-L-1}\prod_{i=1}^L h_{p_i,\st}(r_i)
+\]
+for $n>R+L$. A zero stretch removes at least one free length and contributes lower order. After division by $2^nn^L$, the count for any length tuple is bounded by a constant times $2^{-R}$ since the head counts are bounded. Summation is therefore justified. Comparison with (17) proves the first two laws. Conditional on all stretches positive their lengths are a uniform composition, obtained by choosing $L$ distinct cut positions uniformly. The normalized cuts converge to uniform order statistics, and each fixed $R$ changes the normalized starts by at most $O(R/n)$.
+
+At any offset, profiles with a nonconstant piece starting before $M$ contribute $O_k(2^n n^{L-1})$. The preceding prefix has bounded length, the piece has multiplicity at least 2 and bounded choices per length, and the suffix has degree at most $L-1$ by Theorem B. Sum the geometric length weights. Outside this exception the stable and actual classes coincide, including their piece counts. \proofend
+\pp
+
+\sect{14 \quad / \quad A SHARP EXAMPLE}{Eight bases become nine}
+Let $C=(1,4,4,4,7,7,7,7)$. The following are the complete node lists. The four light nodes are written in row order and the four heavy nodes in increasing order. The last column is the first offset.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Weight 1 & Weight 4 & Weight 7 & First offset\\
+\midrule
+1 & $1,2,3$ & $1,2,3,8$ & 0\\
+1 & $1,2,5$ & $1,2,3,6$ & 0\\
+1 & $1,3,5$ & $1,2,3,5$ & 0\\
+1 & $2,3,5$ & $1,2,3,4$ & 0\\
+2 & $1,2,3$ & $1,2,3,7$ & 0\\
+2 & $1,2,4$ & $1,2,3,6$ & 0\\
+2 & $1,3,4$ & $1,2,3,5$ & 0\\
+2 & $2,3,4$ & $1,2,3,4$ & 0\\
+\midrule
+2 & $1,2,6$ & $1,2,3,7$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The new set.} At offset 1 the last line gives the decimal codes
+\[
+                      5,\ 31,\ 47,\ 62,\ 255,\ 383,\ 447,\ 507.
+\]
+Their $B$ determinant is 1. The word with code $62$ is $111110$, which cannot be obtained by appending a final 1. The eight initial sets lift injectively.
+
+\head{Completeness certificate.} Here $q=4$, $t=1$ and $Q=1680$. Since $\binom{16}4=1820$, (4) forces each heavy node to be at most 15. The row divisors restrict the three groups to divisors of 2, 60 and 840 respectively, with the heavy cap. There are $2\binom{12}3\binom{12}4=217\,800$ candidate sets at all offsets combined.
+
+A matrix $M$ of determinant $\pm1$ has an integer inverse. Hence $Mv\equiv0\bmod p$ implies $v\equiv0\bmod p$ for any integer $p>1$. The file \fref{NineData.lean} supplies 91 pairs $(p,v)$ with a nonzero coordinate modulo $p$. Each row carries a bit mask. A set with a common bit is excluded by this implication. Lean verifies every marked row and proves exactly nine candidates survive. The initial sets and the new set have checked integer inverses in \fref{EightBases.lean}. This proves the table at every offset.
+\pp
+
+\sect{15 \quad / \quad ENUMERATION I}{From short lists to an infinite tail}
+We now prove the classification for every initial count through eight. This is a computer-assisted argument. Pages 16 and 17 give two implementations. They share the mathematical reduction and use different enumeration and arithmetic procedures.
+
+\head{Prefixes.} Start with an empty light prefix, used length $p=0$ and running slot count $A=1$. Append a group of $f$ copies of $h$ strictly above the previous weight, with $h>p$ and $1\le f\le h-p$. Its factor $\binom{h+1-p}f$ is at least $h+1-p$ by unimodality. Stop at $h=p+\lfloor8/A\rfloor-1$, retaining only updates with product at most 8. Every intermediate product is at most the final one. This visits exactly the 22 nonempty prefixes on page 18.
+
+\head{Light sieve.} Enumerate light nodes from their row divisors, ordered within each equal weight. The gcd of the maximal minors of the $q$ light rows in $H+1$ columns must be 1 by determinant expansion. When $q=H$ and all these weights equal $H$, the nodes themselves form a Pascal block with one column missing. Its volume divides $(H+1)!$ by (6), since omission of column $j$ costs $(H+1)!/j!$ and the minors have gcd 1. Bound its last node by (4) before enumerating tuples.
+
+\head{Finite widths.} For $H+2\le N<256$, enumerate holes below the last heavy node by their nondecreasing gap counts $g_i<s$. Omit gaps failing (5) with the budget $Q$. After $i$ holes, stop provisionally at $d=s+i$ and call the volume $D_i$. From (13), with $D_0=1$,
+\[
+          D_i=D_{i-1}\binom{s+i}{t_i}
+                  \prod_{j<i}\frac{t_i-t_j}{s+i-t_j}.              \tag{19}
+\]
+Inserting a hole shifts every larger node up by one. This enlarges one spacing, or leaves all spacings unchanged for a terminal hole. Prune if $D_i>Q$, and stop adding holes once $\binom{s+i+1}s>Q$. Test a completed choice only when $D_i\mid Q$. Failure of divisibility alone never prunes its extensions. Pad to $N$ when necessary and use (11) or the smaller original matrix (1).
+
+\head{All larger widths.} Choose $r=e$ for $e\le4$, $r=e+1$ for $e=5,6$ and $r=9$ for $e=7$. Check (10) on the half-line by forward differences. Enumerate the alphabet of page 8, now including terminal holes. For a partial pattern use (14) and test $D_i-Q$ with the same sign criterion. Here $D_i$ uses just the first $i$ holes in $[1,s+i]$. If $D_i>Q$ throughout the range, monotonicity excludes all continuations. At a leaf use (11) and (12). The exact tests and totals are on page 21.
+\pp
+
+\sect{16 \quad / \quad ENUMERATION II}{Keeping the outside rows}
+The second program starts with all nondecreasing lists of lengths 1 through 7 on $\{1,\ldots,7\}$. It checks strict feasibility inside a whole piece and computes (3) as $\prod_i(h_i+1-i)/\prod_h f_h!$, with the $h_i$ indexed from zero. For the light choices it pivots each primitive row by unimodular integer column operations and projects subsequent rows onto the remaining coordinates. A residual row of gcd other than 1 cannot be completed to a unit. This needs no special cap for the all-equal light case.
+
+\head{Actual nodes below width 128.} Keep a prefix of heavy nodes together with a virtual zero. If $b$ nodes remain, the smallest continuation starts with $v$ one above the last fixed node and ends at $v+b-1$. Lift the entire continuation by one. In (4) its internal differences do not change. The volume is multiplied by
+\[
+                 \prod_{x\ {\rm fixed,\ including}\ 0}\frac{v+b-x}{v-x}.
+\]
+This follows by telescoping. For each possible $v$, fix its first node and continue recursively. Stop increasing $v$ when the minimal volume exceeds $Q$. The pruning is valid by monotonicity, with divisibility checked at completion.
+
+\head{A different reduction.} Multiply by the inverse of the $N$-square Pascal matrix, leaving heavy nodes $N+a>N$ in place. Remove pivots for the other heavy nodes. Keep the holes $u$ in $[1,N]$. The light entries are $F_{h,w}(u)$ as in (11). With the same column signs the outside entries are
+\[
+              \binom{N+a}u\binom{N+a-u-1}{N-u}.
+\]
+Indeed the alternating sum stops at $N$ and
+$\sum_{j=0}^k(-1)^j\binom{v}j=(-1)^k\binom{v-1}k$ for $0\le k<v$. The finite determinant test uses Euclidean row operations.
+
+\head{Widths from 128 onward.} Put $X=N-128$. Select $r$ by (10), testing polynomial coefficients after clearing factorials. Retain the full variable denominator in (13) when pruning. For the final determinant, every outside node has a fixed $a>0$. At low holes the second binomial above has complementary order $a-1$. At high holes $u=N-b$, the first has order $a+b$ by symmetry and the second is constant. Clear constant column denominators and expand an integer polynomial by subsets of columns. This checks the determinant without interpolation. For mixed signs translate the origin and test every skipped integer exactly.
+\pp
+
+\sect{17 \quad / \quad LOCAL CLASSIFICATION}{The 22 possible light prefixes}
+Here $a^j$ means $j$ consecutive copies of $a$. Append $N-\abs P$ copies of $N-1$ to the listed prefix. Entries in the last column refer to consecutive widths starting at $H+2$. The final entry repeats forever. The notation $u^+$ means $u$ initial solutions and one additional solution at every positive offset. All other counts apply at every offset.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.045}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+$P$ & Slots $A$ & First $N$ & Multiplicities, in order of width\\
+\midrule
+$1$       & 2 & 3 & $4,\ 2$\\
+$1,2$     & 4 & 4 & $7,\ 8,\ 5$\\
+$1,2,3$   & 8 & 5 & $25,\ 16,\ 13,\ 11$\\
+$1,3$     & 6 & 5 & $15,\ 8,\ 6$\\
+$1,3^2$   & 6 & 5 & $17,\ 8,\ 7,\ 6$\\
+$1,4$     & 8 & 6 & $20,\ 16,\ 10^+,\ 8$\\
+$1,4^3$   & 8 & 6 & $28,\ 15,\ 8^+,\ 8$\\
+\midrule
+$2$       & 3 & 4 & $7,\ 5,\ 3$\\
+$2^2$     & 3 & 4 & $9,\ 5,\ 3$\\
+$2^2,3$   & 6 & 5 & $16^+,\ 12,\ 12,\ 11,\ 9,\ 9,\ 9^+,\ 9$\\
+$3$       & 4 & 5 & $10,\ 8,\ 6,\ 4$\\
+$3^2$     & 6 & 5 & $25,\ 15,\ 6$\\
+$3^3$     & 4 & 5 & $16,\ 6,\ 4$\\
+$3^3,4$   & 8 & 6 & $24,\ 18,\ 17,\ 17,\ 14,\ 16,\ 14$\\
+\midrule
+$4$       & 5 & 6 & $13,\ 11,\ 9,\ 7,\ 5$\\
+$4^4$     & 5 & 6 & $25,\ 7,\ 5$\\
+$5$       & 6 & 7 & $16,\ 14,\ 12,\ 10,\ 8,\ 6$\\
+$5^5$     & 6 & 7 & $36,\ 8,\ 6$\\
+$6$       & 7 & 8 & $19,\ 17,\ 15,\ 13,\ 11,\ 9,\ 7$\\
+$6^6$     & 7 & 8 & $49,\ 9,\ 7$\\
+$7$       & 8 & 9 & $22,\ 20,\ 18,\ 16,\ 14,\ 12,\ 10,\ 8$\\
+$7^7$     & 8 & 9 & $64,\ 10,\ 8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{How to use the table.} For $P=(1,4,4,4)$, width 8 has the nine entries of page 15 with their two arrival times. Width 9 has only eight entries, all present at offset zero. Multiplicity need not be monotone in width. It is monotone in offset. The file \fref{fixed-pieces.json} records the actual node sets, including changes where only the labels vary.
+\pp
+
+\sect{18 \quad / \quad GLOBAL CLASSIFICATION}{The first possible increase}
+\head{Proof of Theorem C.} Assume that the initial count is at most eight. By (2), positivity and monotonicity, every normalized piece also has at most eight solutions at local offset zero. Its slot count cannot exceed eight. By the table, among such whole pieces the only one that can gain a solution is $C$, and it gains exactly one at local offset 1.
+
+If $C$ starts after a positive number of rows, it already has nine solutions at global offset zero. Therefore $C$ must be first. All following pieces must have multiplicity one and hence be constant. Conversely, any sequence consisting of $C$ and a possibly empty string of constant pieces has exactly eight solutions at offset zero and nine at every positive offset. This follows from (2) and the verified nine sets. \proofend
+
+\head{Counts of changing profiles.} Any ordered list of positive lengths totaling $s$ defines one string of constant pieces. For $s>0$ choose the cuts at any subset of the $s-1$ internal positions. For $s=0$ there is just the empty suffix. Consequently for every $m>0$,
+\[
+ f_{8,0}(n)-f_{8,m}(n)=
+ \begin{cases}
+ 0&n<8,\\
+ 1&n=8,\\
+ 2^{n-9}&n\ge9.
+ \end{cases}                                                       \tag{20}
+\]
+No profile can enter the eight-solution class from a smaller count, since those classes never change. All seven lower counts are independent of $m$.
+
+\head{A composite example.} Consider the profile
+\[
+                  (1,3,3,3,\ 6,9,9,9,9,9).
+\]
+Its pieces normalize to $(1,3,3,3)$ and $(2,5,5,5,5,5)$. The table gives two choices for the first and three for the second. The second starts at offset $m+4$. There are exactly six choices by (2), with the order of equal-weight rows forgotten.
+
+\head{A boundary example.} Prepending a single constant row to $C$ gives
+$(0,2,5,5,5,8,8,8,8)$. Its second piece uses local offset 1 even when $m=0$. There are nine solutions from the outset. Appending a single constant row to $C$ instead gives $(1,4,4,4,7,7,7,7,8)$ and preserves the increase. The location of the cut matters.
+\pp
+
+\sect{19 \quad / \quad CLOSED FORMULAS}{Exact coefficients for one through eight}
+For stable offsets put $A_k=(1-z)H_{k,\st}$ and $R_k=(1-2z)^{1+\oc(k)}F_{k,\st}$. Reading the changes on page 18, adding the constant piece and taking first differences gives
+\[
+\begin{aligned}
+ A_1&=z,& A_2&=z^4,& A_3&=2z^6 .
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ A_4&=z^3-z^4+z^7+z^8,\\
+ A_5&=2z^5-z^6+z^8+z^{10},\\
+ A_6&=z^6+2z^7+z^9+z^{12},\\
+ A_7&=2z^4-2z^5+2z^7-2z^8+z^9+z^{14},\\
+ A_8&=z^5+2z^6-3z^7+z^8+z^9+2z^{11}-z^{12}+z^{16}.
+\end{aligned}
+\]
+By (16), $R_1=1-z$ and $R_k=\sum_{ab=k,\,a>1} A_a R_b(1-2z)^{\oc(a)-1}$. These series give all widths for positive offsets. At offset zero add $z^8 U(z)$ to $F_{8,\st}$ by (20). Write $F_{k,m}=R/(1-2z)^{L+1}$, $L=\oc(k)$. Then
+\[
+       P_{k,m}(n)=\sum_{j=0}^{\deg R}\frac{[z^j]R}{2^j L!}
+                         \prod_{i=1}^L(n-j+i).                    \tag{21}
+\]
+The exact starting width is $\deg R-L$ here. Omitted terms with $n<j\le n+L$ vanish, and one width earlier the last term alone creates a nonzero discrepancy.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$k$ & Start & $d$ & $d\,P_{k,m}(n)$\\
+\midrule
+1 & 1 & 2 & $1$\\
+2 & 4 & 32 & $n-2$\\
+3 & 6 & 64 & $n-4$\\
+4 & 8 & 1024 & $n^2+27n-4$\\
+5 & 10 & 2048 & $53n-160$\\
+6 & 12 & 8192 & $8n^2+17n-210$\\
+7 & 14 & 32768 & $1185n-1772$\\
+8 & 16 & 393216 & $8n^3+696n^2+2947n-16746+768[m=0]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, $f_{8,0}(16)=40\,353$ and $f_{8,1}(16)=40\,225$. The difference $128$ agrees with (20). The observed starts $2k$ for $2\le k\le8$ are individual conclusions of the table. No general onset formula is assumed.
+\pp
+
+\sect{20 \quad / \quad CERTIFICATES}{Exact sign tests and reproduction}
+\head{First implementation.} For a polynomial $p$ of degree at most $d$, put $\Delta p(n)=p(n+1)-p(n)$. For every integer $v\ge0$,
+\[
+                  p(u+v)=\sum_{j=0}^d\binom vj\Delta^j p(u).
+\]
+This is the binomial theorem for the shift operator $1+\Delta$. Thus $p(u)>0$ and nonnegative higher differences certify positivity at all later integers. The first program checks the degree bounds on pages 8--10 with one additional difference as a safeguard. For a nonconstant determinant it chooses the sign making the initial value positive, verifies that value is at least 2 and tests the remaining differences. Constant determinants are checked separately. An undecided final sign aborts the computation.
+
+\head{Second implementation.} For the block on page 17 let $D>0$ be the product of the column multipliers. Accept exactly the two constant polynomials $\pm D$. For the other nonzero polynomials require an absolute constant term of at least $2D$ and weakly matching coefficient signs. Three polynomials needed a translated origin, all for $P=(1,4)$. The checker evaluated 157 extra integer points before the sign tests succeeded.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & First program & Second program\\
+\midrule
+Start of symbolic calculation & 256 & 128\\
+Determinants below that start & 803\,085 & 444\,424\\
+Partial patterns pruned & 4\,996 & 6\,315\\
+Full patterns tested & 1\,725 & 1\,954\\
+Polynomial determinants & 27\,865 & 31\,675\\
+Identically zero & 2\,814 & 3\,120\\
+Identically a unit & 141 & 141\\
+Remaining exclusions & 24\,910 & 28\,414\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reproduction.} In the package root run \fref{checks/fixed.py} and \fref{checks/fixed\_again.py} with Python 3. Both use only integers. They agree on all node lists, including 5\,504 finite width and prefix pairs. The second calculation covers widths 128 through 255 symbolically. The file \fref{fixed-pieces.json} records a solution by first offset, light nodes and the deficits $N-u$ of every hole in $[1,\max(N,x_s)]$. Entries are constant between consecutive recorded starts. Each last interval is unbounded.
+\pp
+
+\sect{21 \quad / \quad SCOPE}{What is checked in Lean}
+All names below belong to \fref{WordBases.Pieces.WindowPoly}. A solution is a finite set of word codes. The script \fref{lean/replay.py} builds the libraries, checks the theorem inventory and exports the dependency closure. The package includes the checker transcripts.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Selected Lean declarations\\
+\midrule
+Row model and slots & \fref{node\_data}, \fref{slots\_le}, \fref{degree\_lower}\\
+Volume and gaps & \fref{volume\_span}, \fref{vacancy\_lower}, \fref{heavy\_dvd}\\
+Uniform bounds & \fref{cost\_choose}, \fref{quadratic\_node}\\
+Stability of sets & \fref{uniform\_stability}, \fref{small\_stability}\\
+Arbitrary positive counts & \fref{factor\_sum}, \fref{factor\_stable}\\
+First change & \fref{Eight.initial\_list}, \fref{Nine.complete\_list}\\
+Infinite family & \fref{extension\_counts}, \fref{many\_growing}\\
+Sign principle & \fref{newton\_guard}, \fref{newton\_constant}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Boundary.} Theorem A and the full list for the eight-row example have unconditional Lean proofs. The degree law and limit law are mathematical arguments in this note. The general exclusion in Theorem C uses the computations on pages 16--21. The Lean implications \fref{sharp\_if\_small}, \fref{growing\_iff} and \fref{eight\_loss\_formula} explicitly assume \fref{SmallPieces}. The scripts do not install their conclusion as a Lean axiom. Nothing here determines the unrestricted four-word count.
+
+\head{Further checks.} Run \fref{python -B checks/nine.py} to regenerate the certificate and check 1\,400 and 7\,560 raw determinants. Run \fref{python -B checks/fixed\_counts.py} for (21), comparison with all 2\,055 profiles through width eight and direct verification of the constructed lists through width ten.
+
+\head{AI assistance.} AI systems assisted with the mathematics, searches for exceptions, Lean developments, scripts, writing and typesetting. This anonymous draft makes no claim of priority or independent peer review.
+
+\head{Context.} [1] R. Ehrenborg and E. Steingr\'imsson, \href{https://doi.org/10.1006/aama.1999.0671}{The excedance set of a permutation}, Adv. Appl. Math. 24 (2000), 284--299. [2] S. N. Kersey, \href{https://arxiv.org/abs/1303.6159}{Invertibility of submatrices of Pascal's matrix and Birkhoff interpolation}, arXiv:1303.6159. [3] The accompanying drafts \fref{word-bases.pdf} and \fref{three-solutions.pdf} give the Gram problem and the earlier small-count results.
+\end{document}

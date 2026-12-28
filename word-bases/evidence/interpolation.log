@@ -1,0 +1,5 @@
+OK  16384 normalized grids, 294912 direct determinants in two coordinates
+OK  16278 wide sets, 272 survived the two endpoint size tests
+OK  2305 point-set/degree pairs, 101764 additional determinants
+OK  320 three-hole grids, largest diameter 5000
+OK  Degree-three counterexample, two-point checks and sparse large diameters.

@@ -1,0 +1,5 @@
+OK: 128 C++ and 128 Rust batches, same totals and sorted lists
+height 8 mixed: 4 after step 10, 0 after step 11, zero after step 12
+height 8 equal: 197 after step 10, 52 after step 11, zero after step 12
+OK: first stage, all periods, Lean literals and exact residues modulo 5601312
+Intermediate stages read from archived outputs. Use --both for a fresh replay.

@@ -1,0 +1,57 @@
+{
+  "adjacent": {
+    "B_determinants": 478192,
+    "max_width": 11,
+    "positive": 68016,
+    "units": [
+      1,
+      2,
+      6,
+      18,
+      53,
+      154,
+      443,
+      1264,
+      3582,
+      10092,
+      28291
+    ]
+  },
+  "maps": {
+    "contractions": 43906,
+    "max_chain": 10,
+    "pairs": 250953
+  },
+  "one_light": {
+    "max_offset": 4,
+    "max_width": 8,
+    "tests": 122349,
+    "units": 760
+  },
+  "positive_offset": {
+    "counts": [
+      65,
+      66
+    ],
+    "light_count": 3,
+    "new_nodes": [
+      [
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ]
+    ],
+    "offsets": [
+      0,
+      1
+    ],
+    "width": 6
+  }
+}

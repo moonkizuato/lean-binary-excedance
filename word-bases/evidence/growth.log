@@ -1,0 +1,7 @@
+Signed cofactors [-11, 6, -9, 22, -75, 329]
+Pulled back through 111 [-1, 0, 0, 1768, 20564, 71064]
+Six rows: 4754 distinct sets, both signed determinants, all 95 cutoffs from 6 to 100.
+Two-row lemma: all 91866 same-weight pairs through ten bits, 9 unit blocks.
+All 169911 five-word candidates through length five: 550 bases.
+Shortened examples: 699 sets, 1722 eligible rows, 204 paired signs and 10 zero slopes.
+Finite growth checks passed. They do not establish the general rank theorem.

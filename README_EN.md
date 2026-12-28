@@ -6,7 +6,11 @@ Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This 
 
 ## Unimodular word bases and first arrivals
 
-The [research checkpoint](word-bases/README.md) contains a standalone Lean project, anonymous drafts and exact checks. It proves the threshold at four heavy rows, an exponential lower bound via displaced reflection and a sharp multiplicity theorem for pairs of marked partitions. The global upper bounds use a separate mathematical argument. The [local replay](word-bases/evidence/replay.log) covers this extension. The root workflow covers the original project.
+The [word-basis directory](word-bases/README.md) contains eleven anonymous drafts, seven offline readers and a standalone project with 3,239 named Lean theorems, including 2,404 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
+
+[![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml) · [Replication guide](word-bases/notes/REPLICATION.md) · [Displaced reflection](word-bases/output/pdf/displaced-reflection.pdf) · [Local six-checker replay](word-bases/evidence/replay.log) · [Download ZIP](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
+
+Unzip the project and open `word-bases/golden.html` to select a width-305 example by rank. The extension workflow checks the manifest, finite tests, compiled environment and one full Lean export replay. The root workflow verifies the original project.
 
 ## Sharp Gram determinants
 

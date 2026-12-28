@@ -1,0 +1,36 @@
+Mixed terminal classes at height 5: 10 inherited (4 with free coordinates), 2 isolated extras.
+Height five, exact agreement with both Lean checks in all twelve stages.
+stage,period,cutoff,modulus,equal,mixed
+1,1,1,2,1052,496
+2,2,1,6,3257,865
+3,4,1,30,5275,829
+4,4,4,48,20162,1547
+5,12,4,819,5288,212
+6,36,4,18981,688,27
+7,72,5,2336,358,34
+8,144,6,1088,420,14
+9,432,6,3822957,14,22
+10,864,7,12416,26,22
+11,1728,8,28508416,26,20
+12,5184,8,133209859689,0,12
+1 2 2 4 5 5: 48 sets, counts at 6..11 bits [30, 42, 48, 48, 48, 48]
+1 2 2 5 5 5: 42 sets, counts at 6..11 bits [6, 24, 30, 36, 36, 42]
+2 2 2 4 5 5: 56 sets, counts at 6..11 bits [30, 42, 56, 56, 56, 56]
+2 2 2 5 5 5: 49 sets, counts at 6..11 bits [6, 24, 35, 42, 42, 49]
+Height six, supplementary computation outside Lean.
+Mixed terminal classes at height 6: 10 inherited (4 with free coordinates), 2 isolated extras.
+stage,period,cutoff,modulus,equal,mixed
+1,1,1,2,7940,2848
+2,2,1,6,23281,4836
+3,4,1,30,47837,4521
+4,4,4,48,290763,12458
+5,12,4,819,78031,1504
+6,36,4,18981,26374,177
+7,72,5,2336,16790,68
+8,144,6,1088,54293,54
+9,432,6,3822957,764,22
+10,864,7,12416,466,22
+11,1728,8,28508416,26,20
+12,5184,8,133209859689,0,12
+Height 5: C++ block coordinates agree at every stage.
+Height 6: C++ block coordinates agree at every stage.

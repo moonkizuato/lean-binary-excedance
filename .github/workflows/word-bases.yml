@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'word-bases/**'
+      - '.gitattributes'
       - '.github/workflows/word-bases.yml'
   pull_request:
     paths:
       - 'word-bases/**'
+      - '.gitattributes'
       - '.github/workflows/word-bases.yml'
   workflow_dispatch:
 
@@ -30,6 +32,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Verify the package manifest and run regression tests
+        working-directory: word-bases
+        run: |
+          python3 checks/integrity.py
+          python3 checks/test_evidence.py
 
       - name: Check exact counts, integer estimates and matrix witnesses
         working-directory: word-bases

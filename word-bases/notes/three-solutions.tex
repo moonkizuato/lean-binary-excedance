@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Three solutions for a prescribed profile of binary words},pdfauthor={},
+  pdfsubject={A reduction to two missing Pascal indices}]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.0pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\nm}[1]{\textsc{#1}}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{U}
+\newcommand{\V}{V}
+\newcommand{\rising}[1]{Y^{\overline{#1}}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\lab}[1]{\textsf{\small\color{mute}#1}}
+\newcommand{\Vn}{\mathcal V}
+\newcommand{\gapset}{\mathcal G}
+\newcommand{\Ln}{\mathcal L}
+\newcommand{\Vol}{D}
+\newcommand{\caseA}{\mathrm A}
+\newcommand{\caseB}{\mathrm B}
+\newcommand{\node}{x}
+\newcommand{\F}{F}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\one}{\boldsymbol{1}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Three solutions for a prescribed profile\\[2pt]of binary words\par}
+\vspace{3pt}
+{\normalsize A reduction to two missing Pascal indices\par}
+
+\head{Abstract.} We classify the weight profiles for which binary words with at most one zero per word give exactly three unordered unimodular bases. The description is valid for every width and every nonnegative offset. A bound for a binomial determinant leaves two missing indices, and Pascal inversion reduces the test to order two. We give a self-contained proof, including the one- and two-solution cases, and specify the corresponding Lean 4 results.
+
+\head{Setup.} Start with $B_j(\eps)=[j=0]$, take $B_{-1}=0$ and, for a bit $d$, set
+\[
+                    B_j(wd)=(j+1)B_j(w)+dB_{j-1}(w).
+\]
+Let $n\ge1$, $m\ge0$ and $c_0\le\cdots\le c_{n-1}$ be integers with $i\le c_i<n$. In row $i$ use a word with $m+c_i$ ones and at most one zero. Omit leading zeros and use the empty word at weight zero. A solution is an unordered set of $n$ such words satisfying
+\[
+                     \left|\det(B_{m+j}(w_i))_{0\le i,j<n}\right|=1.
+\]
+Write $J_m(c)$ for the collection of solutions. Equal-weight rows may be permuted.
+
+\head{Theorem 1.} Cut just after each $i$ with $c_i=i$ and subtract the starting index from each piece. Then $|J_m(c)|=3$ if and only if exactly one piece is nonconstant, that piece has length $N\ge6$, and its entries are
+\[
+\boxed{\quad
+ \caseA_N=(2,N-1,\ldots,N-1)
+ \qquad\mbox{or}\qquad
+ \caseB_N=(2,2,N-1,\ldots,N-1).
+ \quad}
+\]
+All three solutions are present at offset zero. Appending $m$ ones to each word gives the complete list at offset $m$.
+
+\head{Consequences.} There are $(n-4)2^{n-6}$ such profiles for $n\ge6$ and none for $n<6$. The number with at most three solutions is $3(n+8)2^{n-6}$ for $n\ge6$. Any solution arriving strictly after offset zero requires at least four initial solutions.
+\pp
+\sect{01 \quad / \quad COORDINATES}{Binomial rows with a variable range}
+A word of relative weight $h$ has $m+h$ ones. Put $k=0$ for a pure word and otherwise let $k$ count the ones preceding the zero. We use the positive \emph{node} $x=k+1$. Its allowed range and the decimal code of the word are
+\[
+       1\le x\le m+h+1,\qquad
+       \mathrm{code}_m(h,x)=2^{m+h+1}-2^{m+h+1-x}-1 .
+\]
+The expression represents $1^k0\,1^{m+h-k}$, interpreting an initial zero as silent. Increasing $m$ by one appends a final one and leaves the node unchanged.
+
+\head{Lemma 2.} In increasing column order the following ordinary-power row may replace the block row without changing the absolute determinant.
+\[
+           v_{h,x}(j)=
+          \begin{cases}\binom{x}{h+1-j}&0\le j\le h,\\
+                         0&j>h.
+          \end{cases} \tag{1}
+\]
+Only the permitted range of $x$ depends on $m$.
+
+\head{Proof.} Use $R_\eps=Y$ and define
+\[
+        R_{w1}=YR_w,\qquad
+        R_{w0}=Y\big(R_w(Y+1)-R_w(Y)\big).
+\]
+Write $Y^{\overline d}=Y(Y+1)\cdots(Y+d-1)$. If $\wt(w)$ counts ones, the recurrence on page 1 implies
+\[
+      R_w=\sum_{\ell=0}^{\wt(w)}
+           (-1)^{\wt(w)+\ell}B_\ell(w)\,Y^{\overline{\ell+1}} .
+\]
+Indeed the zero operation multiplies $Y^{\overline d}$ by $d$, while multiplication by $Y$ gives $Y^{\overline{d+1}}-dY^{\overline d}$. In degrees $m+1$ through $m+n$ the terms with $\ell<m$ vanish. The remaining monic polynomials give a triangular change of columns with diagonal one. The signs split into row and column signs.
+
+The word above gives
+$Y^{m+h-k+1}\big((Y+1)^{k+1}-Y^{k+1}\big)$.
+Its coefficient of $Y^{m+j+1}$ is (1). \proofend
+
+\head{Cuts.} At a cut after $p$ rows the upper right block vanishes. The lower right block has offset $m+p$ and its relative weights decrease by $p$. The two integer determinants have product of absolute value one exactly when both are units. The weights on either side are disjoint, so a union of two local solutions recovers both. The number of solutions therefore factors across every cut, including for unequal offsets.
+\pp
+\sect{02 \quad / \quad NECESSARY SHAPES}{What three solutions permit}
+Call a piece \emph{whole} if its only cut is at the end. Within each piece we work with local indices and a local offset. Its length is $N$ and its maximum relative weight is $N-1$.
+
+\head{Slots.} Assign weight $h$ to a slot $j\le h$ and use the node $x=h-j+1$. In (1) the first nonzero entry is the one in column $j$. An assignment filling every slot gives a triangular matrix with diagonal one. Such assignments exist because $c_j\ge j$. The trailing run of ones has length $m+j$, so the unordered set recovers each slot. Different assignments always give different solutions.
+
+Let $f_h$ count entries of weight $h$ and $p_h$ count smaller entries. Then
+\[
+                     A(c)=\prod_{h:\,f_h>0}
+                       \binom{h+1-p_h}{f_h}.                 \tag{2}
+\]
+To see this, take weights in increasing order. The $p_h$ used slots are all at most $h$, leaving $h+1-p_h$ slots from which to choose $f_h$.
+
+\head{A whole nonconstant piece.} Each submaximal group ends at $p_h+f_h-1<h$, since this position is not a cut. Thus every submaximal group contributes a factor at least $f_h+1\ge2$. If there are two such groups there are already four solutions. A whole nonconstant piece with at most three solutions must have just one submaximal group. If its weight is $h$ and size $q$, then
+\[
+           1\le q\le h,\qquad h+1\le\binom{h+1}{q}\le3.
+\]
+Only $(h,q)=(1,1),(2,1),(2,2)$ remain. The last two shapes are $\caseA_N,\caseB_N$ with $N\ge4$. For the first, put $T_N=(1,N-1,\ldots,N-1)$ with $N\ge3$.
+
+\head{Why this suffices.} Every piece has at least one solution. A product of positive integers is three precisely when one factor is three and the rest are one. We will show that each constant piece has one solution, $T_N$ has two or four, and $\caseA_N,\caseB_N$ have exactly three for $N\ge6$. Shorter instances of the last two shapes have more than three.
+
+\head{The formal route.} The Lean proof of the shape restriction uses exchanges of unequal weights. A chain of two valid exchanges also permits a three-cycle, yielding a fourth assignment. This proves the needed obstruction without formalizing all of (2).
+\pp
+\sect{03 \quad / \quad HEAVY ROWS}{A sharp bound on the largest node}
+For a whole piece reverse the columns of (1). The $s$ rows of weight $N-1$ are called heavy. In one-based column indices their entries are $\binom{x_i}{j}$, $1\le j\le N$. Sort their nodes so $1\le x_1<\cdots<x_s$. Repeated nodes give a zero determinant. Set
+\[
+                 H=\left(\binom{x_i}{j}\right)_{1\le i,j\le s},
+                 \qquad D_s(x)=|\det H|.
+\]
+
+\head{Lemma 3.} One has $D_s(x)\ge\binom{x_s}{s}$. Equality holds for $x_i=i$ for $i<s$ and any $x_s\ge s$.
+
+\head{Proof.} Scale column $j$ by $j$ and use $j\binom{x_i}{j}=x_i\binom{x_i-1}{j-1}$. In the matrix with columns of orders $0,\ldots,s-1$, translating all nodes by one gives a triangular column change with unit diagonal by Pascal's rule. Translate back until the first node is zero and remove its row and the constant column. With $D_0=1$ we obtain
+\[
+          s!\,D_s(x)=
+           \bigg(\prod_{i=1}^{s}x_i\bigg)D_{s-1}(x_2-x_1,\ldots,x_s-x_1). \tag{3}
+\]
+For $s=1$ the assertion is immediate. For $s\ge2$ put $a=x_1-1$ and $b=x_s-s-a$. Both are nonnegative. The last node of the shorter list is $s-1+b$. Induction and $x_i\ge i+a$ give
+\[
+ s!D_s(x)\ \ge\
+ x_s\prod_{i=1}^{s-1}(i+a)\cdot\binom{s-1+b}{s-1}.
+\]
+For every $i$, $(i+a)(i+b)\ge i(i+a+b)$. Multiplying and cancelling $(s-1)!$ bounds the right side below by
+$x_s\prod_{i=1}^{s-1}(i+a+b)=s!\binom{x_s}{s}$.
+The claimed equality example is triangular. \proofend
+
+\head{Constant pieces.} When all $N$ rows are heavy, $s=N$ and the determinant condition forces $\binom{x_N}{N}\le1$, hence $x_N=N$. The nodes are exactly $1,\ldots,N$. This is the unique solution at every offset. Formula (2) gives a second solution on every whole nonconstant piece, proving the converse for uniqueness.
+\pp
+\sect{04 \quad / \quad DIVISIBILITY}{What a light row can change}
+Write $C_j=(\binom{x_i}{j})_{i=1}^s$, so $H=[C_1,\ldots,C_s]$. Write $H[j:r]$ for $H$ with column $j$ replaced by $C_r$.
+
+\head{Lemma 4.} If $1\le j\le s<r$, then
+\[
+                  D_s\mid \frac{r!}{j!}\det H[j:r].                 \tag{4}
+\]
+\head{Proof.} Let $P_i(X)=X(X-1)\cdots(X-i+1)$. Divide $P_r$ by the monic polynomial $X\prod_{i=1}^s(X-x_i)$. The remainder has integral coefficients, degree at most $s$ and constant term zero. Subtracting monic falling factorials in descending order writes it as an integral combination of $P_1,\ldots,P_s$. Evaluation gives $r!C_r=\sum_i b_i\,i!C_i$ with $b_i\in\Z$. All terms except the one with $i=j$ create a repeated column. Hence $r!\det H[j:r]=b_j\,j!\det H$. \proofend
+
+\head{The end of the row.} A light row of weight $h$ has only its last $h+1$ entries possibly nonzero. These are $w,\binom w2,\ldots,\binom w{h+1}$ for its own node $w$. Multiply that row by $L=\operatorname{lcm}(1,\ldots,h+1)$. Each entry becomes divisible by $w$, since $t\binom wt=w\binom{w-1}{t-1}$. A unit determinant forces $w\mid L$. Thus $w$ is in $\{1,2\}$ for $T_N$ and in $\{1,2,3,6\}$ for $\caseA_N,\caseB_N$.
+
+\head{Expanding in the light rows.} In each case the complementary heavy minor, up to a column permutation, is $H$ or a single replacement.
+\[
+\begin{array}{ccll}
+\toprule
+\mbox{shape}&s&\mbox{possible replacements }(j,r)&\mbox{forced divisibility}\\
+\midrule
+T_N&N-1&(s,s+1)&D_s\mid N\\
+\caseA_N&N-1&(s-1,s+1),(s,s+1)&D_s\mid N(N-1)\\
+\caseB_N&N-2&(s,s+1),(s,s+2)&D_s\mid N(N-1)\\
+\bottomrule
+\end{array}
+\]
+Each multiplier clears every replacement in (4). Thus $D_s$ divides the full determinant times that multiplier. For $T_N$, Lemma 3 gives $x_s\le s+1$. For the other two shapes with $N\ge6$, $s\ge4$ and
+\[
+       D_s\le N(N-1)\le(s+1)(s+2)<\binom{s+3}{s}.
+\]
+Thus $x_s\le s+2$ in both cases.
+\pp
+\sect{05 \quad / \quad INVERSION}{A single missing index}
+For $d\ge x_s$ place the heavy rows in $d$ columns, extending them by binomial entries when needed. The square Pascal matrix $P$ and its inverse, indexed from $1$ to $d$, are
+\[
+                    P_{ij}=\binom ij,\qquad
+                   (P^{-1})_{jt}=(-1)^{j+t}\binom jt.              \tag{5}
+\]
+In the product, factor out $\binom it$ and sum the alternating binomial coefficients of order $i-t$. This gives the identity. Right multiplication by $P^{-1}$ preserves the determinant and turns a heavy row at node $x$ into the coordinate row at $x$.
+
+\head{The case $T_N$.} Here $s=N-1$ and $d=N$. There is one missing heavy index $a\in\{1,\ldots,N\}$. Adjoin the last coordinate row. Expand before and after applying (5) to get
+\[
+                       D_s=\binom Na\le N.
+\]
+Only $a=1,N-1,N$ are possible, since $\binom N2>N$ for $N\ge4$ and these three exhaust the range when $N=3$.
+
+Reinstate the light row of weight one. Up to a sign the full determinant is its transformed entry at $a$, namely
+\[
+                    w\binom{N-1}a-\binom w2\binom Na.
+\]
+The table covers every candidate, even without the offset bounds on nodes.
+\[
+\begin{array}{c|rrr}
+ \toprule
+ w\ \backslash\ a &1&N-1&N\\
+ \midrule
+ 1&N-1&1&0\\
+ 2&N-2&2-N&-1\\
+ \bottomrule
+\end{array}
+\]
+For $N=3$ there are four units. For $N\ge4$ the only units are at $(w,a)=(1,N-1),(2,N)$. All are admissible already at offset zero. Both weight-two shapes already give three assignments by (2). The cut rule now shows that two solutions occur precisely for one $T_N$ of length at least four among otherwise constant pieces.
+
+\head{What changes at weight two.} Increasing the light weight adds a third entry to its row. We can still use (5) with just two missing indices, even when there is only one light row. A single auxiliary coordinate row accounts for the difference.
+\pp
+\sect{06 \quad / \quad TWO MISSING INDICES}{Two determinants of order two}
+Assume $N\ge6$ for $\caseA_N$ or $\caseB_N$. Take $d=s+2$, so $d=N+1$ or $N$, respectively. Write $1\le a<b\le d$ for the two indices absent from the heavy nodes.
+
+\head{The volume test.} Adjoin the two final coordinate rows to the extended heavy rows. The enlarged determinant has absolute value $D_s$ by expansion in these rows. After (5) the heavy rows remove every column except $a,b$. Dropping row and column signs gives
+\[
+ D_s=\left|\det\bmat{\binom{d-1}a&\binom{d-1}b\\
+                         \binom da&\binom db}\right|
+     =\frac{b-a}{d}\binom da\binom db.                           \tag{6}
+\]
+The second equality uses $d\binom{d-1}t=(d-t)\binom dt$.
+
+\head{The unit test.} Define the signed response of a light row by
+\[
+       F_w(t)=w\binom{N-2}t-\binom w2\binom{N-1}t+\binom w3\binom Nt.
+\]
+For $\caseA_N$, extend the light row by a zero and append the last coordinate row. This padding preserves the absolute determinant. For $\caseB_N$ take the two light nodes in order $u<v$. In each case apply (5) and remove the coordinate pivots. Up to a sign the determinant is
+\[
+  \begin{array}{ll}
+  \caseA_N & \ds \binom da F_w(b)-\binom db F_w(a),\\[3pt]
+  \caseB_N & F_u(a)F_v(b)-F_u(b)F_v(a).
+  \end{array}                                                     \tag{7}
+\]
+Here $\binom it=0$ for $t>i$. Dropping signs is legitimate because the alternating factors in (5) split into row and column signs.
+
+\head{Eliminating six.} For $\caseB_N$ the row $F_6$ is congruent to $F_1$ modulo $5$, to $3F_2$ modulo $4$, and to $2F_3$ modulo $9$. Thus pairing it with any other allowed row precludes a unit. For $\caseA_N$ with $b=d$ the absolute value is $|F_w(a)|$. Since
+\[
+ F_6(a)=6\binom{N-2}a-15\binom{N-1}a+20\binom Na\ge5\binom Na,
+\]
+six is excluded here as well. We next rule out $b<d$ for this shape.
+\pp
+\sect{07 \quad / \quad EXCLUSION}{Forcing the missing indices to the ends}
+By Lemma 4 and (6) we need
+\[
+                (b-a)\binom da\binom db\le d^2(d-1),
+                \qquad d\ge6.                                   \tag{8}
+\]
+Here and below, a lower bound for binomial coefficients on an interval follows by symmetry and the consecutive ratio $(d-t)/(t+1)$.
+
+\head{Both indices below $d$.} If $2\le a<b\le d-2$, the left side of (8) is at least $\binom d2^2>d^2(d-1)$. Hence $a=1$ or $b=d-1$. Reflection $(a,b)\mapsto(d-b,d-a)$ preserves (8), so first take $a=1$. Now $D_s=(b-1)\binom db$. For $3\le b\le d-3$ this is at least $2\binom d3>d(d-1)$, and for $b=d-2$ it is $(d-3)\binom d2>d(d-1)$. Only the pairs
+\[
+                     (1,2),\qquad (1,d-1),\qquad(d-2,d-1)
+\]
+survive, including the reflections. In each pair both $2\binom da$ and $2\binom db$ are multiples of $d$. A unit in the first line of (7) would force $d\mid2$. This disposes of all three pairs for $\caseA_N$.
+
+\head{The last index missing.} For $b=d$, equation (6) gives $D_s=\binom{d-1}a$. If $d\ge11$, then $\binom{d-1}3>d(d-1)$, since $(d-2)(d-3)>6d$. It follows that $a\le2$ or $a\ge d-3$.
+
+There is no middle index for $d=6$. For $7\le d\le10$ the table gives the smallest \emph{positive} absolute value in (7) for $3\le a\le d-4$ and $b=d$. Each entry needs only $3(d-6)$ substitutions. Use $w=1,2,3$ or $1\le u<v\le3$, respectively, by page 7.
+\[
+\begin{array}{c|rrrr}
+\toprule
+ d&7&8&9&10\\
+\midrule
+\caseA_{d-1}&2&5&5&7\\
+\caseB_d&10&5&14&14\\
+\bottomrule
+\end{array}
+\]
+For example, at $d=7$, $a=3$ gives absolute values $4,2,2$ and $0,10,0$. Zeros also fail the unit test. We may therefore restrict to $a\in\{1,2,d-3,d-2,d-1\}$ whenever $b=d$.
+\pp
+\sect{08 \quad / \quad RECONSTRUCTION}{The three surviving choices}
+For compactness put
+\[
+ x=N-3,\quad P=\binom{N-2}2,\quad Q=\binom{N-3}2,\quad
+ R=\binom{N-1}2,\quad S=\frac{(N-2)(N-5)}2 .
+\]
+Each is at least two for $N\ge6$. The following tables are direct substitutions in (7), with unit entries in bold.
+
+\head{One light row.} For $\caseA_N$ we have $b=d=N+1$. The signed values below are $F_w(a)$, the negatives of the first line of (7).
+\[
+\begin{array}{c|rrr}
+\toprule
+ a\ \backslash\ w&1&2&3\\
+\midrule
+ 1&x+1&x&x\\
+ 2&P&S&Q\\
+ N-2&\mathbf{1}&-x&Q\\
+ N-1&0&\mathbf{-1}&x\\
+ N&0&0&\mathbf{1}\\
+\bottomrule
+\end{array}
+\]
+The heavy nodes are $1,\ldots,N$ with $N-3+w$ removed, one choice for each $w$ in $\{1,2,3\}$.
+
+\head{Two light rows.} For $\caseB_N$, $d=N$. Now take the second line of (7) with the indicated ordered light nodes.
+\[
+\begin{array}{c|rrr}
+\toprule
+ (a,b)\ \backslash\ (u,v)&(1,2)&(1,3)&(2,3)\\
+\midrule
+ (1,2)&-R&-P&x\\
+ (1,N-1)&-(x+1)&x(x+1)&x(x+1)\\
+ (1,N)&0&x+1&x\\
+ (2,N)&0&P&S\\
+ (N-3,N)&0&x+1&-S\\
+ (N-2,N-1)&\mathbf{-1}&x&-P\\
+ (N-2,N)&0&\mathbf{1}&-x\\
+ (N-1,N)&0&0&\mathbf{-1}\\
+\bottomrule
+\end{array}
+\]
+Remove $N-3+u$ and $N-3+v$ from $1,\ldots,N$. The three possible pairs give the three solutions.
+
+In both shapes the light nodes are at most three and the heavy nodes at most $N$. Every surviving choice is therefore admissible at offset zero. Different choices give different sets because their light words differ. The unrestricted node tests leave no further choice at any offset.
+\pp
+\sect{09 \quad / \quad BOUNDARY CASES}{Short pieces and a six-row example}
+\head{Finishing the proof of Theorem 1.} For $N=4,5$, Lemmas 3 and 4 still apply. Put
+\[
+                 L=\max\{z\ge s:\binom zs\le N(N-1)\}.
+\]
+Choose $q=N-s$ distinct light nodes from $\{1,2,3,6\}$ and $s$ distinct heavy nodes from $\{1,\ldots,L\}$. For each pair of subsets form (1) and retain exactly the determinants of absolute value one. The complete finite calculation is
+\[
+\begin{array}{c|rrr|rr}
+\toprule
+ \mbox{shape}&s&L&\mbox{trials}&\mbox{units}&\mbox{units at }m=0\\
+ \midrule
+ \caseA_4&3&5&40&7&7\\
+ \caseB_4&2&5&60&9&9\\
+ \caseA_5&4&6&60&5&5\\
+ \caseB_5&3&6&120&5&5\\
+ \bottomrule
+\end{array}
+\]
+The last column restricts light nodes to at most three and heavy nodes to at most $N$. For the theorem one needs only four witnesses per row. The Lean proof verifies four directly and lifts them to all offsets. The exact short totals use the accompanying integer enumeration.
+
+This rules out all remaining short pieces. Multiplying across cuts proves the equivalence. The local lists already work at local offset zero. At a piece starting at $p$, append $p$ ones for the original profile and a further $m$ ones for offset $m$. This gives the full list. \proofend
+
+\head{Example.} Take $c=(2,2,5,5,5,5)$ and $m=2$. The holes in the heavy nodes are the light nodes shifted by three. Reading the words in the displayed order gives the determinant of the original $B$ matrix in the last column.
+\[
+\begin{array}{cc|rrrrrr|r}
+\toprule
+ (u,v)&(a,b)&\multicolumn{6}{c|}{\mbox{decimal word codes}}&\det B\\
+\midrule
+ (1,2)&(4,5)&15&23&127&191&223&251&1\\
+ (1,3)&(4,6)&15&27&127&191&223&247&-1\\
+ (2,3)&(5,6)&23&27&127&191&223&239&1\\
+\bottomrule
+\end{array}
+\]
+For instance, node $2$ at weight $4$ gives $10111$ and node $3$ gives $11011$. These are $23$ and $27$ in the last row. The first two entries alone identify which of the three solutions was chosen.
+\pp
+\sect{10 \quad / \quad ENUMERATION}{Counting profiles and tracking offsets}
+Let $U_n,V_n,W_n$ count profiles with one, two and three solutions. We include the empty profile with $U_0=1$, $V_0=W_0=0$. The classification makes these counts independent of $m$.
+
+\head{A first-cut identity.} For a prime $p$, write $P_{p,m}(n)$ for the number of profiles with $p$ solutions and $H_{p,m}(r)$ for the number of whole profiles of length $r$ with $p$ solutions. For $n\ge1$ one has
+\[
+ P_{p,m}(n)=\sum_{r=1}^n\big(
+   P_{p,m+r}(n-r)+H_{p,m}(r)\,U_{n-r}\big).                    \tag{9}
+\]
+Indeed a product equal to $p$ has exactly one factor $p$ and all other factors one. The first piece is either the unique constant piece of its length or one of the $H_{p,m}(r)$ possibilities. The suffix starts at offset $m+r$. This shift in the first term needs no stability assumption.
+
+\head{Generating functions.} Write $U,V,W$ for the corresponding ordinary generating functions. A constant piece is available at each positive length. A profile with two or three solutions has an arbitrary sequence of constant pieces on either side of its one exceptional piece. Thus
+\[
+ U(z)=\frac{1-z}{1-2z},\qquad V(z)=\frac{z^4U(z)^2}{1-z},\qquad
+ W(z)=\frac{2z^6U(z)^2}{1-z}=2z^2V(z).
+\]
+In particular $U_n=2^{n-1}$ for $n\ge1$. We have $V_n=0$ below four, $V_4=1$ and $V_n=(n-2)2^{n-5}$ for $n\ge5$. There are no three-solution profiles below six. For $n\ge6$ we obtain
+\[
+  \boxed{\quad W_n=(n-4)2^{n-6},\qquad
+      U_n+V_n+W_n=3(n+8)2^{n-6}.\quad}
+\]
+For example, width eight has $128+48+16=192$ profiles with at most three solutions. Width twelve has $2048+1280+512=3840$.
+
+\head{Late solutions.} The classifications show that whenever a profile has at most three solutions at any offset, its complete list at every offset comes from appending ones to the list at zero. Consequently any genuinely new set at a positive offset requires at least four sets at zero. The converse fails, as $T_3$ shows.
+\pp
+\sect{11 \quad / \quad VERIFICATION}{What the proofs and the checks cover}
+\head{Lean 4.} The main results belong to \fref{WordBases.Pieces.WindowPoly}. Their source is under \fref{lean/WordBases/}. The classification has no width cutoff. The development works with finite sets of decimal codes, so equality forgets the order of rows. A code records the usual integer value of a binary word.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Selected theorem names\\
+\midrule
+Heavy determinant & \fref{volume\_span}, \fref{scaled\_minor}\\
+End minors & \fref{first\_dvd}, \fref{second\_dvd}\\
+Two missing indices & \fref{missing\_det}, \fref{missing\_product}, \fref{volume\_ends}\\
+Signed responses & \fref{first\_match}, \fref{second\_match}\\
+Complete lists & \fref{mono\_list}, \fref{double\_list}\\
+Classification & \fref{single\_three\_iff}, \fref{three\_iff\_le}\\
+Offsets & \fref{three\_stable}, \fref{late\_needs\_four}\\
+First cut and counts & \fref{prime\_sum}, \fref{three\_count}, \fref{three\_vs\_two}\\
+At most three & \fref{atMostThree\_count}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Independent calculations.} From the package root run \fref{python -B checks/three.py}. This checks the four short enumerations, compares missing-index tests with full determinants and verifies the small lists against the separate catalogue through eight rows. Add \fref{--through 12} for a longer test of the construction. In \fref{few.html}, select the three-solution example to inspect page 10 one set at a time. The reproduction guide in \fref{notes/REPLICATION.md} describes the Lean build and kernel checks.
+
+\head{Scope and related drafts.} The companion notes \emph{One or two bases from binary words with at most one zero} and \fref{word-bases.pdf} give a shorter proof for the first two counts and a broader setting. This note concerns only the stated one-zero restriction. It does not classify arbitrary words or all profiles with four solutions. No claim of historical priority or independent peer review is made.
+
+\head{AI assistance.} AI systems assisted with the conjectures, derivations, search for counterexamples, Lean proofs, verification scripts, English text and typesetting. The included source and logs make the formal and numerical claims separately checkable. The explanation and its correspondence to the formal statements remain open to human review.
+\end{document}

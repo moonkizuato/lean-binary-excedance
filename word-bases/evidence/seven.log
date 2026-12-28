@@ -1,0 +1,6 @@
+OK: 44 stage records, screen 220717563218181944430616803502800, all periods and first steps
+OK: 19 Lean entries, exact final residues, no survivor
+height 6, cpp: every stage, checksum and final class agrees
+height 6, rust: every stage, checksum and final class agrees
+height 7, cpp: every stage, checksum and final class agrees
+height 7, rust: every stage, checksum and final class agrees
