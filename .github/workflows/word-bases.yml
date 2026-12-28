@@ -70,9 +70,10 @@ jobs:
           lake --version
           python3 --version
           mapfile -t modules < <(
-            awk '/^(public )?import Mathlib\./ {print $NF}' SequenceProofs/*.lean Sharp/*.lean WordBases/*.lean | sort -u
+            awk '/^(public )?import Mathlib\./ {sub(/\r$/, ""); print $NF}' SequenceProofs/*.lean Sharp/*.lean WordBases/*.lean | sort -u
           )
           test "${#modules[@]}" -gt 0
+          printf 'Caching %s distinct mathlib imports\n' "${#modules[@]}"
           lake exe cache get "${modules[@]}"
 
       - name: Build, check declarations and replay all roots with leanchecker
