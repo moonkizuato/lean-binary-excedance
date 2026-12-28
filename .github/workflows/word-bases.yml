@@ -1,0 +1,80 @@
+name: Verify word bases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'word-bases/**'
+      - '.github/workflows/word-bases.yml'
+  pull_request:
+    paths:
+      - 'word-bases/**'
+      - '.github/workflows/word-bases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: word-bases-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check exact counts, integer estimates and matrix witnesses
+        working-directory: word-bases
+        run: |
+          python3 checks/golden.py
+          python3 checks/sparse.py
+          python3 checks/concentration.py
+          python3 checks/shift_raw.py --quick
+          python3 checks/shift.py
+          python3 checks/shift_threshold.py
+          python3 checks/shift_counts.py --native
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install elan v4.5.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Get the pinned toolchain and mathlib cache
+        working-directory: word-bases/lean
+        run: |
+          lean --version
+          lake --version
+          python3 --version
+          mapfile -t modules < <(
+            awk '/^(public )?import Mathlib\./ {print $NF}' SequenceProofs/*.lean Sharp/*.lean WordBases/*.lean | sort -u
+          )
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+
+      - name: Build, check declarations and replay all roots with leanchecker
+        working-directory: word-bases/lean
+        run: python3 -u replay.py

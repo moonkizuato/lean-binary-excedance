@@ -2,6 +2,8 @@
 
 **研究阶段稿 · Binary word bases and first arrivals**
 
+[![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml)
+
 从二进制词构成的行列式出发，把矩阵向右平移一列，哪些行列式为 ±1 的词集是第一次出现的？这里给出可检验的构造、计数和边界。论文保留匿名审阅稿格式，末页说明 AI 辅助范围。尚未确认历史首创性，也未经独立同行评审。
 
 ## 一分钟看结果
@@ -28,7 +30,7 @@ $$
 
 ## English summary and replication
 
-This directory contains a standalone Lean project with its own pinned dependencies. It includes the supporting results from the parent repository so the proof export can be replayed as a whole. The root workflow and this local verification have different scopes.
+This directory contains a standalone Lean project with its own pinned dependencies. It includes the supporting results from the parent repository so the proof export can be replayed as a whole. The [extension workflow](../.github/workflows/word-bases.yml) runs the finite checks and the default Lean proof replay. The six-checker run and the additional fresh replay are local. The original root workflow stays separate.
 
 For each interlacing key $1\le t_1<y_1\le\cdots\le t_H<y_H\le N+1$, let $y_0=0$. A first arrival corresponds exactly to a key whose score satisfies
 
