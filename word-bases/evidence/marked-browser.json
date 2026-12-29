@@ -1,6 +1,6 @@
 {
   "protocol": "file:",
-  "links": 8,
+  "links": 11,
   "viewports": [
     320,
     360,
@@ -19,6 +19,7 @@
   "distinctSpacings": 162,
   "brackets": 16,
   "changes": 161,
+  "trials": 3802,
   "requests": [],
   "errors": []
 }

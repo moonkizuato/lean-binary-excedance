@@ -41,6 +41,9 @@ PAPERS = {
             "Small weights",
             "Even Pascal widths",
             "The improvement",
+            "A single spacing test",
+            "Finite norm estimates",
+            "Separating base and weight",
             "Evidence and scope"
         ]
     ]

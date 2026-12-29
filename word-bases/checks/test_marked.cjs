@@ -66,10 +66,15 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
   assert.deepEqual(finite,moments);
   const braces=csv('spacing-rates.csv').filter(([a,b])=>(a*1000)%b===0);
   const proof=await p.evaluate(ref=>{
-   const found=new Set();let last=Infinity,changes=0;
+   const found=new Set();let last=Infinity,changes=0,trials=0;
    for(let a=100;a<=2000;a++){
     const r=optimum(a);
     if(!r.ok||r.k>last||r.k>270)throw Error('spacing '+a);
+    for(const [p,above] of [[r.lo,false],[r.lo+1n,true]]){
+     const trial=trialTest(a,p);
+     if(trial.k!==r.k||above!==(trial.sign===1)||decimalBase(fixed12(p))!==p)throw Error('trial '+a);
+     trials++;
+    }
     if(Number.isFinite(last)&&last!==r.k)changes++;
     last=r.k;found.add(r.k);
     const d=weigh(catalogue(3),a);
@@ -81,9 +86,37 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
     const u=optimum(a*1000/b);
     if(u.k!==k||u.lo!==BigInt(lo)||hi!==lo+1)throw Error('bracket '+a+'/'+b);
    }
-   return {weights:1901,distinctSpacings:found.size,brackets:ref.length,changes};
+   return {weights:1901,distinctSpacings:found.size,brackets:ref.length,changes,trials};
   },braces);
   assert.equal(proof.distinctSpacings,162);
+  assert.equal(proof.trials,3802);
+  const input=at('trial');
+  await at('trialDemo').click();
+  assert.equal(await read('verdict'),'上界不成立');
+  assert.match(await read('trialSign'),/k = 9 · R\(9\) < 0/);
+  assert.match(await read('trialText'),/最优间距是 8/);
+  await at('trialLo').click();
+  assert.equal(await input.inputValue(),'1.105121496558');
+  assert.equal(await read('verdict'),'上界不成立');
+  await at('trialHi').click();
+  assert.equal(await input.inputValue(),'1.105121496559');
+  assert.equal(await read('verdict'),'上界成立');
+  await p.locator('[data-z="1000"]').click();
+  await at('trialLo').click();
+  assert.equal(await read('verdict'),'恰好达到最优增长率');
+  assert.equal(await input.inputValue(),'2.000000000000');
+  for(const s of ['','1','1.00099','-2','1e-2','10.001',' 1,2','NaN','1.2345678901234']){
+   await input.fill(s);
+   assert.equal(await input.getAttribute('aria-invalid'),'true',s);
+   assert.equal(await read('trialSign'),'');
+  }
+  for(const s of ['1.001','1.001000000001','2.','10.000000000000']){
+   await input.fill(s);
+   assert.equal(await input.getAttribute('aria-invalid'),'false',s);
+  }
+  await at('trialHi').click();
+  await at('why').locator('summary').click();
+  assert.equal(await at('why').getAttribute('open'),'');
   await at('n').selectOption('6');assert.equal(await p.locator('#target option').count(),3975);
   const viewports=[320,360,390,414,640,768,820,1024,1370,1680];
   for(const width of viewports){

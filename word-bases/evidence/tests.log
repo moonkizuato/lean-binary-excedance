@@ -116,9 +116,23 @@ test_shift_raw_catalogue (__main__.ShiftChecks.test_shift_raw_catalogue) ... ok
 test_shift_reader (__main__.ShiftChecks.test_shift_reader) ... ok
 test_shift_signed_paper_table (__main__.ShiftChecks.test_shift_signed_paper_table) ... ok
 test_shift_slack_and_defects (__main__.ShiftChecks.test_shift_slack_and_defects) ... ok
+test_append_subfamily (__main__.SpacingProofs.test_append_subfamily) ... ok
+test_detect_changed_rate (__main__.SpacingProofs.test_detect_changed_rate) ... ok
+test_detect_changed_witness (__main__.SpacingProofs.test_detect_changed_witness) ... ok
+test_fraction_trial (__main__.SpacingProofs.test_fraction_trial) ... ok
+test_lean_rate_rows (__main__.SpacingProofs.test_lean_rate_rows) ... ok
+test_lean_switch_rows (__main__.SpacingProofs.test_lean_switch_rows) ... ok
+test_padding_all_lengths (__main__.SpacingProofs.test_padding_all_lengths) ... ok
+test_pivot_invalid_inputs (__main__.SpacingProofs.test_pivot_invalid_inputs) ... ok
+test_pivot_search (__main__.SpacingProofs.test_pivot_search) ... ok
+test_pivot_vs_direct (__main__.SpacingProofs.test_pivot_vs_direct) ... ok
+test_polynomial_identities (__main__.SpacingProofs.test_polynomial_identities) ... ok
+test_real_limit_statement (__main__.SpacingProofs.test_real_limit_statement) ... ok
+test_real_scope (__main__.SpacingProofs.test_real_scope) ... ok
+test_trial_browser (__main__.SpacingProofs.test_trial_browser) ... ok
 
 ----------------------------------------------------------------------
-Ran 118 tests in 9.155s
+Ran 132 tests in 13.589s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

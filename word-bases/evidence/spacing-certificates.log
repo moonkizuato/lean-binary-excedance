@@ -1,0 +1,3 @@
+OK  20 rate brackets and unique spacings. Both endpoints retested by the single-spacing rule.
+OK  32 switches. Both rate and weight enclosed at scale 10^12 using witnesses at scale 10^21.
+OK  52 CSV rows match the explicit Lean lists. Run replay.py for proof checking.

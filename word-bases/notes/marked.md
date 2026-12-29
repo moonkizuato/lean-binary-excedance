@@ -49,6 +49,24 @@ $$
 
 因此当 $z_1\le z<r$ 时，全 2 有最快的增长率，却不能在每个长度都获胜。取 $z<z_1$ 后最优间距逐级增加。[增长率稿](../output/pdf/spacing-rates.pdf)第 6 至 9 页还给出了最优向量的结构、按余数类收敛的首项，以及 $z$ 趋于零时 $\log\rho=z^2/e+2z^4/e^3+O(z^6)$。
 
+## 用一个间距检验所有长度
+
+在读本的第三栏输入候选底数 $b>1$，问题是对每个正整数 $n$ 和每个长度为 $n$ 的向量，是否都能保证 $F(v,z)\le b^n$。可以先只看 $b$。定义
+
+$
+Q_j=(j(b-1)-1)b^{j+1}+2(b^2-1),\qquad
+R_j=b^{2j}-z^2(jb^j+2).
+$
+
+由于 $Q_{j+1}-Q_j=(j+1)(b-1)^2 b^{j+1}>0$，从 1 开始找首个 $Q_k\ge0$ 的间距即可。最迟到 $\lceil 1/(b-1)\rceil$ 就能找到。此时只需比较一次 $R_k$ 和 0。
+
+- 若 $R_k\ge0$，利用 $R_{j+1}=b^2R_j+z^2Q_j$ 向两端逐步推得每一个 $R_j\ge0$，从而得到所有长度的上界。等号 $R_k=0$ 意味着 $b=\rho(z)$。
+- 若 $R_k<0$，上面的等距构造能使 $F(v,z)/b^n$ 任意大。即便给候选上界乘一个固定常数，仍然不够。
+
+例如 $b=11/10$，乘 $10^{j+2}$ 后的 $Q_8,Q_9$ 分别为 $-515895382$ 和 $16062575399$。再代入 $z=1/2$ 得到 $R_9<0$。检验间距 9 由候选底数选出，而这个权重的实际最优间距为 8，增长率落在 $[1.105121496558,1.105121496559)$。
+
+[Lean 中的单间距判据](../lean/WordBases/FoldSpacePivot.lean)适用于任意满足阿基米德性质的线性有序域，包括有理数。[分段拼接](../lean/WordBases/FoldSpaceConcatenation.lean)和[任意长度下界](../lean/WordBases/FoldSpaceAllLengths.lean)给出正的统一常数。[极限定理](../lean/WordBases/FoldSpaceLimit.lean)以正实数的正整数次方根为基础，给出逐个 $\varepsilon$ 的收敛断言。
+
 ## 和行列式的关系
 
 [错位反射导读](golden.md)中的符号和把第 $j$ 位与第 $N-j$ 位折在一起。偶数宽度相加，奇数宽度相减。这里求出的 $\rho$ 仅描述相加时一个完整局部向量的最大总权重。向量代入二项式后，不同向量还可能得到相同的分数。
@@ -57,8 +75,9 @@ $$
 
 ## 如何复核
 
-- Lean 直接核验[共同切点](../lean/WordBases/FoldMomentCells.lean)、[任意段](../lean/WordBases/FoldMomentHeight.lean)、[有理数权重至少为 1](../lean/WordBases/FoldMomentTilt.lean)与[有理数的递推](../lean/WordBases/FoldMomentRecurrence.lean)。全权重分界、间距公式、稳定性及极限仍为纸面证明。
+- Lean 直接核验[共同切点](../lean/WordBases/FoldMomentCells.lean)、[任意段](../lean/WordBases/FoldMomentHeight.lean)、[有理数权重至少为 1](../lean/WordBases/FoldMomentTilt.lean)与[有理数的递推](../lean/WordBases/FoldMomentRecurrence.lean)。[权重至少为 1 的实数结论](../lean/WordBases/FoldSpaceMixture.lean)、[正实数下的间距分界](../lean/WordBases/FoldSpacePhases.lean)也已证明。有限长度的完整分界、稳定性、周期首项、小权重展开和带权偶数宽度上界仍为纸面论证。
 - [两套枚举](../checks/marked.py)分别使用 Python 与 [C++](../checks/marked.cpp)。[完整表](../evidence/marked-moments.csv)按长度汇总至 10。表中 $4/5$ 的两列已乘 $5^{2n}$。
 - [临界点程序](../checks/marked_threshold.py)用整数检查[归纳不等式](../evidence/marked-threshold.csv)，另枚举[带起始偏移的短向量](../evidence/marked-active.csv)。偏移是当前格到两条未完区段起点的距离。
 - [间距程序](../checks/spacing.py)逐项检查转移矩阵和首尾双切的下界构造。[20 个权重](../evidence/spacing-rates.csv)及[前 32 个分界点](../evidence/spacing-crossings.csv)的上下界均以 $10^{-12}$ 为单位。
+- [整数核对程序](../checks/spacing_certificates.py)比较表格与 Lean 的[权重列表](../lean/WordBases/FoldSpaceSamples.lean)、[分界列表](../lean/WordBases/FoldSpaceTables.lean)。每个分界先用分母 $10^{21}$ 的两个相邻有理数夹住增长率，再确定权重。读本只对滑块值计算，命令行另接受正分数和有限小数。
 - [英文复现说明](REPLICATION.md)包含重放命令。形式化核验、程序检验及匿名稿的数学论证各有范围，均不能单独确认历史优先权。

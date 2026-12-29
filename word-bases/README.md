@@ -14,9 +14,13 @@ For a guided tour in English, see the [replication guide](notes/REPLICATION.md).
 |---|---|---|
 | 任选若干个共同切点或任意段 | 每一阶组合计数都由全 2 达到最大。只有长度 2 选 1 个共同切点时，另有 $(1,3)$ 和 $(3,1)$ 并列 | [共同切点](lean/WordBases/FoldMomentCells.lean) · [任意段](lean/WordBases/FoldMomentHeight.lean) · [逐阶表](evidence/marked-moments.csv) |
 | 全 2 何时对每个长度都最大 | 当且仅当 $z\ge\sqrt{\sqrt3-1}\approx0.855600$。分界处只有长度 3 多出 $(3,0,3)$ | [14 页证明](output/pdf/marked-cuts.pdf) · [整数不等式](evidence/marked-threshold.csv) · [反例多项式](lean/WordBases/FoldMomentExamples.lean) |
-| 哪种排列增长最快 | 最大总权重的指数增长率等于 $\max_{k\ge1}\Lambda(k)^{1/k}$，其中 $\Lambda(k)$ 是 $X^2=kz^2X+2z^2$ 的正根。间距 1 从约 $0.697814$ 起最优 | [12 页证明](output/pdf/spacing-rates.pdf) · [前 32 次变化](evidence/spacing-crossings.csv) · [精确区间](evidence/spacing-rates.csv) |
+| 哪种排列增长最快 | 最大总权重的指数增长率等于 $\max_{k\ge1}\Lambda(k)^{1/k}$，其中 $\Lambda(k)$ 是 $X^2=kz^2X+2z^2$ 的正根。间距 1 从约 $0.697814$ 起最优 | [15 页证明](output/pdf/spacing-rates.pdf) · [Lean 极限](lean/WordBases/FoldSpaceLimit.lean) · [前 32 次变化](evidence/spacing-crossings.csv) · [精确区间](evidence/spacing-rates.csv) |
 
-上述增长率只涉及相加后指定完整向量的拆法。整体新增数的精确增长率仍未确定。两类组合计数、[至少为 1 的有理权重](lean/WordBases/FoldMomentTilt.lean)和三格反例已有 Lean 证明。低权重区间的充分性、间距、稳定性、极限和带权偶数宽度的改进上界为纸面证明。
+[实数极限](lean/WordBases/FoldSpaceLimit.lean)和[间距分类](lean/WordBases/FoldSpacePhases.lean)已由 Lean 证明，覆盖全部正实权重和任意长度。每个正整数间距都有自己的最优区间。分界点恰好有两个相邻间距并列。首个分界在 0.697814180685 和 0.697814180686 之间。[20 个权重](lean/WordBases/FoldSpaceSamples.lean)和[32 个分界](lean/WordBases/FoldSpaceTables.lean)均有整数证书。
+
+**试一个上界。** 在读本第三栏输入候选底数，或运行 `python -B checks/spacing_certificates.py --trial 1/2 1.1`。当 $z=1/2$ 时，真实最优间距是 8。要否定 $1.1^n$ 是统一上界，检查间距 9 就够了。这个[单间距判据](lean/WordBases/FoldSpacePivot.lean)同时排除任意固定倍数的上界。证明见增长率稿第 12 页。
+
+[有限最值](lean/WordBases/FoldSpaceMixture.lean)在权重至少为 1 时也已覆盖实数。低权重下的完整有限最值分界、最优向量的形状、按余数类收敛的首项和带权偶数宽度的改进上界仍为纸面证明。间距公式计算的是指定向量的有序拆法，整体新增数的精确增长率仍未确定。
 
 ## 新增解能有多少
 
@@ -278,7 +282,7 @@ $$
 
 四词等权的逻辑链在 [Census](lean/WordBases/Census.lean)、[Residue](lean/WordBases/Residue.lean)、[Transfer](lean/WordBases/Transfer.lean)、[Certificate](lean/WordBases/Certificate.lean) 中。内核检查所有任意长输入如何投到有限类，以及 16 类尚有自由零串的余数为什么无解。余下 21 类与名单匹配。有限枚举的执行结果保存在 [lean-census.log](evidence/lean-census.log)。整条证明没有通过引入自定义公理来消去这个计算前提。
 
-[六路重放日志](evidence/replay.log) 涵盖 483 个模块和 3,335 条具名定理，含原项目 835 条和 WordBases 的 2,500 条。审计文件逐项列出 1,744 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
+[六路重放日志](evidence/replay.log) 涵盖 525 个模块和 3,527 条具名定理，含原项目 835 条和 WordBases 的 2,692 条。审计文件逐项列出 1,936 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
 
 ## 如何复算
 
@@ -319,6 +323,7 @@ python -B checks/concentration.py
 python -B checks/marked.py
 python -B checks/marked_threshold.py
 python -B checks/spacing.py
+python -B checks/spacing_certificates.py
 ```
 
 第一条读取保存的 209 条带符号记录，并重算 79 个非孤立类的多项式、560 次整除性提升和有理数间距证书。它还从原始排列定义重算 420 个矩阵元素，检验 146 个行列式。第二条检查反例输入、数据与页面一致性、排列计数和截断坐标。第三条检查前缀与六词构造，第四条独立生成并核对权重排列、标准解与替换组合。第五条从三词名单重新构造[每种权重下的示例](evidence/thresholds.csv)，检查无序去重、长度上限和两种行列式。第六条检查 [47 份证书和末段统计](evidence/directions.log)，第七条复算[插入计数和增长率](evidence/packing.log)。第八条核对高度 5 的两套筛选和全部 195 组六词解。第九条复现五至九词短段名单。第十和第十一条复查周期、首轮、末轮和 Lean 名单，高度 8 另核对全部 256 份原始输出。第十二条核对长度分布、首项误差和网页统计。第十三条复核首个零串问题的前缀分类和固定行搜索。第十四条检验两个短词的条件与每词至多两个零的三行结论，第十五条核对[八行以内的单零目录](evidence/single-counts.csv)。
@@ -329,7 +334,7 @@ python -B checks/spacing.py
 
 第二十五条重算[三重行证书与镜像构造](evidence/shift-certificate.log)。第二十六条重算[全部小型行列式](evidence/shift-raw.log)，加 `--quick` 可先看 $N+m\le9$ 的部分。第二十七条检查[同一宽度的构造](evidence/shift-threshold.log)。第二十八条核对[首次偏移的计数](evidence/shift-counts.log)和密度稿中的两种编码，默认逐条走访至宽度 16。另用 `python -B checks/shift_counts.py --native` 可编译 C++17 和 Rust 2021 两个程序，重新生成宽度 1 至 32 的全部分符号计数。
 
-第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十四条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)和[间距](evidence/spacing.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。完整回归见[测试记录](evidence/tests.log)。
+第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十四条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)和[间距](evidence/spacing.log)。第三十五条把两张表逐行与 Lean 里的整数列表核对，再用单间距判据验证[区间与切换点](evidence/spacing-certificates.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。完整回归见[测试记录](evidence/tests.log)。
 
 主读本的矩阵编辑器支持一至十二词，短段构造可按序号查看至二十词。完整浏览器测试逐个检查了 290,511 种可行权重排列和 5,928,784 组基础构造。用单行开关得到的 749,856 组已包含在内。前八阶的 21,488 组还通过了两种独立枚举的逐排列集合比对。两张以 `4 5 5` 结尾的六词表另增 12 组和 14 组。加入后，前八阶和前十二阶分别展示 21,514 组和 5,928,810 组。完整名单另逐组检验，其他权重下的构造数一般只是下界。短段构造与基础展示有重叠，另行检验，不能直接相加。 读本中短段的七种长度上限从一至九词逐号核查，其后至二十词抽检序号并核对每一档的总数。
 
@@ -385,7 +390,7 @@ python -B checks/verify.py --lean-log census-local.log --cpp --rust
 
 ## 阅读与分享
 
-- [标记稿](notes/marked-cuts.tex)和[间距稿](notes/spacing-rates.tex)共用[排版脚本](notes/compose_marked.py)。[带权读本测试](checks/test_marked.cjs)和[离线记录](evidence/marked-browser.json)覆盖滑块的全部 1,901 个取值。
+- [标记稿](notes/marked-cuts.tex)和[间距稿](notes/spacing-rates.tex)共用[排版脚本](notes/compose_marked.py)。[带权读本测试](checks/test_marked.cjs)和[离线记录](evidence/marked-browser.json)覆盖滑块的全部 1,901 个取值和 3,802 次上下端点检验。
 - [构造稿](notes/displaced-reflection.tex)、[截止稿](notes/light-cutoff.tex)和[集中估计稿](notes/pascal-concentration.tex)共用[排版脚本](notes/compose_golden.py)。[页面测试](checks/test_golden.cjs)与[离线记录](evidence/golden-browser.json)核对精确计数和拆分。
 
 - 首次偏移的[分类稿](notes/first-arrivals.tex)、[密度稿](notes/arrival-density.tex)、[合成脚本](notes/compose_shift.py)和[离线页面测试](checks/test_shift.cjs)均附在包内。
