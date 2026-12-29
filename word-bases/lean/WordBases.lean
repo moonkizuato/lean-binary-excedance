@@ -32,3 +32,4 @@ public import WordBases.PathRefined
 public import WordBases.SpareSharp
 public import WordBases.ShiftThreshold
 public import WordBases.FoldPairAtom
+public import WordBases.FoldMomentExamples

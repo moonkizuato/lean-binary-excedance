@@ -1,0 +1,76 @@
+"""Frame the moment and spacing papers with anonymous metadata and bookmarks."""
+from pathlib import Path
+import sys
+
+from pypdf import PdfReader, PdfWriter
+import compose
+
+PAPERS = {
+    "marked-cuts": [
+        "Marked cuts in pairs of spotted tilings",
+        "MARKED CUTS",
+        [
+            "The sharp threshold",
+            "Two statistics",
+            "Coefficient bounds",
+            "Two endpoints",
+            "The split bound",
+            "Equality",
+            "Cell weights",
+            "One lag",
+            "Short lengths",
+            "Length three",
+            "Aligned states",
+            "The second digit",
+            "Scalar checks",
+            "Evidence and scope"
+        ]
+    ],
+    "spacing-rates": [
+        "Spacing and growth in sums of spotted tilings",
+        "SPACING AND GROWTH",
+        [
+            "The growth formula",
+            "Transfer matrices",
+            "Operator norms",
+            "Global bound",
+            "Periodic patterns",
+            "Changing the spacing",
+            "Stability",
+            "The leading factor",
+            "Small weights",
+            "Even Pascal widths",
+            "The improvement",
+            "Evidence and scope"
+        ]
+    ]
+}
+
+
+def build(source, target):
+    title, heading, sections = PAPERS[source.stem]
+    raw = PdfReader(source)
+    if len(raw.pages) != len(sections):
+        raise ValueError(f'Expected {len(sections)} pages, got {len(raw.pages)}')
+    out = PdfWriter()
+    out.add_metadata({'/Title': title, '/Author': '', '/Subject': 'Anonymous review draft'})
+    previous = compose.SECTIONS
+    compose.SECTIONS = sections
+    try:
+        for i, page in enumerate(raw.pages):
+            box = page.mediabox
+            page.merge_page(compose.frame(i, float(box.width), float(box.height), heading))
+            out.add_page(page)
+            out.add_outline_item(sections[i], i)
+    finally:
+        compose.SECTIONS = previous
+    compose.math_text_maps(out, out)
+    out.write(target)
+    check = PdfReader(target)
+    print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        sys.exit('Usage: python -B notes/compose_marked.py input.pdf output.pdf')
+    build(Path(sys.argv[1]), Path(sys.argv[2]))

@@ -1,0 +1,4 @@
+OK  63 strict polynomial signs on [17/20, infinity) and one exact root factor.
+OK  Lengths 1-5, 360 lag states, 484136 ordered pairs, 220509 nonempty fibers.
+OK  The only extra aligned tie in these lengths is (3,0,3) at z^4+2z^2=2.
+OK  One-lag bound tight at the root only for (1,0) and (3,3,1), up to exchange.

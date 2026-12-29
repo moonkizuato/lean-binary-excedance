@@ -1,473 +1,487 @@
-✔ [2394/2435] Built SequenceProofs.Binary (1.5s)
-✔ [2699/2745] Built SequenceProofs.Inversion (1.4s)
-✔ [3391/3546] Built SequenceProofs.Permutations (1.5s)
-✔ [3397/3548] Built SequenceProofs.DyadicSum (1.5s)
-✔ [3401/3562] Built SequenceProofs.PowerDifferences (1.6s)
-✔ [3415/3580] Built SequenceProofs.Difference (1.6s)
-✔ [3417/3580] Built SequenceProofs.VisitOrder (1.6s)
-✔ [3500/4440] Built SequenceProofs.Transform (1.5s)
-✔ [3516/4440] Built SequenceProofs.Suffix (1.5s)
-✔ [3518/4440] Built SequenceProofs.ZeroBits (2.1s)
-✔ [3520/4440] Built SequenceProofs.Triangle (1.7s)
-✔ [3522/4440] Built SequenceProofs.RowPolynomial (1.7s)
-✔ [3524/4440] Built SequenceProofs.RookTours (1.7s)
-✔ [3526/4440] Built SequenceProofs.A380971Rows (1.6s)
-✔ [3528/4440] Built SequenceProofs.FactorialBasis (1.5s)
-✔ [3530/4440] Built SequenceProofs.A373183 (1.7s)
-✔ [3532/4440] Built SequenceProofs.SignedCoordinates (1.6s)
-✔ [3534/4440] Built SequenceProofs.Stirling (1.6s)
-✔ [3535/4440] Built SequenceProofs.SourcePolynomials (1.8s)
-✔ [3538/4440] Built SequenceProofs.WordAction (1.7s)
-✔ [3540/4440] Built SequenceProofs.WeightBlocks (1.6s)
-✔ [3542/4440] Built SequenceProofs.Interpolation (1.5s)
-✔ [3544/4440] Built SequenceProofs.Reversed (1.7s)
-✔ [3546/4440] Built SequenceProofs.ShiftedTriangle (2.5s)
-✔ [3547/4440] Built SequenceProofs.CutoffComparison (1.6s)
-✔ [3550/4440] Built SequenceProofs.A379817 (1.5s)
-✔ [3552/4440] Built SequenceProofs.PrefixFlow (1.7s)
-✔ [3553/4440] Built SequenceProofs.Edges (1.7s)
-✔ [3556/4440] Built SequenceProofs.FirstRange (1.6s)
-✔ [3558/4440] Built SequenceProofs.Concatenation (1.7s)
-✔ [3560/4440] Built SequenceProofs.Boundary (1.7s)
-✔ [3562/4440] Built SequenceProofs.SeedSplit (1.7s)
-✔ [3564/4440] Built SequenceProofs.ReferenceStirling (1.6s)
-✔ [3566/4440] Built SequenceProofs.RunLengths (1.8s)
-✔ [3568/4440] Built SequenceProofs.Correction (1.7s)
-✔ [3570/4440] Built SequenceProofs.SignedBoundary (1.6s)
-✔ [3571/4440] Built SequenceProofs.PrefixProduct (1.6s)
-✔ [3574/4440] Built SequenceProofs.Classification (1.8s)
-✔ [3576/4440] Built SequenceProofs.BitRecurrence (1.6s)
-✔ [3578/4440] Built SequenceProofs.LevelTriangle (1.9s)
-✔ [3580/4440] Built SequenceProofs.TagCoefficients (1.6s)
-✔ [3582/4440] Built SequenceProofs.Compressed (1.7s)
-✔ [3584/4440] Built SequenceProofs.Eulerian (1.8s)
-✔ [3586/4440] Built SequenceProofs.BlockExpansion (1.8s)
-✔ [3588/4440] Built SequenceProofs.ExtendedStirling (1.7s)
-✔ [3590/4440] Built SequenceProofs.TaggedRows (1.8s)
-✔ [3592/4440] Built SequenceProofs.LeadingBlocks (1.7s)
-✔ [3594/4440] Built SequenceProofs.TrailingBlocks (1.7s)
-✔ [3596/4440] Built SequenceProofs.RisingExpansion (1.7s)
-✔ [3598/4440] Built SequenceProofs.LevelBoundary (1.7s)
-✔ [3600/4440] Built SequenceProofs.TaggedAux (1.8s)
-✔ [3602/4440] Built SequenceProofs.WalkKernel (1.9s)
-✔ [3604/4440] Built SequenceProofs.StirlingCoefficients (1.0s)
-✔ [3606/4440] Built SequenceProofs.MirrorWords (1.9s)
-✔ [3608/4440] Built SequenceProofs.A380179 (1.8s)
-✔ [3610/4440] Built SequenceProofs.OneHole (1.8s)
-✔ [3612/4440] Built SequenceProofs.AdjointRows (1.7s)
-✔ [3614/4440] Built SequenceProofs.TriangleRecurrence (1.7s)
-✔ [3616/4440] Built SequenceProofs.SingleGapFormula (1.7s)
-✔ [3618/4440] Built SequenceProofs.RowRecovery (1.7s)
-✔ [3620/4440] Built SequenceProofs.RowShape (1.7s)
-✔ [3622/4440] Built SequenceProofs.SecondRange (1.7s)
-✔ [3623/4440] Built SequenceProofs.TagFactor (1.7s)
-✔ [3626/4440] Built SequenceProofs.MO434911 (1.7s)
-✔ [3628/4440] Built SequenceProofs.SpliceGap (1.7s)
-✔ [3629/4440] Built SequenceProofs.PrefixDivisor (1.6s)
-✔ [3632/4440] Built SequenceProofs.PrefixShape (1.8s)
-✔ [3633/4440] Built SequenceProofs.A380971 (1.7s)
-✔ [3636/4440] Built SequenceProofs.SignedGap (1.7s)
-✔ [3638/4440] Built SequenceProofs.ColumnTotals (1.7s)
-✔ [3640/4440] Built SequenceProofs.GapMinimum (1.8s)
-✔ [3642/4440] Built SequenceProofs.TagShape (1.7s)
-✔ [3644/4440] Built Sharp.Envelope (1.6s)
-✔ [3646/4440] Built SequenceProofs.TagPeaks (1.6s)
-✔ [3648/4440] Built Sharp.Cost (1.7s)
-✔ [3650/4440] Built Sharp.Decoder (1.7s)
-✔ [3652/4440] Built SequenceProofs.TagTies (1.6s)
-✔ [3654/4440] Built Sharp.Binet (1.6s)
-✔ [3656/4440] Built Sharp.Probes (1.6s)
-✔ [3658/4440] Built SequenceProofs (1.5s)
-✔ [3661/4440] Built Sharp.Pivots (1.5s)
-✔ [3663/4440] Built Sharp.Forced (1.6s)
-✔ [3665/4440] Built Sharp.Kernel (2.1s)
-✔ [3667/4440] Built Sharp.Exceptional (1.6s)
-✔ [3669/4440] Built Sharp.Minimum (1.6s)
-✔ [3671/4440] Built Sharp.Equality (1.6s)
-✔ [3673/4440] Built Sharp.Attainment (1.5s)
-✔ [3675/4440] Built Sharp.Pairs (1.6s)
-✔ [3677/4440] Built Sharp.Smith (1.6s)
-✔ [3679/4440] Built Sharp (1.4s)
-✔ [3682/4440] Built WordBases.Plane (1.7s)
-✔ [3684/4440] Built WordBases.Coordinates (1.7s)
-✔ [3686/4440] Built WordBases.Small (1.6s)
-✔ [3688/4440] Built WordBases.Infinite (4.0s)
-✔ [3690/4440] Built WordBases.Sieve (4.1s)
-✔ [3692/4440] Built WordBases.Order (1.6s)
-✔ [3694/4440] Built WordBases.Edge (1.7s)
-✔ [3696/4440] Built WordBases.Triples (1.6s)
-✔ [3698/4440] Built WordBases.Join (6.0s)
-✔ [3700/4440] Built WordBases.Four (7.1s)
-✔ [3702/4440] Built WordBases.Cap (1.6s)
-✔ [3704/4440] Built WordBases.Runs (1.6s)
-✔ [3706/4440] Built WordBases.Affine (1.9s)
-✔ [3708/4440] Built WordBases.Moments (1.8s)
-✔ [3710/4440] Built WordBases.Uniform (2.4s)
-✔ [3712/4440] Built WordBases.Prefix (1.7s)
-✔ [3714/4440] Built WordBases.Tail (1.8s)
-✔ [3716/4440] Built WordBases.Tiles (1.6s)
-✔ [3718/4440] Built WordBases.Fibonacci (1.6s)
-✔ [3720/4440] Built WordBases.Levels (6.4s)
-✔ [3722/4440] Built WordBases.Dominate (1.6s)
-✔ [3724/4440] Built WordBases.GapVolume (1.6s)
-✔ [3726/4440] Built WordBases.Branches (5.3s)
-✔ [3728/4440] Built WordBases.Six (14s)
-✔ [3730/4440] Built WordBases.Orders4 (2.7s)
-✔ [3732/4440] Built WordBases.Growth (1.7s)
-✔ [3734/4440] Built WordBases.Certificate (1.0s)
-✔ [3736/4440] Built WordBases.Residue (1.5s)
-✔ [3738/4440] Built WordBases.Census (1.5s)
-✔ [3740/4440] Built WordBases.Transfer (1.6s)
-✔ [3742/4440] Built WordBases.Count (1.5s)
-✔ [3744/4440] Built WordBases.Factorial (1.7s)
-✔ [3746/4440] Built WordBases.Sizes (1.7s)
-✔ [3748/4440] Built WordBases.Rigidity (1.8s)
-✔ [3750/4440] Built WordBases.Catalan (1.8s)
-✔ [3752/4440] Built WordBases.Spectrum (1.7s)
-✔ [3754/4440] Built WordBases.Multiplicity (1.8s)
-✔ [3756/4440] Built WordBases.Allotment (1.6s)
-✔ [3758/4440] Built WordBases.Seeds (2.4s)
-✔ [3760/4440] Built WordBases.Forced (2.4s)
-✔ [3762/4440] Built WordBases.Aligned (1.6s)
-✔ [3764/4440] Built WordBases.Gap (1.6s)
-✔ [3766/4440] Built WordBases.SixProfiles (1.8s)
-✔ [3768/4440] Built WordBases.Products (1.8s)
-✔ [3770/4440] Built WordBases.ShortPieces (1.8s)
-✔ [3772/4440] Built WordBases.Outside (1.6s)
-✔ [3774/4440] Built WordBases.Rays (1.7s)
-✔ [3776/4440] Built WordBases.ShortCount (2.1s)
-✔ [3777/4440] Built WordBases.Ray9 (3.0s)
-✔ [3780/4440] Built WordBases.Ray10 (5.0s)
-✔ [3781/4440] Built WordBases.Insertion (5.0s)
-✔ [3782/4440] Built WordBases.Ray11 (6.0s)
-✔ [3783/4440] Built WordBases.Ray8 (3.5s)
-✔ [3788/4440] Built WordBases.Ray5 (2.4s)
-✔ [3790/4440] Built WordBases.Ray6 (3.3s)
-✔ [3792/4440] Built WordBases.CutProduct (1.7s)
-✔ [3794/4440] Built WordBases.Ray7 (4.2s)
-✔ [3796/4440] Built WordBases.Window (1.8s)
-✔ [3798/4440] Built WordBases.Density (1.8s)
-✔ [3800/4440] Built WordBases.Visible (1.6s)
-✔ [3802/4440] Built WordBases.Cover (1.9s)
-✔ [3804/4440] Built WordBases.ShortFinite (1.6s)
-✔ [3806/4440] Built WordBases.VisibleSeeds (1.8s)
-✔ [3808/4440] Built WordBases.Thirty (4.3s)
-✔ [3810/4440] Built WordBases.NoSlide (2.2s)
-✔ [3812/4440] Built WordBases.TopGaps (1.6s)
-✔ [3814/4440] Built WordBases.Leading (1.7s)
-✔ [3816/4440] Built WordBases.GapLift (1.6s)
-✔ [3818/4440] Built WordBases.Unchanged (2.1s)
-✔ [3820/4440] Built WordBases.Finish (1.6s)
-✔ [3822/4440] Built WordBases.OddLead (1.7s)
-✔ [3824/4440] Built WordBases.Strip (1.6s)
-✔ [3826/4440] Built WordBases.AreaStep (1.8s)
-✔ [3828/4440] Built WordBases.ExactSix (1.6s)
-✔ [3830/4440] Built WordBases.MovingPair (1.6s)
-✔ [3832/4440] Built WordBases.NoMotion (1.7s)
-✔ [3834/4440] Built WordBases.Chart (3.6s)
-✔ [3836/4440] Built WordBases.GapBudget (2.1s)
-✔ [3838/4440] Built WordBases.Mixed (1.7s)
-✔ [3840/4440] Built WordBases.VisibleBlocks (1.8s)
-✔ [3842/4440] Built WordBases.GapHeights (1.7s)
-✔ [3844/4440] Built WordBases.VisibleExact (1.8s)
-✔ [3846/4440] Built WordBases.DescentGrid (1.8s)
-✔ [3848/4440] Built WordBases.Eight (1.9s)
-✔ [3850/4440] Built WordBases.GapPlanes (2.1s)
-✔ [3852/4440] Built WordBases.VisibleCount (1.7s)
-✔ [3854/4440] Built WordBases.DescentList (1.7s)
-✔ [3856/4440] Built WordBases.GapNormal (1.8s)
-✔ [3858/4440] Built WordBases.VisibleError (1.7s)
-✔ [3860/4440] Built WordBases.DescentWords (1.8s)
-✔ [3862/4440] Built WordBases.GapPivot (1.8s)
-✔ [3864/4440] Built WordBases.VisibleSharp (1.8s)
-✔ [3866/4440] Built WordBases.FourLists (5.2s)
-✔ [3868/4440] Built WordBases.OuterList (2.9s)
-✔ [3870/4440] Built WordBases.GapHistory (1.8s)
-✔ [3872/4440] Built WordBases.TerminalSets (1.7s)
-✔ [3874/4440] Built WordBases.EightExcess (1.7s)
-✔ [3876/4440] Built WordBases.GapNecessary (1.9s)
-✔ [3878/4440] Built WordBases.Persistence (1.6s)
-✔ [3880/4440] Built WordBases.AllShort (1.7s)
-✔ [3882/4440] Built WordBases.GapTwins (1.7s)
-✔ [3884/4440] Built WordBases.LowerGrowth (1.7s)
-✔ [3886/4440] Built WordBases.UpperGrowth (1.6s)
-✔ [3888/4440] Built WordBases.ThirdPlane (2.2s)
-✔ [3890/4440] Built WordBases.Rates (1.6s)
-✔ [3892/4440] Built WordBases.ThirdSingle (1.9s)
-✔ [3894/4440] Built WordBases.Threshold (1.6s)
-✔ [3896/4440] Built WordBases.ThirdCross (1.9s)
-✔ [3898/4440] Built WordBases.BaseModel (1.6s)
-✔ [3900/4440] Built WordBases.ThirdAdvance (1.9s)
-✔ [3902/4440] Built WordBases.BaseError (1.6s)
-✔ [3904/4440] Built WordBases.ThirdResidues (1.8s)
-✔ [3906/4440] Built WordBases.IntegerLimit (1.7s)
-✔ [3908/4440] Built WordBases.Completion (1.6s)
-✔ [3910/4440] Built WordBases.LeadingTerm (1.6s)
-✔ [3912/4440] Built WordBases.Minimum (1.6s)
-✔ [3914/4440] Built WordBases.ThirdOdd (1.8s)
-✔ [3916/4440] Built WordBases.Schedules (1.5s)
-✔ [3918/4440] Built WordBases.ThirdNext (1.9s)
-✔ [3920/4440] Built WordBases.TailLengths (1.8s)
-✔ [3922/4440] Built WordBases.ZeroHeights (1.6s)
-✔ [3924/4440] Built WordBases.Boundary (1.8s)
-✔ [3926/4440] Built WordBases.ThirdTrace (1.8s)
-✔ [3928/4440] Built WordBases.LimitAlgebra (1.7s)
-✔ [3930/4440] Built WordBases.GapDichotomy (1.6s)
-✔ [3932/4440] Built WordBases.SliceLaw (1.7s)
-✔ [3934/4440] Built WordBases.OddSearch (1.8s)
-✔ [3936/4440] Built WordBases.OddHeights (1.8s)
-✔ [3937/4440] Built WordBases.OddPath (1.8s)
-✔ [3938/4440] Built WordBases.Inherited (1.8s)
-✔ [3942/4440] Built WordBases.OddBounds (1.7s)
-✔ [3943/4440] Built WordBases.ThinFull (1.0s)
-✔ [3944/4440] Built WordBases.PairGrowth (1.7s)
-✔ [3948/4440] Built WordBases.OddWalk (1.8s)
-✔ [3949/4440] Built WordBases.ThinLight (1.8s)
-✔ [3950/4440] Built WordBases.NineExcess (1.6s)
-✔ [3954/4440] Built WordBases.OddPlanes (1.7s)
-✔ [3956/4440] Built WordBases.OddShortCases (14s)
-✔ [3958/4440] Built WordBases.ThinStep (1.7s)
-✔ [3960/4440] Built WordBases.ThinLists (1.9s)
-✔ [3962/4440] Built WordBases.ThinThird (1.0s)
-✔ [3964/4440] Built WordBases.TwoNear (1.7s)
-✔ [3966/4440] Built WordBases.NearLists (2.3s)
-✔ [3968/4440] Built WordBases.QuadraticGap (2.4s)
-✔ [3970/4440] Built WordBases.BlockPolynomial (1.8s)
-✔ [3972/4440] Built WordBases.SecondRows (1.9s)
-✔ [3974/4440] Built WordBases.FirstZero (1.7s)
-✔ [3976/4440] Built WordBases.SecondSigns (2.1s)
-✔ [3978/4440] Built WordBases.SingleStable (1.7s)
-✔ [3980/4440] Built WordBases.SecondShape (1.7s)
-✔ [3981/4440] Built WordBases.IntegerCuts (1.5s)
-✔ [3983/4440] Built WordBases.BinomialVolume (1.6s)
-✔ [3986/4440] Built WordBases.SingleJump (2.0s)
-✔ [3987/4440] Built WordBases.SecondCases (1.6s)
-✔ [3990/4440] Built WordBases.EqualLetters (1.8s)
-✔ [3992/4440] Built WordBases.EightMarks (2.2s)
-✔ [3993/4440] Built WordBases.SecondOrder (1.6s)
-✔ [3996/4440] Built WordBases.FlatPieces (1.6s)
-✔ [3997/4440] Built WordBases.EightCover (1.9s)
-✔ [4000/4440] Built WordBases.EightBases (3.1s)
-✔ [4002/4440] Built WordBases.SecondLists (1.6s)
-✔ [4004/4440] Built WordBases.SingleUnique (1.6s)
-✔ [4006/4440] Built WordBases.ZeroProducts (1.6s)
-✔ [4008/4440] Built WordBases.FlatCount (1.5s)
-✔ [4010/4440] Built WordBases.SingleProduct (1.6s)
-✔ [4011/4440] Built WordBases.PascalGap (1.6s)
-✔ [4014/4440] Built WordBases.SkippedMinor (1.6s)
-✔ [4016/4440] Built WordBases.LightMinor (1.6s)
-✔ [4018/4440] Built WordBases.LightLabels (1.7s)
-✔ [4020/4440] Built WordBases.TwinLabels (1.9s)
-✔ [4022/4440] Built WordBases.TwinCount (1.6s)
-✔ [4024/4440] Built WordBases.OddLast (53s)
-✔ [4026/4440] Built WordBases.OddRepeated (54s)
-✔ [4028/4440] Built WordBases.TwinThree (1.6s)
-✔ [4030/4440] Built WordBases.PairRange (1.8s)
-✔ [4032/4440] Built WordBases.SingleSwaps (1.6s)
-✔ [4034/4440] Built WordBases.TwinShape (1.5s)
-✔ [4036/4440] Built WordBases.SingleTwo (1.5s)
-✔ [4038/4440] Built WordBases.TwinHeads (1.5s)
-✔ [4040/4440] Built WordBases.TwinSlices (1.5s)
-✔ [4042/4440] Built WordBases.PrimeSlices (1.6s)
-✔ [4044/4440] Built WordBases.TwoCount (1.7s)
-✔ [4046/4440] Built WordBases.FewStable (1.6s)
-✔ [4048/4440] Built WordBases.FactorSlices (1.6s)
-✔ [4050/4440] Built WordBases.PascalSpan (1.7s)
-✔ [4052/4440] Built WordBases.ScaledMinor (1.6s)
-✔ [4054/4440] Built WordBases.EndMinors (1.5s)
-✔ [4056/4440] Built WordBases.ThreeRows (1.7s)
-✔ [4058/4440] Built WordBases.ScaledBlock (1.7s)
-✔ [4060/4440] Built WordBases.ManyLights (1.7s)
-✔ [4062/4440] Built WordBases.AlternatingRows (1.8s)
-✔ [4064/4440] Built WordBases.Vacancy (1.7s)
-✔ [4066/4440] Built WordBases.NewtonGuard (2.1s)
-✔ [4068/4440] Built WordBases.UniformCost (2.2s)
-✔ [4070/4440] Built WordBases.TwoHoles (1.7s)
-✔ [4072/4440] Built WordBases.HoleVolume (1.6s)
-✔ [4074/4440] Built WordBases.HoleBound (1.8s)
-✔ [4076/4440] Built WordBases.LightValues (1.6s)
-✔ [4078/4440] Built WordBases.EndValues (1.6s)
-✔ [4080/4440] Built WordBases.FirstMatch (2.0s)
-✔ [4082/4440] Built WordBases.SecondMatch (2.7s)
-✔ [4084/4440] Built WordBases.EightUpper (52s)
-✔ [4086/4440] Built WordBases.ThreeComplete (1.6s)
-✔ [4088/4440] Built WordBases.SharpEight (1.5s)
-✔ [4090/4440] Built WordBases.WeightTwo (1.7s)
-✔ [4092/4440] Built WordBases.ThreeCandidates (1.5s)
-✔ [4094/4440] Built WordBases.ThreeCount (1.5s)
-✔ [4096/4440] Built WordBases.ThreeShort (4.7s)
-✔ [4098/4440] Built WordBases.ThreeShape (1.6s)
-✔ [4100/4440] Built WordBases.SingleThree (1.5s)
-✔ [4102/4440] Built WordBases.ThreeHeads (1.5s)
-✔ [4104/4440] Built WordBases.ThreeStable (1.6s)
-✔ [4106/4440] Built WordBases.SlotLower (1.5s)
-✔ [4108/4440] Built WordBases.PrefixBound (1.9s)
-✔ [4110/4440] Built WordBases.DegreeLower (1.0s)
-✔ [4112/4440] Built WordBases.UniformRows (1.6s)
-✔ [4114/4440] Built WordBases.WholeDelay (1.6s)
-✔ [4116/4440] Built WordBases.UniformDelay (1.5s)
-✔ [4118/4440] Built WordBases.StableFactors (1.6s)
-✔ [4120/4440] Built WordBases.NodeGrid (1.6s)
-✔ [4122/4440] Built WordBases.QuadraticCap (1.8s)
-✔ [4124/4440] Built WordBases.EdgeTransform (1.8s)
-✔ [4126/4440] Built WordBases.NineData (1.8s)
-✔ [4128/4440] Built WordBases.SmallLimit (1.8s)
-✔ [4130/4440] Built WordBases.EdgeGap (1.8s)
-✔ [4132/4440] Built WordBases.EdgeHole (1.6s)
-✔ [4134/4440] Built WordBases.NineCover (4.6s)
-✔ [4136/4440] Built WordBases.EdgeCodes (1.6s)
-✔ [4138/4440] Built WordBases.NineNodes (1.6s)
-✔ [4140/4440] Built WordBases.EdgeList (1.6s)
-✔ [4142/4440] Built WordBases.EdgeCount (1.7s)
-✔ [4144/4440] Built WordBases.EdgeBoundary (1.7s)
-✔ [4146/4440] Built WordBases.PathCoordinates (1.7s)
-✔ [4148/4440] Built WordBases.EdgeOutside (1.7s)
-✔ [4150/4440] Built WordBases.PathCuts (1.6s)
-✔ [4152/4440] Built WordBases.SpareMean (1.8s)
-✔ [4154/4440] Built WordBases.PathGaps (1.7s)
-✔ [4156/4440] Built WordBases.PathMatch (1.6s)
-✔ [4158/4440] Built WordBases.SpareDyadic (1.8s)
-✔ [4160/4440] Built WordBases.PathWords (1.6s)
-✔ [4162/4440] Built WordBases.SpareMass (1.6s)
-✔ [4164/4440] Built WordBases.PathData (1.6s)
-✔ [4166/4440] Built WordBases.SpareLinks (1.7s)
-✔ [4168/4440] Built WordBases.PathLevel (1.6s)
-✔ [4170/4440] Built WordBases.SpareShort (1.7s)
-✔ [4172/4440] Built WordBases.PathChain (1.6s)
-✔ [4174/4440] Built WordBases.SpareChain (2.2s)
-✔ [4176/4440] Built WordBases.PathExpand (1.6s)
-✔ [4178/4440] Built WordBases.SpareFalling (1.8s)
-✔ [4180/4440] Built WordBases.PathShrink (1.6s)
-✔ [4182/4440] Built WordBases.PathSlots (1.7s)
-✔ [4184/4440] Built WordBases.SpareSpan (1.9s)
-✔ [4186/4440] Built WordBases.SpareCost (1.7s)
-✔ [4188/4440] Built WordBases.PathInterleave (1.8s)
-✔ [4190/4440] Built WordBases.SpareEnds (1.7s)
-✔ [4192/4440] Built WordBases.PathSubsets (1.6s)
-✔ [4194/4440] Built WordBases.PathCount (1.6s)
-✔ [4196/4440] Built WordBases.SpareDiameter (1.8s)
-✔ [4198/4440] Built WordBases.PathPool (1.7s)
-✔ [4200/4440] Built WordBases.SpareHoles (1.7s)
-✔ [4202/4440] Built WordBases.SpareProducts (1.7s)
-✔ [4204/4440] Built WordBases.PathTail (1.7s)
-✔ [4206/4440] Built WordBases.ShiftAxes (1.9s)
-✔ [4208/4440] Built WordBases.SpareShift (1.7s)
-✔ [4210/4440] Built WordBases.PathDistances (1.8s)
-✔ [4212/4440] Built WordBases.ShiftRows (1.7s)
-✔ [4214/4440] Built WordBases.SpareTests (1.6s)
-✔ [4216/4440] Built WordBases.PathMaps (1.6s)
-✔ [4218/4440] Built WordBases.ShiftPad (1.6s)
-✔ [4220/4440] Built WordBases.SparePad (1.6s)
-✔ [4222/4440] Built WordBases.PathMapForward (1.8s)
-✔ [4224/4440] Built WordBases.ShiftCut (1.7s)
-✔ [4226/4440] Built WordBases.SpareMinor (1.6s)
-✔ [4228/4440] Built WordBases.ShiftGaps (1.7s)
-✔ [4230/4440] Built WordBases.PathMapBack (1.9s)
-✔ [4232/4440] Built WordBases.SpareDivide (1.6s)
-✔ [4234/4440] Built WordBases.ShiftOne (1.7s)
-✔ [4236/4440] Built WordBases.PathCorrespondence (1.6s)
-✔ [4238/4440] Built WordBases.SpareRigidity (1.6s)
-✔ [4240/4440] Built WordBases.ShiftCollide (1.6s)
-✔ [4241/4440] Built WordBases.PathRefined (1.7s)
-✔ [4244/4440] Built WordBases.SpareCorner (1.7s)
-✔ [4246/4440] Built WordBases.EdgeAll (1.7s)
-✔ [4248/4440] Built WordBases.ShiftArrival (1.6s)
-✔ [4250/4440] Built WordBases.SpareSurject (1.7s)
-✔ [4252/4440] Built WordBases.ShiftData (1.6s)
-✔ [4254/4440] Built WordBases.SparePolynomial (1.6s)
-✔ [4256/4440] Built WordBases.ShiftNew (1.6s)
-✔ [4258/4440] Built WordBases.SpareNewton (1.6s)
-✔ [4260/4440] Built WordBases.ShiftKeys (1.6s)
-✔ [4262/4440] Built WordBases.SpareInterpolation (1.7s)
-✔ [4264/4440] Built WordBases.ShiftCount (1.5s)
-✔ [4266/4440] Built WordBases.SpareGrid (1.7s)
-✔ [4268/4440] Built WordBases.ShiftSpan (1.7s)
-✔ [4270/4440] Built WordBases.ShiftDouble (1.8s)
-✔ [4272/4440] Built WordBases.SpareCutoff (1.8s)
-✔ [4274/4440] Built WordBases.ShiftReflect (1.7s)
-✔ [4276/4440] Built WordBases.ShiftDoubleRows (1.7s)
-✔ [4278/4440] Built WordBases.SpareDifferences (1.6s)
-✔ [4280/4440] Built WordBases.ShiftDoubleEval (1.7s)
-✔ [4282/4440] Built WordBases.ShiftCore (2.0s)
-✔ [4284/4440] Built WordBases.SpareSystem (1.6s)
-✔ [4286/4440] Built WordBases.ShiftDoubleSlope (1.7s)
-✔ [4288/4440] Built WordBases.ShiftFrame (1.6s)
-✔ [4290/4440] Built WordBases.SpareLast (1.7s)
-✔ [4292/4440] Built WordBases.ShiftDoubleGrowth (1.6s)
-✔ [4294/4440] Built WordBases.ShiftOuter (1.8s)
-✔ [4296/4440] Built WordBases.SparePowers (1.6s)
-✔ [4298/4440] Built WordBases.ShiftDoubleBound (1.7s)
-✔ [4300/4440] Built WordBases.ShiftMany (1.6s)
-✔ [4302/4440] Built WordBases.SpareSharp (1.9s)
-✔ [4304/4440] Built WordBases.ShiftDoubleAll (1.7s)
-✔ [4306/4440] Built WordBases.ShiftExponential (1.9s)
-✔ [4308/4440] Built WordBases.ShiftSingle (1.6s)
-✔ [4310/4440] Built WordBases.ShiftRatios (1.7s)
-✔ [4312/4440] Built WordBases.NineUpper (62s)
-✔ [4314/4440] Built WordBases.NineExact (1.5s)
-✔ [4316/4440] Built WordBases.ShiftSieve (1.6s)
-✔ [4318/4440] Built WordBases.GrowingFamily (1.5s)
-✔ [4320/4440] Built WordBases.ShiftPower (1.8s)
-✔ [4322/4440] Built WordBases.SmallChanges (1.6s)
-✔ [4324/4440] Built WordBases.ShiftLarge (1.7s)
-✔ [4326/4440] Built WordBases.ShiftFence (1.6s)
-✔ [4328/4440] Built WordBases.ShiftBands (1.5s)
-✔ [4330/4440] Built WordBases.ShiftFortyThree (1.5s)
-✔ [4332/4440] Built WordBases.ShiftPrime (26s)
-✔ [4334/4440] Built WordBases.ShiftFinite (1.6s)
-✔ [4336/4440] Built WordBases.ShiftCheck (11s)
-✔ [4338/4440] Built WordBases.ShiftTwoTerms (1.6s)
-✔ [4340/4440] Built WordBases.ShiftParts (1.8s)
-✔ [4342/4440] Built WordBases.ShiftTripleLink (1.6s)
-✔ [4344/4440] Built WordBases.ShiftTripleSort (3.3s)
-✔ [4346/4440] Built WordBases.ShiftTripleBound (1.8s)
-✔ [4348/4440] Built WordBases.ShiftTripleSmall (1.6s)
-✔ [4350/4440] Built WordBases.ShiftTripleUnique (12s)
-✔ [4352/4440] Built WordBases.ShiftTripleWords (1.5s)
-✔ [4354/4440] Built WordBases.ShiftAdjacent (1.7s)
-✔ [4356/4440] Built WordBases.ShiftEnclose (1.5s)
-✔ [4358/4440] Built WordBases.ShiftFactors (1.6s)
-✔ [4360/4440] Built WordBases.ShiftFour (1.6s)
-✔ [4362/4440] Built WordBases.ShiftCenters (2.0s)
-✔ [4364/4440] Built WordBases.ShiftRangeCount (1.6s)
-✔ [4366/4440] Built WordBases.ShiftThreshold (1.7s)
-✔ [4368/4440] Built WordBases.LightPowers (1.7s)
-✔ [4370/4440] Built WordBases.LightGap (1.6s)
-✔ [4372/4440] Built WordBases.LightAtoms (1.5s)
-✔ [4374/4440] Built WordBases.LightBand (1.8s)
-✔ [4376/4440] Built WordBases.LightObstruction (2.1s)
-✔ [4378/4440] Built WordBases.LightCells (1.6s)
-✔ [4380/4440] Built WordBases.LightBudget (1.6s)
-✔ [4382/4440] Built WordBases.LightFold (1.6s)
-✔ [4384/4440] Built WordBases.LightBoundary (1.6s)
-✔ [4386/4440] Built WordBases.LightCutoff (1.7s)
-✔ [4388/4440] Built WordBases.LightDyadic (1.8s)
-✔ [4390/4440] Built WordBases.LightCandidates (1.6s)
-✔ [4392/4440] Built WordBases.GoldenMirror (1.6s)
-✔ [4394/4440] Built WordBases.GoldenDuo (1.7s)
-✔ [4396/4440] Built WordBases.GoldenParameters (1.8s)
-✔ [4398/4440] Built WordBases.GoldenFree (1.6s)
-✔ [4400/4440] Built WordBases.GoldenShell (1.6s)
-✔ [4402/4440] Built WordBases.GoldenCount (1.5s)
-✔ [4404/4440] Built WordBases.GoldenPin (1.5s)
-✔ [4406/4440] Built WordBases.GoldenTotal (1.6s)
-✔ [4408/4440] Built WordBases.GoldenRate (1.8s)
-✔ [4410/4440] Built WordBases.GoldenLimit (1.7s)
-✔ [4412/4440] Built WordBases.FoldPairJacob (1.7s)
-✔ [4414/4440] Built WordBases.FoldPairBudget (1.7s)
-✔ [4416/4440] Built WordBases.FoldPairWalk (1.7s)
-✔ [4418/4440] Built WordBases.FoldPairCharge (1.7s)
-✔ [4420/4440] Built WordBases.FoldPairActive (1.7s)
-✔ [4422/4440] Built WordBases.FoldPairPeak (1.6s)
-✔ [4424/4440] Built WordBases.FoldPairLists (1.8s)
-✔ [4426/4440] Built WordBases.FoldPairCells (1.6s)
-✔ [4428/4440] Built WordBases.FoldPairMaximum (1.6s)
-✔ [4430/4440] Built WordBases.FoldPairCatalogue (1.6s)
-✔ [4432/4440] Built WordBases.FoldPairNumber (1.6s)
-✔ [4434/4440] Built WordBases.FoldPairWeight (1.7s)
-✔ [4436/4440] Built WordBases.FoldPairAtom (1.6s)
-✔ [4438/4440] Built WordBases (1.5s)
-Build completed successfully (4440 jobs).
+✔ [2399/2437] Built SequenceProofs.Binary (1.6s)
+✔ [2699/2735] Built SequenceProofs.Inversion (1.5s)
+✔ [3385/3546] Built SequenceProofs.Permutations (1.7s)
+✔ [3395/3548] Built SequenceProofs.DyadicSum (1.6s)
+✔ [3399/3562] Built SequenceProofs.PowerDifferences (1.6s)
+✔ [3417/3580] Built SequenceProofs.Difference (1.7s)
+✔ [3419/3580] Built SequenceProofs.VisitOrder (1.7s)
+✔ [3498/4468] Built SequenceProofs.Transform (1.7s)
+✔ [3516/4468] Built SequenceProofs.Suffix (2.2s)
+✔ [3518/4468] Built SequenceProofs.ZeroBits (2.2s)
+✔ [3520/4468] Built SequenceProofs.Triangle (1.8s)
+✔ [3522/4468] Built SequenceProofs.RookTours (1.8s)
+✔ [3524/4468] Built SequenceProofs.RowPolynomial (1.9s)
+✔ [3526/4468] Built SequenceProofs.A380971Rows (1.6s)
+✔ [3528/4468] Built SequenceProofs.FactorialBasis (1.6s)
+✔ [3530/4468] Built SequenceProofs.A373183 (1.9s)
+✔ [3532/4468] Built SequenceProofs.Stirling (1.7s)
+✔ [3534/4468] Built SequenceProofs.SourcePolynomials (1.9s)
+✔ [3535/4468] Built SequenceProofs.SignedCoordinates (1.9s)
+✔ [3538/4468] Built SequenceProofs.WordAction (1.9s)
+✔ [3540/4468] Built SequenceProofs.Interpolation (1.6s)
+✔ [3542/4468] Built SequenceProofs.WeightBlocks (1.7s)
+✔ [3544/4468] Built SequenceProofs.Reversed (1.9s)
+✔ [3546/4468] Built SequenceProofs.ShiftedTriangle (2.8s)
+✔ [3547/4468] Built SequenceProofs.A379817 (1.6s)
+✔ [3549/4468] Built SequenceProofs.CutoffComparison (1.7s)
+✔ [3552/4468] Built SequenceProofs.PrefixFlow (1.9s)
+✔ [3553/4468] Built SequenceProofs.Edges (1.8s)
+✔ [3556/4468] Built SequenceProofs.Concatenation (1.8s)
+✔ [3558/4468] Built SequenceProofs.FirstRange (1.6s)
+✔ [3560/4468] Built SequenceProofs.Boundary (1.7s)
+✔ [3562/4468] Built SequenceProofs.SeedSplit (1.8s)
+✔ [3564/4468] Built SequenceProofs.RunLengths (1.9s)
+✔ [3566/4468] Built SequenceProofs.Correction (1.8s)
+✔ [3568/4468] Built SequenceProofs.ReferenceStirling (1.7s)
+✔ [3569/4468] Built SequenceProofs.SignedBoundary (1.7s)
+✔ [3571/4468] Built SequenceProofs.PrefixProduct (1.8s)
+✔ [3574/4468] Built SequenceProofs.LevelTriangle (1.0s)
+✔ [3576/4468] Built SequenceProofs.Classification (1.7s)
+✔ [3577/4468] Built SequenceProofs.BitRecurrence (1.7s)
+✔ [3580/4468] Built SequenceProofs.TagCoefficients (1.7s)
+✔ [3582/4468] Built SequenceProofs.Eulerian (1.7s)
+✔ [3584/4468] Built SequenceProofs.BlockExpansion (1.8s)
+✔ [3586/4468] Built SequenceProofs.Compressed (1.8s)
+✔ [3587/4468] Built SequenceProofs.ExtendedStirling (1.7s)
+✔ [3590/4468] Built SequenceProofs.TaggedRows (1.8s)
+✔ [3592/4468] Built SequenceProofs.TrailingBlocks (1.7s)
+✔ [3594/4468] Built SequenceProofs.LeadingBlocks (1.7s)
+✔ [3596/4468] Built SequenceProofs.RisingExpansion (1.8s)
+✔ [3598/4468] Built SequenceProofs.TaggedAux (1.8s)
+✔ [3600/4468] Built SequenceProofs.LevelBoundary (1.8s)
+✔ [3602/4468] Built SequenceProofs.WalkKernel (1.7s)
+✔ [3604/4468] Built SequenceProofs.StirlingCoefficients (1.8s)
+✔ [3606/4468] Built SequenceProofs.MirrorWords (1.7s)
+✔ [3608/4468] Built SequenceProofs.A380179 (1.7s)
+✔ [3610/4468] Built SequenceProofs.OneHole (1.7s)
+✔ [3612/4468] Built SequenceProofs.AdjointRows (1.7s)
+✔ [3614/4468] Built SequenceProofs.TriangleRecurrence (1.7s)
+✔ [3616/4468] Built SequenceProofs.SingleGapFormula (1.7s)
+✔ [3618/4468] Built SequenceProofs.TagFactor (1.8s)
+✔ [3620/4468] Built SequenceProofs.RowShape (1.8s)
+✔ [3622/4468] Built SequenceProofs.SecondRange (1.7s)
+✔ [3624/4468] Built SequenceProofs.RowRecovery (1.8s)
+✔ [3626/4468] Built SequenceProofs.MO434911 (1.7s)
+✔ [3628/4468] Built SequenceProofs.PrefixShape (1.8s)
+✔ [3630/4468] Built SequenceProofs.A380971 (1.7s)
+✔ [3632/4468] Built SequenceProofs.PrefixDivisor (1.7s)
+✔ [3634/4468] Built SequenceProofs.SpliceGap (1.7s)
+✔ [3636/4468] Built SequenceProofs.SignedGap (1.7s)
+✔ [3638/4468] Built SequenceProofs.ColumnTotals (1.7s)
+✔ [3640/4468] Built SequenceProofs.TagShape (1.8s)
+✔ [3642/4468] Built SequenceProofs.GapMinimum (1.8s)
+✔ [3644/4468] Built SequenceProofs.TagPeaks (1.7s)
+✔ [3646/4468] Built Sharp.Envelope (1.7s)
+✔ [3648/4468] Built SequenceProofs.TagTies (1.7s)
+✔ [3650/4468] Built Sharp.Cost (1.7s)
+✔ [3652/4468] Built Sharp.Decoder (1.8s)
+✔ [3654/4468] Built SequenceProofs (1.6s)
+✔ [3657/4468] Built Sharp.Binet (1.7s)
+✔ [3659/4468] Built Sharp.Probes (1.7s)
+✔ [3661/4468] Built Sharp.Pivots (1.8s)
+✔ [3663/4468] Built Sharp.Forced (1.8s)
+✔ [3665/4468] Built Sharp.Kernel (2.4s)
+✔ [3667/4468] Built Sharp.Exceptional (1.8s)
+✔ [3669/4468] Built Sharp.Minimum (1.8s)
+✔ [3671/4468] Built Sharp.Equality (1.8s)
+✔ [3673/4468] Built Sharp.Attainment (1.7s)
+✔ [3675/4468] Built Sharp.Pairs (1.7s)
+✔ [3677/4468] Built Sharp.Smith (1.8s)
+✔ [3679/4468] Built Sharp (1.6s)
+✔ [3682/4468] Built WordBases.Plane (1.9s)
+✔ [3684/4468] Built WordBases.Coordinates (1.9s)
+✔ [3686/4468] Built WordBases.Small (1.8s)
+✔ [3688/4468] Built WordBases.Infinite (1.0s)
+✔ [3690/4468] Built WordBases.Sieve (4.7s)
+✔ [3692/4468] Built WordBases.Order (1.7s)
+✔ [3694/4468] Built WordBases.Edge (1.8s)
+✔ [3696/4468] Built WordBases.Join (7.6s)
+✔ [3698/4468] Built WordBases.Four (7.7s)
+✔ [3700/4468] Built WordBases.Triples (1.7s)
+✔ [3702/4468] Built WordBases.Cap (1.8s)
+✔ [3704/4468] Built WordBases.Runs (1.9s)
+✔ [3706/4468] Built WordBases.Affine (1.9s)
+✔ [3708/4468] Built WordBases.Moments (2.4s)
+✔ [3710/4468] Built WordBases.Uniform (2.5s)
+✔ [3712/4468] Built WordBases.Prefix (1.9s)
+✔ [3714/4468] Built WordBases.Levels (6.6s)
+✔ [3716/4468] Built WordBases.Dominate (1.7s)
+✔ [3718/4468] Built WordBases.GapVolume (1.6s)
+✔ [3720/4468] Built WordBases.Branches (5.6s)
+✔ [3722/4468] Built WordBases.Tail (14s)
+✔ [3724/4468] Built WordBases.Six (14s)
+✔ [3726/4468] Built WordBases.Tiles (1.7s)
+✔ [3728/4468] Built WordBases.Growth (1.8s)
+✔ [3730/4468] Built WordBases.Orders4 (2.9s)
+✔ [3732/4468] Built WordBases.Fibonacci (1.6s)
+✔ [3734/4468] Built WordBases.Certificate (2.1s)
+✔ [3736/4468] Built WordBases.Residue (1.6s)
+✔ [3738/4468] Built WordBases.Census (1.6s)
+✔ [3740/4468] Built WordBases.Transfer (1.7s)
+✔ [3742/4468] Built WordBases.Count (1.6s)
+✔ [3744/4468] Built WordBases.Factorial (1.8s)
+✔ [3746/4468] Built WordBases.Sizes (1.8s)
+✔ [3748/4468] Built WordBases.Catalan (1.9s)
+✔ [3750/4468] Built WordBases.Rigidity (2.0s)
+✔ [3752/4468] Built WordBases.Spectrum (1.9s)
+✔ [3754/4468] Built WordBases.Multiplicity (1.0s)
+✔ [3756/4468] Built WordBases.Forced (2.7s)
+✔ [3758/4468] Built WordBases.Allotment (2.7s)
+✔ [3760/4468] Built WordBases.Seeds (2.7s)
+✔ [3762/4468] Built WordBases.Aligned (1.7s)
+✔ [3764/4468] Built WordBases.Gap (1.8s)
+✔ [3766/4468] Built WordBases.SixProfiles (1.9s)
+✔ [3768/4468] Built WordBases.Products (1.9s)
+✔ [3770/4468] Built WordBases.ShortPieces (1.0s)
+✔ [3772/4468] Built WordBases.Outside (1.7s)
+✔ [3774/4468] Built WordBases.Rays (1.8s)
+✔ [3776/4468] Built WordBases.ShortCount (2.2s)
+✔ [3778/4468] Built WordBases.Ray9 (4.2s)
+✔ [3779/4468] Built WordBases.Ray10 (6.4s)
+✔ [3780/4468] Built WordBases.Insertion (6.4s)
+✔ [3781/4468] Built WordBases.Ray11 (6.5s)
+✔ [3782/4468] Built WordBases.Ray8 (3.6s)
+✔ [3788/4468] Built WordBases.Ray5 (2.5s)
+✔ [3790/4468] Built WordBases.CutProduct (1.7s)
+✔ [3791/4468] Built WordBases.Ray6 (4.3s)
+✔ [3794/4468] Built WordBases.Ray7 (4.4s)
+✔ [3796/4468] Built WordBases.Window (1.9s)
+✔ [3798/4468] Built WordBases.Density (1.8s)
+✔ [3800/4468] Built WordBases.Visible (1.7s)
+✔ [3802/4468] Built WordBases.Cover (2.0s)
+✔ [3804/4468] Built WordBases.ShortFinite (1.7s)
+✔ [3806/4468] Built WordBases.VisibleSeeds (1.8s)
+✔ [3808/4468] Built WordBases.Thirty (4.7s)
+✔ [3810/4468] Built WordBases.NoSlide (2.4s)
+✔ [3812/4468] Built WordBases.TopGaps (1.7s)
+✔ [3814/4468] Built WordBases.Leading (1.8s)
+✔ [3816/4468] Built WordBases.GapLift (1.6s)
+✔ [3818/4468] Built WordBases.Unchanged (2.1s)
+✔ [3820/4468] Built WordBases.Finish (1.6s)
+✔ [3822/4468] Built WordBases.OddLead (1.7s)
+✔ [3824/4468] Built WordBases.Strip (1.7s)
+✔ [3826/4468] Built WordBases.AreaStep (1.8s)
+✔ [3828/4468] Built WordBases.ExactSix (1.6s)
+✔ [3830/4468] Built WordBases.MovingPair (1.7s)
+✔ [3832/4468] Built WordBases.NoMotion (1.8s)
+✔ [3834/4468] Built WordBases.Chart (3.9s)
+✔ [3836/4468] Built WordBases.GapBudget (2.2s)
+✔ [3838/4468] Built WordBases.Mixed (1.7s)
+✔ [3840/4468] Built WordBases.VisibleBlocks (1.9s)
+✔ [3842/4468] Built WordBases.GapHeights (1.8s)
+✔ [3844/4468] Built WordBases.DescentGrid (1.9s)
+✔ [3846/4468] Built WordBases.Eight (1.0s)
+✔ [3848/4468] Built WordBases.VisibleExact (1.8s)
+✔ [3850/4468] Built WordBases.GapPlanes (2.2s)
+✔ [3852/4468] Built WordBases.DescentList (1.8s)
+✔ [3854/4468] Built WordBases.VisibleCount (1.8s)
+✔ [3856/4468] Built WordBases.GapNormal (1.9s)
+✔ [3858/4468] Built WordBases.VisibleError (1.8s)
+✔ [3860/4468] Built WordBases.DescentWords (1.9s)
+✔ [3862/4468] Built WordBases.GapPivot (1.9s)
+✔ [3864/4468] Built WordBases.FourLists (5.4s)
+✔ [3866/4468] Built WordBases.VisibleSharp (1.9s)
+✔ [3868/4468] Built WordBases.OuterList (3.2s)
+✔ [3870/4468] Built WordBases.GapHistory (1.0s)
+✔ [3872/4468] Built WordBases.TerminalSets (1.9s)
+✔ [3874/4468] Built WordBases.GapNecessary (2.1s)
+✔ [3876/4468] Built WordBases.Persistence (1.8s)
+✔ [3878/4468] Built WordBases.EightExcess (1.9s)
+✔ [3880/4468] Built WordBases.AllShort (1.8s)
+✔ [3882/4468] Built WordBases.GapTwins (1.9s)
+✔ [3884/4468] Built WordBases.LowerGrowth (1.0s)
+✔ [3886/4468] Built WordBases.UpperGrowth (1.9s)
+✔ [3888/4468] Built WordBases.ThirdPlane (2.5s)
+✔ [3890/4468] Built WordBases.Rates (1.8s)
+✔ [3892/4468] Built WordBases.ThirdSingle (2.1s)
+✔ [3894/4468] Built WordBases.Threshold (1.8s)
+✔ [3896/4468] Built WordBases.ThirdCross (2.0s)
+✔ [3898/4468] Built WordBases.BaseModel (1.7s)
+✔ [3900/4468] Built WordBases.ThirdAdvance (2.1s)
+✔ [3902/4468] Built WordBases.BaseError (1.8s)
+✔ [3904/4468] Built WordBases.ThirdResidues (1.0s)
+✔ [3906/4468] Built WordBases.IntegerLimit (1.8s)
+✔ [3908/4468] Built WordBases.Completion (1.8s)
+✔ [3910/4468] Built WordBases.LeadingTerm (1.8s)
+✔ [3912/4468] Built WordBases.Minimum (1.7s)
+✔ [3914/4468] Built WordBases.ThirdOdd (2.0s)
+✔ [3916/4468] Built WordBases.Schedules (1.7s)
+✔ [3918/4468] Built WordBases.ThirdNext (2.0s)
+✔ [3920/4468] Built WordBases.TailLengths (1.0s)
+✔ [3922/4468] Built WordBases.ZeroHeights (1.7s)
+✔ [3924/4468] Built WordBases.Boundary (1.9s)
+✔ [3926/4468] Built WordBases.ThirdTrace (1.9s)
+✔ [3928/4468] Built WordBases.LimitAlgebra (1.9s)
+✔ [3930/4468] Built WordBases.GapDichotomy (1.7s)
+✔ [3932/4468] Built WordBases.SliceLaw (1.9s)
+✔ [3934/4468] Built WordBases.OddSearch (1.8s)
+✔ [3936/4468] Built WordBases.OddPath (2.1s)
+✔ [3937/4468] Built WordBases.OddHeights (1.0s)
+✔ [3938/4468] Built WordBases.Inherited (2.0s)
+✔ [3942/4468] Built WordBases.OddBounds (1.9s)
+✔ [3943/4468] Built WordBases.ThinFull (2.1s)
+✔ [3944/4468] Built WordBases.PairGrowth (1.9s)
+✔ [3948/4468] Built WordBases.OddWalk (1.0s)
+✔ [3949/4468] Built WordBases.ThinLight (1.0s)
+✔ [3950/4468] Built WordBases.NineExcess (1.8s)
+✔ [3954/4468] Built WordBases.OddPlanes (1.0s)
+✔ [3956/4468] Built WordBases.OddShortCases (15s)
+✔ [3958/4468] Built WordBases.ThinStep (1.9s)
+✔ [3960/4468] Built WordBases.ThinThird (2.3s)
+✔ [3962/4468] Built WordBases.ThinLists (2.2s)
+✔ [3964/4468] Built WordBases.TwoNear (1.9s)
+✔ [3966/4468] Built WordBases.NearLists (2.5s)
+✔ [3968/4468] Built WordBases.QuadraticGap (2.6s)
+✔ [3970/4468] Built WordBases.BlockPolynomial (2.0s)
+✔ [3972/4468] Built WordBases.SecondRows (2.2s)
+✔ [3974/4468] Built WordBases.FirstZero (1.9s)
+✔ [3976/4468] Built WordBases.SecondSigns (2.3s)
+✔ [3978/4468] Built WordBases.SingleStable (1.9s)
+✔ [3980/4468] Built WordBases.SecondShape (1.9s)
+✔ [3981/4468] Built WordBases.IntegerCuts (1.8s)
+✔ [3983/4468] Built WordBases.BinomialVolume (1.8s)
+✔ [3986/4468] Built WordBases.SingleJump (2.5s)
+✔ [3987/4468] Built WordBases.SecondCases (1.9s)
+✔ [3990/4468] Built WordBases.EqualLetters (2.1s)
+✔ [3992/4468] Built WordBases.EightMarks (2.6s)
+✔ [3993/4468] Built WordBases.SecondOrder (1.8s)
+✔ [3996/4468] Built WordBases.FlatPieces (1.8s)
+✔ [3997/4468] Built WordBases.EightCover (2.1s)
+✔ [4000/4468] Built WordBases.EightBases (3.5s)
+✔ [4002/4468] Built WordBases.SecondLists (1.8s)
+✔ [4004/4468] Built WordBases.SingleUnique (1.8s)
+✔ [4006/4468] Built WordBases.ZeroProducts (1.8s)
+✔ [4008/4468] Built WordBases.FlatCount (1.7s)
+✔ [4010/4468] Built WordBases.SingleProduct (1.8s)
+✔ [4011/4468] Built WordBases.PascalGap (1.8s)
+✔ [4014/4468] Built WordBases.SkippedMinor (1.8s)
+✔ [4016/4468] Built WordBases.LightMinor (1.8s)
+✔ [4018/4468] Built WordBases.LightLabels (2.1s)
+✔ [4020/4468] Built WordBases.OddLast (57s)
+✔ [4022/4468] Built WordBases.TwinLabels (2.2s)
+✔ [4024/4468] Built WordBases.OddRepeated (58s)
+✔ [4026/4468] Built WordBases.TwinCount (1.9s)
+✔ [4028/4468] Built WordBases.PairRange (2.0s)
+✔ [4030/4468] Built WordBases.TwinThree (1.7s)
+✔ [4032/4468] Built WordBases.SingleSwaps (1.7s)
+✔ [4034/4468] Built WordBases.TwinShape (1.7s)
+✔ [4036/4468] Built WordBases.SingleTwo (1.7s)
+✔ [4038/4468] Built WordBases.TwinHeads (1.6s)
+✔ [4040/4468] Built WordBases.TwinSlices (1.6s)
+✔ [4042/4468] Built WordBases.PrimeSlices (1.7s)
+✔ [4044/4468] Built WordBases.TwoCount (1.8s)
+✔ [4046/4468] Built WordBases.FactorSlices (1.6s)
+✔ [4048/4468] Built WordBases.FewStable (1.7s)
+✔ [4050/4468] Built WordBases.PascalSpan (1.8s)
+✔ [4052/4468] Built WordBases.ScaledMinor (1.7s)
+✔ [4054/4468] Built WordBases.EndMinors (1.6s)
+✔ [4056/4468] Built WordBases.ThreeRows (1.8s)
+✔ [4058/4468] Built WordBases.ScaledBlock (1.7s)
+✔ [4060/4468] Built WordBases.ManyLights (1.7s)
+✔ [4062/4468] Built WordBases.AlternatingRows (1.9s)
+✔ [4064/4468] Built WordBases.Vacancy (1.8s)
+✔ [4066/4468] Built WordBases.NewtonGuard (2.2s)
+✔ [4068/4468] Built WordBases.UniformCost (2.3s)
+✔ [4070/4468] Built WordBases.EightUpper (43s)
+✔ [4072/4468] Built WordBases.TwoHoles (1.8s)
+✔ [4074/4468] Built WordBases.SharpEight (1.6s)
+✔ [4076/4468] Built WordBases.HoleVolume (1.7s)
+✔ [4078/4468] Built WordBases.HoleBound (1.9s)
+✔ [4080/4468] Built WordBases.LightValues (1.7s)
+✔ [4082/4468] Built WordBases.EndValues (1.6s)
+✔ [4084/4468] Built WordBases.FirstMatch (2.1s)
+✔ [4086/4468] Built WordBases.SecondMatch (2.9s)
+✔ [4088/4468] Built WordBases.ThreeComplete (1.7s)
+✔ [4090/4468] Built WordBases.WeightTwo (1.8s)
+✔ [4092/4468] Built WordBases.ThreeCandidates (1.6s)
+✔ [4094/4468] Built WordBases.ThreeCount (1.6s)
+✔ [4096/4468] Built WordBases.ThreeShort (5.1s)
+✔ [4098/4468] Built WordBases.ThreeShape (1.7s)
+✔ [4100/4468] Built WordBases.SingleThree (1.6s)
+✔ [4102/4468] Built WordBases.ThreeHeads (1.7s)
+✔ [4104/4468] Built WordBases.ThreeStable (1.7s)
+✔ [4106/4468] Built WordBases.SlotLower (1.6s)
+✔ [4108/4468] Built WordBases.PrefixBound (1.7s)
+✔ [4110/4468] Built WordBases.DegreeLower (2.1s)
+✔ [4112/4468] Built WordBases.UniformRows (1.7s)
+✔ [4114/4468] Built WordBases.WholeDelay (1.7s)
+✔ [4116/4468] Built WordBases.UniformDelay (1.6s)
+✔ [4118/4468] Built WordBases.StableFactors (1.7s)
+✔ [4120/4468] Built WordBases.NodeGrid (1.7s)
+✔ [4122/4468] Built WordBases.QuadraticCap (1.9s)
+✔ [4124/4468] Built WordBases.EdgeTransform (1.9s)
+✔ [4126/4468] Built WordBases.NineData (1.9s)
+✔ [4128/4468] Built WordBases.SmallLimit (1.8s)
+✔ [4130/4468] Built WordBases.EdgeGap (1.9s)
+✔ [4132/4468] Built WordBases.EdgeHole (1.6s)
+✔ [4134/4468] Built WordBases.NineCover (4.9s)
+✔ [4136/4468] Built WordBases.EdgeCodes (1.7s)
+✔ [4138/4468] Built WordBases.NineNodes (1.7s)
+✔ [4140/4468] Built WordBases.EdgeList (1.7s)
+✔ [4142/4468] Built WordBases.EdgeCount (1.8s)
+✔ [4144/4468] Built WordBases.EdgeBoundary (1.8s)
+✔ [4146/4468] Built WordBases.PathCoordinates (1.8s)
+✔ [4148/4468] Built WordBases.EdgeOutside (1.8s)
+✔ [4150/4468] Built WordBases.PathCuts (1.7s)
+✔ [4152/4468] Built WordBases.PathGaps (1.8s)
+✔ [4154/4468] Built WordBases.SpareMean (1.9s)
+✔ [4156/4468] Built WordBases.PathMatch (1.7s)
+✔ [4158/4468] Built WordBases.SpareDyadic (1.9s)
+✔ [4160/4468] Built WordBases.PathWords (1.7s)
+✔ [4162/4468] Built WordBases.SpareMass (1.7s)
+✔ [4164/4468] Built WordBases.PathData (1.7s)
+✔ [4166/4468] Built WordBases.SpareLinks (1.8s)
+✔ [4168/4468] Built WordBases.PathLevel (1.7s)
+✔ [4170/4468] Built WordBases.SpareShort (1.8s)
+✔ [4172/4468] Built WordBases.PathChain (1.7s)
+✔ [4174/4468] Built WordBases.SpareChain (2.3s)
+✔ [4176/4468] Built WordBases.PathExpand (1.7s)
+✔ [4178/4468] Built WordBases.SpareFalling (1.9s)
+✔ [4180/4468] Built WordBases.PathShrink (1.7s)
+✔ [4182/4468] Built WordBases.PathSlots (1.8s)
+✔ [4184/4468] Built WordBases.SpareSpan (2.0s)
+✔ [4186/4468] Built WordBases.SpareCost (1.8s)
+✔ [4188/4468] Built WordBases.PathInterleave (1.9s)
+✔ [4190/4468] Built WordBases.SpareEnds (1.8s)
+✔ [4192/4468] Built WordBases.PathSubsets (1.7s)
+✔ [4194/4468] Built WordBases.SpareDiameter (1.9s)
+✔ [4196/4468] Built WordBases.PathCount (1.7s)
+✔ [4198/4468] Built WordBases.PathPool (1.8s)
+✔ [4200/4468] Built WordBases.SpareHoles (1.8s)
+✔ [4202/4468] Built WordBases.SpareProducts (1.7s)
+✔ [4204/4468] Built WordBases.PathTail (1.9s)
+✔ [4206/4468] Built WordBases.ShiftAxes (1.0s)
+✔ [4208/4468] Built WordBases.SpareShift (1.8s)
+✔ [4210/4468] Built WordBases.PathDistances (1.8s)
+✔ [4212/4468] Built WordBases.ShiftRows (1.8s)
+✔ [4214/4468] Built WordBases.SpareTests (1.7s)
+✔ [4216/4468] Built WordBases.PathMaps (1.7s)
+✔ [4218/4468] Built WordBases.ShiftPad (1.7s)
+✔ [4220/4468] Built WordBases.SparePad (1.8s)
+✔ [4222/4468] Built WordBases.PathMapForward (1.9s)
+✔ [4224/4468] Built WordBases.ShiftCut (1.9s)
+✔ [4226/4468] Built WordBases.SpareMinor (1.9s)
+✔ [4228/4468] Built WordBases.ShiftGaps (1.9s)
+✔ [4230/4468] Built WordBases.PathMapBack (2.1s)
+✔ [4232/4468] Built WordBases.SpareDivide (1.8s)
+✔ [4234/4468] Built WordBases.ShiftOne (1.8s)
+✔ [4236/4468] Built WordBases.PathCorrespondence (1.7s)
+✔ [4238/4468] Built WordBases.SpareRigidity (1.8s)
+✔ [4240/4468] Built WordBases.ShiftCollide (1.8s)
+✔ [4241/4468] Built WordBases.PathRefined (1.8s)
+✔ [4244/4468] Built WordBases.SpareCorner (1.8s)
+✔ [4246/4468] Built WordBases.EdgeAll (1.8s)
+✔ [4248/4468] Built WordBases.ShiftArrival (1.8s)
+✔ [4250/4468] Built WordBases.SpareSurject (1.8s)
+✔ [4252/4468] Built WordBases.ShiftData (1.7s)
+✔ [4254/4468] Built WordBases.SparePolynomial (1.8s)
+✔ [4256/4468] Built WordBases.ShiftNew (1.7s)
+✔ [4258/4468] Built WordBases.SpareNewton (1.7s)
+✔ [4260/4468] Built WordBases.ShiftKeys (1.7s)
+✔ [4262/4468] Built WordBases.SpareInterpolation (1.8s)
+✔ [4264/4468] Built WordBases.ShiftCount (1.6s)
+✔ [4266/4468] Built WordBases.NineUpper (51s)
+✔ [4268/4468] Built WordBases.SpareGrid (1.8s)
+✔ [4270/4468] Built WordBases.ShiftSpan (1.8s)
+✔ [4272/4468] Built WordBases.ShiftDouble (1.9s)
+✔ [4274/4468] Built WordBases.NineExact (1.7s)
+✔ [4276/4468] Built WordBases.ShiftReflect (1.8s)
+✔ [4278/4468] Built WordBases.SpareCutoff (1.9s)
+✔ [4280/4468] Built WordBases.ShiftDoubleRows (1.8s)
+✔ [4282/4468] Built WordBases.GrowingFamily (1.7s)
+✔ [4284/4468] Built WordBases.SpareDifferences (1.8s)
+✔ [4286/4468] Built WordBases.ShiftDoubleEval (1.8s)
+✔ [4288/4468] Built WordBases.ShiftCore (2.2s)
+✔ [4290/4468] Built WordBases.SmallChanges (1.8s)
+✔ [4292/4468] Built WordBases.SpareSystem (1.8s)
+✔ [4294/4468] Built WordBases.ShiftDoubleSlope (1.8s)
+✔ [4296/4468] Built WordBases.ShiftFrame (1.8s)
+✔ [4298/4468] Built WordBases.SpareLast (1.7s)
+✔ [4300/4468] Built WordBases.ShiftDoubleGrowth (1.7s)
+✔ [4302/4468] Built WordBases.ShiftOuter (1.8s)
+✔ [4304/4468] Built WordBases.SparePowers (1.7s)
+✔ [4306/4468] Built WordBases.ShiftDoubleBound (1.8s)
+✔ [4308/4468] Built WordBases.ShiftMany (1.7s)
+✔ [4310/4468] Built WordBases.SpareSharp (1.0s)
+✔ [4312/4468] Built WordBases.ShiftDoubleAll (1.8s)
+✔ [4314/4468] Built WordBases.ShiftExponential (1.0s)
+✔ [4316/4468] Built WordBases.ShiftSingle (1.7s)
+✔ [4318/4468] Built WordBases.ShiftRatios (1.8s)
+✔ [4320/4468] Built WordBases.ShiftSieve (1.6s)
+✔ [4322/4468] Built WordBases.ShiftPower (1.8s)
+✔ [4324/4468] Built WordBases.ShiftLarge (1.8s)
+✔ [4326/4468] Built WordBases.ShiftFence (1.7s)
+✔ [4328/4468] Built WordBases.ShiftBands (1.7s)
+✔ [4330/4468] Built WordBases.ShiftFortyThree (1.6s)
+✔ [4332/4468] Built WordBases.ShiftPrime (26s)
+✔ [4334/4468] Built WordBases.ShiftFinite (1.7s)
+✔ [4336/4468] Built WordBases.ShiftCheck (12s)
+✔ [4338/4468] Built WordBases.ShiftTwoTerms (1.8s)
+✔ [4340/4468] Built WordBases.ShiftParts (1.0s)
+✔ [4342/4468] Built WordBases.ShiftTripleLink (1.8s)
+✔ [4344/4468] Built WordBases.ShiftTripleSort (3.9s)
+✔ [4346/4468] Built WordBases.ShiftTripleBound (1.9s)
+✔ [4348/4468] Built WordBases.ShiftTripleSmall (1.7s)
+✔ [4350/4468] Built WordBases.ShiftTripleUnique (13s)
+✔ [4352/4468] Built WordBases.ShiftTripleWords (1.7s)
+✔ [4354/4468] Built WordBases.ShiftAdjacent (1.8s)
+✔ [4356/4468] Built WordBases.ShiftEnclose (1.6s)
+✔ [4358/4468] Built WordBases.ShiftFactors (1.7s)
+✔ [4360/4468] Built WordBases.ShiftFour (1.7s)
+✔ [4362/4468] Built WordBases.ShiftCenters (2.1s)
+✔ [4364/4468] Built WordBases.ShiftRangeCount (1.7s)
+✔ [4366/4468] Built WordBases.ShiftThreshold (1.8s)
+✔ [4368/4468] Built WordBases.LightPowers (1.8s)
+✔ [4370/4468] Built WordBases.LightGap (1.8s)
+✔ [4372/4468] Built WordBases.LightAtoms (1.7s)
+✔ [4374/4468] Built WordBases.LightBand (1.8s)
+✔ [4376/4468] Built WordBases.LightObstruction (2.3s)
+✔ [4378/4468] Built WordBases.LightCells (1.7s)
+✔ [4380/4468] Built WordBases.LightBudget (1.7s)
+✔ [4382/4468] Built WordBases.LightFold (1.8s)
+✔ [4384/4468] Built WordBases.LightBoundary (1.7s)
+✔ [4386/4468] Built WordBases.LightCutoff (1.9s)
+✔ [4388/4468] Built WordBases.LightDyadic (1.9s)
+✔ [4390/4468] Built WordBases.LightCandidates (1.7s)
+✔ [4392/4468] Built WordBases.GoldenMirror (1.7s)
+✔ [4394/4468] Built WordBases.GoldenDuo (1.8s)
+✔ [4396/4468] Built WordBases.GoldenParameters (1.0s)
+✔ [4398/4468] Built WordBases.GoldenFree (1.7s)
+✔ [4400/4468] Built WordBases.GoldenShell (1.8s)
+✔ [4402/4468] Built WordBases.GoldenCount (1.8s)
+✔ [4404/4468] Built WordBases.GoldenPin (1.7s)
+✔ [4406/4468] Built WordBases.GoldenTotal (1.8s)
+✔ [4408/4468] Built WordBases.GoldenRate (2.1s)
+✔ [4410/4468] Built WordBases.GoldenLimit (1.9s)
+✔ [4412/4468] Built WordBases.FoldPairJacob (1.8s)
+✔ [4414/4468] Built WordBases.FoldPairBudget (1.9s)
+✔ [4416/4468] Built WordBases.FoldPairWalk (1.8s)
+✔ [4418/4468] Built WordBases.FoldPairCharge (1.8s)
+✔ [4420/4468] Built WordBases.FoldPairActive (1.9s)
+✔ [4422/4468] Built WordBases.FoldPairPeak (1.7s)
+✔ [4424/4468] Built WordBases.FoldPairLists (1.0s)
+✔ [4426/4468] Built WordBases.FoldPairCells (1.7s)
+✔ [4428/4468] Built WordBases.FoldPairMaximum (1.6s)
+✔ [4430/4468] Built WordBases.FoldPairCatalogue (1.7s)
+✔ [4432/4468] Built WordBases.FoldPairNumber (1.7s)
+✔ [4434/4468] Built WordBases.FoldPairWeight (1.8s)
+✔ [4436/4468] Built WordBases.FoldPairAtom (1.7s)
+✔ [4438/4468] Built WordBases.FoldMomentSeries (1.7s)
+✔ [4440/4468] Built WordBases.FoldMomentDelay (1.7s)
+✔ [4442/4468] Built WordBases.FoldMomentSplit (1.8s)
+✔ [4444/4468] Built WordBases.FoldMomentMark (1.7s)
+✔ [4446/4468] Built WordBases.FoldMomentWalk (1.8s)
+✔ [4448/4468] Built WordBases.FoldMomentBound (1.9s)
+✔ [4450/4468] Built WordBases.FoldMomentPeak (1.8s)
+✔ [4452/4468] Built WordBases.FoldMomentSmall (1.8s)
+✔ [4454/4468] Built WordBases.FoldMomentCells (1.9s)
+✔ [4456/4468] Built WordBases.FoldMomentMix (1.8s)
+✔ [4458/4468] Built WordBases.FoldMomentTilt (1.7s)
+✔ [4460/4468] Built WordBases.FoldMomentRecurrence (1.8s)
+✔ [4462/4468] Built WordBases.FoldMomentHeight (1.7s)
+✔ [4464/4468] Built WordBases.FoldMomentExamples (2.0s)
+✔ [4466/4468] Built WordBases (1.6s)
+Build completed successfully (4468 jobs).
 SequenceProofs.a284005_binomial_transform (n : ℕ) : a284005 n = ∑ k ∈ Finset.range (n + 1), n.choose k % 2 * a329369 k
 'SequenceProofs.a284005_binomial_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
 SequenceProofs.a329369_inverse_transform (n : ℕ) :
@@ -7091,53 +7105,675 @@ WordBases.Pieces.WindowPoly.Path.Shift.Sparse.weight {u j : ℕ} (b : ℕ) (h : 
 WordBases.Pieces.WindowPoly.Path.Shift.Sparse.near {n a u j : ℕ} (ha : 0 < a) (lo : u ≤ j) (hi : j ≤ n)
   (h : a * WordBases.Pieces.WindowPoly.Path.Shift.Sparse.bits a * (j - u) ≤ n) : j.choose u ^ a ≤ 2 ^ (2 * n)
 'WordBases.Pieces.WindowPoly.Path.Shift.Sparse.near' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK  469 modules including all library roots. No project axiom or placeholder.
-OK  3239 named theorems: 2625 public, 614 private.
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.charge {i j k x y a b : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (one : x = 0 ∨ y = 0)
+  (l : i + j ≤ max (a + x) (b + y) ∨ j ≤ 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v x y ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (v.length + 1) j
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.small {i k x y a b : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (one : x = 0 ∨ y = 0) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v x y ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.double {i j k x y a b : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (l : i + j ≤ max (a + x) (b + y) ∨ j ≤ 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v x y ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (v.length + 1) j +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k (v.length + 1) j
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked {i k a b w : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (l : i < max a b) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (v.length + 1) (max a b - i)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.wide {i k a b w d : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (ha : a ≤ i) (hb : b ≤ i) (hd : 2 ≤ d)
+  (z : w = i - a + (i - b) + d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k (v.length + 1) d
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.wide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.narrow {i k a b w : ℕ} {v : List ℕ}
+  (h : WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v) (l : w ≤ i - a + (i - b) + 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) ≤
+    2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.holds (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.Holds v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.le (k i a b : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k i a b v ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied_le (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied v ≤ v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied_le' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.full (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied (List.replicate n 2) = n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.full' depends on axioms: [propext]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.common_le (u t : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.common u t ≤ u.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.common_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tile_length (i a : ℕ) (u : List ℕ) :
+  List.length (WordBases.Pieces.WindowPoly.Path.Shift.Collision.tiles i a u) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied u
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tile_length' depends on axioms: [propext]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.height (u t : List ℕ) (e : u.length = t.length) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied u +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied t =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied (List.zipWith (fun x1 x2 => x1 + x2) u t) +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.common u t
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.fiber_eq (v : List ℕ) :
+  ↑(WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.fiber v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.pairs v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.fiber_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mat_inj (v : List ℕ) :
+  Set.InjOn WordBases.Pieces.WindowPoly.Path.Shift.Collision.materialize
+    ↑(WordBases.Pieces.WindowPoly.Path.Shift.Collision.choices 0 0 0 v)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mat_inj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.height_add {u t v : List ℕ}
+  (h : (u, t) ∈ WordBases.Pieces.WindowPoly.Path.Shift.Collision.choices 0 0 0 v) :
+  List.length (WordBases.Pieces.WindowPoly.Path.Shift.Collision.tiles 0 0 u) +
+      List.length (WordBases.Pieces.WindowPoly.Path.Shift.Collision.tiles 0 0 t) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied v +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.common u t
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.height_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked_eq (k : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked k v =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k 0 0 0 v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked_peak {k : ℕ} (v : List ℕ) (l : k ≤ v.length) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked k v ≤
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length ∧
+    (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked k v =
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length ↔
+      v = List.replicate v.length 2 ∨ k = 1 ∧ (v = [1, 3] ∨ v = [3, 1]))
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_zero (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n 0 =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_zero' depends on axioms: [propext]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_mono {n k r s : ℕ} (h : r ≤ s) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n s ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n r
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_step (k n r : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k (n + 1) (r + 1) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n r
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_le (k n r : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n r ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_base (n r : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room 0 n r =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.cap n r
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_base' does not depend on any axioms
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff_next (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) n +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (n + 1) 2 +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_next {n k d : ℕ} (h : 0 < d) (l : d ≤ n) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) n (d - 1) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) n d +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) n (d + 1) +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n d
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.trade {n d : ℕ} (k : ℕ) (l : 2 ≤ d) :
+  2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) n (d + 1) +
+      2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n d ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) n (d - d / 2) +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n (d - d / 2)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.trade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.trade_lt {n k : ℕ} (h : k ≤ n + 1) (e : n ≠ 0 ∨ k ≠ 0) :
+  2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (n + 2) 3 +
+      2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k (n + 2) 2 <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room (k + 1) (n + 2) 1 +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k (n + 2) 1
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.trade_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.ties :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked 1 [2, 2] = 2 ∧
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked 1 [1, 3] = 2 ∧
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.marked 1 [3, 1] = 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.ties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt_below :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass 4 5 [2, 2, 2] = 29696 ∧
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass 4 5 [3, 0, 3] = 32800 ∧
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass 4 5 [2, 2, 2] <
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass 4 5 [3, 0, 3]
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.third_order (a b : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b [2, 2, 2] = a ^ 6 + 4 * a ^ 4 * b ^ 2 ∧
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b [3, 0, 3] = 2 * a ^ 2 * b ^ 4 + 2 * a ^ 4 * b ^ 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.third_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_expand (k : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k v =
+    ∑ z ∈ Finset.antidiagonal k,
+      (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied v).choose z.1 *
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count z.2 0 0 0 v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_value (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k (List.replicate n 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.best k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_le (k : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k v ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.best k v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_strict {k : ℕ} {v : List ℕ} (h : k ≤ 2 * v.length)
+  (e : v ≠ List.replicate v.length 2) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k v <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.best k v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_maximum {k : ℕ} (v : List ℕ) (h : k ≤ 2 * v.length) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k v ≤
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.best k v.length ∧
+    (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick k v =
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.best k v.length ↔
+      v = List.replicate v.length 2)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.pick_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.plain (i a b : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count 0 i a b v =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.ways i a b v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.plain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.stop (k i a b : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b [] = 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.stop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.expand (k i a b w : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    ∑ x ∈ Finset.range (w + 1), WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v x (w - x)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.reject {i k x y a b : ℕ} {v : List ℕ}
+  (z :
+    ¬(WordBases.Pieces.WindowPoly.Path.Shift.Collision.fits i a x ∧
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.fits i b y)) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v x y = 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.reject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_sum (f : ℕ → ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture f v =
+    ∑ k ∈ Finset.range (v.length + 1), f k * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k 0 0 0 v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_value (f : ℕ → ℕ) (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture f (List.replicate n 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant f n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_le (f : ℕ → ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture f v ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant f v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_lt {f : ℕ → ℕ} {v : List ℕ} (pos : 0 < f 0)
+  (ne : v ≠ List.replicate v.length 2) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture f v <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant f v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_sharp {f : ℕ → ℕ} (v : List ℕ) (pos : 0 < f 0) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture f v =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant f v.length ↔
+    v = List.replicate v.length 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mix_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt_poly {n a b d : ℕ} (h : b ≤ a) (l : d ≤ n) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.poly
+      (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b n) n d =
+    a ^ d * b ^ (n - d)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.paired (k i : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i i i (2 :: 2 :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) (i + 1) (i + 1) (i + 1) (2 :: v) +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) (i + 2) (i + 2) (i + 2) v +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k (i + 1) (i + 1) (i + 1) (2 :: v)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.paired' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.value (n k i : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k i i i (List.replicate n 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.limit_all (k i : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k i i i v ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k i i i (List.replicate v.length 2)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.limit_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.head_two {i k w : ℕ} {v : List ℕ} (l : k ≤ v.length)
+  (e : v.length ≠ 1 ∨ k ≠ 0)
+  (q :
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i i i (w :: v) =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (v.length + 1)) :
+  w = 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.head_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tail {i k : ℕ} {v : List ℕ}
+  (h :
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i i i (2 :: v) =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (v.length + 1)) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) (i + 1) (i + 1) (i + 1) v =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) v.length ∧
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k (i + 1) (i + 1) (i + 1) v =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.unique {i k : ℕ} (v : List ℕ) (l : k ≤ v.length)
+  (e : v.length ≠ 2 ∨ k ≠ 1)
+  (q :
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k i i i v =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length) :
+  v = List.replicate v.length 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.vanish {n k : ℕ} (h : n < k) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n = 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.column (n k : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 1) +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.shifted k (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.extend (a b n r : ℕ) :
+  ∑ k ∈ Finset.range (n + r + 1),
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b (n + r) k *
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n =
+    b ^ r *
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant
+        (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b n) n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.shift_sum (a b n : ℕ) :
+  ∑ k ∈ Finset.range (n + 2 + 1),
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b (n + 2) k *
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.shifted k (n + 1) =
+    (a - b) *
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.majorant
+        (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b (n + 1)) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.shift_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.rec_eval {a b : ℕ} (h : b ≤ a) (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.eval a b (n + 2) =
+    a * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.eval a b (n + 1) +
+      2 * b ^ 2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.eval a b n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.rec_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.empty (a b : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b 0 = 1
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.single {a b : ℕ} (h : b ≤ a) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b 1 = a ^ 2
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.rec_peak {a b : ℕ} (h : b ≤ a) (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b (n + 2) =
+    a ^ 2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b (n + 1) +
+      2 * a ^ 2 * b ^ 2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.rec_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.base (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff 0 n =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.jac n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.base' does not depend on any axioms
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.none (k : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) 0 = 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.none' does not depend on any axioms
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.first (k : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) 1 =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.first' does not depend on any axioms
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.step (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1) +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) n +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.step' depends on axioms: [propext]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.more (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.more' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mono (k : ℕ) :
+  Monotone (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.sub (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.sub' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.positive {n k : ℕ} (h : k ≤ n) :
+  0 < WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.positive' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.greater {n k : ℕ} (h : 0 < n) (l : k ≤ n + 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k n <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.greater' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice_step (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 3) +
+        2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) n +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 1) =
+    2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 2) +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1) +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k (n + 2)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice_step' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice (k n : ℕ) :
+  2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) n ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice_lt {n k : ℕ} (h : k ≤ n) (e : n ≠ 1 ∨ k ≠ 0) :
+  2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) n <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.twice_lt' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.length_two {u : List ℕ} (h : u.length = 2)
+  (q : WordBases.Pieces.WindowPoly.Path.Shift.Collision.valid 0 0 u) : u = [1, 1] ∨ u = [2, 0] ∨ u = [0, 2]
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.length_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.order_one {v : List ℕ} (h : v.length = 2) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count 1 0 0 0 v =
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff 1 2 ↔
+    v = [2, 2] ∨ v = [1, 3] ∨ v = [3, 1]
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.order_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.extremal {k : ℕ} (v : List ℕ) (l : k ≤ v.length) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k 0 0 0 v ≤
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length ∧
+    (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k 0 0 0 v =
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff k v.length ↔
+      v = List.replicate v.length 2 ∨ k = 1 ∧ (v = [1, 3] ∨ v = [3, 1]))
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.extremal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.separate {n k r d : ℕ} (h : 2 * r ≤ d + 2) (lower : d ≤ 2 * r)
+  (l : r ≤ d + 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget k n d =
+    ∑ p ∈ Finset.range r, WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n (d - p) +
+      ∑ p ∈ Finset.range (d + 1 - r), WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n (r + p)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget_step (k n d : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget k n (d + 1) +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n (d - d / 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget k n d +
+      2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n (d + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget_eq {n k d : ℕ} (h : 2 ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget k n d =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n d +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n d +
+      ∑ p ∈ Finset.range (d - 1), WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.price k n d (p + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.outer_inner {n k d : ℕ} (h : 2 ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.budget k n d =
+    2 * WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.room k n d +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.inside k n d
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.outer_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.decreasing {n k d : ℕ} (h : 2 ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k n (d + 1) ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k n d
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.down {n k r d : ℕ} (ha : 2 ≤ r) (hb : r ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k n d ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k n r
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.down' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.at_two (k n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k (n + 1) 2 =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.at_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.strict {n k d : ℕ} (h : k ≤ n) (e : n ≠ 1 ∨ k ≠ 0) (l : 3 ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k (n + 1) d <
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.total {n k d : ℕ} (h : 2 ≤ d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.boundSum k (n + 1) d ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.coeff (k + 1) (n + 1)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight_split {n s d : ℕ} (a b : ℕ) (x : s ≤ n) (y : d ≤ n) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight a b (2 * n) (s + d) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight a b n s *
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight a b n d
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight_split' depends on axioms: [propext, Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight_le {n a b s : ℕ} (h : b ≤ a) (l : s ≤ n) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight a b n s ≤ a ^ n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight_le' depends on axioms: [propext]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.factor {a b : ℕ} (v : List ℕ) (h : b ≤ a) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b v =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.weight a b v.length
+        (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.occupied v) *
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mixture
+        (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.tilt a b v.length) v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak_value {a b : ℕ} (h : b ≤ a) (n : ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b (List.replicate n 2) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b n
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.upper {a b : ℕ} (h : b ≤ a) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b v ≤
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b v.length
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.maximum {a b : ℕ} (pos : 0 < b) (h : b ≤ a) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b v ≤
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b v.length ∧
+    (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.mass a b v =
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.peak a b v.length ↔
+      v = List.replicate v.length 2)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked_left {i k a b w : ℕ} {v : List ℕ} (h : i < a) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v 0 w
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked_right {i k a b w : ℕ} {v : List ℕ} (h : i < b) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v w 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.blocked_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.only_zero (k i a b : ℕ) (v : List ℕ) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (0 :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) (i + 1) a b v
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.only_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.ends {i k a b w : ℕ} {v : List ℕ} (pos : 0 < w) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v 0 w +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v w 0 +
+      ∑ p ∈ Finset.range (w - 1),
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v (p + 1) (w - (p + 1))
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.thin {i k a b w : ℕ} {v : List ℕ} (pos : 0 < w)
+  (l : w ≤ i - a + (i - b) + 1) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v 0 w +
+      WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v w 0
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.thin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.thick {i k a b w d : ℕ} {v : List ℕ} (ha : a ≤ i) (hb : b ≤ i)
+  (h : 2 ≤ d) (z : w = i - a + (i - b) + d) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v 0 w +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v w 0 +
+      ∑ p ∈ Finset.range (d - 1),
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v (i - a + p + 1) (i - b + (d - 1 - p))
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.thick' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.two {i k a b w : ℕ} {v : List ℕ} (ha : a ≤ i) (hb : b ≤ i)
+  (z : w = i - a + (i - b) + 2) :
+  WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) i a b (w :: v) =
+    WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v 0 w +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.arm k i a b v w 0 +
+      (WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count (k + 1) (i + 1) (i + 1) (i + 1) v +
+        WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.count k (i + 1) (i + 1) (i + 1) v)
+'WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK  483 modules including all library roots. No project axiom or placeholder.
+OK  3335 named theorems: 2721 public, 614 private.
 SequenceProofs: 714 theorem roots
 Sharp: 121 theorem roots
-WordBases: 2404 theorem roots
-Classical.choice: 2792
-Quot.sound: 3082
-propext: 3214
-No axioms: 25
-Export verified: 3239 theorem roots. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+WordBases: 2500 theorem roots
+Classical.choice: 2870
+Quot.sound: 3169
+propext: 3306
+No axioms: 29
+Export verified: 3335 theorem roots. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
 Running leanchecker ...
 Lean default kernel accepts the solution
 Running leanchecker-paranoid ...
 Lean default kernel accepts the solution
 Running lean4lean ...
-[anonymous]:thmDecl _private.WordBases.Sieve.0.WordBases.Sieve.computed._proof_1_1: lean4lean took 3514
-[anonymous]:thmDecl _private.WordBases.Four.0.WordBases.examples4_ok._proof_1_1: lean4lean took 2454
-[anonymous]:thmDecl _private.WordBases.Four.0.WordBases.examples4_count._proof_1_1: lean4lean took 5587
-[anonymous]:thmDecl _private.WordBases.Thirty.0.WordBases.Window.high_summary._proof_1_1: lean4lean took 3281
-[anonymous]:thmDecl _private.WordBases.EightBases.0.WordBases.Pieces.WindowPoly.Eight.initial_inverses._proof_1_1: lean4lean took 1277
-[anonymous]:thmDecl _private.WordBases.NineCover.0.WordBases.Pieces.WindowPoly.Nine.survivor_count._proof_1_1: lean4lean took 2805
-[anonymous]:thmDecl _private.WordBases.NineCover.0.WordBases.Pieces.WindowPoly.Nine.all_lines._proof_1_1: lean4lean took 1804
-[anonymous]:thmDecl _private.WordBases.ShiftTripleUnique.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.small_checked._proof_1_1: lean4lean took 15389
-[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_3: lean4lean took 4030
-[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_1: lean4lean took 4036
-[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_2: lean4lean took 4037
-[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_4: lean4lean took 4038
-[anonymous]:thmDecl _private.WordBases.OddLast.0.WordBases.Window.Head.FilterOdd.checked_19_23_23._proof_1_1: lean4lean took 57275
-[anonymous]:thmDecl _private.WordBases.OddRepeated.0.WordBases.Window.Head.FilterOdd.checked_19_19_23._proof_1_1: lean4lean took 34868
-[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_19_19._proof_1_1: lean4lean took 4748
-[anonymous]:thmDecl _private.WordBases.OddRepeated.0.WordBases.Window.Head.FilterOdd.checked_19_19_19._proof_1_1: lean4lean took 20971
-[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_19_23._proof_1_1: lean4lean took 7690
-[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_7_23._proof_1_1: lean4lean took 2243
-[anonymous]:thmDecl _private.WordBases.ShiftCheck.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.verified._proof_1_1: lean4lean took 12716
-[anonymous]:thmDecl _private.WordBases.ShiftPrime.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.primes_next._proof_1_1: lean4lean took 32899
-[anonymous]:thmDecl _private.WordBases.Chart.0.WordBases.Window.audit._proof_1_1: lean4lean took 2240
-[anonymous]:thmDecl _private.WordBases.FourLists.0.WordBases.Window.mixed_lengths._proof_1_11: lean4lean took 1134
-[anonymous]:thmDecl _private.WordBases.FourLists.0.WordBases.Window.fifty_six_exact._proof_1_1: lean4lean took 1061
-[anonymous]:thmDecl _private.WordBases.FourLists.0.WordBases.Window.verify_lengths._proof_1_1: lean4lean took 2673
-checked 28642 declarations
+[anonymous]:thmDecl _private.WordBases.Sieve.0.WordBases.Sieve.computed._proof_1_1: lean4lean took 3336
+[anonymous]:thmDecl _private.WordBases.Four.0.WordBases.examples4_ok._proof_1_1: lean4lean took 2314
+[anonymous]:thmDecl _private.WordBases.Four.0.WordBases.examples4_count._proof_1_1: lean4lean took 5111
+[anonymous]:thmDecl _private.WordBases.Thirty.0.WordBases.Window.high_summary._proof_1_1: lean4lean took 3020
+[anonymous]:thmDecl _private.WordBases.EightBases.0.WordBases.Pieces.WindowPoly.Eight.initial_inverses._proof_1_1: lean4lean took 1160
+[anonymous]:thmDecl _private.WordBases.NineCover.0.WordBases.Pieces.WindowPoly.Nine.survivor_count._proof_1_1: lean4lean took 2713
+[anonymous]:thmDecl _private.WordBases.NineCover.0.WordBases.Pieces.WindowPoly.Nine.all_lines._proof_1_1: lean4lean took 1723
+[anonymous]:thmDecl _private.WordBases.ShiftTripleUnique.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.small_checked._proof_1_1: lean4lean took 15152
+[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_3: lean4lean took 3565
+[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_1: lean4lean took 3433
+[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_2: lean4lean took 3671
+[anonymous]:thmDecl _private.WordBases.Six.0.WordBases.sampled_det._proof_1_4: lean4lean took 3801
+[anonymous]:thmDecl _private.WordBases.OddLast.0.WordBases.Window.Head.FilterOdd.checked_19_23_23._proof_1_1: lean4lean took 57338
+[anonymous]:thmDecl _private.WordBases.OddRepeated.0.WordBases.Window.Head.FilterOdd.checked_19_19_23._proof_1_1: lean4lean took 36559
+[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_19_19._proof_1_1: lean4lean took 4636
+[anonymous]:thmDecl _private.WordBases.OddRepeated.0.WordBases.Window.Head.FilterOdd.checked_19_19_19._proof_1_1: lean4lean took 20862
+[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_19_23._proof_1_1: lean4lean took 7491
+[anonymous]:thmDecl _private.WordBases.OddShortCases.0.WordBases.Window.Head.FilterOdd.checked_7_23._proof_1_1: lean4lean took 2131
+[anonymous]:thmDecl _private.WordBases.ShiftCheck.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.verified._proof_1_1: lean4lean took 12236
+[anonymous]:thmDecl _private.WordBases.ShiftPrime.0.WordBases.Pieces.WindowPoly.Path.Shift.Triple.primes_next._proof_1_1: lean4lean took 31554
+[anonymous]:thmDecl _private.WordBases.Chart.0.WordBases.Window.audit._proof_1_1: lean4lean took 1888
+[anonymous]:thmDecl _private.WordBases.FourLists.0.WordBases.Window.verify_lengths._proof_1_1: lean4lean took 2267
+checked 28984 declarations
 Running nanoda_bin ...
 Running con-leche ...
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
 con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-con-leche: accepted 28641 declarations (--verified)
+con-leche: accepted 28983 declarations (--verified)
 Running con-ron ...
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
 con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-con-ron: accepted 28641 declarations (--verified)
+con-ron: accepted 28983 declarations (--verified)
 OK  6 checkers accepted the export.

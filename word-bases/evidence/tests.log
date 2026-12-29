@@ -79,6 +79,21 @@ test_transfer_and_probability_negative_controls (__main__.CrossChecks.test_trans
 test_two_zero_controls (__main__.CrossChecks.test_two_zero_controls) ... ok
 test_two_zero_proofs (__main__.CrossChecks.test_two_zero_proofs) ... ok
 test_witness_evaluation_from_source (__main__.CrossChecks.test_witness_evaluation_from_source) ... ok
+test_marked_browser (__main__.MomentChecks.test_marked_browser) ... ok
+test_marked_direct_dimer_counts (__main__.MomentChecks.test_marked_direct_dimer_counts) ... ok
+test_marked_formal_scope (__main__.MomentChecks.test_marked_formal_scope) ... ok
+test_marked_lag_clipping (__main__.MomentChecks.test_marked_lag_clipping) ... ok
+test_marked_reject_bad_table (__main__.MomentChecks.test_marked_reject_bad_table) ... ok
+test_marked_review_drafts (__main__.MomentChecks.test_marked_review_drafts) ... ok
+test_marked_sign_certificate (__main__.MomentChecks.test_marked_sign_certificate) ... ok
+test_marked_state_totals (__main__.MomentChecks.test_marked_state_totals) ... ok
+test_marked_three_and_empty (__main__.MomentChecks.test_marked_three_and_empty) ... ok
+test_spacing_boundary_conditions (__main__.MomentChecks.test_spacing_boundary_conditions) ... ok
+test_spacing_crossing_order (__main__.MomentChecks.test_spacing_crossing_order) ... ok
+test_spacing_isolated_roots (__main__.MomentChecks.test_spacing_isolated_roots) ... ok
+test_spacing_periodic_recurrence (__main__.MomentChecks.test_spacing_periodic_recurrence) ... ok
+test_spacing_stability_geometry (__main__.MomentChecks.test_spacing_stability_geometry) ... ok
+test_spacing_translated_entries (__main__.MomentChecks.test_spacing_translated_entries) ... ok
 test_cutoff_padded_partial_tail (__main__.RateChecks.test_cutoff_padded_partial_tail) ... ok
 test_folded_fibers_by_compositions (__main__.RateChecks.test_folded_fibers_by_compositions) ... ok
 test_folded_weights_by_coefficient (__main__.RateChecks.test_folded_weights_by_coefficient) ... ok
@@ -103,7 +118,7 @@ test_shift_signed_paper_table (__main__.ShiftChecks.test_shift_signed_paper_tabl
 test_shift_slack_and_defects (__main__.ShiftChecks.test_shift_slack_and_defects) ... ok
 
 ----------------------------------------------------------------------
-Ran 103 tests in 11.154s
+Ran 118 tests in 9.155s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

@@ -72,6 +72,7 @@ $$
 - [错位反射](../output/pdf/displaced-reflection.pdf) 给出一般参数和无界宽度的证明。[样本程序](../checks/golden.py) 比对原矩阵、带边框矩阵、切点得分与逆编码。
 - [轻行数截止](../output/pdf/light-cutoff.pdf) 给出有限整数方法。[复算程序](../checks/sparse.py) 检查位数、编码和分带估计。
 - [集中估计](../output/pdf/pascal-concentration.pdf) 区分形式化部分与分析论证。[有限复算](../checks/concentration.py) 检查填充、局部卷积和条件乘积，不验证极限步骤。
+- [带权读本](../marked.html)与[后续导读](marked.md)讨论局部相加向量在所有正权重下的增长率及两个临界值。增长率稿第 10 至 11 页给出偶数宽度的带权改进。
 - [完整复现说明](REPLICATION.md) 包含 Lean 重放、脚本与浏览器检查。
 
 匿名审阅稿。AI 参与问题探索、推导、文献检索、形式化、代码、核验和撰写。尚未经过独立同行评审，未确认历史首创性。

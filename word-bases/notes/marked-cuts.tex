@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Marked cuts in pairs of spotted tilings},pdfauthor={},
+  pdfsubject={Simultaneous extremizers and a sharp threshold for cell weights}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\tw}{\mathbf{2}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Marked cuts in pairs of spotted tilings\par}
+{\normalsize Simultaneous extremizers and a sharp threshold for cell weights\par}
+
+\head{Question.} Tile a strip of $n$ sites by intervals, each with one distinguished site. At a distinguished site write the length of its interval. At all other sites write zero. Add the vectors of two such tilings. Which sum vector has the most representations if each cell carries weight $z>0$?
+
+\head{Answer.} Write $F(v,z)$ for the sum of the weights of all ordered representations, with the weights of their cells multiplied. Set
+\[
+    r=\sqrt{\sqrt3-1}=0.8555996771\ldots,\qquad \tw_n=(2,\ldots,2).
+\]
+\head{Theorem A.} The inequality
+\[
+   \boxed{\ F(v,z)\le F(\tw_n,z)\quad\mathrm{for\ every\ }n
+                   \mathrm{\ and\ every\ }v\in\N^n\ }
+\]
+holds precisely when $z\ge r$. In that range the only additional maximizer occurs at $z=r$ and $n=3$, where $(3,0,3)$ ties $\tw_3$.
+
+\head{Marking cells.} One can instead mark any prescribed number of cells, or of sites distinguished on both strips. The vector $\tw_n$ maximizes each of these counts simultaneously. For marked cells it is always unique in the feasible range. For common sites there is one exceptional pair of parameters.
+
+The proof first controls every binomial moment by tracking the two partial endpoints. A second induction handles weights below one. A short list of exact polynomial inequalities closes the latter argument. Our companion [3] studies the different question of maximal exponential growth.
+\pp
+\sect{01 \quad / \quad SETTING}{Two statistics on the same fiber}
+A strip consists of a partition of $[0,n)$ into nonempty intervals $[a,b)$ with integer endpoints and a cut $j\in[a,b)\cap\Z$ in each. A strip of length zero is empty. A cell of length $m$ has $m$ possible cuts. Thus these are the spotted tilings, or $n$-color compositions, of [1]. Write $\mathcal S_n$ for the digit vectors defined on page 1. A vector determines its strip since its positive digits in order give the successive lengths, and their positions specify the cuts.
+
+For $v\in\N^n$ let $\mathcal P(v)=\{(f,g)\in\mathcal S_n^2:f+g=v\}$. Every nonempty fiber has $\sum_i v_i=2n$. For $(f,g)\in\mathcal P(v)$ put
+\[
+ s=|\{i:v_i>0\}|,\quad D=|\{i:f_i g_i>0\}|,\quad H=s+D.
+\]
+Here $H$ is the number of cells on both strips together. We use the sums
+\[
+ M_k(v)=\sum_{\mathcal P(v)}\binom Dk,\quad
+ Q_k(v)=\sum_{\mathcal P(v)}\binom Hk,\quad
+ F(v,z)=\sum_{\mathcal P(v)}z^H .
+\]
+A binomial coefficient is zero outside its natural range.
+
+\head{Example.} The three length-two vectors are $(1,1),(2,0),(0,2)$. The fiber of $(2,2)$ consists of the doubled first vector and the two orders of the last two. Thus $M_0=3$, $M_1=2$ and $F=2z^2+z^4$. The vector $(1,3)$ has two orders, each with one common site. It too has $M_1=2$.
+
+\head{Context.} Even-width signed Pascal sums in [2] fold into pairs of free strips. Knowing the largest fiber controls the largest mass of a local vector before evaluating it as a numerical score. That evaluation need not be injective.
+\pp
+\sect{02 \quad / \quad MOMENTS}{The two coefficient bounds}
+Define polynomials $J_0(u)=1$, $J_1(u)=u$ and
+\[
+  J_n(u)=uJ_{n-1}(u)+2J_{n-2}(u)\qquad(n\ge2).
+\]
+Let $c_{n,k}=[y^k]J_n(1+y)$, with $c_{n,k}=0$ when either index is negative.
+
+\head{Theorem B.} For every target of length $n$,
+\[
+ \begin{aligned}
+   M_k(v)&\le c_{n,k} &&(0\le k\le n),\\
+   Q_k(v)&\le [y^k](1+y)^n J_n(1+y) &&(0\le k\le 2n).
+ \end{aligned}                                                    \tag{1}
+\]
+Both right sides are attained by $\tw_n$. Equality forces this vector except in the first line when $(n,k)=(2,1)$, where $(1,3)$ and $(3,1)$ are the two other solutions.
+
+\head{Attainment.} For a target starting with 2, its first split is $(1,1)$, $(2,0)$ or $(0,2)$. When the target is constant, the first case uses a common site and restarts at the next position. In either other case the next split must be the opposite one. This uses two sites without any common cut and restarts after them. Such a pair of steps needs at least two positions.
+
+Consequently $\sum u^D=J_n(u)$ on the fiber of $\tw_n$. The exponent $H$ is $n+D$ on this fiber, giving both equalities as well as
+\[
+ A_n(z):=F(\tw_n,z)=z^n J_n(z),\quad
+ A_0=1,\quad A_1=t,\quad A_n=t(A_{n-1}+2A_{n-2}),\quad t=z^2.        \tag{2}
+\]
+In particular $c_{n,0}=J_n(1)=(2^{n+1}+(-1)^n)/3$. The unmarked case is Theorem 4 of [2].
+\pp
+\sect{03 \quad / \quad ENDPOINTS}{Reading a vector from the left}
+At the current site $i$ let $a,b$ be the endpoints of the cells already specified on the two strips. Initially $i=a=b=0$. Split the current digit $w=x+y$ with $x,y\ge0$. Either $x=0$ or $a\le i<a+x$, and similarly for $y$ and $b$. Move to site $i+1$ with endpoints $a+x,b+y$. A completed path is accepted only if both endpoints equal the final site index. This reads precisely the pairs in $\mathcal P(v)$.
+
+\head{Remaining length.} With $n$ sites still to read, put $h=\max(0,a-i,b-i)$. We claim that the number of completions with $k$ marked future common sites is at most $c_{n-h,k}$. For $k=0$ this is the delayed bound (8) of [2]. For larger $k$ we use induction on $n$ for all orders and all endpoints together.
+
+The claim holds at $n=0$. If $h>0$, an endpoint ahead of $i$ forces its digit to be zero. Hence at most one split is possible, with no common site and a new delay at least $h-1$. The coefficients are nondecreasing in their first index by the recurrence, so induction gives the claim.
+
+\head{Active endpoints.} Otherwise let $u=i-a$, $v'=i-b$ and $d=w-u-v'$. When $d\ge2$, the splits with two positive digits are
+\[
+   x=u+p,\qquad y=v'+d-p,\qquad 1\le p\le d-1 .                     \tag{3}
+\]
+Each leaves at most $c_{n-q,k}+c_{n-q,k-1}$ possibilities for $q=\max(p,d-p)$, according as the new common site is left unmarked or marked. Each one-sided split advances at least $d$ sites on one strip and contributes at most $c_{n-d,k}$.
+\pp
+\sect{04 \quad / \quad COMPARISON}{How the split bound changes}
+For $d\ge2$ write $T_k(d)=\sum_{p=0}^d c_{n-\max(p,d-p),k}$. The preceding estimate for $k\ge1$ totals
+\[
+   U_k(d)=T_k(d)+T_{k-1}(d)-2c_{n-d,k-1}.
+\]
+At $d=2$ this is $c_{n,k}$ by the recurrence for $J_n$. Splitting the sum at the middle gives
+\[
+ T_k(d+1)-T_k(d)=2c_{n-d-1,k}-c_{n-\lceil d/2\rceil,k}.
+\]
+In fact the new sum adds two outermost terms and loses one term at the middle. Thus for $m=n-d$ and $\ell=n-\lceil d/2\rceil$,
+\[
+ U_k(d+1)-U_k(d)
+   =2c_{m-1,k}+2c_{m,k-1}-c_{\ell,k}-c_{\ell,k-1}\le0 .             \tag{4}
+\]
+If $m<0$ the positive terms vanish. Otherwise $\ell\ge m+1$, and
+\[
+ c_{m+1,k}=c_{m,k}+2c_{m-1,k}+c_{m,k-1}
+\]
+proves the comparison, including $m=0$ for $k\ge1$.
+
+\head{Strictness at two.} At $d=2$ and $n\ge2$ the decrease is
+\[
+ c_{n-2,k}+c_{n-1,k-1}-c_{n-2,k-1}.
+\]
+For $1\le k\le n$ it is positive except at $(2,1)$. Indeed $c_{m,j}>0$ for $0\le j\le m$, and $c_{m+1,j}>c_{m,j}$ for $m\ge1$ and $0\le j\le m+1$ by the recurrence. For $n=1$ and $k=1$ the decrease is one. This proves the desired upper bound for the splits in (3) and excludes $d\ge3$ in all the strict cases.
+\pp
+\sect{05 \quad / \quad EQUALITY}{The short splits and the exception}
+When $d\le1$, at most two branches are possible. Neither can use a common site. For $k\ge1$ their total is at most $2c_{n-1,k}\le c_{n,k}$. To see this, set $E_{n,k}=c_{n,k}-2c_{n-1,k}$ for $n\ge1$. The recurrence gives
+\[
+ E_{n+2,k}-E_{n,k}=c_{n+1,k-1}-c_{n,k-1}\ge0.
+\]
+The rows $E_{1,k}$ and $E_{2,k}$ are nonnegative. They are strictly positive for $1\le k\le n$ except at $(2,1)$, and the displayed difference is positive whenever $1\le k\le n+2$. This completes the induction.
+
+\head{Necessity.} With aligned endpoints $a=b=i$, the displacement equals the target digit. Outside the exceptional case a maximum forces this digit to be 2. The interior branch $(1,1)$ must then attain the two individual bounds of orders $k$ and $k-1$ on its aligned suffix. If $k=n$, use order $k-1$. Otherwise at least one of the two feasible orders avoids the exception. The order-zero uniqueness is [2, Theorem 4]. Induction now forces the entire vector. For $n=2$, direct enumeration of the nine ordered pairs on page 2 gives exactly the three stated ties at $k=1$.
+
+\head{Marking arbitrary cells.} Vandermonde's identity gives
+\[
+    Q_k(v)=\sum_{j=0}^k\binom{s}{k-j}M_j(v)
+        \le\sum_{j=0}^k\binom{n}{k-j}c_{n,j}.
+\]
+If $v\ne\tw_n$, the term $j=0$ is strictly smaller for $k\le n$. For $n<k\le2n$ use $j=n$, which is feasible and avoids the exception. The corresponding upper coefficient is positive in each case. This proves Theorem B. \proofend
+\pp
+\sect{06 \quad / \quad WEIGHTS}{The first obstruction}
+For any sequence of nonnegative numbers $b_k$, a sum over the fiber of $\sum_{k=0}^{2n} b_k\binom Hk$ is largest at $\tw_n$. It has no other maximizer as long as one of these coefficients is positive. This follows by adding (1) with the indicated multipliers. In particular, for $z\ge1$,
+\[
+          F(v,z)=\sum_{k=0}^{2n}(z-1)^k Q_k(v)\le A_n(z).
+\]
+This proves Theorem A in that range. The corresponding expansion for $0<z<1$ has alternating signs.
+
+\head{Why the lower endpoint is necessary.} For $v=(3,0,3)$ each strip has a cut only at the first or last site, or at both. Each ordered representation uses either two length-three cells, or the lengths $1,2$ on one strip and $2,1$ on the other. Both cases allow two orders. Thus
+\[
+ \begin{aligned}
+    F((3,0,3),z)&=2t+2t^2, &A_3&=t^3+4t^2,\\
+    A_3-F((3,0,3),z)&=t\,P(z), &P(z)&=z^4+2z^2-2.
+ \end{aligned}                                                     \tag{5}
+\]
+The sign changes at the unique positive root $r$ of $P$. Below $r$ the asserted bound fails already at length three. For $z=4/5$, multiplying by $5^6$ gives $32\,800$ against $29\,696$.
+
+\head{Remaining task.} Fix $r\le z\le1$. We shall bound the weight of any prescribed suffix even if the current two cells have started before the first site of this suffix. In particular a cell reaching a long way into the suffix may leave just one strip available for several consecutive steps. We charge its weight only at its cut.
+\pp
+\sect{07 \quad / \quad INDUCTION}{The extra saving with one lag}
+Translate the current site to 0. When both endpoints are active write them as $-u,-v'$ with $u,v'\ge0$, and call $u,v'$ the lags. The remaining length is $n$. Let $C$ be the total weight of completions of a fixed target suffix, counting only future cuts, including the current site. We prove together
+\[
+ \begin{array}{ll}
+ \mbox{all active states} & C\le A_n,\\
+ \mbox{exactly one positive lag, }n\ge2 &
+                 C\le zA_n,\qquad 2zC<A_{n+1}.
+ \end{array}                                                     \tag{6}
+\]
+We also prove the aligned equality clause in Theorem A. We use the envelope
+\[
+  D_j=0\ (j<0),\qquad D_0=D_1=1,\qquad D_j=A_j\ (j\ge2).
+\]
+It is nondecreasing, strictly increasing from $j=1$ on, and $D_{j+2}\ge 2D_j$ for $j\ge0$, strictly for $j\ge1$. Page 13 checks the scalar inequalities independently of the combinatorial argument.
+
+\head{Forced positions.} At a positive digit, let $q$ be the larger new endpoint. It is positive. There is at most one continuation up to the next site where both endpoints are active. That site is at least $q$ and can be the terminal site. If it lies past $n$, completion is impossible. All interim weights are at most one. Thus after paying for the current cuts, the remaining weight is at most $D_{n-q}$ by induction.
+
+If the new endpoints are unequal the bound improves to $zD_{n-q}$. Indeed any intervening positive digit supplies a factor $z$. Without one the release occurs at $q$ with just one positive lag. Apply (6) there. At remaining length one the weight is at most $t\le z$, and at zero unequal endpoints fail the terminal test.
+\pp
+\sect{08 \quad / \quad INITIAL CASES}{The first three lengths}
+For length zero only aligned endpoints can finish, with weight one. At length one both strips must end at 1, giving just one target of weight $t$. In what follows write $d=w-u-v'$ at a first digit $w$. A one-sided split of advance $q$ has weight at most $tD_{n-q}$ by page 8. A double split obeys this bound too, with an extra factor $z$ if its two advances differ.
+
+\head{Length two.} A zero first digit costs at most $t$ in total. At $d\le1$ and $w>0$ each one-sided branch costs at most $tz$ for $q=1$ and $t$ for $q=2$. With a single positive lag the two advances are distinct. At $d=2$ the interior split gives at most $t^2$, and each of the two outside splits at most $t$. With a positive lag at least one outside split is impossible.
+
+At $d=3$ there are at most two double splits of weight at most $tz$ each. At $d=4$ there is at most one of weight $t$, and larger $d$ is impossible. This gives $A_2=t^2+2t$, with aligned equality only for $(2,2)$. The one-lag bound before comparison with (6) is $t(1+z)$.
+
+\head{Length three.} A zero first digit costs at most $A_2$. If $w>0$ and $d\le1$, a one-sided split with $q=1$ costs at most $zt(1+z)$ by the preceding paragraph. With $q=2$ both strips still need a cut, so the bound is $tz$. With $q=3$ it is $t$. As $z(1+z)>1$, the total is at most $2tz(1+z)<A_3$. With a single positive lag, at most one advance is 1, so $t(1+z+z^2)$ suffices.
+\pp
+\sect{09 \quad / \quad INITIAL CASES}{Where the additional tie occurs}
+Continue with $n=3$. At $d=2$ call the second target digit $h$. The interior split restarts aligned with two sites left. The outside splits have advances $q=2+v'$ or $2+u$, respectively.
+
+\head{Second digit.} When $h=0$ or $h\ge4$, the aligned suffix costs at most $t$ by inspection of the three strips on page 2. The whole bound is $t^2+2t=A_2$. When $h=1$ or 2 an outside split with $q=3$ is impossible. Its unmarked strip has lag one and its first cut would need length at least three. At $q=2$ that strip needs $h=2$ and both strips then need a last cut. This gives at most $t(A_2+2t)=A_3$, or $t(A_2+t)$ with one positive lag. Aligned equality requires suffix $(2,2)$.
+
+If $h=3$, the aligned two-site bound is $2tz$. Each legal outside branch gives endpoints 2 and 3 after the second digit and costs at most $tz$ including the last cut. The total is bounded by $2tz(1+t)\le zA_3$. It is strictly below $A_3$ even at $z=1$, by (5).
+
+\head{Larger displacement.} For $d=3$ the two interior splits each need at least two further cuts and hence cost at most $t^2$ each. The outside splits cost at most $t$ each, with at most one possible for a single positive lag. By (5) only $z=r$ can give aligned equality. The outside splits then need a single length-three cut on the unmarked strip, giving $h=0$ or 3. The latter precludes either interior split. This leaves exactly $(3,0,3)$.
+
+At $d=4$ the middle split costs at most $t^2$ and the other two at most $t$ each. For $d\ge5$ at most two splits survive. Both cases give at most $A_2$. The scalar checks on page 13 establish (6) for all the preceding bounds.
+\pp
+\sect{10 \quad / \quad INDUCTION}{General active states}
+Let $n\ge4$ and assume (6) and the aligned equality claim for shorter lengths. At $w=0$ we have at most $A_{n-1}<A_n$. Suppose $w>0$ and $d\le1$. There are at most two one-sided branches. If the advance is 1 the bound is strictly below $A_n/2$ by the second one-lag estimate at length $n-1$, after multiplying by $z$ for the initial cut. If it is at least 2 the bound is $tD_{n-2}=tA_{n-2}<A_n/2$.
+
+\head{Double splits.} For $d\ge2$, each one-sided advance is at least $d$. Applying page 8 and (3) gives
+\[
+   C\le tT(d),\qquad T(d)=\sum_{p=0}^d D_{n-\max(p,d-p)} .
+\]
+As on page 5,
+\[
+       T(d+1)-T(d)=2D_{n-d-1}-D_{n-\lceil d/2\rceil}\le0.
+\]
+The indices differ by at least two. The inequality is strict at $d=2$ since $n-3\ge1$. Thus $C\le tT(2)=A_n$, with equality requiring $d=2$.
+
+\head{Aligned equality.} If both lags vanish, equality forces $w=2$ and the $(1,1)$ branch must attain $A_{n-1}$ on the aligned suffix. This forces the suffix of twos, apart from the possibility $n=4$, $z=r$ and suffix $(3,0,3)$. In this case either outside split at the first site forces the other strip to take length 3 at the second site. The endpoints are then 2 and 3. This branch contributes at most $tD_{n-3}<tD_{n-2}$, so equality fails. This proves the aligned clause at length $n$.
+\pp
+\sect{11 \quad / \quad INDUCTION}{Using the second digit}
+It remains to bound the one-lag case at $n\ge4$. By symmetry take $u>0$ and $v'=0$. Abbreviate $(a,b,c,d',e)=(D_{n-1},D_{n-2},D_{n-3},D_{n-4},D_{n-5})$. We give a list of upper bounds $X$ for $C$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & $X$\\
+\midrule
+$w=0$ & $a$\\
+$w>0,\ d\le1$ or $d=2,\ h=1,2$ & $t(a+b)$\\
+$d=2,\ h=0$ & $t(2b+c)$\\
+$d=2,\ h=3$ & $t(a+2zc)$\\
+$d=2,\ h\ge4$ & $t(a+c+d')$\\
+$d=3$ & $t(2zb+c+d')$\\
+$d=4$ & $t(b+2zc+d'+e)$\\
+$d\ge5$ & $t(2c+2d'+2e)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $d\le1$ at most one advance is 1. At $d=3,4$ use the extra factor $z$ for unequal interior advances and the outside advances $d,d+u$. For $d\ge5$ use $tT(5)$ from page 11.
+
+\head{The case $d=2$.} The three splits are $(u+1,1)$, $(u+2,0)$ and $(0,u+2)$. For the first, a zero second digit $h$ costs one position, reducing $ta$ to $tb$. The last split, bounded by $tc$, cannot take $h=1,2$. For $h=3$ the second split forces endpoints 2 and 3. The last split needs $u=1$ and gives the same two endpoints in reverse order. Each costs at most $tzc$ by the unequal-endpoint estimate. For $h\ge4$ the second split reaches at least 4, reducing $tb$ to $td'$. These observations give every entry.
+\pp
+\sect{12 \quad / \quad CERTIFICATE}{Checking the scalar inequalities}
+The following coefficient test uses only integers. With $P$ from (5), $P(17/20)<0$, hence $r>17/20$. For $p(z)=\sum_{i=0}^m p_i z^i$ form
+\[
+    b_j=\sum_{i=j}^m p_i\binom ij 17^{i-j}20^{m-i},\qquad 0\le j\le m.
+\]
+These are the coefficients of $20^m p((17+X)/20)$. The listed strict checks have $b_0>0$ and $b_j\ge0$ throughout. In the table a pair of tests on $X$ means $zA_n-X$ and $A_{n+1}-2zX$.
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+$n$ & Polynomials or paired tests & Strict\\
+\midrule
+$3,4$ & $A_3-2,\ A_4-2A_2,\ A_3-A_2,\ A_3-2tz(1+z)$ & 4\\
+$2$ & pair on $t(1+z)$ & 2\\
+$3$ & pairs on $A_2,\ t(1+z+t),\ t(A_2+t),$ &\\
+    & $\qquad 2tz(1+t),\ t(2t+1)$ &9\\
+$4,5,6$ & pairs on each of the eight rows of page 12 &48\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining difference $zA_3-2tz(1+t)$ is $z^3P(z)\ge0$. The file \fref{marked-threshold.csv} gives the full integer expansions. To reproduce the table directly use $A_n=\sum_{j\le n/2}\binom{n-j}j 2^j z^{2n-2j}$.
+
+\head{Propagation.} Since $A_2\ge2$, the growth checks and (2) give the properties of $D$ on page 8 by induction. For every $j\ge2$, $D_j\le t(D_{j-1}+2D_{j-2})$ since only $D_1$ is raised. Each row $X_n$ of page 12 therefore satisfies this same inequality for $n\ge7$. Both required strict comparisons propagate by (2) from lengths 5 and 6. This completes (6) and Theorem A. \proofend
+\pp
+\sect{13 \quad / \quad VERIFICATION}{Evidence and scope}
+\head{Formal statements.} In the Lean project the namespace ending in \fref{Shift.Collision.Moment} contains \fref{fiber\_eq}, \fref{marked\_peak} and \fref{pick\_maximum}. They identify the actual pairs of tilings and prove both lines of (1) including equality. The statements \fref{maximum} and \fref{rec\_peak} treat $z=a/b\ge1$ with positive integer denominator by multiplying by $b^{2n}$. The exact obstruction (5) for rational $z$ is \fref{third\_order}. The proof for real weights below one on pages 8--13 is a paper argument.
+
+\head{Two checks.} The independent programs \fref{marked.py} and \fref{marked.cpp} compare coefficients through lengths 8 and 10, respectively. The latter counts $53\,582\,856$ ordered pairs in total. The script \fref{marked\_threshold.py} checks page 13 and separately enumerates $220\,509$ nonempty fibers with lags at lengths 1--5.
+
+For this last check order the lags as $u\ge v'$ and clip $v'$ and $u-v'$ separately at $2n+1$. A lag augments only the first positive digit of its strip. In a difference of target digits the lag contribution is in $\{0,\pm u,\pm v',\pm(u+v'),\pm(u-v')\}$. Ordinary digits differ by at most $2n$, so clipping preserves every equality and inequality of the corresponding target vectors. This enumeration is optional for the proof.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion manuscript, \emph{Concentration of signed Pascal sums}, pp. 6--9.\par
+[3] Companion manuscript, \emph{Spacing and growth in sums of spotted tilings}.\par}
+\raggedright
+\head{AI assistance.} AI assisted with conjecture formation, derivations, Lean proofs, checks and drafting. This anonymous draft makes no priority claim.
+\end{document}

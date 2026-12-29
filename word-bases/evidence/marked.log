@@ -1,0 +1,5 @@
+OK  Python through length 8, 1140575 ordered pairs and 145079 sum vectors.
+OK  Common and total moments, every equality case and four weights >= 1.
+OK  Weight 4/5 at length 3: 32800 > 29696 after clearing denominators.
+OK  All 11 coefficient rows. Table through length 10: 53582856 pairs, 4327527 targets.
+OK  C++17 regenerated the entire marked-moments.csv table.

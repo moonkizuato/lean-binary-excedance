@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),1648)
+        self.assertEqual(len(checks),1744)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  469 modules','OK  3239 named theorems','WordBases: 2404 theorem roots',
-                     'Export verified: 3239 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  483 modules','OK  3335 named theorems','WordBases: 2500 theorem roots',
+                     'Export verified: 3335 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,7 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),453)
+        self.assertEqual(len(names),549)
         self.assertEqual(len(set(names)),len(names))
         self.assertIn('public import WordBases.ShiftThreshold',self.text('lean/WordBases.lean'))
         for short in ('window','arrival_iff','first_list','first_count','count','single_all','single_one',
@@ -1827,7 +1827,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  3239 named theorems: 2625 public, 614 private.',log)
+        self.assertIn('OK  3335 named theorems: 2721 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2025,7 +2025,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',89,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',185,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2034,8 +2034,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  3239 named theorems: 2625 public, 614 private.',log)
-        self.assertIn('WordBases: 2404 theorem roots',log)
+        self.assertIn('OK  3335 named theorems: 2721 public, 614 private.',log)
+        self.assertIn('WordBases: 2500 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2208,6 +2208,216 @@ class RateChecks(unittest.TestCase):
         self.assertIn("default-src 'none'",html)
         self.assertNotRegex(html,r'<script src=|fetch\(|<link rel="stylesheet"|eval\(')
         self.assertIn('y_H\\le N+1',self.text('notes/golden.md'))
+
+
+class MomentChecks(unittest.TestCase):
+    @staticmethod
+    def text(name):
+        return (v.ROOT/name).read_text(encoding='utf-8-sig')
+
+    def rows(self, name):
+        import csv
+        return list(csv.DictReader(self.text('evidence/'+name+'.csv').splitlines()))
+
+    def test_marked_formal_scope(self):
+        root='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Moment.'
+        src=self.text('lean/Audit.lean').splitlines()
+        log=self.text('evidence/replay.log')
+        names=[s[7:] for s in src if s.startswith('#check '+root)]
+        self.assertEqual(len(names),96)
+        self.assertEqual(set(names),{s[len('#print axioms '):] for s in src
+                                     if s.startswith('#print axioms '+root)})
+        for n in ['fiber_eq','marked_peak','pick_maximum','maximum','peak_value',
+                  'rec_peak','third_order','tilt_below','mix_sharp','ties']:
+            self.assertIn(root+n,names)
+            self.assertRegex(log,"'"+re.escape(root+n)+r"' (depends on axioms|does not depend)")
+        self.assertIn('0<b',self.text('lean/WordBases/FoldMomentTilt.lean'))
+        self.assertIn('b≤a',self.text('lean/WordBases/FoldMomentTilt.lean'))
+
+    def test_marked_direct_dimer_counts(self):
+        from math import comb
+        for n,r in enumerate(self.rows('marked-moments')):
+            def coeff(k,base):
+                return sum(comb(n-j,j)*2**j*comb(n-2*j+base,k) for j in range(n//2+1))
+            for key,b in [('common',0),('total',n)]:
+                self.assertEqual(list(map(int,r[key+'_max'].split())),[coeff(k,b) for k in range(n+b+1)])
+                self.assertEqual(list(map(int,r[key+'_ties'].split())),
+                                 [3 if (n,b,k)==(2,0,1) else 1 for k in range(n+b+1)])
+
+    def test_marked_three_and_empty(self):
+        import marked as m
+        self.assertEqual(m.census(0),(1,{():{0:1}}))
+        _,d=m.census(3)
+        self.assertEqual(d[(3,0,3)],{2:2,4:2})
+        self.assertEqual(d[(2,2,2)],{4:4,6:1})
+        for a,b in [(4,5),(6,7),(1,1),(3,2),(855,1000),(856,1000)]:
+            diff=m.scaled(d[(2,2,2)],3,a,b)-m.scaled(d[(3,0,3)],3,a,b)
+            self.assertEqual(diff,a*a*(a**4+2*a*a*b*b-2*b**4))
+            self.assertEqual(diff<0,(a,b) in [(4,5),(855,1000)])
+
+    def test_marked_reject_bad_table(self):
+        import marked as m
+        s=self.text('evidence/marked-moments.csv')
+        for bad in [s.replace('length','width'),s.replace('0,1,1,1,','0,1,1,'),
+                    '\n'.join(s.splitlines()[:-1])]:
+            with self.assertRaises(ValueError):m.parse(bad)
+        with self.assertRaises(ValueError):
+            m.verify(m.parse(s.replace('32800','32801')))
+
+    def test_marked_sign_certificate(self):
+        import marked_threshold as m
+        s=self.text('evidence/marked-threshold.csv')
+        self.assertEqual(m.as_csv(m.certificate()).decode('ascii'),s)
+        count=0
+        for r in self.rows('marked-threshold'):
+            a=list(map(int,r['difference_low_first'].split()))
+            b=r['shifted_low_first']
+            if b.startswith('z^3'):
+                self.assertEqual(a,[0,0,0,-2,0,2,0,1])
+                continue
+            count+=1
+            c=list(map(int,b.split()))
+            self.assertEqual(len(c),len(a))
+            self.assertGreater(c[0],0)
+            self.assertGreaterEqual(min(c),0)
+            # Independent polynomial identity by evaluation at degree+1 inputs.
+            for x in range(len(a)):
+                self.assertEqual(sum(v*x**i for i,v in enumerate(c)),
+                                 sum(v*(x+17)**i*20**(len(a)-1-i) for i,v in enumerate(a)))
+        self.assertEqual(count,63)
+        for p in [{},{0:-1},{0:4,1:-1},{4:1,2:2,0:-2}]:
+            with self.assertRaises(ValueError):m.positive(p)
+
+    def test_marked_state_totals(self):
+        rows=self.rows('marked-active')
+        self.assertEqual([sum(int(r[x]) for r in rows) for x in ('states','ordered_pairs','targets',
+                         'extra_at_root','one_lag_at_root')],[360,484136,220509,1,1])
+        for r in rows:
+            n=int(r['length'])
+            self.assertEqual(int(r['states']),
+                             {'aligned':1,'one':2*n+1,'both':(2*n+1)*(2*n+2)}[r['lags']])
+            if int(r['extra_at_root']):
+                self.assertEqual((n,r['lags']),(3,'aligned'))
+
+    def test_marked_lag_clipping(self):
+        import marked_threshold as m
+        for n in range(1,5):
+            def partitions(u,v):
+                rows=m.active(n,0)
+                def digit(d,x,j):
+                    return d[j]+(x if d[j] and not any(d[:j]) else 0)
+                by_target={}
+                for i,(a,h) in enumerate(rows):
+                    for j,(b,l) in enumerate(rows):
+                        w=tuple(digit(a,u,t)+digit(b,v,t) for t in range(n))
+                        by_target.setdefault(w,[]).append((i,j))
+                return sorted(map(tuple,by_target.values()))
+            for u,v in [(200,190),(100,99),(100,2),(100,100),(40,0),(3,1)]:
+                b=min(v,2*n+1)
+                self.assertEqual(partitions(u,v),partitions(b+min(u-v,2*n+1),b))
+
+    def test_spacing_boundary_conditions(self):
+        import spacing as s
+        self.assertEqual(s.transfer((),False),{0:1})
+        for w in [(0,),(3,),(1,1,1),(0,0,0),(0,3,3,1,0),(7,1,0,0)]:
+            self.assertFalse(s.transfer(w))
+        self.assertEqual(s.transfer((6,0,2,0)),{3:2})
+        self.assertEqual(s.transfer((3,0,3)),{2:2,4:2})
+        self.assertEqual(s.transfer((3,0,3),True),{4:2})
+        self.assertEqual(s.transfer((3,0,4,0,3)),{4:4,6:4})
+        self.assertEqual(s.transfer((3,0,4,0,3),True),{6:4})
+
+    def test_spacing_periodic_recurrence(self):
+        import spacing as s
+        for k in [1,2,3,5,9,17]:
+            for z in [1,2,5]:
+                t=z*z
+                a,b=1,k*t
+                for m in range(7):
+                    h=s.transfer(s.target(k,m),True)
+                    self.assertEqual(sum(n*z**d for d,n in h.items()),k*t*t*a)
+                    a,b=b,t*(k*b+2*a)
+
+    def test_spacing_isolated_roots(self):
+        from fractions import Fraction
+        for r in self.rows('spacing-rates'):
+            a,b,k,lo,hi=map(int,r.values())
+            self.assertEqual(hi-lo,1)
+            t=Fraction(a,b)**2
+            def score(x,j):
+                u=Fraction(x,10**12)**j
+                return u*u-t*(j*u+2)
+            self.assertLessEqual(score(lo,k),0)
+            self.assertGreater(score(hi,k),0)
+            for j in set([1,k//2,k-1,k+1,k+2,2*k])-{0,k}:
+                self.assertGreater(score(lo,j),0)
+
+    def test_spacing_crossing_order(self):
+        from fractions import Fraction
+        rows=self.rows('spacing-crossings')
+        self.assertEqual(len(rows),32)
+        previous=10**12
+        for j,r in enumerate(rows,1):
+            k,l,a,b,lo,hi=map(int,r.values())
+            self.assertEqual((k,l,b-a,hi-lo),(j,j+1,1,1))
+            self.assertLess(b,previous)
+            previous=a
+            def sign(p):
+                x=Fraction(p,10**12)
+                return (l-k*x)*x**l-2*(x*x-1)
+            self.assertGreater(sign(lo),0)
+            self.assertLess(sign(hi),0)
+        self.assertEqual(int(rows[0]['weight_lower']),697814180685)
+
+    def test_spacing_translated_entries(self):
+        import spacing as s
+        for w in range(1,16):
+            for left in [-99,-1,0,1,w//2,w-1,w,w+1,95]:
+                s.block(w,left)
+
+    def test_spacing_stability_geometry(self):
+        # For two adjacent optimal spacings, neighboring regular sites
+        # cannot use different spacings. Check the counting of uncovered sites.
+        import marked as m
+        for n in range(1,7):
+            for w in m.census(n)[1]:
+                for opts in [{1},{1,2},{2,3},{3,4}]:
+                    W=bad=covered=extra=0
+                    prev=None
+                    for i,x in enumerate(w):
+                        if not x:continue
+                        L=2*i-W+1
+                        W+=x
+                        if 2*L==x and L in opts:
+                            if prev is None:
+                                covered+=1
+                                extra+=L-1
+                            else:
+                                self.assertEqual((prev[1],i-prev[0]),(L,L))
+                                covered+=L
+                            prev=(i,L)
+                        else:
+                            bad+=x
+                            prev=None
+                    self.assertEqual(2*(n-covered),bad+2*extra)
+
+    def test_marked_browser(self):
+        r=json.loads(self.text('evidence/marked-browser.json'))
+        self.assertEqual((r['protocol'],r['requests'],r['errors']),('file:',[],[]))
+        self.assertEqual((r['weights'],r['distinctSpacings'],r['brackets']),(1901,162,16))
+        self.assertEqual((r['orderedPairs'],r['targets']),(24276,4873))
+        self.assertGreaterEqual(len(r['viewports']),10)
+        html=self.text('marked.html')
+        self.assertIn("default-src 'none'",html)
+        self.assertNotRegex(html,r'<script src=|fetch\(|<link rel="stylesheet"|eval\(')
+
+    def test_marked_review_drafts(self):
+        for name in ['marked-cuts','spacing-rates']:
+            tex=self.text('notes/'+name+'.tex')
+            self.assertIn(r'pdfauthor={}',tex)
+            self.assertIn('AI assistance.',tex)
+            self.assertIn('ANONYMOUS REVIEW DRAFT',tex)
+            self.assertTrue((v.ROOT/('output/pdf/'+name+'.pdf')).read_bytes().startswith(b'%PDF-'))
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

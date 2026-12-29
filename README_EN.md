@@ -6,9 +6,11 @@ Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This 
 
 ## Unimodular word bases and first arrivals
 
-The [word-basis directory](word-bases/README.md) contains eleven anonymous drafts, seven offline readers and a standalone project with 3,239 named Lean theorems, including 2,404 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
+The [word-basis directory](word-bases/README.md) contains thirteen anonymous drafts, eight offline readers and a standalone project with 3,335 named Lean theorems, including 2,500 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml) · [Replication guide](word-bases/notes/REPLICATION.md) · [Displaced reflection](word-bases/output/pdf/displaced-reflection.pdf) · [Local six-checker replay](word-bases/evidence/replay.log) · [Download ZIP](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
+
+The [weighted sum-fiber problem](word-bases/output/pdf/marked-cuts.pdf) has two thresholds. The vector of twos attains the best exponential rate from about 0.697814 and maximizes every length from about 0.855600. Open `word-bases/marked.html` after extraction to compare ordered representations. Lean proves both binomial-moment maxima and the cleared rational tilt for weights at least one. The subunit threshold and [spacing results](word-bases/output/pdf/spacing-rates.pdf) are paper proofs.
 
 Unzip the project and open `word-bases/golden.html` to select a width-305 example by rank. The extension workflow checks the manifest, finite tests, compiled environment and one full Lean export replay. The root workflow verifies the original project.
 

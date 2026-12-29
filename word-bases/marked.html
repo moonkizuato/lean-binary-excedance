@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同一组数字，两种最大值 · 折叠向量</title>
+<style>
+:root{--ink:#112f30;--body:#294947;--teal:#076350;--pale:#e4f1eb;--hot:#a4471b;--sand:#fae8d9;--line:#c8d4cd;--muted:#506760;--paper:#fbfbf7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.75 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif}
+main,header,footer{max-width:1150px;margin:auto;padding-inline:clamp(15px,4vw,54px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.84rem;min-height:64px}
+header strong{letter-spacing:.12em}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.25em}
+header a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:'Songti SC',SimSun,serif;line-height:1.3}
+h1{text-wrap:balance;font-size:clamp(1.88rem,4.2vw,3.25rem);letter-spacing:.02em;margin:.25em 0}
+h2{font-size:clamp(1.38rem,2.6vw,1.8rem);margin-bottom:10px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{color:var(--body);max-width:51em}
+.eyebrow,.label{letter-spacing:.095em;font:600 .78rem/1.65 var(--mono);color:var(--teal)}
+.hero{border-top:2px solid var(--ink);padding:30px 0 25px}
+.hero>p{font-size:1rem}
+.weight{background:#103d38;color:#fff;border-radius:15px;padding:20px clamp(16px,3vw,30px);display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 28px}
+.weight label{font-size:.85rem;color:#c7dad3}
+.weight output{display:block;font:500 2rem/1.5 var(--mono);color:#fff}
+.weight .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:7px 0}
+.weight button{background:transparent;color:#fff;border-color:#769e94;min-width:66px;padding:4px 13px}
+.weight button[aria-pressed=true],.weight button:hover{background:#e2f5d7;color:#123d34;border-color:#e2f5d7}
+.track{position:relative;height:53px;padding-top:2px}
+input[type=range]{margin:0;width:100%;accent-color:#cde9a4;cursor:ew-resize;height:26px}
+.ticks{display:flex;justify-content:space-between;position:relative;margin:0 6px;font:.8rem var(--mono);color:#c7dad3}
+.ticks span:nth-child(2){position:absolute;left:47.37%;transform:translateX(-50%)}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:6px 13px;max-width:100%}
+button:hover,button[aria-pressed=true]{border-color:var(--teal);background:var(--pale);color:var(--teal)}
+button:disabled{opacity:.6;cursor:auto}
+:focus-visible{outline:3px solid #cf8b36;outline-offset:3px}
+.gist{padding:18px 0;color:var(--hot);font-weight:600;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(18px,4.5vw,60px);margin:30px 0}
+.cols>section{min-width:0}
+.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.line select{font-family:var(--mono)}
+.metric{font:500 clamp(1.65rem,3.7vw,2.25rem)/1.35 var(--mono);letter-spacing:-.035em;margin:16px 0 6px;overflow-wrap:anywhere}
+.stat{font-size:.88rem;color:var(--muted)}
+.bar{background:#e1e8e4;border-radius:6px;height:9px;overflow:hidden;margin:4px 0 9px}
+.bar span{display:block;background:var(--teal);width:0;height:100%}
+.bar .alt{background:var(--hot)}
+.num,code{font-family:var(--mono);overflow-wrap:anywhere;letter-spacing:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px clamp(12px,1.6vw,20px);margin-top:18px}
+.card h3:first-child{margin-top:0}
+.diagram{display:block;width:100%;margin:12px 0 4px;overflow:visible}
+.refs{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.note{font-size:.88rem;color:var(--muted);margin-top:9px}
+.pair{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.small{font-size:.87rem;padding:5px 11px}
+#target{font-size:.95rem;min-width:6rem;max-width:100%;flex:1}
+#hist{font:1rem/1.55 var(--mono);color:var(--teal);overflow-wrap:anywhere;margin-top:8px;min-height:1.6em}
+svg text{font-family:var(--mono);fill:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 .92rem var(--mono);margin:13px 0}
+.steps span{background:var(--pale);border:1px solid #cce4d6;color:var(--teal);padding:6px 9px;border-radius:5px}
+.steps i{font-weight:400;font-style:normal;color:var(--muted);padding:6px 2px}
+.explain{border-top:1px solid var(--line);padding:30px 0}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.examples h3{color:var(--teal)}
+details{margin:20px 0;border-block:1px solid var(--line);padding:12px 1px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+details p{margin:9px 0}
+.mom{padding:12px 0}
+.row{display:grid;grid-template-columns:5em 1fr;gap:6px;margin:6px 0;align-items:baseline}
+.row code{font-size:.93rem}
+footer{padding-bottom:45px;color:var(--muted);font-size:.82rem}
+@media(max-width:760px){.cols,.examples{grid-template-columns:1fr}.cols{gap:30px}.examples{gap:0}.weight{grid-template-columns:1fr;gap:3px}.weight label{display:flex;justify-content:space-between;align-items:center;gap:12px}.weight button{min-width:0;flex:1;padding:6px 8px}.metric{font-size:1.65rem}.hero{padding:19px 0}.card{padding:15px}.cols>section+section{padding-top:25px;border-top:1px solid var(--line)}header{padding-block:12px;flex-wrap:wrap;gap:4px}.steps{gap:5px}}
+@media(max-width:410px){h1{font-size:7.55vw}body{font-size:.94rem}.metric{font-size:1.47rem}.card{padding:12px}.steps span{padding:5px}.weight .presets{gap:4px}.weight button{padding:6px 4px}#target{flex-basis:100%}.line{gap:7px}}
+</style>
+</head>
+<body>
+<header><strong>折叠向量 &nbsp; / &nbsp; 08</strong><nav><a href="golden.html">错位反射</a><a href="notes/marked.md">证明导读</a><a href="README.md">研究目录</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">SPOTTED TILINGS &nbsp; / &nbsp; SUM FIBERS</div>
+<h1>同一组数字，两种最大值</h1>
+<p>两条等长的纸带各自分格。每格选一个位置写下格长，其余位置填 0，再把两行逐位相加。每多一格，拆法的权重就乘一次 <i>z</i>。哪一组和向量能收集到最大的总权重？</p>
+</section>
+<section class="weight" aria-label="权重控制">
+<label for="z"><span>每格权重 <i>z</i></span><output id="value" for="z">0.800</output></label>
+<div><div class="track"><input id="z" type="range" min="100" max="2000" step="1" value="800" aria-label="每格权重" aria-describedby="gist"><div class="ticks"><span>0.100</span><span>1.000</span><span>2.000</span></div></div>
+<div class="presets"><button data-z="500">1/2</button><button data-z="698">0.698</button><button data-z="800">4/5</button><button data-z="856">0.856</button><button data-z="1000">1</button><button data-z="2000">2</button></div></div>
+</section>
+<p id="gist" class="gist" role="status"></p>
+<div class="cols">
+<section aria-labelledby="finiteTitle">
+<div class="line"><span class="label">01 / 固定长度</span><label for="n">长度 <select id="n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+<h2 id="finiteTitle">这一次，谁的总权重最高？</h2>
+<div id="winner" class="metric"></div>
+<p class="stat" id="case"></p>
+<div class="card">
+<div class="line"><strong>最大值</strong><span class="num" id="topMass"></span></div><div class="bar"><span style="width:100%"></span></div>
+<div class="line"><span>全 2 向量</span><span class="num" id="allMass"></span></div><div class="bar"><span class="alt" id="allBar"></span></div>
+<p id="compare" class="note"></p>
+<div class="pair">
+<div class="line"><label for="target">看拆法</label><select id="target"></select><button class="small" id="best">回到最大值</button></div>
+<div id="hist"></div>
+<svg id="strips" viewBox="0 0 400 155" class="diagram" role="img" aria-label="两条带切点的纸带及逐位和"></svg>
+<div class="line"><button id="prev" class="small">上一对</button><span id="order" class="stat"></span><button id="next" class="small">下一对</button></div>
+<p id="where" class="note"></p>
+</div></div>
+<div class="mom"><h3>如果另选几个位置做标记</h3>
+<p class="note">下列数字依次对应选 0 个、1 个、2 个……，对所选和向量的全部拆法求和。第一行只标两条纸带都写数的位置，第二行可在两条纸带上任意选格。</p>
+<div class="row"><span>共同切点</span><code id="common"></code></div><div class="row"><span>任意格</span><code id="total"></code></div>
+<button id="tie" class="small">看 (1, 3) 为什么也能并列</button><p class="note" id="tieText"></p></div>
+</section>
+<section aria-labelledby="rateTitle">
+<div class="line"><span class="label">02 / 长度趋于无穷</span><span class="stat">每个位置的增长因子</span></div>
+<h2 id="rateTitle">长期来看，哪种间距最快？</h2>
+<div class="metric" id="rate"></div>
+<p id="spacing" class="stat"></p>
+<div class="card">
+<h3>取不同间距时的增长率</h3>
+<svg id="chart" viewBox="0 0 404 222" class="diagram" role="img" aria-label="不同正整数间距下的增长因子"></svg>
+<p class="note" id="neighbors"></p>
+<div class="pair"><strong>可以达到这个增长率的排列</strong>
+<div class="steps" id="pattern"></div>
+<p id="construct" class="note"></p></div></div>
+<h3>两个分界点</h3>
+<p class="note">长远的分界约为 <b>0.697814</b>。从这里起，间距 1 达到最佳增长率，在分界点与间距 2 并列。更小的权重会逐步偏向更大的间距。</p>
+<p class="note">所有长度都成立的分界约为 <b>0.855600</b>。从这里起全 2 向量对所有长度都取到最大值，且只有长度 3 多了一个并列向量。</p>
+<p class="note" id="status"></p>
+</section>
+</div>
+<section class="explain">
+<h2>为什么会有两条分界线？</h2>
+<div class="examples"><div><h3>只要输一次，就失去全长保证</h3><p>在长度 3，全 2 的总权重是 <span class="num">z⁶ + 4z⁴</span>，而 (3, 0, 3) 的总权重为 <span class="num">2z² + 2z⁴</span>。两者在 <span class="num">z⁴ + 2z² = 2</span> 时相等。要证明更长的向量没有额外例外，还需要同时跟踪两条纸带的端点。</p></div>
+<div><h3>长期比较看的是指数增长</h3><p>设间距为 <i>k</i>。内部每走一个非零位置可以有 <i>k</i> 种双切法，也可以把两个相邻的非零位置配对，按两个方向各切一次。只要求首尾双切，就能得到下界。用矩阵范数控制任意排列后，上、下界的指数相同。</p></div></div>
+<details><summary>计算方式和证明范围</summary>
+<p>左侧逐个枚举给定长度的一切有序拆法。滑块只取千分数，比较时统一乘 1000<sup>2n</sup>，用整数计算。较小的数用科学记数法，其余总权重显示至小数点后九位以内。变换长度会重新选择获胜向量，拖动权重会保留手动选择。</p>
+<p>右侧计算 ρ = max Λ(k)<sup>1/k</sup>，其中 Λ(k) 是 X² = kz²X + 2z² 的正根。间距从 1 到 270。由相邻间距的交点顺序和 z = 0.1 处的整数核验，这覆盖滑块范围。用整数代入多项式核验显示值所在的区间及两侧邻居。</p>
+<p>Lean 已证明共同切点与任意格的各阶组合计数、至少为 1 的有理权重最大值，以及长度 3 的两个精确多项式。全权重的分界、增长率和最优向量形状见匿名稿中的数学证明。局部向量的增长率不等于全部新增行列式的增长率。</p></details>
+<div class="refs"><a href="output/pdf/marked-cuts.pdf">标记与有限最值 · 14 页</a><a href="output/pdf/spacing-rates.pdf">间距与增长 · 12 页</a><a href="evidence/spacing-crossings.csv">前 32 个分界</a><a href="evidence/marked-moments.csv">精确计数表</a><a href="lean/WordBases/FoldMomentExamples.lean">Lean 例子</a></div>
+</section></main>
+<footer>匿名审阅稿配套读本 · 本页可单独离线运行，证据链接需保留原目录。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const write=(id,s)=>{$(id).textContent=String(s)};
+const display=v=>'('+v.join(', ')+')';
+const store=new Map();
+const superdigit='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const power=h=>Array.from(String(h),c=>superdigit[c]).join('');
+const poly=h=>h.map((c,j)=>c?(c===1?'':String(c))+'z'+power(j):'').filter(Boolean).join(' + ');
+function choose(n,k){
+ if(k<0||k>n)return 0;
+ let c=1;for(let j=1;j<=k;j++)c=c*(n-j+1)/j;
+ return c;
+}
+function counts(row,d,kmax){
+ return Array.from({length:kmax+1},(_,k)=>row.h.reduce((s,c,j)=>s+c*choose(j-d,k),0));
+}
+function catalogue(n){
+ if(store.has(n))return store.get(n);
+ const strips=[],digits=Array(n).fill(0);
+ function walk(start,h){
+  if(start===n){strips.push({v:digits.slice(),h});return}
+  for(let end=start+1;end<=n;end++){
+   for(let i=start;i<end;i++){digits[i]=end-start;walk(end,h+1);digits[i]=0}
+  }
+ }
+ walk(0,0);
+ const map=new Map();
+ for(const a of strips)for(const b of strips){
+  const v=a.v.map((x,i)=>x+b.v[i]),tag=v.join(',');
+  if(!map.has(tag))map.set(tag,{v,tag,s:v.filter(Boolean).length,h:Array(2*n+1).fill(0),pairs:[]});
+  const row=map.get(tag);
+  row.pairs.push([a,b]);row.h[a.h+b.h]++;
+ }
+ const rows=[...map.values()].sort((a,b)=>{
+  for(let j=0;j<n;j++)if(a.v[j]!==b.v[j])return a.v[j]-b.v[j];return 0;
+ });
+ const paths=new Map();
+ for(const r of rows){
+  const key=r.h.join(',');
+  if(!paths.has(key))paths.set(key,{terms:r.h.flatMap((c,j)=>c?[[BigInt(c),j]]:[]),items:[]});
+  const group=paths.get(key);group.items.push(r);r.group=group;
+ }
+ const model={n,rows,map,paths,plain:map.get(Array(n).fill(2).join(',')),size:strips.length};
+ store.set(n,model);return model;
+}
+function weigh(c,a){
+ const pow=Array.from({length:2*c.n+1},(_,j)=>BigInt(a)**BigInt(j)*1000n**BigInt(2*c.n-j));
+ let best=-1n,winners=[];
+ for(const p of c.paths.values()){
+  p.mass=p.terms.reduce((s,[m,j])=>s+m*pow[j],0n);
+  if(p.mass>best){best=p.mass;winners=p.items.slice()}else if(p.mass===best)winners.push(...p.items);
+ }
+ return {best,winners,ref:c.plain.group.mass,den:pow[0]};
+}
+function rateAt(z,k){
+ const u=k*z*z;
+ return Math.pow((u+Math.hypot(u,Math.SQRT2*2*z))/2,1/k);
+}
+function prove(a,k,rate){
+ const scale=1000000000000n,aa=BigInt(a)**2n;
+ function sign(j,p){
+  const x=p**BigInt(j),q=scale**BigInt(j);
+  return 1000000n*x*x-aa*q*(BigInt(j)*x+2n*q);
+ }
+ let p=BigInt(Math.floor(rate*Number(scale)));
+ while(sign(k,p)>0n)p--;
+ while(sign(k,p+1n)<=0n)p++;
+ return {lo:p,ok:(k===1||sign(k-1,p)>0n)&&sign(k+1,p)>0n};
+}
+function optimum(a){
+ const z=a/1000,curve=Array.from({length:270},(_,i)=>rateAt(z,i+1));
+ const rate=Math.max(...curve),k=curve.indexOf(rate)+1;
+ return {k,rate,curve,...prove(a,k,rate)};
+}
+let data,run,manual=false,index=0;
+const readN=()=>Number($('n').value);
+const massString=m=>m>0&&m<0.000001?m.toExponential(6):m.toLocaleString('zh-CN',{maximumFractionDigits:9,useGrouping:false});
+function selectLength(){
+ data=catalogue(readN());manual=false;index=0;
+ $('target').replaceChildren(...data.rows.map(r=>new Option(display(r.v),r.tag)));
+ update();
+}
+function pairDiagram(pair,w){
+ const [a,b]=pair,n=w.length,dx=343/n,left=44,wid=dx-3;
+ let s='';
+ for(const [i,t] of [a,b].entries()){
+  const y=9+49*i;
+  s+='<text x="12" y="'+(y+23)+'" font-size="16">'+(i?'B':'A')+'</text>';
+  let start=0;
+  t.v.forEach((val,j)=>{
+   if(!val)return;
+   const x=left+start*dx;
+   s+='<rect x="'+x+'" y="'+y+'" width="'+(val*dx-3)+'" height="37" rx="7" fill="'+(i?'#fae8d9':'#e4f1eb')+'" stroke="'+(i?'#cb8864':'#6ca898')+'"/>';
+   start+=val;
+  });
+  t.v.forEach((val,j)=>{
+   const x=left+dx*j+wid/2;
+   if(val)s+='<circle cx="'+x+'" cy="'+(y+18.5)+'" r="14" fill="'+(i?'#a4471b':'#076350')+'"/>';
+   s+='<text x="'+x+'" y="'+(y+24)+'" font-size="16" text-anchor="middle" style="fill:'+(val?'white':'#637771')+'">'+val+'</text>';
+  });
+ }
+ s+='<path d="M 12 107 H 389" stroke="#9aaea6"/><text x="12" y="137" font-size="18">Σ</text>';
+ w.forEach((v,j)=>s+='<text x="'+(left+dx*j+wid/2)+'" y="137" font-weight="bold" text-anchor="middle" font-size="19">'+v+'</text>');
+ $('strips').innerHTML=s;
+ $('strips').setAttribute('aria-label',display(a.v)+' 加 '+display(b.v)+' 得到 '+display(w));
+}
+function drawPair(){
+ const r=data.map.get($('target').value),p=r.pairs.length;
+ index=((index%p)+p)%p;
+ const pair=r.pairs[index];
+ pairDiagram(pair,r.v);
+ $('prev').disabled=$('next').disabled=p===1;
+ write('order',(index+1)+' / '+p+' 对');
+ write('where','这一对共 '+(pair[0].h+pair[1].h)+' 格，贡献 z'+power(pair[0].h+pair[1].h)+'。所选向量总权重为 '+massString(Number(r.group.mass)/Number(run.den))+'。');
+ write('hist',poly(r.h));
+ write('common',counts(r,r.s,data.n).join(' · '));write('total',counts(r,0,2*data.n).join(' · '));
+ write('tieText',data.n===2?'只标一个共同切点时，(1, 3)、(3, 1)、(2, 2) 的计数都是 2。选择任意格时，每一阶都由全 2 独占最大值。':'共同切点唯一的并列出现在长度 2、选 1 个时。');
+}
+function drawRate(a,r){
+ write('rate',r.rate.toFixed(9));
+ write('spacing','最优间距 k = '+r.k+'，两个非零位置之间有 '+(r.k-1)+' 个零。');
+ const ks=r.k<=6?[1,2,3,4,5,6,7,8]:Array.from({length:8},(_,j)=>r.k-4+j);
+ const rs=ks.map(k=>rateAt(a/1000,k)),min=Math.min(...rs),spread=r.rate-min;
+ let s='';
+ for(let j=0;j<ks.length;j++){
+  const v=rs[j],x=7+49*j,h=23+121*(v-min)/spread,win=ks[j]===r.k;
+  s+='<rect rx="4" x="'+(x+5)+'" y="'+(164-h)+'" width="37" height="'+h+'" fill="'+(win?'#076350':'#c8e1d9')+'"><title>k = '+ks[j]+'，'+v.toFixed(12)+'</title></rect>';
+  s+='<text x="'+(x+23.5)+'" y="186" text-anchor="middle" font-size="14" font-weight="'+(win?700:400)+'">'+ks[j]+'</text>';
+ }
+ $('chart').innerHTML=s+'<text x="10" y="212" font-size="13" style="fill:#52665e">间距 k · 纵轴从 '+(min-23*spread/121).toFixed(8)+' 起</text>';
+ const ls=ks.map((k,i)=>k+' 对应 '+rs[i].toFixed(9)).join('，');
+ $('chart').setAttribute('aria-label',ls);
+ const next=[r.k-1,r.k+1].filter(x=>x>0).map(k=>'k = '+k+' 时为 '+rateAt(a/1000,k).toFixed(9));
+ write('neighbors',next.join('，')+'。'+(r.ok?'已用整数比较核验相邻间距。':'当前仅显示近似比较。'));
+ const tags=[];
+ for(let i=0;i<4;i++){
+  if(i&&r.k>1)tags.push('<i>'+(r.k===2?'0':'0 × '+(r.k-1))+'</i>');
+  tags.push('<span>'+(i===0||i===3?r.k+1:2*r.k)+'</span>');
+ }
+ $('pattern').innerHTML=tags.join('');
+ write('construct','示例长 '+(1+3*r.k)+'，首尾都写 '+(r.k+1)+'。保持间距不变，在中间继续加入 '+2*r.k+'，就得到一列达到上述增长率的向量。');
+ write('status','按这个权重，全 2 向量的增长因子为 '+r.curve[0].toFixed(9)+'。');
+}
+function update(){
+ const a=Number($('z').value),z=a/1000;
+ write('value',z.toFixed(3));$('z').setAttribute('aria-valuetext',z.toFixed(3));
+ for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',String(Number(b.dataset.z)===a));
+ run=weigh(data,a);
+ const {best,winners,ref,den}=run;
+ const name=display(winners[0].v);
+ write('winner',name+(winners.length>1?' 等 '+winners.length+' 组':''));
+ write('case','枚举 '+fmt(data.size**2)+' 对纸带，得到 '+fmt(data.rows.length)+' 个不同的和向量。');
+ write('topMass',massString(Number(best)/Number(den)));write('allMass',massString(Number(ref)/Number(den)));
+ $('allBar').style.width=(100*Number(ref)/Number(best))+'%';
+ write('compare',best===ref?(winners.length===1?'全 2 向量独占第一。':'全 2 向量并列第一。'):'本次最大值比全 2 高 '+(100*Number(best-ref)/Number(ref)).toLocaleString('zh-CN',{maximumFractionDigits:6})+'%。');
+ if(!manual){$('target').value=winners[0].tag;index=0}
+ drawPair();
+ const r=optimum(a);drawRate(a,r);
+ const A=BigInt(a),above=A**4n+2000000n*A**2n>2000000000000n;
+ write('gist',above?'全 2 向量对每个长度都独占最大值，长期增长也最快。':r.k===1?'全 2 向量长期增长最快，但长度 3 时会输给 (3, 0, 3)。':'全 2 向量在长度 3 就会落后。长期增长最快的间距是 '+r.k+'。');
+}
+$('n').addEventListener('change',selectLength);
+$('z').addEventListener('input',update);
+document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{$('z').value=b.dataset.z;update()}));
+$('target').addEventListener('change',()=>{manual=true;index=0;drawPair()});
+$('best').onclick=()=>{manual=false;index=0;update()};
+$('prev').onclick=()=>{--index;drawPair()};
+$('next').onclick=()=>{++index;drawPair()};
+$('tie').onclick=()=>{$('n').value='2';selectLength();manual=true;$('target').value='1,3';drawPair();$('common').scrollIntoView({block:'nearest'})};
+selectLength();
+</script>
+</body></html>

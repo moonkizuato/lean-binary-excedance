@@ -45,6 +45,9 @@ jobs:
           python3 checks/golden.py
           python3 checks/sparse.py
           python3 checks/concentration.py
+          python3 checks/marked.py --native
+          python3 checks/marked_threshold.py
+          python3 checks/spacing.py
           python3 checks/shift_raw.py --quick
           python3 checks/shift.py
           python3 checks/shift_threshold.py

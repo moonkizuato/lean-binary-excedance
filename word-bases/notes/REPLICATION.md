@@ -12,10 +12,14 @@ The [first-arrivals paper](../output/pdf/first-arrivals.pdf) studies the initial
 
 The [displaced-reflection paper](../output/pdf/displaced-reflection.pdf) constructs a family of first arrivals at unbounded odd widths. The [light-row paper](../output/pdf/light-cutoff.pdf) supplies a computable cutoff for any fixed budget of light rows. The [concentration paper](../output/pdf/pascal-concentration.pdf) separates exact local counting from an asymptotic argument using an external dimension theorem. Try the [seventh reader](../golden.html) or the [Chinese walkthrough](golden.md). These anonymous drafts make no priority claim.
 
+[Marked cuts](../output/pdf/marked-cuts.pdf) proves simultaneous moment maxima and the threshold for optimality at every length. [Spacing and growth](../output/pdf/spacing-rates.pdf) gives the exact exponential growth of the largest sum fiber, including the spacing transitions, stability and an application to even Pascal widths. Try the [eighth reader](../marked.html) or its [Chinese guide](marked.md). These are local fibers. The exact global growth of first arrivals is open in this work.
+
 ## What each check establishes
 
 | Claim | How to check it | Scope |
 |---|---|---|
+| Marked cuts and cells | [FoldMomentCells](../lean/WordBases/FoldMomentCells.lean), [FoldMomentHeight](../lean/WordBases/FoldMomentHeight.lean), [FoldMomentTilt](../lean/WordBases/FoldMomentTilt.lean), [FoldMomentExamples](../lean/WordBases/FoldMomentExamples.lean) | Lean proves both moment maxima, the cleared rational tilt at or above one and the obstruction at length three. |
+| All positive weights | [Scalar checks](../checks/marked_threshold.py), [transfer checks](../checks/spacing.py) | Paper proofs cover the full threshold, the exponential rate, near-maximal structure and the improved even-width bound. |
 | First arrivals at large widths | [GoldenLimit](../lean/WordBases/GoldenLimit.lean), [LightCutoff](../lean/WordBases/LightCutoff.lean), [LightDyadic](../lean/WordBases/LightDyadic.lean) | Rational lower bounds and explicit cutoff at bounded light count |
 | Folded blocks | [FoldPairMaximum](../lean/WordBases/FoldPairMaximum.lean), [FoldPairAtom](../lean/WordBases/FoldPairAtom.lean) | Exact local maxima and a weighted comparison |
 | Two adjacent weights at any offset | [ShiftGaps](../lean/WordBases/ShiftGaps.lean), [ShiftSingle](../lean/WordBases/ShiftSingle.lean), [ShiftDoubleAll](../lean/WordBases/ShiftDoubleAll.lean) | Lean proves the bordered determinant and exact stability for one or two heavy rows. |
@@ -96,6 +100,9 @@ python -B checks/shift_counts.py
 python -B checks/golden.py
 python -B checks/sparse.py
 python -B checks/concentration.py
+python -B checks/marked.py
+python -B checks/marked_threshold.py
+python -B checks/spacing.py
 ```
 
 The verifier reads [209 signed records](../evidence/reduced.txt), checks the saved [Lean output](../evidence/lean-census.log), and reads the lists in the Lean sources. It verifies 146 Gram determinants by direct permutation counting with a subset dynamic program. The independent tests also enumerate all permutations through order seven. They reject missing or duplicate records, an altered sign, a false or missing Boolean result and a malformed lifting certificate.
@@ -120,7 +127,11 @@ All three programs compare with saved evidence by default. Their optional `--wri
 - [sparse.py](../checks/sparse.py) recomputes [the cutoff bit lengths](../evidence/sparse-bits.csv), tests primitive signed relations and checks 149,584 strips. Its [fifteen bands](../evidence/sparse-bands.csv) certify a separate elementary estimate by integer products. The certificate has value strictly between 2.2296 and 2.2297. This calculation is independent of the sharper analytic estimate.
 - [concentration.py](../checks/concentration.py) reverses 139,068 padding operations and verifies signed score corrections. It checks [rational atomic masses](../evidence/concentration-blocks.csv), [complete addition fibers](../evidence/concentration-fibers.csv) through length seven, 271 continuation states and 75 budget rows. These are finite tests. They do not check the dimension theorem or the passage to the limit.
 
-Within `WordBases.Pieces.WindowPoly.Path.Shift`, the additional audit covers 58 declarations in `Golden`, 70 in `Sparse` and 89 in `Collision`. In particular `Golden.golden` quantifies over rational approximants with integer arithmetic, `Sparse.necessary_dyadic` gives a necessary inequality and `Collision.maximum` proves uniqueness of the maximizing sum vector. No Lean result in this package asserts the global upper bound or the value of the growth rate.
+- [marked.py](../checks/marked.py) checks all common and total binomial moments through length 8 by forming ordered pairs directly. Run `python -B checks/marked.py --native` with g++ to rebuild the [C++17 counter](../checks/marked.cpp) and match all eleven rows of [marked-moments.csv](../evidence/marked-moments.csv) through length 10. This covers 53,582,856 ordered pairs and 4,327,527 distinct targets counted by length. The two columns at 4/5 use the common denominator 5 raised to twice the length.
+- [marked_threshold.py](../checks/marked_threshold.py) verifies the [integer coefficients](../evidence/marked-threshold.csv) of 63 strict comparisons after translating the weight by 17/20, and one exact factorization at the root. The [second check](../evidence/marked-active.csv) clips the two lag parameters as explained on page 14 and enumerates 360 states. It is independent of the proof by induction on pages 8 through 13.
+- [spacing.py](../checks/spacing.py) checks the support of the local matrices, the end conditions of the periodic construction and all 26,570 nonempty sum fibers through length seven. In [the rates](../evidence/spacing-rates.csv) and [transition points](../evidence/spacing-crossings.csv) divide integer endpoints by 10^12. The first table isolates the maximizing spacing with integer comparisons to its neighbors. The second brackets the first 32 transitions by a separate polynomial.
+
+Within `WordBases.Pieces.WindowPoly.Path.Shift`, the additional audit covers 58 declarations in `Golden`, 70 in `Sparse` and 185 in `Collision`, including 96 under `Collision.Moment`. In particular `Golden.golden` quantifies over rational approximants with integer arithmetic, `Sparse.necessary_dyadic` gives a necessary inequality and `Collision.maximum` proves uniqueness of the maximizing sum vector. No Lean result in this package asserts the global upper bound or the value of the growth rate.
 
 ### First arrivals and their relative frequency
 
@@ -382,7 +393,7 @@ lake env leanchecker --fresh WordBases
 lake env lean -DwarningAsError=true --run CheckProfiles.lean
 ```
 
-The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 3,239 named roots from 469 project modules, including 2,404 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 1,648 type checks with axiom reports. Of 3,239 theorem roots, 2,625 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
+The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 3,335 named roots from 483 project modules, including 2,500 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 1,744 type checks with axiom reports. Of 3,335 theorem roots, 2,721 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
 
 [CheckProfiles.lean](../lean/CheckProfiles.lean) is an optional separate computation. It visits every admissible profile through arity twelve, calculates the product with the same function used in Corollary 20, and counts the extra four-row examples. The [output](../evidence/lean-profiles.csv) contains 5,864,776 product choices and 64,008 additional examples. The regression suite checks each row against the independent recurrence below. This enumeration is not a premise of a formal theorem.
 
@@ -453,7 +464,7 @@ tectonic -X compile --untrusted --outdir paper-build notes/arrival-density.tex
 python -B notes/compose_shift.py paper-build/arrival-density.pdf paper-build/arrival-density-review.pdf
 ```
 
-Use [compose_golden.py](compose_golden.py) for the three papers on first-arrival growth. Each input name selects a page plan. Keep the raw TeX render and the composed review copy separate.
+Use [compose_golden.py](compose_golden.py) for the three papers on first-arrival growth. Use [compose_marked.py](compose_marked.py) for the two weighted sum-fiber papers. Each input name selects a page plan. Keep the raw TeX render and the composed review copy separate.
 
 ```sh
 tectonic -X compile --untrusted --outdir paper-build notes/displaced-reflection.tex
@@ -462,6 +473,10 @@ tectonic -X compile --untrusted --outdir paper-build notes/light-cutoff.tex
 python -B notes/compose_golden.py paper-build/light-cutoff.pdf paper-build/light-cutoff-review.pdf
 tectonic -X compile --untrusted --outdir paper-build notes/pascal-concentration.tex
 python -B notes/compose_golden.py paper-build/pascal-concentration.pdf paper-build/pascal-concentration-review.pdf
+tectonic -X compile --outdir paper-build notes/marked-cuts.tex
+python -B notes/compose_marked.py paper-build/marked-cuts.pdf paper-build/marked-cuts-review.pdf
+tectonic -X compile --outdir paper-build notes/spacing-rates.tex
+python -B notes/compose_marked.py paper-build/spacing-rates.pdf paper-build/spacing-rates-review.pdf
 ```
 
 The build used Tectonic 0.17.0, Python 3.12, ReportLab 4.4.10 with its Vera fonts and pypdf 6.21.4. The paper can also be typeset with XeLaTeX in two passes if the page breaks are preserved. A rebuild can change metadata and font encoding. Check the visible pages and bookmark structure.
@@ -479,6 +494,7 @@ node checks/test_fixed.cjs
 node checks/test_path.cjs
 node checks/test_shift.cjs
 node checks/test_golden.cjs
+node checks/test_marked.cjs
 ```
 
 The [browser transcript](../evidence/browser.json) records the tested versions. The test compares both signed determinants for all 146 rows with the CSV data, verifies 164 parameter choices, checks eight viewport widths and exercises the input limits. The shorter test checks the entire 100-bit six-word subfamily and the supplied profile table. The optional `--all-profiles` flag additionally traverses every feasible profile through arity twelve and checks every combination of the displayed local replacements. Across arities one through twelve the full test covered 290,511 feasible profiles and 5,928,784 sets from the baseline construction. The 749,856 combinations of one-row switches form a subset. The baseline does not generally exhaust a profile. Separately the test checks the codes, binary strings, lengths, signs, trailing runs and chart controls for all 195 rows of the four complete lists. These add 12 and 14 sets to the baseline in the two mixed-ending cases. The explorer thus shows 21,514 sets through arity eight and 5,928,810 through arity twelve. The test also verifies the density display against the 20-row table, all 47 seed families, the four independent controls and one explicit inserted example per marked profile in the tested range. The browser log records the profile counts for this additional test separately. Allow several minutes for the full browser test. Network requests and page errors are treated as failures. The rank tests additionally compare the seven maximum-length filters with all unfiltered ranks through size nine. They check selected ranks at sizes ten through twenty and compare every filter count with the separate recurrence. These constructed sets overlap the other tables and must not be added to them.
@@ -495,7 +511,9 @@ The [seventh command](../checks/test_shift.cjs) runs the first-arrivals reader t
 
 The [eighth command](../checks/test_golden.cjs) compares all 305 heights, seven saved examples and every ordinal at the smallest supported height. It checks 332,810 ordered pairs over both signs, all eight cutoff rows, 41 tilt values and ten screen widths. The [transcript](../evidence/golden-browser.json) records network requests and console errors.
 
-All seven HTML pages run locally without installing software or starting a server.
+The [ninth command](../checks/test_marked.cjs) checks 1,901 slider settings, 24,276 ordered pairs and 4,873 nonempty targets across six lengths, including the shared-cut tie. It checks ten viewport widths without network access. See [the transcript](../evidence/marked-browser.json).
+
+All eight HTML pages run locally without installing software or starting a server.
 
 ## Scope and integrity
 

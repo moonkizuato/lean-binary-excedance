@@ -1,0 +1,4 @@
+OK  924 translated one-site matrices, all entries, including degenerate cases.
+OK  120 periodic lower constructions with both end moves double, lengths up to 121.
+OK  Transfer versus 166406 ordered pairs and 26570 targets through length 7.
+OK  20 rational weights and 32 adjacent phase changes, scale 1000000000000.

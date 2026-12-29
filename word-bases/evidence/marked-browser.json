@@ -1,0 +1,24 @@
+{
+  "protocol": "file:",
+  "links": 8,
+  "viewports": [
+    320,
+    360,
+    390,
+    414,
+    640,
+    768,
+    820,
+    1024,
+    1370,
+    1680
+  ],
+  "orderedPairs": 24276,
+  "targets": 4873,
+  "weights": 1901,
+  "distinctSpacings": 162,
+  "brackets": 16,
+  "changes": 161,
+  "requests": [],
+  "errors": []
+}

@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Spacing and growth in sums of spotted tilings},pdfauthor={},
+  pdfsubject={An exact exponential rate and the structure of maximizing vectors}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.34}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\tw}{\mathbf{2}}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad DISCRETE MATHEMATICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Spacing and growth in sums of spotted tilings\par}
+{\normalsize An exact exponential rate and the structure of maximizing vectors\par}
+
+\head{Setting.} Partition $[0,n)$ into cells with integer endpoints. Each cell places its length at a single site of the cell, its cut. Other sites carry zero. The resulting vector determines the strip. A pair of strips is ordered, and each of its cells has weight $z>0$. For a prescribed sum vector $v$ write
+\[
+ F(v,z)=\sum_{f+g=v}z^{H(f)+H(g)},\qquad M_n(z)=\max_v F(v,z),
+\]
+where $H$ counts cells. Set $M_0=1$ and $t=z^2$. For $x\ge0$ define
+\[
+    \Lambda(x)=\frac{xt+\sqrt{x^2t^2+8t}}{2},\qquad
+    \rho=\max_{k\in\Z,\ k\ge1}\Lambda(k)^{1/k}.
+\]
+\head{Theorem 1.} For some $c(z)>0$ and all $n$,
+\[
+             \boxed{\ c(z)\rho^n\le M_n(z)\le \rho^n\ }.             \tag{1}
+\]
+The maximizing integer $k$ is a spacing between occupied sites. It passes through every positive integer as $z$ decreases, with two adjacent optima at transition points.
+
+\head{Further results.} We prove a bounded number of exceptions to this spacing rule in exact maximizers, an exponentially accurate periodic leading factor and a small-weight expansion. For even signed Pascal sums the rate gives an improved concentration estimate for every $z>0$.
+
+The key is to track one partial endpoint. Its partner is determined by the target prefix. A single occupied site then has a transfer matrix with a rank-one central block and four partial identity blocks.
+\pp
+\sect{01 \quad / \quad TRANSFER}{One free endpoint}
+The strips are the spotted tilings of [1]. For each nonempty fiber we have $\sum_i v_i=2n$. Scan the sites from left to right. At site $i$, let $W=\sum_{j<i}v_j$. Write $a,b$ for the ends of the cells whose cuts have already been read. Then $a+b=W$. A split $v_i=x+y$ moves the first endpoint to $a+x$ and the second to $b+y$. Its first entry is legal if $x=0$ or $a\le i<a+x$. The other rule is identical.
+
+\head{Transfer.} Work on the space of square-summable sequences indexed by $\Z$. Use row vectors. A zero target digit gives the identity. For $w=v_i>0$ the matrix takes row $a$ to column $a+x$ with entry $z$ for a legal one-sided split and $t$ for a legal two-sided split. All other entries are zero. From row 0 to column $n$ the product gives exactly $F(v,z)$. Indeed, endpoints increase weakly and ending at $n$ forces both endpoints there by the total sum. Allowing all integer states adds no paths between these boundary states.
+
+\head{Coordinates.} Set
+\[
+    L=2i-W+1,\qquad R=w-L,\qquad p=a-(W-i),\quad q=p+x .
+\]
+Thus $a=i+1-L+p$ and $b=i-p$. In these coordinates the three disjoint lists of entries are
+\[
+\begin{array}{ccl}
+  z & q=p     & 0\le p<w,\\
+  z & q=p+w   & -R\le p<L,\\
+  t & 0\le p<L & L\le q<w .
+\end{array}                                                       \tag{2}
+\]
+For example a two-sided split needs $a,b\le i$ before it and both new endpoints strictly beyond $i$ afterwards. These four inequalities give exactly the rectangle in the last line.
+\pp
+\sect{02 \quad / \quad NORM}{The two-dimensional comparison}
+Suppose $L,R>0$. In (2) group the nonzero rows into consecutive intervals of lengths $R,L,R$ starting at $-R$. Group the columns into lengths $L,R,L$ starting at zero. With $J$ the $L$ by $R$ matrix of ones, the matrix becomes
+\[
+   T=\begin{pmatrix}
+      0&zI_R&0\\
+      zI_L&tJ&zI_L\\
+      0&zI_R&0
+      \end{pmatrix}.
+\]
+Write $u$ for the Euclidean norm of the middle row-vector component and $v$ for the combined norm of the outer components. The output middle norm is at most $t\sqrt{LR}\,u+\sqrt2 z v$ by Cauchy--Schwarz. The outer norm is $\sqrt2 z u$. Hence the operator norm equals the largest eigenvalue of
+\[
+     \begin{pmatrix}t\sqrt{LR}&\sqrt2 z\\ \sqrt2 z&0\end{pmatrix},
+     \qquad\textstyle \|T\|=\Lambda(\sqrt{LR}).                     \tag{3}
+\]
+For attainment choose the positive eigenvector as the two norms, use constant nonnegative entries in each component and give the outer components equal norms. The other eigenvalue has smaller absolute value.
+
+\head{Degenerate cases.} If $L\le0$ the two one-sided lists occupy disjoint sets of rows. If $R\le0$ they occupy disjoint sets of columns. In either case the rectangle vanishes and every row and column has at most two nonzero entries. Thus $\|T\|\le\sqrt2 z$, by Cauchy--Schwarz on each output coordinate, or by the product of the absolute row and column sum bounds for the squared norm.
+
+The translations defining $p,q$ preserve Euclidean norm, so these bounds can be multiplied even when the occupied sites have different coordinates.
+\pp
+\sect{03 \quad / \quad UPPER BOUND}{Charging each site by its digit}
+First take $0<z\le1$. The maximum defining $\rho$ exists. Indeed $\Lambda(k)^{1/k}$ tends to 1, and some terms exceed 1 since $\Lambda(k)>kt$. Suppose $L,R>0$. The identity $\Lambda(x)=xt+2t/\Lambda(x)$ yields
+\[
+  B_*:=\sqrt{\Lambda(L)\Lambda(R)}
+         \ \ge\ t\sqrt{LR}+2t/B_*
+\]
+by Cauchy--Schwarz. Equality requires $L\Lambda(L)=R\Lambda(R)$, hence $L=R$. From the positive root of the resulting quadratic,
+\[
+       \|T\|\le B_*\le\rho^{(L+R)/2}=\rho^{w/2}.                   \tag{4}
+\]
+If $L\le0$ or $R\le0$, then $2t\le\Lambda(1)$, as is seen by substituting $2t$ into $X^2-tX-2t$ for $t\le1$. Therefore $\sqrt2 z\le\sqrt\rho\le\rho^{w/2}$. This first comparison with $\sqrt\rho$ is strict for $z<1$.
+
+\head{Product.} Boundary coordinate vectors have norm one. Multiplying (4) and its degenerate version over the positive digits gives
+\[
+                  F(v,z)\le\rho^{\sum_i v_i/2}=\rho^n .
+\]
+The mass is zero if the necessary total fails.
+
+\head{Larger weights.} For $z\ge1$ the binomial-moment theorem [2, Theorem B] gives $M_n=A_n$ at the vector of twos. Here
+\[
+ A_0=1,\quad A_1=t,\qquad A_{n+2}=tA_{n+1}+2tA_n.
+\]
+Since $t<\Lambda(1)$, induction gives $M_n\le\Lambda(1)^n\le\rho^n$ in this case as well. No estimate on a degenerate transfer at $z>1$ is needed.
+\pp
+\sect{04 \quad / \quad LOWER BOUND}{An equally spaced construction}
+Fix integers $k\ge1$ and $m\ge0$. Take $n=1+(m+1)k$. Occupy exactly the sites $0,k,\ldots,(m+1)k$. Use digits $k+1$ at both ends and $2k$ at all $m$ interior sites. We count only paths having two positive entries at both end sites.
+
+\head{Interior states.} At site $i=jk$, $1\le j\le m+1$, call the endpoints normal if they lie in $[i-k+1,i]$ and sum to $2i-k+1$. The first split has $k$ choices of cost $t$ each, all normal for site $k$. Each normal state allows the following moves.
+
+One interior site can make a double split. Choose its first new endpoint anywhere in $[i+1,i+k]$, and the other is determined by their sum $2i+k+1$. This gives $k$ normal choices of cost $t$. Alternatively use two consecutive interior sites. A one-sided split adds $2k$ to either endpoint. The chosen endpoint then lies strictly beyond $i+k$, forcing the other strip to take $2k$ at that next site. Both endpoints become normal for $i+2k$. The two orders cost $t$ each.
+
+At the final site $n-1$ the only double split takes both endpoints to $n$, of cost $t$. Thus the restricted mass is exactly
+\[
+ k t^2 U_m,\qquad U_0=1,\quad U_1=kt,\quad U_{m+2}=ktU_{m+1}+2tU_m.   \tag{5}
+\]
+A single move on the last interior site cannot be followed by a double at the end. This explains the boundary condition.
+
+\head{All lengths.} By induction $U_m\ge\min(1,kt/\Lambda(k))\Lambda(k)^m$. Choose a maximizing $k$ and append fewer than $k$ sites with digit 2, using two singleton cells per site. This gives (1) for all $n\ge k+1$. Reduce the constant to cover smaller $n$ using $A_n>0$. \proofend
+\pp
+\sect{05 \quad / \quad SPACING}{The adjacent transitions}
+For fixed $z$ put $g(x)=\log\Lambda(x)$ on $x>0$. Then
+\[
+ g'(x)=z/\sqrt{z^2x^2+8},\qquad g''(x)<0.
+\]
+The signs of $g(k+1)/(k+1)-g(k)/k$ are those of $k g(k+1)-(k+1)g(k)$. This last expression decreases strictly in $k$ by concavity. Thus adjacent comparisons suffice, and a tie for the maximum involves exactly two consecutive integers.
+
+\head{Theorem 2.} There are numbers $z_1>z_2>\cdots\downarrow0$ such that the maximizing spacing is $k$ for $z_k<z<z_{k-1}$, taking $z_0=+\infty$. At $z_k$ both $k$ and $k+1$ maximize.
+
+\head{Proof.} The derivative of $g(k)/k$ with respect to $\log z$ equals
+\[
+        \frac1k+\frac{z}{\sqrt{k^2z^2+8}} .
+\]
+This decreases strictly with $k$. For fixed $k$ the difference $g(k)/k-g(k+1)/(k+1)$ goes from negative to positive as $z$ runs from zero to infinity, since $\Lambda(k)\sim\sqrt2 z$ at zero and $\Lambda(k)\sim kz^2$ at infinity. Each crossing is unique. The previous paragraph orders them strictly. For any fixed $z>0$ a finite maximizing spacing exists, so the crossings tend to zero. \proofend
+
+\head{First crossing.} With $\lambda=\Lambda(1)$, the condition $\lambda^2\ge\Lambda(2)$ is equivalent to $\lambda^3\ge2$ by the quadratic for $\lambda$. Thus
+\[
+         z_1=\sqrt{\frac{2^{2/3}}{2+2^{1/3}}}=0.6978141806\ldots .
+\]
+At $z=4/5$ the constant twos attain the optimal exponential rate but lose to $(3,0,3)$ in length three by [2, (5)].
+\pp
+\sect{06 \quad / \quad STABILITY}{A bounded number of exceptions}
+Let $K$ be the set of optimal spacings for the fixed weight $z$. An occupied site is regular if its two parameters in (2) satisfy $L=R=k\in K$. Its digit is then $2k$. Call all other occupied sites exceptional.
+
+\head{Theorem 3.} For $0<z<1$ there is $\eta(z)>0$ such that every target with total $2n$ satisfies
+\[
+     F(v,z)\le\rho^n
+     \exp\left(-\eta(z)\sum_{i\ {\rm exceptional}} v_i\right).     \tag{6}
+\]
+Consequently every maximizer is covered by boundedly many runs of regularly spaced digits and a bounded number of remaining sites. The bounds depend only on $z$. The same conclusion holds for $z\ge1$ by [2].
+
+\head{Proof.} For an exceptional site with $L,R>0$, (4) is strict. Equality in its first comparison needs $L=R$ and in its second both must be optimal. With a nonpositive parameter the strictness on page 4 applies. For each fixed $w$ there are only finitely many positive pairs and the other cases share a uniform strict bound. For $w$ tending to infinity the norm is $O_z(1+w)$ by (3), while $\rho>1$. Hence $\|T\|^{1/w}/\sqrt\rho$ is uniformly below one over all exceptional sites. Multiplication gives (6).
+
+For maximizers, (1) bounds the sum in (6). Consecutive occupied sites $i<j$ have $R_i+L_j=2(j-i)$. If both are regular, their parameters must coincide because two different optima differ by one. Their distance is that common spacing. In particular regular runs have constant spacing even at a crossing.
+
+The run count is at most one plus the number of exceptional sites. A run of $l$ digits with spacing $k$ spans $(l-1)k+1$ sites and accounts for $2kl$ of the digit total. Thus the number of sites outside these runs is half the exceptional total plus the sum of $k-1$ over runs. This proves the claim. \proofend
+\pp
+\sect{07 \quad / \quad REPEATED BLOCKS}{The leading factor is periodic}
+\head{Theorem 4.} Let $P$ be the least common multiple of the optimal spacings. There are positive constants $c_0,\ldots,c_{P-1}$ and $0<\theta<1$, depending only on $z$, such that
+\[
+       M_n(z)=\rho^n\left(c_{n\bmod P}+O_z(\theta^n)\right).         \tag{7}
+\]
+The least period may divide $P$.
+
+\head{A regular run.} Suppose $z<1$. At successive occupied sites of a regular run of spacing $k$, the output index $q$ from (2) becomes input index $q-k$ at the next site. Subtracting $k$ also at the final output gives the same square matrix at each step, with row and column groups of size $k$. It is the symmetric matrix on page 3 with $L=R=k$. On the span of the three block-constant vectors its eigenvalues are $\Lambda(k),-2t/\Lambda(k),0$. On the remaining subspace the ones block vanishes, giving eigenvalues among $0,\pm\sqrt2 z$. All except the simple leading eigenvalue have modulus strictly below $\Lambda(k)=\rho^k$.
+
+Thus the normalized power for a run of length $l$ differs from a fixed projection by $O_z(\delta^l)$ in operator norm, with $0<\delta<1$ common to $k\in K$. Here and below lengths of runs count occupied sites. The other factors normalized as in (4) have norm at most one.
+
+\head{Lengthening and shortening.} A maximizing vector for large $n$ has a run of at least $\epsilon n$ digits for some $\epsilon(z)>0$ by Theorem 3. Extend this run by $P/k$ repetitions, shifting the later sites by $P$ and increasing the length by $P$. The prefix totals there increase by $2P$, so both subsequent endpoint coordinates translate by $P$. The normalized product changes only in the selected power. The next page details the boundary comparison.
+\pp
+\sect{08 \quad / \quad LIMITS}{Exponential convergence and small weights}
+At a run boundary the map from the final translated index $q-k$ to the absolute endpoint $a'$ is $a'=q-k+(W-i)+k$. Adding $P/k$ repetitions increases this offset by $P$. This is exactly the shift of the suffix, including its terminal coordinate. The input boundary is unchanged. We can likewise delete $P/k$ repetitions from a sufficiently long run, retaining both interfaces with the same relative coordinates. Zeros give identity maps.
+
+Put $b_n=M_n/\rho^n$. Lengthening a maximizer gives $b_{n+P}\ge b_n-O_z(\theta^n)$ for some $\theta<1$ by the projection estimate. Shortening a maximizer of length $n+P$ gives the reverse comparison with the same type of error. Summing the geometric tail on each residue class gives (7), with positive limits by (1). If $z\ge1$, then $K=\{1\}$ and the two roots of the recurrence for $A_n$ on page 4 prove (7) directly. \proofend
+
+\head{Corollary 5.} As $z\downarrow0$, every maximizing spacing satisfies
+\[
+       k=e/z^2+O(1),\qquad
+       \log\rho=z^2/e+2z^4/e^3+O(z^6).                            \tag{8}
+\]
+\head{Proof.} Write $y=kt$ and $f(y,t)=y^{-1}\log((y+\sqrt{y^2+8t})/2)$. We maximize $tf$ on the mesh $t\Z_{>0}$. Positive values require $y>1-2t$. On $y\ge1/2$ we have $0\le f(y,t)-(\log y)/y\le 2t/y^3$ by the quadratic. The limiting function has a unique strict maximum at $e$ with negative second derivative there, and decays to zero at infinity. The continuous and discrete maxima thus localize near $e$. The implicit function theorem gives the continuous maximizer $e+O(t)$. Local strict concavity puts every maximizing mesh point within $t$ of it. Taylor expansion, using $f_y(e,0)=0$ and $f_t(e,0)=2/e^3$, gives (8). \proofend
+\pp
+\sect{09 \quad / \quad APPLICATION}{Concentration at even Pascal widths}
+For precision, consider integer lists
+\[
+       1\le t_1<y_1\le\cdots\le t_H<y_H\le N+1,\qquad y_0=0,
+\quad  S=\sum_{j=1}^H(y_j-y_{j-1})(-1)^{t_j}\binom{N}{t_j}.
+\]
+Let $P_N(z,W)$ be the largest total weight $z^H$ of keys with $S$ in any interval of radius $W$. Let $G_N(z)$ be the total weight of keys with $|S|=1$. It counts the new unit determinants described in [3, p. 2]. Define
+\[
+ B(x)=\frac{2+x+\sqrt{x^2+4x}}{2},\qquad
+ g_+(z)=\log \frac{B(z)^2}{\rho},\qquad
+ h(x)=-x\log x-(1-x)\log(1-x)
+\]
+with $0\log0=0$.
+
+\head{Corollary 6.} Fix $0\le a\le1/2$ and $z>0$. If $W_N\ge1$ and $\limsup N^{-1}\log W_N\le h(a)$, then
+\[
+ \limsup_{\substack{N\to\infty\\N\ {\rm even}}}
+       \frac{\log P_N(z,W_N)}N
+ \le \log B(z)-\int_a^{1/2}\min\{g_+(z),\log((1-x)/x)\}\,dx.        \tag{9}
+\]
+In particular,
+\[
+   \boxed{\ \limsup_{\substack{N\to\infty\\N\ {\rm even}}}G_N(z)^{1/N}
+              \le \frac{B(z)+\rho/B(z)}{2} \ }.                    \tag{10}
+\]
+If $N^{-1}\log W_N\to h(a)$ and $a\ge1/(1+\exp(g_+(z)))$, the upper limit in (9) is a limit equal to $\log B(z)-\log2+h(a)$.
+
+The proof uses the real-variable concentration argument of [3], including the dimension theorem there. The local maximum in Theorem 1 does not require these analytic inputs.
+\pp
+\sect{10 \quad / \quad APPLICATION}{Why the constant improves}
+\head{Proof of Corollary 6.} An unrestricted strip of length $l$ has partition function $Z_l(z)$ of exponential rate $B(z)$, since its generating function is $(1-z\sum_{j\ge1}jX^j)^{-1}$. In the even-width folding of [3, pp. 4--6], the two local vectors add. The greatest probability of any folded vector is
+\[
+            p_*=\frac{M_l(z)}{Z_l(z)^2}\le\frac{\rho^l}{Z_l(z)^2}.
+\]
+The digit alphabet, positivity of every nonempty atom and separation argument of [3, pp. 10--14] are unchanged. In its final block-length limit, $l^{-1}\log(1/p_*)$ now tends to $g_+(z)$ by (1). This substitution gives (9). Integrating from $a=0$ gives $\log2-\log(1+\exp(-g_+))$ for the integral. Use $G_N(z)\le P_N(z,1)$ to get (10).
+
+For $a$ at least the stated cutoff, the integral is $\log2-h(a)$. All scores lie in $[-(N+1)2^N,(N+1)2^N]$. Cover this range by $O(1+N2^N/W_N)$ intervals of radius $W_N$. The total key weight has rate $B(z)$ by [3, p. 4], giving the matching lower bound by averaging. \proofend
+
+\head{Strict gain.} Put $b=B(t)$ and $s=1-b^{-1}\in(0,1)$. Since $b-1=t+s$,
+\[
+    b^k-kt\ge1+ks>2s^2=2t/b\ge 2t/b^k.
+\]
+Thus $\Lambda(k)<b^k$ for every $k$. The maximum is attained, so $\rho<B(t)<B(z)^2$, where the last inequality follows by comparing $x+1/x$ at the two values. This strictly improves the general two-sign bound in [3, (4)] at every positive weight. At $z=1$ it recovers the earlier even-width estimate. At $z=2$ it gives $3\sqrt3/2$.
+\pp
+\sect{11 \quad / \quad VERIFICATION}{Integer brackets and checks}
+For $z=a/b$ and $x=p/q>0$, the sign of $x-\Lambda(k)^{1/k}$ is the sign of
+\[
+     b^2p^{2k}-a^2q^k(kp^k+2q^k).
+\]
+A bracket for one spacing that lies strictly above the rates of its neighbors therefore certifies the global maximum by page 6. To bracket the crossing of $k$ and $k+1$, eliminate $t$ using $t=x^{2k}/(kx^k+2)$. The common rate $x>1$ is the unique root in $(1,2)$ of
+\[
+           x^{k+1}(k+1-kx)=2(x^2-1).
+\]
+Uniqueness follows from Theorem 2 and the strictly increasing formula for $t$. The two sides change order at the endpoints.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$z$ & $1/10$ & $1/4$ & $1/2$ & $3/5$ & $2/3$ & $4/5$\\
+\midrule
+Spacing &270&41&8&5&3&1\\
+$\rho$ &1.003696&1.023678&1.105121&1.164014&1.221235&1.495755\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \fref{spacing.py} checks 20 weights and 32 crossings at resolution $10^{-12}$. It tests (2) in 924 matrices and (5) in 120 examples, and recovers every nonempty fiber through length seven. Theorems 1--4 and the analytic transfer are mathematical proofs on paper. The Lean files cover the companion results identified in [2].
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion manuscript, \emph{Marked cuts in pairs of spotted tilings}.\par
+[3] Companion manuscript, \emph{Concentration of signed Pascal sums}.\par}
+\raggedright
+\head{AI assistance.} AI assisted with discovery, proofs, computation and drafting. This anonymous draft makes no priority claim.
+\end{document}
