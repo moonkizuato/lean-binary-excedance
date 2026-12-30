@@ -37,3 +37,4 @@ public import WordBases.FoldSpaceTables
 public import WordBases.FoldPeakSynthesis
 public import WordBases.FoldEndsClassification
 public import WordBases.FoldDiluteTheorem
+public import WordBases.FoldShiftedTheorem

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>换位提前了多少？ · 斑点铺砌</title>
+<style>
+:root{--paper:#f5f4ed;--ink:#123636;--grey:#506760;--deep:#103f3e;--sea:#006b61;--pale:#d9ede3;--line:#cddad1;--brown:#a3441b;--sand:#fce5cd;--white:#fffefa;--serif:Georgia,"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.69 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0;font-variant-numeric:tabular-nums}
+button,select,summary{cursor:pointer}
+input,select,button{padding:.55rem .85rem;border:1px solid #b4c9c0;border-radius:7px;background:var(--white)}
+button{transition:background .12s;font-size:.91rem;min-height:42px}
+button:hover,select:hover{background:#edf5ee;border-color:var(--sea)}
+:focus-visible{outline:3px solid #cd632f;outline-offset:3px}
+button[aria-pressed=true],.solid{background:var(--sea);border-color:var(--sea);color:white}
+.solid:hover,button[aria-pressed=true]:hover{background:var(--deep)}
+a{color:var(--sea);text-underline-offset:.28em}
+nav,main,footer{width:min(1160px,92%);margin:auto}
+nav,.brand,.toggle,.row,.metrics,.key,.result,.chips,.tester,.minor,.two{display:flex;align-items:center}
+nav,.row,.minor{justify-content:space-between;gap:14px}
+nav{border-bottom:1px solid var(--line);padding:18px 0;color:var(--sea);font-size:.88rem}
+.brand{gap:12px;font-weight:650;letter-spacing:.07em}
+.icon{display:grid;grid-template-columns:repeat(5,6px);gap:2px}
+.icon i{height:20px;border-radius:2px;background:#c3d8ce}
+.icon i:first-child,.icon i:last-child{background:var(--sea)}
+.icon i:nth-child(3){background:var(--brown)}
+header{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;padding:36px 0 30px}
+h1,h2,h3,.formula,.num{font-family:var(--serif)}
+h1{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.25;letter-spacing:.03em}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.4}
+h3{font-size:1.17rem;line-height:1.5}
+.kicker,.minor,.meta,.key,.foot{font-size:.85rem;color:var(--grey)}
+.kicker{font-weight:650;letter-spacing:.09em;color:var(--sea);margin:0 0 8px}
+header p,.note,.dim{color:var(--grey)}
+.formula{font-size:1.23rem;letter-spacing:.01em}
+.hero{border-radius:17px;background:var(--white);border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 32px #10333308}
+.left{background:var(--deep);color:#fcfdf8;padding:26px 30px}
+.left .kicker{color:#b1e2cb}
+.left .meta{color:#c1ded4}
+.left h2{font-size:1.55rem}
+.hero{display:grid;grid-template-columns:minmax(270px,32%) minmax(0,1fr)}
+.panel{padding:28px 34px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px;margin:8px 0 0}
+.bar button{color:#072c28;background:#b7e9d1;border-color:#b7e9d1}
+.bar input{width:100%;background:#ffffff14;border-color:#9bc5b5;font-size:1.15rem}
+.bar button:hover{background:#fff}
+#invalid{color:#ffd7ac;font-size:.88rem}
+.left label{display:block;margin-top:22px}
+.chips{flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{background:transparent;color:#fff;border-color:#67938a;min-height:36px;padding:.3rem .65rem;font-size:.84rem}
+.chips button:hover{background:#366460}
+.measure{border-top:1px solid #447470;padding-top:16px;margin-top:24px}
+.num{font-size:clamp(1.9rem,3.06vw,2.7rem);letter-spacing:.01em;line-height:1.3;margin:.1em 0 .23em}
+#gain{color:#caefd8}
+.toggle{gap:3px;border-radius:9px;padding:3px;background:#eff3eb}
+.toggle button{border:0;background:transparent;padding:.42rem .75rem;font-size:.85rem;min-height:38px}
+.toggle button[aria-pressed=true]{background:var(--white);box-shadow:0 1px 5px #06373325;color:var(--sea);font-weight:bold}
+.toggle button:hover{color:var(--sea)}
+.minor{margin-top:12px;flex-wrap:wrap}
+.plot{position:relative;padding:0 0 38px;margin:66px 12px 0}
+.track{height:27px;position:relative;background:var(--sand);border-radius:5px;isolation:isolate}
+#early{width:var(--p);background:var(--pale);height:100%;border-radius:5px 0 0 5px}
+#tick{height:47px;position:absolute;left:var(--p);top:-15px;border-left:2px dashed var(--deep);z-index:1}
+#callout{position:absolute;left:clamp(63px,var(--p),100% - 63px);top:-51px;transform:translateX(-50%);font-size:.84rem;color:var(--deep);white-space:nowrap;min-width:112px;text-align:center}
+#callout b{font-family:Georgia,serif;font-size:1.05rem}
+#cursor{position:absolute;left:var(--v);top:-7px;width:3px;height:42px;background:var(--deep);transform:translateX(-1px);pointer-events:none;z-index:2}
+#seek{position:absolute;top:-10px;left:-12px;width:calc(100% + 24px);height:52px;cursor:pointer;padding:0;margin:0;background:transparent;appearance:none;border:none;z-index:3;--thumb:#103f3e}
+#seek::-webkit-slider-runnable-track{height:2px;background:transparent}
+#seek::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;border:3px solid white;background:var(--thumb);margin-top:-11px;box-shadow:0 0 0 1px #153f3f}
+#seek::-moz-range-thumb{width:18px;height:18px;background:var(--thumb);border:3px solid white;border-radius:50%}
+#seek::-moz-range-track{background:transparent}
+.scale{position:absolute;display:flex;justify-content:space-between;width:100%;top:34px;color:var(--grey);font:1rem/1.5 Georgia,serif}
+.key{flex-wrap:wrap;gap:10px 20px;margin:5px 0 15px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;border:1px solid #87b4a0;background:var(--pale)}
+.key span+span i{background:var(--sand);border-color:#deb28a}
+.tester{gap:7px;flex-wrap:wrap}
+.result{background:#f5f6f0;border-radius:11px;margin-top:20px;padding:18px;gap:16px;justify-content:space-between}
+p+.result{margin-top:12px}
+#answer{font-weight:650;font-size:1.11rem;line-height:1.4}
+#why{font-size:.89rem;color:var(--grey);margin-top:6px}
+.strips{min-width:140px;display:grid;gap:7px}
+.strip{display:grid;grid-template-columns:repeat(9,1fr);border-radius:4px;overflow:hidden;gap:2px}
+.strip b{height:22px;background:#dee3db}
+.strip b:first-child,.strip b:last-child{background:var(--sea)}
+.strip.three b:first-child,.strip.three b:last-child,.strip.three b:nth-child(5){background:var(--brown)}
+.strip.faint{opacity:.24}
+details{border-top:1px solid var(--line);padding-top:.85rem;margin-top:18px}
+summary{font-size:.915rem;color:var(--sea);font-weight:650}
+#proof{font: .82rem/1.7 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--grey)}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:32px 0}
+.explain p{color:var(--grey);margin-top:8px;font-size:.94rem}
+.later{padding:30px 34px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.later .row{align-items:flex-start;flex-wrap:wrap}
+.two{gap:12px;flex-wrap:wrap}
+.two label{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.two select{font-size:1rem}
+#bound{margin:18px 0 16px;color:var(--deep);border-left:4px solid var(--sea);background:#eef5ee;padding:.7em .95em}
+.metrics{gap:16px;margin:12px 0;align-items:stretch}
+.metrics article{padding:16px 18px;border:1px solid var(--line);flex:1;border-radius:10px}
+.metrics article strong{display:block;font-size:1.24rem;margin-top:5px;color:var(--sea)}
+.metrics article:nth-child(2) strong{color:var(--grey)}
+.metrics article:last-child strong{color:var(--brown)}
+.note{font-size:.94rem}
+sup,sub{line-height:0}
+footer{padding:26px 0 38px}
+.links{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.9rem;margin:12px 0}
+@media(max-width:950px){.hero{grid-template-columns:1fr}.left{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.measure{margin:0;border:0;padding:0;align-self:center}.left label{margin-top:8px}.panel{padding:24px}.explain{gap:20px}.later{padding:24px}}
+@media(max-width:720px){.left,header,.explain{grid-template-columns:1fr;gap:16px}.left{padding:20px}.measure{border-top:1px solid #447470;padding-top:12px}.left .num{margin-bottom:0}.panel,.later{padding:20px}.explain{padding:24px 4px}.row,.metrics{flex-direction:column;align-items:stretch}.toggle{align-self:flex-start}.result{align-items:flex-start;flex-direction:column}.strips{width:min(200px,100%)}header{padding:25px 0}.metrics{gap:8px}.metrics article{padding:12px 14px}.brand{letter-spacing:0}nav{font-size:.82rem}.icon{grid-template-columns:repeat(5,4px)}.icon i{height:15px}.tester button{padding:.5rem .69rem}}
+@media(max-width:410px){.panel,.later,.left{padding:16px}nav,main,footer{width:94%}.brand{gap:6px}.key{gap:8px}.two{gap:8px}.bar input{font-size:1rem}.key,.meta,.minor{font-size:.8rem}}
+</style>
+</head>
+<body>
+<nav><span class="brand"><span aria-hidden="true" class="icon"><i></i><i></i><i></i><i></i><i></i></span>斑点铺砌 · 研究读本</span><a href="switches.html">上一篇 · 非零格数</a></nav>
+<main>
+<header>
+<div><div class="kicker">有限长度下的最优向量　/　11</div><h1>换位提前了多少？</h1></div>
+<p>把两条纸带各切成若干段，每段选一格写下段长，其余格填零。按两行之和分组。总段数为 <i>H</i> 的排法贡献 <i>z<sup>H</sup></i>。增大权重 <i>z</i>，什么时候最优向量会从两格非零变成三格？</p>
+</header>
+<section class="hero" aria-label="第一次换位的精确计算">
+<div class="left">
+<div>
+<div class="kicker">01　/　两格到三格</div>
+<h2>第一次换位</h2>
+<label for="n">纸带长度 <i>n</i></label>
+<div class="bar"><input id="n" value="8272323" maxlength="201" aria-describedby="invalid" inputmode="numeric" autocomplete="off" spellcheck="false"><button id="apply">计算</button></div>
+<div role="alert" id="invalid"></div>
+<div class="chips"><button data-n="1429155">长度下界</button><button data-n="8272323">有理并列</button><button data-n="1000000000001">10¹² + 1</button><button data-n="10000000000000000000000000000000000000000">10⁴⁰</button></div>
+</div>
+<div class="measure">
+<div class="meta">实际提前量 × (<i>n</i> − 1)</div>
+<div class="num" id="gain"></div>
+<p class="meta" id="toward"></p>
+</div>
+</div>
+<div class="panel">
+<div class="row"><h2 id="chartTitle">放大剩余误差</h2><div class="toggle"><button id="wide" aria-pressed="false">全程</button><button id="zoom" aria-pressed="true">放大余项</button></div></div>
+<div class="minor"><span id="unit"></span><span>权重增大 →</span></div>
+<figure class="plot" aria-label="修正值、真实换位与预测值的位置比较">
+<div class="track" id="track">
+<div id="callout"></div><div id="early"></div><div id="tick"></div><div id="cursor"></div>
+<input aria-label="在修正点右侧试取权重" type="range" id="seek" min="0" max="40000" step="1" value="21007">
+<div class="scale" id="scale"></div>
+</div>
+</figure>
+<div class="key"><span><i></i>两格非零</span><span><i></i>两格退出</span><span>虚线是换位点</span></div>
+<div class="tester"><button id="correct">修正值</button><button id="tie">真实换位</button><button id="old">旧预测值</button></div>
+<div class="result" aria-live="polite">
+<div><div id="answer"></div><p id="why"></p></div>
+<div class="strips" role="img" aria-label="九格示意，仅表示两种非零格数"><div class="strip" id="two"></div><div class="strip three" id="three"></div></div>
+</div>
+<details><summary>查看换位点的精确分数区间</summary><p class="note">程序把 z 写成分数 b/q，用整数判定两点向量与居中三点向量谁的权重更大。若两端符号相反，唯一换位点必在其间。显示的小数向外取整。</p><pre id="proof"></pre></details>
+</div>
+</section>
+<div class="explain">
+<section><h3>全程有多长</h3><p>记 <i>N = n − 1</i>，旧预测值为 <i>s = √((2 + 2√3)/N)</i>。令 <i>a = 2 + 2/√3</i>。把 <i>s</i> 向左移动 <i>a/N</i> 得到修正值 <i>p</i>。整条刻度从 <i>p</i> 到 <i>s</i>。</p></section>
+<section><h3>为什么需要放大</h3><p>实际换位点 <i>τ</i> 比 <i>p</i> 大，差值严格介于 <i>s/N</i> 和 <i>4s/N</i> 之间。放大后每一单位表示 <i>s/N</i>。拖动滑块，试试不同长度下虚线的位置。</p></section>
+<section><h3>并列时有几种向量</h3><p>此处 <i>n ≥ 1,429,155</i>。换位时，端点向量和居中三点向量同时最优。长度为奇数时有两个最优向量，偶数时有三个。彩色小格仅示意非零格数。</p></section>
+</div>
+<section class="later" aria-labelledby="more">
+<div class="row">
+<div><div class="kicker">02　/　固定级数，长度趋大</div><h2 id="more">第二次起，提前量的系数都是 2</h2></div>
+<div class="two"><label for="rank">第<select id="rank"></select>次</label><label for="digits">精度<select id="digits"></select></label></div>
+</div>
+<p id="bound"></p>
+<p id="model" class="note"></p>
+<div class="metrics">
+<article><span class="meta">往左多移一点</span><div class="formula">λ = 2 + ε</div><strong id="before"></strong></article>
+<article><span class="meta">修正值</span><div class="formula">λ = 2</div><strong>此界无法判定</strong></article>
+<article><span class="meta">往左少移一点</span><div class="formula">λ = 2 − ε</div><strong id="after"></strong></article>
+</div>
+<p class="note">这里用的是保守的充分长度，最小长度仍待确定。所列条件同时保证区间内只需比较这两种非零格数。所有结论都针对最优向量的非零格数，同一格数可能对应多个向量。</p>
+<details><summary>长度界从哪里来</summary><p id="cert" class="note"></p><p class="note">这组长度界由有理数程序核对。选择精度即要求 |N(s − τ) − 2| &lt; ε。读本只查询已核对的 124 组结果，不需要生成巨大的纸带。<a href="evidence/shift-powers.csv">查看整张表</a>。</p></details>
+</section>
+</main>
+<footer>
+<p class="foot">离线读本 · 所有运算都在本页完成。图中位置只作示意，比较使用整数区间。相关文件请保留目录结构。</p>
+<div class="links"><a href="notes/transition-shift.md">中文说明</a><a href="output/pdf/transition-shift.pdf">英文审阅稿</a><a href="lean/WordBases/FoldShiftedRate.lean">权重误差</a><a href="lean/WordBases/FoldShiftedChoice.lean">最优格数</a><a href="lean/WordBases/FoldShiftedSharp.lean">首次余项</a><a href="checks/transition_shift.py">复算程序</a><a href="evidence/shift-first.csv">首次分界表</a><a href="notes/REPLICATION.md">复现步骤</a></div>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=`r,gamma,B,L_6,L_60,L_180,L_720
+2,27/4,7,487,500,1297,4884
+3,256/27,10,932,932,1380,4967
+4,3125/256,13,1520,1520,1520,5075
+5,46656/3125,15,1992,1992,1992,5183
+6,823543/46656,18,2821,2821,2821,5336
+7,16777216/823543,21,3793,3793,3793,5513
+8,387420489/16777216,24,4909,4909,4909,5714
+9,10000000000/387420489,26,5733,5733,5733,5899
+10,285311670611/10000000000,29,7089,7089,7089,7089
+11,8916100448256/285311670611,32,8589,8589,8589,8589
+12,302875106592253/8916100448256,34,9670,9670,9670,9670
+13,11112006825558016/302875106592253,37,11410,11410,11410,11410
+14,437893890380859375/11112006825558016,40,13294,13294,13294,13294
+15,18446744073709551616/437893890380859375,43,15322,15322,15322,15322
+16,827240261886336764177/18446744073709551616,45,16754,16754,16754,16754
+17,39346408075296537575424/827240261886336764177,48,19022,19022,19022,19022
+18,1978419655660313589123979/39346408075296537575424,51,21434,21434,21434,21434
+19,104857600000000000000000000/1978419655660313589123979,54,23990,23990,23990,23990
+20,5842587018385982521381124421/104857600000000000000000000,56,25774,25774,25774,25774
+21,341427877364219557396646723584/5842587018385982521381124421,59,28570,28570,28570,28570
+22,20880467999847912034355032910567/341427877364219557396646723584,62,31510,31510,31510,31510
+23,1333735776850284124449081472843776/20880467999847912034355032910567,64,33550,33550,33550,33550
+24,88817841970012523233890533447265625/1333735776850284124449081472843776,67,36731,36731,36731,36731
+25,6156119580207157310796674288400203776/88817841970012523233890533447265625,70,40055,40055,40055,40055
+26,443426488243037769948249630619149892803/6156119580207157310796674288400203776,73,43523,43523,43523,43523
+27,33145523113253374862572728253364605812736/443426488243037769948249630619149892803,75,45915,45915,45915,45915
+28,2567686153161211134561828214731016126483469/33145523113253374862572728253364605812736,78,49623,49623,49623,49623
+29,205891132094649000000000000000000000000000000/2567686153161211134561828214731016126483469,81,53475,53475,53475,53475
+30,17069174130723235958610643029059314756044734431/205891132094649000000000000000000000000000000,83,56123,56123,56123,56123
+31,1461501637330902918203684832716283019655932542976/17069174130723235958610643029059314756044734431,86,60215,60215,60215,60215
+32,129110040087761027839616029934664535539337183380513/1461501637330902918203684832716283019655932542976,89,64451,64451,64451,64451`.trim().split('\n').slice(1).map(row=>row.split(','));
+const places=[6,60,180,720];
+const count=40000n;
+function isqrt(x){
+ if(x<0n)throw RangeError('negative radicand');
+ if(x<2n)return x;
+ let b=1n<<BigInt(Math.ceil(x.toString(2).length/2));
+ for(;;){const a=(b+x/b)/2n;if(a>=b)return b;b=a}
+}
+function sign(n,p,q){
+ const N=n-1n,t=p*p,b=q*q;
+ return (2n*p*q+(N/2n-1n)*t)*(2n*p*q+(n/2n-1n)*t)-(2n*b+N*t)*b;
+}
+function ceil(p,q){return (p+q-1n)/q}
+function decimal(p,q,places,up=false){
+ const k=10n**BigInt(places),m=up?ceil(k*p,q):k*p/q;
+ return (m/k)+'.'+String(m%k).padStart(places,'0')
+}
+function cell(a,b,d,k=16){return '['+decimal(a,d,k)+', '+decimal(b,d,k,true)+']'}
+function fixed(n){
+ if(n<1429155n||n>10n**200n)throw RangeError('length');
+ const N=n-1n,digits=2*String(n).length+36,Q=10n**BigInt(digits);
+ const G=2n*(Q+isqrt(3n*Q*Q)),H=G+2n;
+ const a=(4n*Q+G)/3n,A=ceil(4n*Q+H,3n);
+ const s=isqrt(G*Q/N),S=isqrt(H*Q/N)+1n;
+ let z=0n,Z=Q/512n;
+ while(z+1n<Z){
+  const k=(z+Z)/2n;
+  if(sign(n,k,Q)>0n)Z=k;else z=k;
+ }
+ if(sign(n,z,Q)===0n)Z=z;
+ const t=N*(s-Z),T=N*(S-z),c=a-T,C=A-t;
+ if(!(c>S&&C<4n*s&&z>0n&&Z<s&&sign(n,z,Q)<=0n&&sign(n,Z,Q)>=0n))throw Error('interval');
+ return {n,N,digits,Q,G,H,a,A,s,S,z,Z,t,T,c,C};
+}
+let state,mode='zoom',kind='tie';
+function view(d,mode,kind,k){
+ const {n,N,Q,s,S,a,A,z,Z}=d,near=mode==='zoom';
+ const base=N*Q*count;
+ const l=(N*s-A)*count+(near?4n*k*s:k*A);
+ const u=(N*S-a)*count+(near?4n*k*S:k*a);
+ const side=kind==='tie'?'tie':u<z*N*count?'two':l>Z*N*count?(u*512n<=base?'three':'more'):'uncertain';
+ return {side,l,u,base};
+}
+function select(modeName,source){
+ if(!state)return;
+ mode=modeName;kind=source;
+ const d=state,near=mode==='zoom',q=near?4n*d.S:d.A;
+ const f=d.c*count/q,actual=Number(d.c*100000000n/q)/1000000;
+ if(kind==='tie')$('seek').value=String(f);
+ if(kind==='old')$('seek').value='40000';
+ if(kind==='correct')$('seek').value='0';
+ const k=BigInt($('seek').value);
+ const at=kind==='tie'?actual:Number(k)/400;
+ const r=view(d,mode,kind,k);
+ $('track').style.setProperty('--p',actual+'%');
+ $('track').style.setProperty('--v',at+'%');
+ $('chartTitle').textContent=near?'放大剩余误差':'从修正值到旧预测值';
+ $('unit').textContent=near?'横轴单位为 s/N，起点是修正值 p':'横轴表示从 p 走向 s 的百分比';
+ $('callout').innerHTML=!near&&10000000n*d.C<d.a?'换位 &lt; <b>0.00001%</b>':'换位 ≈ <b>'+(near?decimal(d.c,d.S,6):decimal(100n*d.c,d.A,5)+'%')+'</b>';
+ $('scale').innerHTML=(near?['0','1','2','3','4']:['0','25%','50%','75%','100%']).map(s=>'<span>'+s+'</span>').join('');
+ $('zoom').setAttribute('aria-pressed',String(near));$('wide').setAttribute('aria-pressed',String(!near));
+ for(const button of ['correct','tie','old'])$(button).setAttribute('aria-pressed',String(kind===button));
+ $('two').classList.toggle('faint',!['two','tie','uncertain'].includes(r.side));
+ $('three').classList.toggle('faint',!['three','tie','uncertain'].includes(r.side));
+ document.querySelector('.strips').style.display=r.side==='more'?'none':'grid';
+ $('three').style.display=r.side==='more'?'none':'grid';
+ const location=kind==='tie'?(d.n===8272323n?'z = τ = 1/1231':'z = τ'):kind==='old'?'z = s':kind==='correct'?'z = p':near?'z = p + '+decimal(4n*k,count,4)+' s/N':'已走 '+decimal(100n*k,count,4)+'%';
+ const msg={
+  two:['两格非零，端点独占','选取的权重低于真实换位点。'],
+  tie:['两格与三格并列','长度为'+(d.n%2n?'奇数，有 2 个':'偶数，有 3 个')+'最优向量。'],
+  three:['恰好三格非零','已过换位点，权重仍在三点分类的范围内。'],
+  more:['至少三格非零','两格已退出。这里超出了 z ≤ 1/512 的三点分类范围。'],
+  uncertain:['暂时无法判定','区间相交。请稍微移动滑块，或选择真实换位。']
+ }[r.side];
+ $('answer').textContent=msg[0];$('answer').dataset.phase=r.side;
+ $('why').textContent=location+'。'+msg[1];
+ $('seek').setAttribute('aria-valuetext',location+'，'+msg[0]);
+}
+function refresh(){
+ let s=$('n').value.trim();
+ if(!/^\d{1,201}$/.test(s)||BigInt(s)<1429155n||BigInt(s)>10n**200n){
+  $('invalid').textContent='请填 1,429,155 到 10²⁰⁰ 的整数。下图保留上次的结果。';
+  $('n').setAttribute('aria-invalid','true');return;
+ }
+ $('invalid').textContent='';$('n').removeAttribute('aria-invalid');
+ state=fixed(BigInt(s));const d=state;
+ $('n').value=String(d.n);
+ $('gain').textContent='≈ '+decimal(d.t,d.Q,9);
+ $('toward').textContent='当纸带变长，这个数趋向 2 + 2/√3 ≈ 3.154700538。';
+ $('proof').textContent='n = '+d.n+'\n分母 q = 10^'+d.digits+'\n左分子 = '+d.z+'\n右分子 = '+d.Z+'\n实际提前量 × N ∈ '+cell(d.t,d.T,d.Q)+'\n放大后的余项 ∈ ['+decimal(d.c,d.S,16)+', '+decimal(d.C,d.s,16,true)+']\n'+(d.n===8272323n?'代入 z = 1/1231 时整数差恰为零。':'');
+ select('zoom','tie');
+}
+function later(){
+ const r=+$('rank').value,d=+$('digits').value;
+ const row=data[r-2],m=row[3+places.indexOf(d)];
+ $('bound').innerHTML='只要 <b>n ≥ 2<sup>'+m+'</sup> + 1</b>，放大后的提前量 N(s − τ) 与 2 的差就小于 <b>ε = 10<sup>−'+d+'</sup></b>。';
+ $('model').textContent='第 '+r+' 次换位从 '+(r+1)+' 格到 '+(r+2)+' 格。令 γ = (r + 1)^(r + 1) / r^r，s = √(γ/N)，试取权重 z = s − λ/N。';
+ $('before').textContent=(r+1)+' 格非零';$('after').textContent=(r+2)+' 格非零';
+ $('cert').textContent='本行取 γ = '+row[1]+'，B = '+row[2]+'。先在 γ ± 1/10000 的两端验证分支差距，再检验小权重条件与换位误差。指数 '+m+' 通过全部测试，指数 '+(Number(m)-1)+' 未能通过全部测试。';
+}
+for(let i=2;i<=32;i++)$('rank').add(new Option(i,i));
+for(const d of places)$('digits').add(new Option('10^−'+d,d));
+for(const id of ['rank','digits'])$(id).onchange=later;
+for(const id of ['wide','zoom'])$(id).onclick=()=>select(id,'tie');
+for(const id of ['two','three'])$(id).innerHTML='<b></b>'.repeat(9);
+for(const el of document.querySelectorAll('[data-n]'))el.onclick=()=>{$('n').value=el.dataset.n;refresh()};
+$('correct').onclick=()=>select(mode,'correct');$('tie').onclick=()=>select(mode,'tie');
+$('old').onclick=()=>select('wide','old');
+$('seek').oninput=()=>select(mode,'slider');
+$('apply').onclick=refresh;$('n').onkeydown=e=>{if(e.key==='Enter')refresh()};
+later();refresh();
+</script>
+</body>
+</html>

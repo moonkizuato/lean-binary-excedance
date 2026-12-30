@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),2468)
+        self.assertEqual(len(checks),2598)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  638 modules','OK  4059 named theorems','WordBases: 3224 theorem roots',
-                     'Export verified: 4059 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  673 modules','OK  4189 named theorems','WordBases: 3354 theorem roots',
+                     'Export verified: 4189 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,7 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),1273)
+        self.assertEqual(len(names),1403)
         prior=[n for n in names if not n.startswith(p+'Collision.Spacing.Dilute.')]
         self.assertEqual(len(prior),1114)
         self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in prior),886)
@@ -1830,7 +1830,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  4059 named theorems: 3445 public, 614 private.',log)
+        self.assertIn('OK  4189 named theorems: 3575 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2028,7 +2028,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',909,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',1039,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2037,8 +2037,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  4059 named theorems: 3445 public, 614 private.',log)
-        self.assertIn('WordBases: 3224 theorem roots',log)
+        self.assertIn('OK  4189 named theorems: 3575 public, 614 private.',log)
+        self.assertIn('WordBases: 3354 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2434,7 +2434,7 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(724,724))
+        self.assertEqual((len(checks),len(set(checks))),(854,854))
         checks=[n for n in checks if not n.startswith(ns+'Dilute.')]
         self.assertEqual(len(checks),565)
         tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
@@ -3023,7 +3023,8 @@ class SupportSwitches(unittest.TestCase):
         self.assertEqual(len(names),159)
         audit=self.read('lean/Audit.lean').splitlines()
         for tag in ['#check ','#print axioms ']:
-            found=[s[len(tag):] for s in audit if s.startswith(tag+prefix)]
+            found=[s[len(tag):] for s in audit if s.startswith(tag+prefix)
+                   and not s.startswith(tag+prefix+'Correction.')]
             self.assertEqual(sorted(found),sorted(names))
         for name in ['sandwich','gain','zones','support_stable','joint_limit','half_defect',
                      'monotone_support','switch_between','finite_segment','Segment.interval_iff',
@@ -3051,6 +3052,206 @@ class SupportSwitches(unittest.TestCase):
         self.assertTrue((v.ROOT/'output/pdf/support-switches.pdf').read_bytes().startswith(b'%PDF-'))
         for f in ['README.md','notes/REPLICATION.md','notes/support-switches.md']:
             for label in ['support-switches.pdf','switches.html','support_switches.py']:
+                self.assertIn(label,self.read(f))
+
+
+class TransitionShift(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    @classmethod
+    def setUpClass(cls):
+        import transition_shift as t
+        cls.t=t
+
+    def test_square_intervals(self):
+        t=self.t
+        for d in [1,3,67,10**35]:
+            for k in range(81):
+                x=t.Q(k,9)
+                a,b=t.square_cell(x,d)
+                self.assertTrue(0<=a<=b and a*a<=x<=b*b and (b-a)*d<=1)
+                self.assertEqual(a==b,a*a==x)
+        self.assertEqual(t.square_cell(0,5),(0,0))
+        with self.assertRaises(ValueError):
+            t.square_cell(-1,10)
+
+    def test_balanced_difference(self):
+        for n in range(3,40):
+            for a,b in ((1,3),(1,512),(516,10**8),(0,9)):
+                N=n-1
+                y=(N-2)*a*a+4*a*b
+                self.assertEqual(4*self.t.comparison(n,a,b),
+                                 y*y-(N%2)*a**4-4*b*b*(2*b*b+N*a*a))
+
+    def test_odd_root_exact(self):
+        n=8272323
+        t=self.t
+        self.assertEqual(t.comparison(n,1,1231),0)
+        self.assertEqual(t.crossing_cell(n,512*1231),(t.Q(1,1231),)*2)
+        a,b=t.first(n)['exact']
+        self.assertLess(a,t.Q(1,1231))
+        self.assertLess(t.Q(1,1231),b)
+
+    def test_smallest_length(self):
+        t=self.t
+        a=t.first(t.FIRST)
+        self.assertLess(a['translated'][1],a['exact'][0])
+        self.assertLess(a['exact'][1],a['nominal'][0])
+        self.assertLess(a['exact'][1],t.Q(1,512))
+        self.assertGreater(a['nominal'][0],t.Q(1,512))
+
+    def test_first_grid_signs(self):
+        for n in range(1429155,1429225):
+            d=self.t.first(n)
+            l,h=(int(z*d['grid']) for z in d['exact'])
+            self.assertLessEqual(self.t.comparison(n,l,d['grid']),0)
+            self.assertGreaterEqual(self.t.comparison(n,h,d['grid']),0)
+            self.assertIn(h-l,[0,1])
+
+    def test_limit_ratio(self):
+        t=self.t
+        u,v=t.square_cell(3,10**45)
+        k=t.first(10**80)['coefficient']
+        self.assertTrue(1<k[0]<=k[1]<4)
+        for a in k:
+            for w in (u,v):
+                self.assertLess(abs(a-(12+4*w)/9),t.Q(1,10**36))
+
+    def test_precision_domains(self):
+        t=self.t
+        for n in [1429154,10**200+1]:
+            with self.assertRaises(ValueError):
+                t.first(n)
+        for r,d in [(1,1),(33,9),(2,0),(2,1001)]:
+            with self.assertRaises(ValueError):
+                t.exponent(r,d)
+        with self.assertRaises(ValueError):
+            t.crossing_cell(1500000,513)
+
+    def test_integer_outward(self):
+        self.assertEqual(self.t.decimal_cell((self.t.Q(1,3),self.t.Q(2,3)),5),
+                         ('0.33333','0.66667'))
+        self.assertEqual(self.t.decimal_cell((1,2),3),('1.000','2.000'))
+        with self.assertRaises(ValueError):
+            self.t.decimal_cell((2,1),2)
+
+    def test_bound_constants(self):
+        t=self.t
+        self.assertEqual(t.fine_limit(7),t.Q(1,2**242))
+        self.assertEqual(t.errors(7,3)[0],448)
+        self.assertEqual(t.radius(7,2),3325734998020516)
+        self.assertLess(t.radius(7,2),10**15*t.Q(27,4))
+        for B in range(2,13):
+            for r in range(2,9):
+                e=4**B
+                self.assertEqual(t.errors(B,r)[1],4*((e+1)**r-1)+4*(e+6))
+
+    def test_exponent_decisions(self):
+        t=self.t
+        for r in range(2,33):
+            last=0
+            for d in t.PLACES:
+                L=t.exponent(r,d)
+                self.assertGreaterEqual(L,last)
+                self.assertTrue(all(y < 2**L for y in t.tests(r,d)))
+                self.assertTrue(any(y >= 2**(L-1) for y in t.tests(r,d)))
+                last=L
+
+    def test_margin_coverage(self):
+        t=self.t
+        for r in range(2,12):
+            N=2**t.exponent(r,60)
+            gamma=t.previous.junction(r)
+            lo,hi=t.previous.validate(r,t.DELTA,N+1)
+            self.assertEqual((lo,hi),(gamma-t.DELTA,gamma+t.DELTA))
+            self.assertLess(81*gamma/N,t.DELTA**2)
+            self.assertGreater(N*gamma,9)
+
+    def test_edge_capacity(self):
+        t=self.t
+        for a in range(7):
+            for b in range(a+1,14):
+                for s in range(2*a+2,2*b+1):
+                    self.assertEqual(len(t.core(a,b,s)),b-a-abs(s-(a+b+1)))
+        self.assertEqual(t.edge_table(),(8294,15260,2))
+
+    def test_no_defect(self):
+        t=self.t
+        for j,i,k in self.t.combinations(range(11),3):
+            self.assertEqual(t.edge_check(j,i,k,j+i+1,i+k+1),(0,0))
+        with self.assertRaises(ValueError):
+            t.edge_check(1,2,3,3,6)
+
+    def test_boundary_count(self):
+        t=self.t
+        d,c=t.chain([2,3,2])
+        self.assertEqual(d,{0:2,2:6,5:6,7:2})
+        self.assertEqual(c,{6:12,7:12,8:3})
+        d,c=t.chain([2,3])
+        self.assertEqual((d,c),({0:2,2:7,5:3},{4:4,5:6,6:2}))
+        with self.assertRaises(ValueError):
+            t.chain([1,0,2])
+
+    def test_other_representations(self):
+        t=self.t
+        d,c=t.chain([1,1,1])
+        self.assertEqual(c,{6:4})
+        weights=t.census(4)[1][tuple(d.values())]
+        self.assertEqual(weights,{4:4,6:4})
+
+    def test_rounding_residues(self):
+        t=self.t
+        for r in range(2,8):
+            D=4**(r+4)
+            for j in range(r):
+                a,b=t.rounded(r*D**2+j+1,r,t.Q(1,D))
+                self.assertTrue(1<=a<=b)
+        with self.assertRaises(ValueError):
+            t.rounded(8,4,t.Q(1,3))
+
+    def test_shift_catalogues(self):
+        self.assertEqual(self.t.first_table(),self.read('evidence/shift-first.csv'))
+        text=self.t.certificate_table()
+        self.assertEqual(text,self.read('evidence/shift-powers.csv'))
+        self.assertIn(text.strip(),self.read('motion.html'))
+
+    def test_shift_declarations(self):
+        files=sorted((v.ROOT/'lean/WordBases').glob('FoldShifted*.lean'))
+        self.assertEqual(len(files),35)
+        ns='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.Dilute.Correction.'
+        names=[]
+        for file in files:
+            source=file.read_text('utf8')
+            self.assertIn('namespace '+ns[:-1],source)
+            names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
+        self.assertEqual((len(names),len(set(names))),(130,130))
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['edge_cost','through_link','corrected','triple_exact','uniform_profile','support_test',
+                     'shift_rate','decision','second_four','precision','first_sharp','simultaneous']:
+            self.assertIn(ns+name,names)
+        self.assertIn('public import WordBases.FoldShiftedTheorem',self.read('lean/WordBases.lean'))
+
+    def test_shift_reader(self):
+        d=json.loads(self.read('evidence/motion-browser.json'))
+        self.assertTrue(d['offline'])
+        self.assertEqual(d['protocol'],'file:')
+        self.assertEqual(d['requests']+d['errors'],[])
+        self.assertEqual([d[k] for k in ['links','rows','guarantees','brackets','probes','rejected']],
+                         [10,12,124,326,4812,8])
+        self.assertGreaterEqual(len(d['sizes']),17)
+
+    def test_shift_evidence(self):
+        log=self.read('evidence/transition-shift.log')
+        for s in ['Rounded witnesses 527','Small chains 120 exact 21 ordered pairs 1140564',
+                  'Neighboring cuts 8294 one-row edges 15260','All transition-shift checks passed']:
+            self.assertIn(s,log)
+        self.assertTrue((v.ROOT/'output/pdf/transition-shift.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/transition-shift.md']:
+            for label in ['transition-shift.pdf','motion.html','transition_shift.py']:
                 self.assertIn(label,self.read(f))
 
 

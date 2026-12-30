@@ -178,9 +178,29 @@ test_switch_paper (__main__.SupportSwitches.test_switch_paper) ... ok
 test_switch_reader (__main__.SupportSwitches.test_switch_reader) ... ok
 test_switch_table (__main__.SupportSwitches.test_switch_table) ... ok
 test_switch_theorems (__main__.SupportSwitches.test_switch_theorems) ... ok
+test_balanced_difference (__main__.TransitionShift.test_balanced_difference) ... ok
+test_bound_constants (__main__.TransitionShift.test_bound_constants) ... ok
+test_boundary_count (__main__.TransitionShift.test_boundary_count) ... ok
+test_edge_capacity (__main__.TransitionShift.test_edge_capacity) ... ok
+test_exponent_decisions (__main__.TransitionShift.test_exponent_decisions) ... ok
+test_first_grid_signs (__main__.TransitionShift.test_first_grid_signs) ... ok
+test_integer_outward (__main__.TransitionShift.test_integer_outward) ... ok
+test_limit_ratio (__main__.TransitionShift.test_limit_ratio) ... ok
+test_margin_coverage (__main__.TransitionShift.test_margin_coverage) ... ok
+test_no_defect (__main__.TransitionShift.test_no_defect) ... ok
+test_odd_root_exact (__main__.TransitionShift.test_odd_root_exact) ... ok
+test_other_representations (__main__.TransitionShift.test_other_representations) ... ok
+test_precision_domains (__main__.TransitionShift.test_precision_domains) ... ok
+test_rounding_residues (__main__.TransitionShift.test_rounding_residues) ... ok
+test_shift_catalogues (__main__.TransitionShift.test_shift_catalogues) ... ok
+test_shift_declarations (__main__.TransitionShift.test_shift_declarations) ... ok
+test_shift_evidence (__main__.TransitionShift.test_shift_evidence) ... ok
+test_shift_reader (__main__.TransitionShift.test_shift_reader) ... ok
+test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
+test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
 
 ----------------------------------------------------------------------
-Ran 180 tests in 13.116s
+Ran 200 tests in 18.093s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

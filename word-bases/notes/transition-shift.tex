@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=30mm,outer=30mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A common shift in the support transitions of spotted tilings},pdfauthor={},
+  pdfsubject={Quadratic errors, finite winners and transition locations}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.48}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\leantag}[1]{\par{\small\color{mute}Lean\quad\texttt{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{T_r}
+\newcommand{\ga}{\gamma_r}
+\newcommand{\ta}{\tau_{n,r}}
+\newcommand{\Sa}{s_{n,r}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{3pt}
+{\LARGE\bfseries\color{ink}A common shift in the support\\[3pt] transitions of spotted tilings\par}
+\head{Abstract.} Tile each of two rows of length $n$ by intervals, spot one site per tile and write the tile length at its spot. Add the two rows. Weight an ordered representation with $H$ tiles by $z^H$, and maximize the total weight of representations of a single sum vector. How early does one more positive site become optimal?
+
+Write $N=n-1$. For fixed $r\ge1$, the transition from $r+1$ to $r+2$ positive sites satisfies
+\[
+  \ta=\sqrt{\ga/N}-\frac{a_r}{N}+O_r(N^{-3/2}),
+  \qquad
+  a_1=2+2/\sqrt3,\quad a_r=2\ (r\ge2).
+\]
+Here $\gamma_1=2+2\sqrt3$ and $\ga=(r+1)^{r+1}/r^r$ for $r\ge2$. At the uncorrected weight $\sqrt{\ga/N}$ only the larger support size wins for all sufficiently large $n$. For $r=1$ the positive remainder has exact order $N^{-3/2}$.
+
+\head{Why the constant repeats.} At bounded $nz^2$, both ends of a long optimal pattern supply a first-order contribution. All the interior single-row choices together have only a second-order effect on the upper bound. To see this, count how each such choice restricts the neighboring double steps. The result is a uniform approximation to the entire maximum, including at a transition.
+
+\head{A numerical check.} For the first switch the quantity $N(\ta-s)+a_1$, with $r=1$ and $s=\sqrt{\gamma_1/N}$, is positive and of order $s$. Its ratio to $s$ tends to $4/3+4\sqrt3/9$. Page 15 derives this limit from the finite inequalities, and page 19 illustrates it by exact rational enclosures.
+\pp
+\sect{01 \quad THE QUESTION}{Weights and transitions}
+A row on $0,\ldots,n-1$ is a spotted tiling [1]. An interval of length $d\ge1$ contributes $d$ at its spot and zero elsewhere. Define
+\[
+ F(v,z)=\sum_{A+B=v} z^{h(A)+h(B)},\qquad
+ M_n(z)=\max_v F(v,z),
+\]
+where the sum ranges over ordered rows and $h$ counts intervals. Each attainable vector has coordinate sum $2n$. Call the number of its positive coordinates minus one its rank. Throughout $n\ge3$ and $z>0$.
+
+For instance, $(4,0,0,4)$ has two representations with one interval per row and three with two intervals per row. Its mass is $2z^2+3z^4$. In general the two-end vector has mass $z^2(2+X)$, where
+\[
+ t=z^2,\qquad N=n-1,\qquad X=Nt,\qquad
+ T_r(x)=(x/r)^r \quad(r\ge1).
+\]
+
+\head{Earlier results used here.} In the limit $z\to0$ with $X\to x$, the normalized maximum tends to the maximum of $2+x$ and $T_r(x)$, $r\ge2$ [2]. The adjacent intersections $\ga$ on page 1 increase strictly. Only ranks $r,r+1$ attain the limiting maximum at $x=\ga$. When $z$ and $\abs{X-\ga}$ are sufficiently small these two ranks include every winner.
+
+For each fixed $r$, all sufficiently large lengths have a switch $\ta$ with both ranks present. Below the switch every winner has rank at most $r$. Above it every winner has rank at least $r+1$. Also $N\ta^2\to\ga$. These inputs, including uniqueness, are proved in [2] and imported in Lean.
+\leantag{FoldDiluteWinners, Supports, Switch, Sequence}
+\pp
+\sect{02 \quad STATEMENT}{A uniform approximation}
+For a positive integer $B$ put
+\[
+ E=4^B,\quad D=2(E^2+E+6),\quad
+ \beta_j=(2E)^{j-B},\qquad \rho=\beta_0/2 .
+\]
+Assume throughout pages 3--13 that
+\[
+ nz^2\le B,\qquad z\le1/32,\qquad EDz<1,\qquad
+ 4zE\le\min(1,\rho,\rho^2/E).
+ \tag{1}
+\]
+For fixed $B$ the restrictions on $z$ hold throughout a positive interval. Define the comparison functions
+\[
+ A_1=2+X,\qquad A_r=\Tr(X+4z)\quad (r\ge2),
+ \qquad P=\max_{r\ge1} A_r .
+\]
+
+\head{Theorem 1.} There are explicit constants $C_{B,r}$ and $C_B$ on page 12 such that for every winning rank $r\ge2$,
+\[
+ \abs{M_n(z)/t-A_r}\le C_{B,r}\,t.
+\]
+A winning rank one gives $M_n(z)/t=A_1$. In particular
+\[
+ \abs{M_n(z)/t-P}\le C_B t,\qquad
+ P-A_r\le 2C_B t\quad\mbox{for every winning rank }r.
+\]
+The maximum defining $P$ needs only indices $1,\ldots,B$. The second inequality rules out candidates at a finite input without locating a switch.
+
+Two facts from [2,3] will be useful. Two positive sites have normalized mass at most $2+X$, with equality only for the two-end vector. A winning rank $r\ge2$ must have $r<X$. Indeed its normalized mass is at most $\Tr(X)+Dz$. If $X\le r$, this is less than two, whereas the endpoints give at least two.
+\leantag{FoldShiftedBounds, Profile, Uniform}
+\pp
+\sect{03 \quad LOWER BOUND}{The two boundary factors}
+Suppose $2\le r\le X$. Use the following integer gaps between successive positive sites, starting at zero and ending at $N$,
+\[
+ d,k,\ldots,k,\qquad k=\lfloor N/r\rfloor+1,\qquad d=N-(r-1)k .
+\]
+There is room because $r\le B$ and $(r+1)z\le1$, so $N\ge r^2$. Division with remainder gives $d>0$, $k\le d+r$ and $N\le kr$.
+
+Write $g_1=d$ and $g_2=\cdots=g_r=k$. Put $g_1,g_r$ at the two ends and write
+\[
+ g_j+g_{j+1}+[j=1]+[j=r-1]
+\]
+at the $j$th interior site, with brackets denoting indicators. The sum of these entries and the two ends is $2n$. For $r=2$ the middle digit is $n+1$.
+
+\head{Count a subset of the representations.} Require both rows to have a spot at every interior site. At the left end the lengths contributed by the two rows sum to $d$. Either one row contributes all of $d$, with two choices, or both contribute, with $d-1$ choices. This gives $R_d=2z+(d-1)t$. The right end similarly gives $R_k$.
+
+Between successive interior sites $i,i+k$, the two row endpoints just after $i$ must sum to $2i+k+1$ and both lie in $(i,i+k]$. There are exactly $k$ ordered choices. These choices are independent because the spots separate the intervals. The $r-1$ interior spots in each row supply $t^{r-1}$. Dividing by $t$ gives
+\[
+ M_n(z)/t\ \ge\ R_d R_k(kt)^{r-2}.
+ \tag{2}
+\]
+Other representations may contribute to the same vector.
+\leantag{FoldShiftedRight, Witness}
+\pp
+\sect{04 \quad LOWER BOUND}{Integer rounding}
+Put $x=(X+4z)/r$, $y=kt$ and $m=r-2$. Then $0<x\le B+1$, $0<y\le B+1$ and $r(x-y)\le4z$. The tangent inequality for integer powers reads
+\[
+ x^{j+1}\le y^{j+1}+(j+1)(x-y)x^j .
+\]
+It follows by Bernoulli's inequality at $y/x$. Use it first with $j=m+1$ and then with $j=m$. In both cases $(j+1)(x-y)\le4z$, even when $y>x$. Thus
+\[
+ x^{m+2}\le y^{m+2}+4zy^{m+1}+16t x^m.
+\]
+The same linear term is present in the two boundary factors. Indeed
+\[
+ R_d\ge y+2z-(r+1)t,\qquad R_k=y+2z-t .
+\]
+Both increments over $y$ on the right are nonnegative. On multiplying, we obtain
+\[
+ y^2+4zy\le R_dR_k+(r+2)yt .
+\]
+Together with (2) this gives
+\[
+ T_r(X+4z)\le M_n(z)/t+L_{B,r}\,t,\quad
+ L_{B,r}=(r+2)(B+1)^{r-1}+16(B+1)^{r-2}.
+ \tag{3}
+\]
+No divisibility assumption on $N$ is needed. In particular a candidate for rank $r$ is available at every residue class, even if the two outside gaps have to differ. Pages 6--11 give the matching upper estimate for winners.
+\leantag{FoldShiftedTaylor, Rounding, Bounds}
+\pp
+\sect{05 \quad UPPER BOUND}{State sums}
+Read an attainable vector from left to right. A state $p=(p_1,p_2)$ gives the endpoints of the initial portions of the rows whose spots have already been read. Endpoints are exclusive. They start at $(0,0)$ and finish at $(n,n)$. At a positive digit $w$ in position $i$, advance one or both coordinates. Every advancing coordinate must satisfy $p_j\le i<q_j$, with $q$ the new state. In total $q_1+q_2=p_1+p_2+w$. Each advancing row supplies a factor $z$. A zero leaves the state fixed.
+
+A path to the final state specifies the intervals and their spots, and conversely. At each cut the state lies on a fixed diagonal $p_1+p_2=s$, where $s$ is the sum of the digits read so far. For a double step the tests reduce to
+\[
+  p_1,p_2\le i\qquad\mbox{and}\qquad q_1,q_2>i .
+\]
+Call these conditions ready at $i$ and past $i$, respectively. The one-row relation between fixed diagonals has at most two neighbors in either direction.
+
+Let $V_j$ sum the weights of completions after a positive site $j$, over all states on its diagonal past $j$. In $V_j$ each allowed initial state has weight one. This quantity only describes a suffix. Paths using a single row at $j$ are handled separately.
+
+The estimates from [2] give an upper bound $E$ even for the sum over a whole diagonal. From one fixed state, with at least two positive digits still to read, they give $(E+6)t$. With no such digits the entire diagonal contributes at most one.
+\leantag{FoldDiluteFlow, FoldShiftedSplit}
+\pp
+\sect{06 \quad COUNTING}{Lost choices at a cut}
+Take consecutive positive sites $j<i$ and the diagonal of sum $s$ after $j$. The states allowing double steps at both sites form the set
+\[
+ K_{ji}=\{p:p_1+p_2=s,\quad j<p_1,p_2\le i\}.
+\]
+Write $g=i-j$, $m=\#K_{ji}$, $\ell=g-m$. There are at most $g$ choices for the first coordinate, and fixing it determines the second. Put $u=mt$, $d=\ell t$. In particular $u+d=gt$.
+
+\head{Counting lemma.} If $m>0$, at most $2\ell$ states past $j$ fail to be ready at $i$. Likewise at most $2\ell$ states ready at $i$ fail to be past $j$.
+
+\head{Proof.} On this diagonal let $L,R$ denote the conditions that the first, respectively second, coordinate belongs to $(j,i]$. Each set has size at most $g$, and their intersection has size $m$. Thus their symmetric difference has size at most $2(g-m)$. Since $2j+2\le s\le2i$, each exceptional state in either assertion has exactly one coordinate in the interval.\proofend
+
+Now take the next positive site $k>i$ and use primes for the cut $(i,k)$. Assume both sets $K_{ji},K_{ik}$ are nonempty. A one-row step at $i$ from a state past $j$ to a state ready at $k$ either starts at a state failing readiness at $i$ or ends at a state failing to be past $i$. This follows by inspecting the unchanged coordinate. Applying the counting lemma and the degree bound on both sides gives at most
+\[
+                  4(\ell+\ell')
+\]
+such steps. This bound vanishes if both diagonals attain their full capacities.
+\leantag{FoldShiftedLinks, Edges}
+\pp
+\sect{07 \quad COUNTING}{Two successive steps}
+Group completions counted by $V_j$ by the steps at $i,k$. A double at $i$ contributes exactly $uV_i$. For a single at $i$ followed by a double at $k$, the possible edges are those just counted. Each contributes $ztV_k$. With two single steps, sum backwards from the diagonal after $k$. There are at most four predecessor paths per final state, each with weight $t$. This proves, for nonempty adjacent sets,
+\[
+ V_j\le uV_i+4zE(d+d')+4tE .
+ \tag{4}
+\]
+The estimate keeps track of which losses created the single steps. Charging an unrestricted $O(z)$ at every site would lose the coefficient sought here.
+
+\head{Ensuring nonempty sets.} With no assumptions on the cuts one always has $V_j\le uV_i+2zE$, by the incoming degree bound alone. Suppose $h\ge1$ positive sites remain after $j$ and $V_j\ge\beta_h$. Since $u,V_i\le E$,
+\[
+ uV_i\ge\beta_h-2zE\ge\tfrac12\beta_h
+                =E\beta_{h-1}.
+\]
+In particular $u\ge\rho/E>0$ and $V_i\ge\beta_{h-1}$. Here $\beta_h\ge2\rho$ and $4zE\le\rho$ by (1). Applying this reasoning again when $k$ exists shows that $K_{ik}$ is nonempty as well.
+
+The assumption $V_j\ge\beta_h$ will be established at the very first cut of a winning vector. The implication above then carries it to every suffix, regardless of the individual digits or distances.
+\leantag{FoldShiftedPairs, Budget, Interior, Local}
+\pp
+\sect{08 \quad INDUCTION}{Absorbing the losses}
+For $h\ge2$, take a suffix as on page 8 with $V_j\ge\beta_h$. We allow an extra amount $cV_i$ where $0\le c\le2z$. The first cut will use $c=2z$. At all later cuts we set $c=0$.
+
+Because $V_i\ge2\rho$ and $4zE\le\rho$, one has
+\[
+        (4zE+\rho)d\le dV_i .
+\]
+Because $u\ge\rho/E$ and $4zE\le\rho^2/E$, one also has
+\[
+        4zE\,d'\le (u+d+c)\rho d' .
+\]
+Adding the two inequalities to the accounting in (4) gives
+\[
+ V_j+cV_i+\rho d\le (gt+c)(V_i+\rho d')+4tE .
+ \tag{5}
+\]
+This explains the particular coefficient of $d$ carried in the induction. The two neighboring cuts can both be used to bound the same one-row transition, yet the induction still has a positive term for the next cut.
+
+\head{Combining the distances.} For $x,y\ge0$ and integer $b\ge1$, the arithmetic and geometric mean inequality gives
+\[
+   yT_b(x)\le T_{b+1}(x+y)
+\]
+by taking $b$ copies of $x/b$ and one of $y$. In (5), $y=gt+c\le E+1$. To control the remaining terms use
+\[
+ Q_0=0,\qquad Q_{b+1}=(E+1)Q_b+4E .
+\]
+These constants depend on $B$, which is held fixed. Only the initial $B$ values will be needed in the uniform estimate.
+\leantag{FoldShiftedPayment, Local}
+\pp
+\sect{09 \quad INDUCTION}{The last site}
+Write $D_j=(N-j)t$. For $h\ge1$ positive sites after $j$ and $V_j\ge\beta_h$, we claim
+\[
+ V_j+cV_i+\rho d\le T_h(D_j+c+2z)+Q_h t
+           \qquad (0\le c\le2z).
+ \tag{6}
+\]
+Here $i$ is the next positive site. This formulation allows zeros after the last positive site and before the first.
+
+\head{Base case.} If $i$ is last, the empty suffix can use only the final state. Thus $V_i\le1$. A double at $i$ contributes at most $u$ and singles contribute at most $2z$, since there are at most two predecessors of the final state. It follows that
+\[
+ V_j+cV_i+\rho d\le u+2z+c+d
+     =gt+c+2z\le D_j+c+2z .
+\]
+This supplies the first $2z$ in (6).
+
+\head{Induction step.} Use (5). At $i$ the induction hypothesis with $h-1$ remaining sites and $c=0$ applies by page 8. Therefore
+\[
+\begin{aligned}
+ V_j+cV_i+\rho d
+ &\le (gt+c)\big(T_{h-1}(D_i+2z)+Q_{h-1}t\big)+4tE\\
+ &\le T_h(D_i+2z+gt+c)+Q_h t .
+\end{aligned}
+\]
+Since $D_i+gt=D_j$, this proves the claim.\proofend
+
+The only linear contribution inside the recursive estimate comes from the terminal site. To obtain the full upper bound we now account for the choices at the first site, where neither row has used a tile.
+\leantag{FoldShiftedLast, Suffix}
+\pp
+\sect{10 \quad UPPER BOUND}{The first site}
+Let a winner have rank $r\ge3$ and first two positive sites $j<i$. The first double contributes $tV_j$. Following a first single there are still at least two positive digits, so
+\[
+  2\le M_n(z)/t\le V_j+2z(E+6).
+\]
+Since $2(E+6)z\le Dz<1$, we have $V_j\ge1\ge\beta_r$. After a first single, a double at $i$ contributes at most $2ztV_i$ over both choices of row. Two singles leave at least two further positive digits, hence contribute at most $4t(E+6)t$. Applying (6) with $c=2z$ gives
+\[
+ M_n(z)/t\le V_j+2zV_i+4(E+6)t
+ \le T_r(X+4z)+(Q_r+4(E+6))t .
+ \tag{7}
+\]
+
+\head{Rank two.} For $i+j=N$ put $R_i=2z+(i-1)t$. Let $P_2$ be $R_iR_j$ at the balanced split $\abs{i-j}\le1$. Then
+\[
+ 0\le (X+4z-2t)^2-4P_2\le t^2.
+ \tag{8}
+\]
+The three-site table of [3] forces any three-site winner to be the balanced vector of page 4 or its reversal, provided
+\[
+ \tfrac65(R_i+R_j)\le\max(2+X,P_2)
+\]
+for every positive split. For $X\le11/2$ this bound is in [3]. Otherwise $Y=X+4z-2t>11/2$ and $(Y^2-t^2)/4\ge6Y/5$, proving the bound by (8). Thus a rank two winner gives $M_n(z)/t=P_2\le T_2(X+4z)$. This use of the table requires $z\le1/32$ and no upper bound on $X$.
+\leantag{FoldShiftedFront, Upper, Triple}
+\pp
+\sect{11 \quad THEOREM 1}{A finite envelope}
+For $r\ge2$ choose
+\[
+ C_{B,r}=L_{B,r}+Q_r+4(E+6),\qquad
+ C_B=\sum_{j=0}^B C_{B,j}.
+\]
+To agree with the Lean definition at $j=0,1$, use the same formula with each negative exponent in $L_{B,j}$ replaced by zero. These two terms only increase the bound. Equations (3) and (7) and the separate rank two argument give the claimed estimate at every winning power. Rank one was settled on page 3.
+
+\head{A tail estimate.} Suppose $r\ge2$ and $X\le r$. Write $y=(X+4z)/r$. If $y\le1$ we have $y^r\le1$. Otherwise the tangent inequality of page 5 with comparison point one gives
+\[
+ y^r\le1+r(y-1)y^{r-1}\le1+4z y^r .
+\]
+It follows that $A_r=y^r\le 8/7<2$. In particular no $r>B$ is needed in forming $P$.
+
+Every candidate $A_r$ is now at most $M_n(z)/t+C_B t$. For the powers with $r\le X$ this is (3), for $r>X$ it follows from the tail estimate, and the endpoints are attained. Conversely, choosing any actual winner gives
+\[
+ M_n(z)/t\le A_r+C_B t\le P+C_B t .
+\]
+These bounds prove Theorem 1, including the test $P-A_r\le2C_B t$ for every winner.\proofend
+
+In the next argument we keep the two individual rank constants. This avoids paying for any of the other powers in the maximum.
+\leantag{FoldShiftedProfile, Uniform}
+\pp
+\sect{12 \quad LOCATION}{Later switches}
+Fix $r\ge2$ and let $z$ be a switch between ranks $r$ and $r+1$. Under (1) put $Y=X+4z$. Theorem 1 gives
+\[
+ \abs{T_{r+1}(Y)-T_r(Y)}\le(C_{B,r}+C_{B,r+1})t .
+\]
+The left side factors exactly, since
+\[
+ T_{r+1}(Y)-T_r(Y)=
+ \frac{Y^r}{(r+1)^{r+1}}(Y-\ga).
+\]
+A winning power requires $X>r$, so $Y^r\ge1$. Define
+\[
+ H_{B,r}=(r+1)^{r+1}(C_{B,r}+C_{B,r+1}).
+\]
+We obtain
+\[
+                \abs{X+4z-\ga}\le H_{B,r}t .
+ \tag{9}
+\]
+
+\head{Why the hypotheses eventually hold.} Choose an integer $B>\ga+2$. At $z=\ta$, [2] gives $\abs{X-\ga}<1$ eventually. This implies $z<\sqrt{(\ga+1)/N}$, so $z$ tends to zero and $nz^2=X+t<B$ eventually. All the remaining inequalities in (1) follow by taking $z$ sufficiently small. We use the same reasoning for $r=1$.
+
+\head{What makes the translation common.} It comes from the two factors $2z$ at opposite ends of the word. Each candidate power is evaluated at the same shifted input. The numerical constants controlling the quadratic remainder can still vary widely with the rank.
+\leantag{FoldShiftedLocation, Regime}
+\pp
+\sect{13 \quad LOCATION}{The exceptional switch}
+Let $z$ be a first switch with $z\le1/32$, put $g=2+2\sqrt3$ and $c=(8+2g)/3=4+4/\sqrt3$. The rank one and rank two formulas imply $2+X=P_2$. Hence by (8),
+\[
+ 0\le q=(X+4z-2t)^2-4(2+X)\le t^2.
+\]
+We have $X>5$. Otherwise $4(2+X)\le(X+1/8)^2$ together with $X^2\le5X$ would imply $8\le(5/4)X+1/64$, a contradiction. The relation $g^2=4g+8$ now yields the exact identity
+\[
+\begin{aligned}
+ &(X+cz-g)\big(X+g-4+(8-c)z\big)\\
+ &\hspace{15mm}=q+(4X-16/3+16z-4t)t.
+\end{aligned}
+\]
+Put $W=X+g-4+(8-c)z$. Since $5<g<6$ and $6<c<7$,
+\[
+ X+1<W<X+2+1/16 .
+\]
+The coefficient $4X-16/3+16z-4t$ exceeds $2W$, and even after adding $t$ it is less than $4W$. Division by $W$ gives
+\[
+              2t<X+cz-g<4t .
+ \tag{10}
+\]
+Thus (9) holds with $4$ replaced by $c$ in the translated argument and $H_{B,1}=4$. The strict lower bound matters for the sign of the next term. By [3] the first switch exists with $0<z<1/512$ for every $n\ge1\,429\,155$, so (10) holds throughout that range.
+\leantag{FoldShiftedFirst, Endpoint, Displacement}
+\pp
+\sect{14 \quad ERROR BOUND}{Back to the weight}
+Write $s=\Sa=\sqrt{\ga/N}$, $z=\ta$, $a=a_r$ as on page 1, $H=H_{B,r}$ and $\Delta=N(s-z)$. Combining (9) and (10), we have $\abs{Nz^2+2az-\ga}\le Ht$. Completing a square gives
+\[
+ (a-\Delta)\big(N(z+s)+a\big)
+       =N(Nz^2+2az-\ga)+a^2 .
+ \tag{11}
+\]
+Under (1) the right side has magnitude at most $R=HB+a^2$. The second factor on the left is larger than $Ns=\ga/s$. Thus
+\[
+ \abs{\Delta-a}\le\frac{Rs}{\ga},\qquad
+ \abs{z-(s-a/N)}
+       \le\frac{Rs}{\ga N}.
+ \tag{12}
+\]
+For every fixed rank these bounds prove the expansion on page 1.
+
+\head{Sharpness at the first switch.} For all $n\ge1\,429\,155$ we have $5<X<g$, $z<s<1$ by (10), and $9<a^2<13$. Thus (11) has right side strictly between $19$ and $37$. Also
+\[
+ 10<s\big(N(z+s)+a\big)<16,
+\]
+since $X<Nsz<g$. Dividing the two bounds proves
+\[
+ s<a-\Delta<4s,\qquad
+ \frac{s}{N}<z-(s-a/N)<\frac{4s}{N}.
+ \tag{13}
+\]
+In particular the exponent $3/2$ in the error cannot be increased in a statement covering the first switch. 
+
+\head{An analytic consequence.} Since $z/s\to1$, $X\to g$ and $0\le q/t\le t$, the identity on page 14 gives
+\[
+ \frac{X+2az-g}{t}\ \to\ \frac{4g-16/3}{2g-4}.
+\]
+In (11), $s(N(z+s)+a)\to 2g$. It follows that
+\[
+ \frac{a-\Delta}{s}\ \to\
+ \frac{g(4g-16/3)/(2g-4)+a^2}{2g}
+ =\frac43+\frac{4\sqrt3}{9}.
+\]
+The Lean statement proves (13). This last limit is derived here on paper.
+\leantag{FoldShiftedSquare, Rate, Sharp}
+\pp
+\sect{15 \quad FINITE DECISIONS}{Choosing a support}
+For real $\lambda$ consider the test weight
+\[
+ w_n(\lambda)=\Sa-\lambda/N .
+\]
+\head{Theorem 2.} Fix $r\ge1$, $C>0$ and $\eps>0$. At every sufficiently large $n$ the following conclusions hold simultaneously for all $\abs{\lambda}\le C$.
+\[
+\begin{array}{c|c}
+ \mbox{condition}&\mbox{positive sites in every winner}\\ \hline
+ \lambda\ge a_r+\eps&r+1\\
+ \lambda\le a_r-\eps&r+2
+\end{array}
+\]
+
+\head{Proof.} Write $s=\Sa$. Since $Cs<\ga$ eventually, $0<w_n(\lambda)<2s$ uniformly on this interval. The difference of squares gives
+\[
+ \abs{N w_n(\lambda)^2-\ga}
+   =\abs{\lambda}(s+w_n(\lambda))\le3Cs .
+\]
+The stability result on page 2 leaves only ranks $r,r+1$. By (12), $\abs{\Delta-a_r}<\eps$ eventually. When $\lambda>\Delta$ the weight is below the switch, and when $\lambda<\Delta$ it is above. The switch property now gives both assertions.\proofend
+
+In particular, take $\lambda=0$ to resolve the limiting tie in favor of $r+2$ sites. The conclusion holds simultaneously at any fixed initial list of junctions by taking the largest of finitely many length bounds.
+
+For $r=1$, even $\lambda=a_1$ selects two sites by (13) and [3]. At $\lambda=0$ and $n\ge1\,441\,793$ the only winners are the balanced three-site vector and its reversal. Here $g<11/2$, $s<1/512$, and the exact window result of [3] applies.
+\leantag{FoldShiftedProbes, Choice, Critical, Theorem}
+\pp
+\sect{16 \quad EXPLICIT LENGTHS}{The second switch}
+For $n\ge 7\cdot10^{26}+1$, [2] gives a second switch with $6.7499<X<6.7501$, $z<10^{-13}$, $nz^2\le7$, $4zE\le1$ and $EDz<1$ for $B=7$. The proof of (3) needs only the size bound and $4zE\le1$. At this switch both ranks two and three win. Thus with $Y=X+4z$,
+\[
+ Y^2(Y-27/4)/27=T_3(Y)-T_2(Y)\le448t .
+\]
+As $Y>6$, this implies $Y-27/4\le336t$ and in particular $X<27/4$. Substitution in (11) with $a=2$ bounds the product there by $336\cdot7+4=2356$. Since $2356<350\cdot27/4$ we have
+\[
+                 \Delta>2-350s,\qquad s=\sqrt{27/(4N)} .
+\]
+At $s$ the switch property gives at least four positive sites. A rank $k\ge4$ cannot win there. By [2] its normalized mass is at most $T_4(27/4)+10^{-4}<T_3(27/4)$, and the last value is a lower bound on the maximum. Hence every winner at $s$ has four positive sites.
+
+\head{Two-sided bound.} For $n\ge7\cdot10^{150}+1$ the switch and $s$ are both below $10^{-75}$. This ensures (1), since $\rho=2^{-106}$ and $E=2^{14}$. Substituting $B=7$ in (12) gives $R=3\,325\,734\,998\,020\,516<10^{15}\gamma_2$. Consequently
+\[
+                         \abs{\Delta-2}<10^{-60} .
+\]
+These sufficient lengths are intentionally conservative.
+\leantag{FoldShiftedSecond, Four, Seven}
+\pp
+\sect{17 \quad COMPUTATION}{Rational certificates}
+For $2\le r\le32$, set $\delta=10^{-4}$, $b=\ga+\delta$, $B=\lfloor b\rfloor+1$. First check the margins of [2] at $\ga\pm\delta$. At each endpoint the indicated rank must beat every other limiting branch by more than $D\sqrt{b/N}$. Include the bound one for indices at least $B$. Require $nb/N\le B$, $4E\sqrt{b/N}\le1$ and $ED\sqrt{b/N}<1$. These tests guarantee a unique switch between the two samples.
+
+Require also that $\sqrt{b/N}$ satisfy the remaining smallness tests in (1). Then (12) gives $\abs{\Delta-2}<10^{-d}$ if $R^2 10^{2d}<N\ga$. For probes $\abs{\lambda}\le3$, the two further tests $9<N\ga$ and $81\ga/N<\delta^2$ keep the weight positive and its scaled square inside the bracket by page 16. By monotonicity [2] every winner there has rank $r$ or $r+1$. The two tests at $\lambda=2\pm10^{-d}$ therefore give definite decisions.
+
+The table gives exponents $L$ sufficient for every $n\ge2^L+1$. The script checks both the inequalities for $2^L$ and failure of this particular list at $2^{L-1}$. All tests improve as $N$ increases.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$&$B$&$d=6$&$60$&$180$&$720$\\
+\midrule
+2&7&487&500&1297&4884\\
+3&10&932&932&1380&4967\\
+4&13&1520&1520&1520&5075\\
+32&89&64451&64451&64451&64451\\
+\bottomrule
+\end{tabular}
+\end{center}
+This computation is separate from the formal eventual theorem. No vector of the indicated length needs to be stored.
+\pp
+\sect{18 \quad VERIFICATION}{Numerical checks}
+At the first switch solve $R_{\lfloor N/2\rfloor}R_{\lceil N/2\rceil}=2+X$. For the rational test input $z=p/q$, the integer
+\[
+ \prod_{j\in\{\mathrm{left},\mathrm{right}\}}
+ \big(2pq+(g_j-1)p^2\big)-(2q^2+Np^2)q^2
+\]
+has the required sign, where the two labeled gaps $g_j$ are the two halves, counted twice if equal. By [3] the sign is negative before the switch and positive after it. Use integer bisection and enclose each square root by integer squares. At $n=1\,429\,155$ the resulting enclosures give
+\[
+\begin{aligned}
+  3.1505929879931436&\le\Delta\le3.1505929879931437,\\
+  2.1006951388683314&\le (a_1-\Delta)/s\le2.1006951388683315 .
+\end{aligned}
+\]
+
+The file \fref{shift-first.csv} stores twelve enclosures including a denominator exponent and both integer numerators. The file \fref{shift-powers.csv} stores all 124 certificates from page 18. The script tests (2)--(3) at 527 integer choices of lengths, with every residue class represented for each rank.
+
+It also counts the one-row edges at 8,294 choices of neighboring cuts and diagonals. In this range the largest observed ratio of the number of edges to the sum of the losses is two. Page 7 uses the proved bound four. Finally, direct enumeration checks the contribution of page 4 for all 120 positive gap lists of at least two gaps and total length two through seven. Only 21 of the resulting vectors have no other representations. This distinction matters when trying to identify higher terms of the expansion.
+\pp
+\sect{19 \quad REPRODUCTION}{Proof map and scope}
+The 35 new Lean modules begin with \fref{FoldShifted}. The table gives module suffixes and selected declarations in the namespace ending in \fref{Spacing.Dilute.Correction}. The audit checks the types and axioms of all 130 new named theorems.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result&Module&Declaration\\
+\midrule
+Theorem 1&Uniform&\fref{uniform\_profile}\\
+Power switches&Location&\fref{shifted\_later}\\
+First switch&Endpoint&\fref{endpoint\_shift}\\
+Weight expansion&Rate&\fref{shift\_rate}\\
+Theorem 2&Choice&\fref{decision}\\
+Sharpness&Sharp&\fref{first\_sharp}\\
+Finite list&Theorem&\fref{simultaneous}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In \fref{lean}, use \fref{lake build} and \fref{python -B replay.py --all}. From the project root run \fref{python -B checks/transition\_shift.py} for pages 18--19. The integer programs supply reproducible examples. The Lean proofs are independent of the saved tables.
+
+The statements concern fixed ranks as the length increases. They leave open the best sufficient lengths, the full set of maximizing vectors at larger ranks, and the next term at each later switch.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion manuscript, \emph{Successive support sizes in sums of spotted tilings}.\par
+[3] Companion manuscript, \emph{The first change of maximizer for sums of spotted tilings}.\par}
+\head{AI assistance.} AI assisted with the conjectures, proofs, formalization, computations and writing. This anonymous review draft makes no claim of priority or independent peer review.
+\end{document}

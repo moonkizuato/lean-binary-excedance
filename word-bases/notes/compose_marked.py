@@ -6,6 +6,32 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "transition-shift": [
+        "A common shift in the support transitions of spotted tilings",
+        "SUPPORT TRANSITIONS",
+        [
+            "Overview",
+            "Weights and transitions",
+            "A uniform approximation",
+            "The two boundary factors",
+            "Integer rounding",
+            "State sums",
+            "Lost choices at a cut",
+            "Two successive steps",
+            "Absorbing the losses",
+            "The last site",
+            "The first site",
+            "A finite envelope",
+            "Later switches",
+            "The exceptional switch",
+            "Back to the weight",
+            "Choosing a support",
+            "The second switch",
+            "Rational certificates",
+            "Numerical checks",
+            "Proof map and scope"
+        ]
+    ],
     "support-switches": [
         "Successive support sizes in sums of spotted tilings",
         "SUPPORT SIZES",
@@ -123,7 +149,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

@@ -1,0 +1,10 @@
+First crossing enclosures 12
+Travel at 1429155 3.1505929879931436 3.1505929879931437
+Sharpness ratio at 10^40 2.1031336922528343 2.1031336922528344
+Later-switch certificates 124 at ranks 2 through 32
+For r = 2, B = 7, radius 3325734998020516 fine cutoff 1/7067388259113537318333190002971674063309935587502475832486424805170479104
+N = 2^L is sufficient at rank 2, L = 487 500 1297 4884
+Rounded witnesses 527
+Small chains 120 exact 21 ordered pairs 1140564
+Neighboring cuts 8294 one-row edges 15260 largest observed ratio 2
+All transition-shift checks passed

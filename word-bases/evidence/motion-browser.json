@@ -1,0 +1,31 @@
+{
+  "protocol": "file:",
+  "offline": true,
+  "links": 10,
+  "rows": 12,
+  "guarantees": 124,
+  "brackets": 326,
+  "probes": 4812,
+  "rejected": 8,
+  "sizes": [
+    320,
+    360,
+    390,
+    414,
+    570,
+    690,
+    720,
+    721,
+    768,
+    900,
+    950,
+    951,
+    980,
+    1024,
+    1280,
+    1440,
+    1680
+  ],
+  "requests": [],
+  "errors": []
+}
