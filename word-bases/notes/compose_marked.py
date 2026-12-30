@@ -23,6 +23,9 @@ PAPERS = {
             "Aligned states",
             "The second digit",
             "Scalar checks",
+            "The winner at length three",
+            "Two thresholds",
+            "Formal proof",
             "Evidence and scope"
         ]
     ],

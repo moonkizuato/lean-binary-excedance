@@ -66,7 +66,8 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
   assert.deepEqual(finite,moments);
   const braces=csv('spacing-rates.csv').filter(([a,b])=>(a*1000)%b===0);
   const proof=await p.evaluate(ref=>{
-   const found=new Set();let last=Infinity,changes=0,trials=0;
+   const found=new Set();let last=Infinity,changes=0,trials=0,ratios=0;
+   const bands={growing:0,bounded:0,exact:0};
    for(let a=100;a<=2000;a++){
     const r=optimum(a);
     if(!r.ok||r.k>last||r.k>270)throw Error('spacing '+a);
@@ -79,6 +80,29 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
     last=r.k;found.add(r.k);
     const d=weigh(catalogue(3),a);
     const A=BigInt(a);
+    const band=lossBand(a,r),name=a>=856?'exact':a>=698?'bounded':'growing';
+    if(band.kind!==name)throw Error('regime '+a);
+    bands[name]++;
+    const D=1000000n;
+    if(name==='bounded'){
+     const B=band.limit;
+     // Evaluate the monic quadratic at z² B and its predecessor.
+     const check=m=>m*m*A*A-m*A*A*D-2n*1000n**2n*D*D;
+     if(check(B)<0n||check(B-1n)>=0n)throw Error('rounding '+a);
+    }
+    if(name==='growing'&&band.limit!==null)throw Error('spurious upper bound');
+    if(name==='exact'&&band.limit!==D)throw Error('incorrect exact bound');
+    let prev=1n,cur=A*A;
+    for(let n=1;n<=6;n++){
+     const result=n===3?d:weigh(catalogue(n),a);
+     if(result.ref!==cur||result.best<cur)throw Error('recurrence '+a+' '+n);
+     if(band.limit!==null && result.best*D>band.limit*cur)throw Error('bound '+a+' '+n);
+     const shown=BigInt(ratio6(result.best,cur).replace('.',''));
+     const err=shown*cur-result.best*D;
+     if(2n*err<=-cur||2n*err>cur)throw Error('display '+a+' '+n);
+     [prev,cur]=[cur,A*A*(cur+2000000n*prev)];
+     ratios++;
+    }
     const sign=A**4n+2000000n*A**2n>2000000000000n;
     if(d.winners.length!==1||d.winners[0].tag!==(sign?'2,2,2':'3,0,3'))throw Error('finite '+a);
    }
@@ -86,10 +110,22 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
     const u=optimum(a*1000/b);
     if(u.k!==k||u.lo!==BigInt(lo)||hi!==lo+1)throw Error('bracket '+a+'/'+b);
    }
-   return {weights:1901,distinctSpacings:found.size,brackets:ref.length,changes,trials};
+   return {weights:1901,distinctSpacings:found.size,brackets:ref.length,changes,trials,ratios,bands};
   },braces);
   assert.equal(proof.distinctSpacings,162);
   assert.equal(proof.trials,3802);
+  assert.equal(proof.ratios,11406);
+  assert.deepEqual(proof.bands,{growing:598,bounded:158,exact:1145});
+  await p.locator('[data-z="800"]').click();
+  for(const n of [6,4,1,2,5,3]){
+   await at('loss'+n).click();
+   assert.equal(await at('n').inputValue(),String(n));
+   assert.equal(await at('loss'+n).getAttribute('aria-pressed'),'true');
+   assert.equal(await p.locator('.ratios [aria-pressed=true]').count(),1);
+  }
+  assert.equal(await read('exactLoss'),'长度 3 的精确比值为 1025 / 928。');
+  assert.equal(await at('loss').getAttribute('data-band'),'bounded');
+  await at('lossProof').locator('summary').click();
   const input=at('trial');
   await at('trialDemo').click();
   assert.equal(await read('verdict'),'上界不成立');
@@ -129,7 +165,9 @@ const csv=f=>load(f).split(/\r?\n/).slice(1).map(row=>row.split(',').map(Number)
       const rect=t.ownerSVGElement.viewBox.baseVal;
       return x< -1||y< -1||x+width>rect.width+1||y+height>rect.height+1;
      });
-     return [document.documentElement.scrollWidth<=innerWidth,!clip,$('gist').innerText.includes('独占'),$('spacing').innerText.includes('k = 1，')];
+     const cells=[...document.querySelectorAll('.ratios strong')];
+     const fits=cells.every(c=>c.scrollWidth<=c.clientWidth+1&&c.clientWidth<=c.closest('button').clientWidth+1);
+     return [document.documentElement.scrollWidth<=innerWidth,!clip&&fits,$('gist').innerText.includes('独占'),$('spacing').innerText.includes('k = 1，')];
     },a);
     assert.deepEqual(result,[true,true,a>=856,a>=698],width+' / '+a+' / '+result);
    }

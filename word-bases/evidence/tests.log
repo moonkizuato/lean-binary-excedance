@@ -79,6 +79,18 @@ test_transfer_and_probability_negative_controls (__main__.CrossChecks.test_trans
 test_two_zero_controls (__main__.CrossChecks.test_two_zero_controls) ... ok
 test_two_zero_proofs (__main__.CrossChecks.test_two_zero_proofs) ... ok
 test_witness_evaluation_from_source (__main__.CrossChecks.test_witness_evaluation_from_source) ... ok
+test_audit_additions (__main__.FiniteTiltProofs.test_audit_additions) ... ok
+test_bad_weight (__main__.FiniteTiltProofs.test_bad_weight) ... ok
+test_ceiling_is_least (__main__.FiniteTiltProofs.test_ceiling_is_least) ... ok
+test_critical_endpoints (__main__.FiniteTiltProofs.test_critical_endpoints) ... ok
+test_finite_transcript (__main__.FiniteTiltProofs.test_finite_transcript) ... ok
+test_forged_maxima (__main__.FiniteTiltProofs.test_forged_maxima) ... ok
+test_four_fifths (__main__.FiniteTiltProofs.test_four_fifths) ... ok
+test_growth_endpoints (__main__.FiniteTiltProofs.test_growth_endpoints) ... ok
+test_loss_reader (__main__.FiniteTiltProofs.test_loss_reader) ... ok
+test_recurrence_coefficients (__main__.FiniteTiltProofs.test_recurrence_coefficients) ... ok
+test_strict_polynomial_check (__main__.FiniteTiltProofs.test_strict_polynomial_check) ... ok
+test_unique_on_both_sides (__main__.FiniteTiltProofs.test_unique_on_both_sides) ... ok
 test_marked_browser (__main__.MomentChecks.test_marked_browser) ... ok
 test_marked_direct_dimer_counts (__main__.MomentChecks.test_marked_direct_dimer_counts) ... ok
 test_marked_formal_scope (__main__.MomentChecks.test_marked_formal_scope) ... ok
@@ -132,7 +144,7 @@ test_real_scope (__main__.SpacingProofs.test_real_scope) ... ok
 test_trial_browser (__main__.SpacingProofs.test_trial_browser) ... ok
 
 ----------------------------------------------------------------------
-Ran 132 tests in 13.589s
+Ran 144 tests in 12.441s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

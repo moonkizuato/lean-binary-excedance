@@ -1,0 +1,4 @@
+OK  Critical weight strictly between 855599677167352 and 855599677167353 in units of 10^-15.
+OK  26561 strict all-twos comparisons from 17/20, lengths 1-7.
+OK  24 strict comparisons with (3,0,3) on (0,1) and the exact remaining factor.
+OK  11406 ratios at 1901 slider weights. Regimes 598 158 1145

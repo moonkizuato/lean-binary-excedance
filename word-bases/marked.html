@@ -86,6 +86,19 @@ footer{padding-bottom:45px;color:var(--muted);font-size:.82rem}
 .trial .selects{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .trial details{border-block:0;border-top:1px solid #c5d8c8;margin-bottom:0;padding-bottom:0}
 @media(max-width:720px){.trial .examples{grid-template-columns:minmax(0,1fr)}.trial input{width:100%;flex-basis:100%}}
+.loss{padding:25px 0 12px;border-top:1px solid var(--line)}
+.loss h2{margin-bottom:8px}
+.loss #lossSummary{font-weight:600;color:var(--teal)}
+.loss[data-band=growing] #lossSummary{color:var(--hot)}
+.ratios{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0 13px}
+.ratios button{display:grid;padding:13px 4px;gap:6px;align-items:center}
+.ratios button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal)}
+.ratios span{font-size:.84rem;color:var(--muted)}
+.ratios strong{font:600 clamp(.81rem,1.3vw,1.07rem)/1.3 var(--mono);color:var(--hot)}
+.ratios [data-tie=true] strong{color:var(--teal)}
+.loss .num{font-size:.96rem}
+@media(max-width:1000px){.ratios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.ratios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -142,9 +155,27 @@ footer{padding-bottom:45px;color:var(--muted);font-size:.82rem}
 <p class="note" id="status"></p>
 </section>
 </div>
+<section class="loss" id="loss" aria-labelledby="lossTitle">
+<div class="label">03 / 同一个权重，不同长度</div>
+<h2 id="lossTitle">最大值是全 2 的多少倍？</h2>
+<p id="lossSummary"></p>
+<div class="ratios" role="group" aria-label="选择长度，查看上方的最大向量">
+<button id="loss1" data-length="1"><span>长度 1</span><strong></strong></button>
+<button id="loss2" data-length="2"><span>长度 2</span><strong></strong></button>
+<button id="loss3" data-length="3"><span>长度 3</span><strong></strong></button>
+<button id="loss4" data-length="4"><span>长度 4</span><strong></strong></button>
+<button id="loss5" data-length="5"><span>长度 5</span><strong></strong></button>
+<button id="loss6" data-length="6"><span>长度 6</span><strong></strong></button>
+</div>
+<p class="num" id="exactLoss"></p>
+<p class="note">点击任一长度，上方会显示对应的最大向量。表中比值四舍五入到小数点后六位。中间区间的全长上界按同样精度向上取整。</p>
+<details id="lossProof"><summary>为什么长度 3 会换冠军？</summary>
+<p>在 z = √(√3 − 1) 时，(2, 2, 2) 和 (3, 0, 3) 的总权重都等于 6 − 2√3。滑块的千分数取不到这个无理数。分界以下，<a href="lean/WordBases/FoldPeakThreePeak.lean">(3, 0, 3) 独占第一</a>。分界以上，每个长度都由全 2 独占第一。</p>
+<p>当间距 1 达到最优增长率时，由全 2 的递推可把每个长度的比值限制在 (1 + √(1 + 8/z²)) / 2 以内。失去这个增长率后，比值至少按指数增长。见<a href="lean/WordBases/FoldPeakComparison.lean">相对差距证明</a>和有限最值稿第 14 至 16 页。</p>
+</details></section>
 <section class="trial" aria-labelledby="testTitle">
 <div class="examples"><div>
-<div class="label">03 / 检验一个上界</div>
+<div class="label">04 / 检验一个上界</div>
 <h2 id="testTitle">每个长度都能压在 bⁿ 以内吗？</h2>
 <p class="note" id="precision"></p>
 <div class="line"><label for="trial">试一个 b</label>
@@ -169,8 +200,8 @@ footer{padding-bottom:45px;color:var(--muted);font-size:.82rem}
 <details><summary>计算方式和证明范围</summary>
 <p>左侧逐个枚举给定长度的一切有序拆法。滑块只取千分数，比较时统一乘 1000<sup>2n</sup>，用整数计算。较小的数用科学记数法，其余总权重显示至小数点后九位以内。变换长度会重新选择获胜向量，拖动权重会保留手动选择。</p>
 <p>右侧计算 ρ = max Λ(k)<sup>1/k</sup>，其中 Λ(k) 是 X² = kz²X + 2z² 的正根。间距从 1 到 270。由相邻间距的交点顺序和 z = 0.1 处的整数核验，这覆盖滑块范围。用整数代入多项式核验显示值所在的区间及两侧邻居。</p>
-<p>Lean 已证明共同切点与任意格的各阶计数、权重至少为 1 时全 2 的唯一性，以及任意正实权重下的<a href="lean/WordBases/FoldSpaceLimit.lean">增长率极限</a>和<a href="lean/WordBases/FoldSpacePhases.lean">最优间距分界</a>。有限长度的完整分界和最优向量的形状仍有赖于纸面论证。上述极限只涉及给定和向量的有序拆法，全部新增行列式的精确增长率仍待确定。</p></details>
-<div class="refs"><a href="output/pdf/marked-cuts.pdf">标记与有限最值 · 14 页</a><a href="output/pdf/spacing-rates.pdf">间距与增长 · 15 页</a><a href="evidence/spacing-crossings.csv">前 32 个分界</a><a href="evidence/marked-moments.csv">精确计数表</a><a href="lean/WordBases/FoldMomentExamples.lean">Lean 例子</a></div>
+<p>Lean 已证明共同切点与任意格的各阶计数、<a href="lean/WordBases/FoldPeakThreshold.lean">有限长度的完整分界和等号情形</a>，以及任意正实权重下的<a href="lean/WordBases/FoldSpaceLimit.lean">增长率极限</a>和<a href="lean/WordBases/FoldSpacePhases.lean">最优间距分界</a>。临界值以下，任意长度的最优向量尚未完全分类。上述极限只涉及给定和向量的有序拆法，全部新增行列式的精确增长率仍待确定。</p></details>
+<div class="refs"><a href="output/pdf/marked-cuts.pdf">标记与有限最值 · 17 页</a><a href="output/pdf/spacing-rates.pdf">间距与增长 · 15 页</a><a href="evidence/spacing-crossings.csv">前 32 个分界</a><a href="evidence/marked-moments.csv">精确计数表</a><a href="lean/WordBases/FoldMomentExamples.lean">Lean 例子</a></div>
 </section></main>
 <footer>匿名审阅稿配套读本 · 本页可单独离线运行，证据链接需保留原目录。</footer>
 <script>
@@ -363,6 +394,39 @@ function drawRate(a,r){
  write('construct','示例长 '+(1+3*r.k)+'，首尾都写 '+(r.k+1)+'。保持间距不变，在中间继续加入 '+2*r.k+'，就得到一列达到上述增长率的向量。');
  write('status','按这个权重，全 2 向量的增长因子为 '+r.curve[0].toFixed(9)+'。');
 }
+function lossBand(a,r){
+ const x=BigInt(a),D=1000000n;
+ if(x**4n+2000000n*x**2n>=2000000000000n)return {kind:'exact',limit:D};
+ if(r.k!==1)return {kind:'growing',limit:null};
+ // Least m with m/D >= (1+sqrt(1+8/z²))/2.
+ let lo=D,hi=2n*D;
+ const enough=m=>m*(m-D)*x*x>=2n*1000n**2n*D*D;
+ while(!enough(hi))hi*=2n;
+ while(hi-lo>1n){const mid=(lo+hi)/2n;if(enough(mid))hi=mid;else lo=mid}
+ return {kind:'bounded',limit:hi};
+}
+function ratio6(x,y){
+ const m=(2n*x*1000000n+y)/(2n*y);
+ return String(m/1000000n)+'.'+String(m%1000000n).padStart(6,'0');
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function lossPanel(a,r){
+ const band=lossBand(a,r),n=readN();
+ $('loss').dataset.band=band.kind;
+ write('lossSummary',band.kind==='exact'?'所有长度的比值都等于 1。':
+  band.kind==='bounded'?'最大值有时高于全 2。对每个长度，比值都不超过 '+ratio6(band.limit,1000000n)+'。':
+  '比值最终会超过任何给定的正数。短向量的比值可以先上升再下降。');
+ for(let j=1;j<=6;j++){
+  const d=j===n?run:weigh(catalogue(j),a),b=$('loss'+j);
+  b.setAttribute('aria-pressed',String(j===n));b.dataset.tie=String(d.best===d.ref);
+  b.querySelector('strong').textContent=ratio6(d.best,d.ref);
+ }
+ const g=gcd(run.best,run.ref),fraction=run.best===run.ref?'1':run.best/g+' / '+run.ref/g;
+ write('exactLoss','长度 '+n+' 的精确比值为 '+fraction+'。');
+}
+for(const b of document.querySelectorAll('[data-length]'))b.onclick=()=>{
+ $('n').value=b.dataset.length;selectLength();
+};
 function update(){
  const a=Number($('z').value),z=a/1000;
  write('value',z.toFixed(3));$('z').setAttribute('aria-valuetext',z.toFixed(3));
@@ -377,7 +441,7 @@ function update(){
  write('compare',best===ref?(winners.length===1?'全 2 向量独占第一。':'全 2 向量并列第一。'):'本次最大值比全 2 高 '+(100*Number(best-ref)/Number(ref)).toLocaleString('zh-CN',{maximumFractionDigits:6})+'%。');
  if(!manual){$('target').value=winners[0].tag;index=0}
  drawPair();
- const r=optimum(a);drawRate(a,r);currentRate=r;drawTrial();
+ const r=optimum(a);drawRate(a,r);currentRate=r;drawTrial();lossPanel(a,r);
  const A=BigInt(a),above=A**4n+2000000n*A**2n>2000000000000n;
  write('gist',above?'全 2 向量对每个长度都独占最大值，长期增长也最快。':r.k===1?'全 2 向量长期增长最快，但长度 3 时会输给 (3, 0, 3)。':'全 2 向量在长度 3 就会落后。长期增长最快的间距是 '+r.k+'。');
 }

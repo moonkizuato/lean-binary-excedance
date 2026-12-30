@@ -61,7 +61,7 @@
    \boxed{\ F(v,z)\le F(\tw_n,z)\quad\mathrm{for\ every\ }n
                    \mathrm{\ and\ every\ }v\in\N^n\ }
 \]
-holds precisely when $z\ge r$. In that range the only additional maximizer occurs at $z=r$ and $n=3$, where $(3,0,3)$ ties $\tw_3$.
+holds precisely when $z\ge r$. In that range the only additional maximizer occurs at $z=r$ and $n=3$, where $(3,0,3)$ ties $\tw_3$. For $0<z<r$, this rival wins outright at length three.
 
 \head{Marking cells.} One can instead mark any prescribed number of cells, or of sites distinguished on both strips. The vector $\tw_n$ maximizes each of these counts simultaneously. For marked cells it is always unique in the feasible range. For common sites there is one exceptional pair of parameters.
 
@@ -284,8 +284,90 @@ The remaining difference $zA_3-2tz(1+t)$ is $z^3P(z)\ge0$. The file \fref{marked
 
 \head{Propagation.} Since $A_2\ge2$, the growth checks and (2) give the properties of $D$ on page 8 by induction. For every $j\ge2$, $D_j\le t(D_{j-1}+2D_{j-2})$ since only $D_1$ is raised. Each row $X_n$ of page 12 therefore satisfies this same inequality for $n\ge7$. Both required strict comparisons propagate by (2) from lengths 5 and 6. This completes (6) and Theorem A. \proofend
 \pp
-\sect{13 \quad / \quad VERIFICATION}{Evidence and scope}
-\head{Formal statements.} In the Lean project the namespace ending in \fref{Shift.Collision.Moment} contains \fref{fiber\_eq}, \fref{marked\_peak} and \fref{pick\_maximum}. They identify the actual pairs of tilings and prove both lines of (1) including equality. The statements \fref{maximum} and \fref{rec\_peak} treat $z=a/b\ge1$ with positive integer denominator by multiplying by $b^{2n}$. The exact obstruction (5) for rational $z$ is \fref{third\_order}. The proof for real weights below one on pages 8--13 is a paper argument.
+\sect{13 \quad / \quad THREE SITES}{Who wins below the threshold?}
+\head{Theorem C.} At length three the unique maximizing vector for $0<z<r$ is $(3,0,3)$. Thus, in the notation $L_n(z)=\max_{v\in\N^n} F(v,z)$,
+\[
+ L_3(z)=
+ \begin{cases}
+      2z^2+2z^4 & 0<z\le r,\\
+      z^6+4z^4 & z\ge r .
+ \end{cases}
+\]
+The two formulas agree at $r$, where the two indicated vectors tie. The maximum exists at every length since any represented vector has sum $2n$.
+
+\head{Proof.} Theorem A treats $z\ge r$. Take $0<z<r$. Equation (5) rules out $\tw_3$. By Theorem B at order zero every other vector has at most four representations, since $J_3(1)=5$ and the unweighted maximizer is unique.
+
+If no representation uses just two cells in total, then $H\ge3$ in each term. Since $z<1$, the fiber has mass at most $4z^3$. This is strictly short of the target by
+\[
+            2z^2+2z^4-4z^3=2z^2(1-z)^2>0.
+\]
+If some representation uses exactly two cells, each strip consists of one cell of length three. Its mark has three possible locations. The six possible sum vectors and their masses are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Target & Mass \\
+\midrule
+$(6,0,0),\ (0,6,0),\ (0,0,6)$ & $z^2$\\
+$(3,3,0),\ (0,3,3)$ & $2z^2$\\
+$(3,0,3)$ & $2z^2+2z^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A whole strip contributes 3 at its mark. The other strip must then contribute the remaining 3 at a single site. Otherwise both strips split at the two positive sites. Their first cell lengths are 1 and 2, in either order. The length-one cells force the two marked sites to be the two ends. Only the last row allows this. \proofend
+\pp
+\sect{14 \quad / \quad RELATIVE LOSS}{Two thresholds, three regimes}
+Write $B=(z^2+\sqrt{z^4+8z^2})/2$. The identity $B^2=t(B+2)$ gives $B>t$. By (2), comparing the terms at indices zero and one and then iterating the same positive recurrence gives
+\[
+            A_n\le B^n\le (B/t)A_n\quad(n\ge0).                    \tag{7}
+\]
+Let $\rho$ be the exponential rate from [3]. Its growth theorem gives $c\rho^n\le L_n\le\rho^n$ with $c=c(z)>0$. Its spacing theorem gives $B\le\rho$, with equality precisely when $z\ge s$, where
+\[
+         s=\sqrt{\frac{2^{2/3}}{2+2^{1/3}}}
+          =0.697814180685\ldots < r .
+\]
+\head{Theorem D.} For every fixed $z>0$ the ratio $L_n/A_n$ satisfies the following alternatives.
+\begin{enumerate}
+\item If $0<z<s$, then $L_n/A_n\ge c(\rho/B)^n$. Every prescribed positive factor is exceeded at all sufficiently large lengths.
+\item If $s\le z<r$, then $1\le L_n/A_n\le B/t$ for all $n$. At length three this ratio is strictly larger than one.
+\item If $r\le z$, then $L_n/A_n=1$ for every $n$. The equality cases are those of Theorem A.
+\end{enumerate}
+These assertions follow from (7), Theorems A and C and the quoted estimates for $\rho$. In particular the middle interval includes $s$, even though two spacings optimize the exponential rate there. \proofend
+
+\head{Example.} At $z=4/5$, multiplying by $5^6$ gives $32\,800$ for the maximum at length three and $29\,696$ for $\tw_3$. At every length the ratio stays below $5/2$, since $B<8/5$ at this weight.
+\pp
+\sect{15 \quad / \quad FORMAL PROOF}{How to check the endpoints}
+In \fref{Shift.Collision.Moment}, the statement \fref{fiber\_eq} identifies the pairs of tilings. The statements \fref{marked\_peak} and \fref{pick\_maximum} prove both lines of (1), including equality. In the sibling namespace \fref{Spacing}, \fref{mass} sums powers of the weight over the same fiber. The statement \fref{mass\_flow} gives the endpoint recursion used throughout.
+
+\head{Real weights.} The following statements are in \fref{Spacing.FiniteTilt}. Each file name in the left column starts with \fref{FoldPeak} and ends in \fref{.lean}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+File stem & Statement & Content\\
+\midrule
+Weights & \fref{value} & Recurrence (2)\\
+Rival & \fref{gap\_three} & Difference (5)\\
+RowStarts & \fref{Zone.row\_saving} & All eight rows for $n\ge4$\\
+LagTwo & \fref{lag\_cases} & Coverage of the rows\\
+Induction & \fref{all\_suffixes} & (6) and aligned equality\\
+Critical & \fref{critical\_bracket} & Interval for $r$\\
+Threshold & \fref{all\_lengths}, \fref{maximizers} & Theorem A\\
+ThreePeak & \fref{three\_unique} & Theorem C\\
+Comparison & \fref{eventually\_loses} & Below $s$ in Theorem D\\
+Synthesis & \fref{between}, \fref{four\_fifths} & Middle interval and example\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Scalar checks.} Lean proves the inequalities of page 13 by collecting powers of $z-17/20$ inside the proof. It also proves
+\[
+       0.855599677167352<r<0.855599677167353
+\]
+by checking the signs of $P$ at the two rational endpoints. The recursions allow the empty vector. The threshold comparisons require $z>0$.
+
+The statements \fref{all\_unique} and \fref{bounded\_loss} distinguish strict uniqueness at every length from a single uniform factor. The latter permits ties and finite losses. Theorems A and D do not classify every maximizing vector below $r$.
+\pp
+\sect{16 \quad / \quad VERIFICATION}{Evidence and scope}
+\head{Two representations.} The earlier rational proofs \fref{maximum}, \fref{rec\_peak} and \fref{third\_order} in \fref{Shift.Collision.Moment} clear denominators. The real proofs on page 16 use finite sums over the same set of ordered pairs. For example the cost of an isolated cut is $z$ even when the corresponding interval reaches into future sites. No additional factor is charged at its right endpoint.
 
 \head{Two checks.} The independent programs \fref{marked.py} and \fref{marked.cpp} compare coefficients through lengths 8 and 10, respectively. The latter counts $53\,582\,856$ ordered pairs in total. The script \fref{marked\_threshold.py} checks page 13 and separately enumerates $220\,509$ nonempty fibers with lags at lengths 1--5.
 

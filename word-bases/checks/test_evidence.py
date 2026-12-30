@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),1936)
+        self.assertEqual(len(checks),2081)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  525 modules','OK  3527 named theorems','WordBases: 2692 theorem roots',
-                     'Export verified: 3527 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  556 modules','OK  3672 named theorems','WordBases: 2837 theorem roots',
+                     'Export verified: 3672 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,8 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),741)
+        self.assertEqual(len(names),886)
+        self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.FiniteTilt.') for n in names),741)
         self.assertEqual(len(set(names)),len(names))
         self.assertIn('public import WordBases.ShiftThreshold',self.text('lean/WordBases.lean'))
         for short in ('window','arrival_iff','first_list','first_count','count','single_all','single_one',
@@ -1827,7 +1828,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  3527 named theorems: 2913 public, 614 private.',log)
+        self.assertIn('OK  3672 named theorems: 3058 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2025,7 +2026,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',377,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',522,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2034,8 +2035,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  3527 named theorems: 2913 public, 614 private.',log)
-        self.assertIn('WordBases: 2692 theorem roots',log)
+        self.assertIn('OK  3672 named theorems: 3058 public, 614 private.',log)
+        self.assertIn('WordBases: 2837 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2431,7 +2432,9 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual(len(set(checks)),192)
+        self.assertEqual((len(checks),len(set(checks))),(337,337))
+        earlier=[n for n in checks if not n.startswith(ns+'FiniteTilt.')]
+        self.assertEqual(len(earlier),192)
         self.assertEqual(len(list((v.ROOT/'lean/WordBases').glob('FoldSpace*.lean'))),42)
         for t in ('exact_fiber','one_inequality','attain','unique_high','phase','two_sided',
                   'spacing_formula','threshold_limit','nth_root_limit','exactly_two','first_value',
@@ -2571,9 +2574,128 @@ class SpacingProofs(unittest.TestCase):
     def test_trial_browser(self):
         ui=json.loads(self.read('evidence/marked-browser.json'))
         self.assertEqual(ui['trials'],2*ui['weights'])
-        self.assertEqual(ui['links'],11)
+        self.assertEqual(ui['links'],14)
         self.assertIn('id="trialDemo"',self.read('marked.html'))
         self.assertIn('FoldSpacePivot.lean',self.read('marked.html'))
+
+class FiniteTiltProofs(unittest.TestCase):
+    @staticmethod
+    def read(name):
+        return (v.ROOT/name).read_text(encoding="utf-8-sig")
+
+    def test_critical_endpoints(self):
+        from finite_tilt import classify
+        lo = 855599677167352
+        self.assertEqual(classify(lo, 10**15)[0], 'bounded')
+        self.assertEqual(classify(lo+1, 10**15)[0], 'exact')
+        text = self.read('lean/WordBases/FoldPeakCritical.lean')
+        for j in (lo, lo+1):
+            self.assertIn(f'{j} / (10:ℝ)^15', text)
+
+    def test_growth_endpoints(self):
+        from finite_tilt import classify
+        lo = 697814180685
+        self.assertEqual(classify(lo, 10**12), ('growing', None))
+        self.assertEqual(classify(lo+1, 10**12)[0], 'bounded')
+        self.assertEqual(classify(1, 2), ('growing', None))
+        self.assertEqual(classify(1, 1), ('exact', 10**6))
+
+    def test_bad_weight(self):
+        from finite_tilt import classify
+        for a,b in ((1,0), (0,1), (1,-4), (-1,3), (-1,-1), (True,2), (3,1.5)):
+            with self.assertRaisesRegex(ValueError, 'positive fraction'):
+                classify(a,b)
+
+    def test_ceiling_is_least(self):
+        from finite_tilt import classify, SCALE
+        for a in range(698, 856):
+            name, u = classify(a, 1000)
+            self.assertEqual(name,'bounded')
+            self.assertEqual(classify(a*7, 7000), (name, u))
+            self.assertLess((u-1)*(u-1-SCALE)*a*a, 2*10**6*SCALE**2)
+            self.assertGreaterEqual(u*(u-SCALE)*a*a, 2*10**6*SCALE**2)
+
+    def test_strict_polynomial_check(self):
+        from finite_tilt import positive
+        # x(1-x)^2 is positive on the open interval, vanishing at each end.
+        self.assertTrue(positive((0,1,-2,1), True))
+        self.assertFalse(positive((0,1,-3,1), True))
+        for flag in (True,False):
+            self.assertFalse(positive((0,0), flag))
+        self.assertTrue(positive((-16,20), False))
+        self.assertFalse(positive((-17,20), False))
+
+    def test_recurrence_coefficients(self):
+        from finite_tilt import coefficients
+        from marked_threshold import peak
+        for n in range(36):
+            self.assertEqual(coefficients(n), peak(n))
+
+    def test_forged_maxima(self):
+        from finite_tilt import check_fibers, census
+        _, rows = census(3)
+        self.assertEqual(check_fibers(3, rows),24)
+        for target, hist, error in [
+                ((2,2,2),{4:5,6:1},'all twos'),
+                ((3,0,3),{2:2,4:3},'303 coefficients'),
+                ((3,3,0),{2:2,4:2},'all-twos comparison'),
+                ((3,3,0),{2:3},'competitor comparison'),
+                ((3,3,0),{1:1},'support')]:
+            with self.assertRaisesRegex(ValueError, error):
+                check_fibers(3, dict(rows) | {target:hist})
+
+    def test_unique_on_both_sides(self):
+        from finite_tilt import census, maximum
+        _, table = census(3)
+        lo = 855599677167352
+        for a,b,v0 in [(lo,10**15,(3,0,3)),(lo+1,10**15,(2,2,2)),
+                       (1,10**12,(3,0,3)),(10**10,7,(2,2,2))]:
+            self.assertEqual(maximum(table,3,a,b)[1],[v0])
+
+    def test_four_fifths(self):
+        from fractions import Fraction
+        from finite_tilt import census, maximum, polynomial
+        for n in range(1,7):
+            _, table = census(n)
+            mass, names = maximum(table,n,4,5)
+            self.assertEqual(names,[(3,0,3)] if n==3 else [(2,)*n])
+            self.assertEqual(Fraction(mass,polynomial(n,4,5)), Fraction(1025,928) if n==3 else 1)
+
+    def test_finite_transcript(self):
+        import io
+        from contextlib import redirect_stdout
+        from finite_tilt import verify
+        out = io.StringIO()
+        with redirect_stdout(out):
+            verify()
+        self.assertEqual(out.getvalue(), self.read('evidence/finite-tilt.log'))
+
+    def test_loss_reader(self):
+        ui=json.loads(self.read('evidence/marked-browser.json'))
+        self.assertEqual(ui['bands'],{'growing':598,'bounded':158,'exact':1145})
+        self.assertEqual(ui['ratios'],6*ui['weights'])
+        self.assertEqual(sum(ui['bands'].values()),ui['weights'])
+        page=self.read('marked.html')
+        self.assertEqual(re.findall(r'data-length="(\d+)"',page),list('123456'))
+        for name in ['Threshold','Comparison','ThreePeak']:
+            self.assertIn(f'FoldPeak{name}.lean',page)
+
+    def test_audit_additions(self):
+        audit=self.read('lean/Audit.lean')
+        prefix='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.FiniteTilt.'
+        paths=sorted((v.ROOT/'lean/WordBases').glob('FoldPeak*.lean'))
+        self.assertEqual(len(paths),31)
+        names=set()
+        for path in paths:
+            source=path.read_text('utf-8')
+            self.assertIn('namespace '+prefix[:-1],source)
+            names.update(prefix+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
+        self.assertEqual(len(names),145)
+        for tag in ['#check ', '#print axioms ']:
+            entries={line[len(tag):] for line in audit.splitlines() if line.startswith(tag+prefix)}
+            self.assertEqual(entries,names)
+        for n in ['all_lengths','maximizers','three_unique','between','eventually_loses']:
+            self.assertIn(prefix+n,names)
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

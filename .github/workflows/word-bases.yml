@@ -47,6 +47,7 @@ jobs:
           python3 checks/concentration.py
           python3 checks/marked.py --native
           python3 checks/marked_threshold.py
+          python3 checks/finite_tilt.py
           python3 checks/spacing.py
           python3 checks/spacing_certificates.py
           python3 checks/shift_raw.py --quick

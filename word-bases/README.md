@@ -13,14 +13,17 @@ For a guided tour in English, see the [replication guide](notes/REPLICATION.md).
 | 所问的问题 | 结论 | 如何核对 |
 |---|---|---|
 | 任选若干个共同切点或任意段 | 每一阶组合计数都由全 2 达到最大。只有长度 2 选 1 个共同切点时，另有 $(1,3)$ 和 $(3,1)$ 并列 | [共同切点](lean/WordBases/FoldMomentCells.lean) · [任意段](lean/WordBases/FoldMomentHeight.lean) · [逐阶表](evidence/marked-moments.csv) |
-| 全 2 何时对每个长度都最大 | 当且仅当 $z\ge\sqrt{\sqrt3-1}\approx0.855600$。分界处只有长度 3 多出 $(3,0,3)$ | [14 页证明](output/pdf/marked-cuts.pdf) · [整数不等式](evidence/marked-threshold.csv) · [反例多项式](lean/WordBases/FoldMomentExamples.lean) |
+| 全 2 何时对每个长度都最大 | 当且仅当 $z\ge\sqrt{\sqrt3-1}\approx0.855600$。分界处只有长度 3 多出 $(3,0,3)$ | [17 页证明](output/pdf/marked-cuts.pdf) · [Lean 充要条件](lean/WordBases/FoldPeakThreshold.lean) · [整数不等式](evidence/marked-threshold.csv) |
+| 低于这个分界时，谁在长度 3 取到最大值 | 只有 $(3,0,3)$。在 $z=4/5$ 时恰为全 2 总权重的 $1025/928$ 倍 | [Lean 唯一性](lean/WordBases/FoldPeakThreePeak.lean) · [精确复算](evidence/finite-tilt.log) |
 | 哪种排列增长最快 | 最大总权重的指数增长率等于 $\max_{k\ge1}\Lambda(k)^{1/k}$，其中 $\Lambda(k)$ 是 $X^2=kz^2X+2z^2$ 的正根。间距 1 从约 $0.697814$ 起最优 | [15 页证明](output/pdf/spacing-rates.pdf) · [Lean 极限](lean/WordBases/FoldSpaceLimit.lean) · [前 32 次变化](evidence/spacing-crossings.csv) · [精确区间](evidence/spacing-rates.csv) |
 
 [实数极限](lean/WordBases/FoldSpaceLimit.lean)和[间距分类](lean/WordBases/FoldSpacePhases.lean)已由 Lean 证明，覆盖全部正实权重和任意长度。每个正整数间距都有自己的最优区间。分界点恰好有两个相邻间距并列。首个分界在 0.697814180685 和 0.697814180686 之间。[20 个权重](lean/WordBases/FoldSpaceSamples.lean)和[32 个分界](lean/WordBases/FoldSpaceTables.lean)均有整数证书。
 
-**试一个上界。** 在读本第三栏输入候选底数，或运行 `python -B checks/spacing_certificates.py --trial 1/2 1.1`。当 $z=1/2$ 时，真实最优间距是 8。要否定 $1.1^n$ 是统一上界，检查间距 9 就够了。这个[单间距判据](lean/WordBases/FoldSpacePivot.lean)同时排除任意固定倍数的上界。证明见增长率稿第 12 页。
+**试一个上界。** 在读本的“检验一个上界”中输入候选底数，或运行 `python -B checks/spacing_certificates.py --trial 1/2 1.1`。当 $z=1/2$ 时，真实最优间距是 8。要否定 $1.1^n$ 是统一上界，检查间距 9 就够了。这个[单间距判据](lean/WordBases/FoldSpacePivot.lean)同时排除任意固定倍数的上界。证明见增长率稿第 12 页。
 
-[有限最值](lean/WordBases/FoldSpaceMixture.lean)在权重至少为 1 时也已覆盖实数。低权重下的完整有限最值分界、最优向量的形状、按余数类收敛的首项和带权偶数宽度的改进上界仍为纸面证明。间距公式计算的是指定向量的有序拆法，整体新增数的精确增长率仍未确定。
+**最大值能高出多少？** 比值取最大总权重除以全 2 的总权重。第一个临界点以下，它最终超过任何给定常数。从第一个临界点起，比值对所有长度都有同一个上界。到第二个临界点起，比值恒为 1。两个点及等号均有 Lean 证明，见[精确分界](lean/WordBases/FoldPeakCritical.lean)、[比值](lean/WordBases/FoldPeakComparison.lean)和[中间区间](lean/WordBases/FoldPeakSynthesis.lean)。读本可以切换长度 1 至 6，也可以运行 `python -B checks/finite_tilt.py --weight 4/5` 核对精确分数。
+
+第二个临界点以下，任意长度的最大向量尚未完全分类。关于最优向量的稳定性、按余数类收敛的首项和带权偶数宽度的改进上界仍为纸面证明。间距公式计算的是指定向量的有序拆法，整体新增数的精确增长率仍未确定。
 
 ## 新增解能有多少
 
@@ -282,7 +285,7 @@ $$
 
 四词等权的逻辑链在 [Census](lean/WordBases/Census.lean)、[Residue](lean/WordBases/Residue.lean)、[Transfer](lean/WordBases/Transfer.lean)、[Certificate](lean/WordBases/Certificate.lean) 中。内核检查所有任意长输入如何投到有限类，以及 16 类尚有自由零串的余数为什么无解。余下 21 类与名单匹配。有限枚举的执行结果保存在 [lean-census.log](evidence/lean-census.log)。整条证明没有通过引入自定义公理来消去这个计算前提。
 
-[六路重放日志](evidence/replay.log) 涵盖 525 个模块和 3,527 条具名定理，含原项目 835 条和 WordBases 的 2,692 条。审计文件逐项列出 1,936 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
+[六路重放日志](evidence/replay.log) 涵盖 556 个模块和 3,672 条具名定理，含原项目 835 条和 WordBases 的 2,837 条。审计文件逐项列出 2,081 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
 
 ## 如何复算
 
@@ -322,6 +325,7 @@ python -B checks/sparse.py
 python -B checks/concentration.py
 python -B checks/marked.py
 python -B checks/marked_threshold.py
+python -B checks/finite_tilt.py
 python -B checks/spacing.py
 python -B checks/spacing_certificates.py
 ```
@@ -390,7 +394,7 @@ python -B checks/verify.py --lean-log census-local.log --cpp --rust
 
 ## 阅读与分享
 
-- [标记稿](notes/marked-cuts.tex)和[间距稿](notes/spacing-rates.tex)共用[排版脚本](notes/compose_marked.py)。[带权读本测试](checks/test_marked.cjs)和[离线记录](evidence/marked-browser.json)覆盖滑块的全部 1,901 个取值和 3,802 次上下端点检验。
+- [标记稿](notes/marked-cuts.tex)和[间距稿](notes/spacing-rates.tex)共用[排版脚本](notes/compose_marked.py)。[带权读本测试](checks/test_marked.cjs)和[离线记录](evidence/marked-browser.json)覆盖滑块的全部 1,901 个取值、3,802 次上下端点检验和 11,406 次最大值比值核对。
 - [构造稿](notes/displaced-reflection.tex)、[截止稿](notes/light-cutoff.tex)和[集中估计稿](notes/pascal-concentration.tex)共用[排版脚本](notes/compose_golden.py)。[页面测试](checks/test_golden.cjs)与[离线记录](evidence/golden-browser.json)核对精确计数和拆分。
 
 - 首次偏移的[分类稿](notes/first-arrivals.tex)、[密度稿](notes/arrival-density.tex)、[合成脚本](notes/compose_shift.py)和[离线页面测试](checks/test_shift.cjs)均附在包内。

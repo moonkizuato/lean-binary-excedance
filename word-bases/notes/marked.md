@@ -17,6 +17,12 @@
 
 两者之差是 $z^2(z^4+2z^2-2)$。取正根 $r=\sqrt{\sqrt3-1}\approx0.855600$。对所有长度都有全 2 向量达到最大值，当且仅当 $z\ge r$。等号处正好还有上表第二个向量并列。必要性来自长度 3，充分性用两端点归纳，见[有限最值稿](../output/pdf/marked-cuts.pdf)第 7 至 13 页。
 
+## 低于分界时，谁在长度 3 赢
+
+在 $0<z<r$ 时，$(3,0,3)$ 是长度 3 的[唯一最大向量](../lean/WordBases/FoldPeakThreePeak.lean)。排除全 2 后，每个目标至多有四种有序拆法。如果都至少用三段，总权重至多 $4z^3$，距离 $(3,0,3)$ 还差至少 $2z^2(1-z)^2>0$。如果存在只用两段的拆法，两行各有一个整段，目标只有六种可能，见[第 14 页](../output/pdf/marked-cuts.pdf)。
+
+打开读本，在“最大值是全 2 的多少倍”切换长度，可以同时看到近似值和约分后的精确比值。取 $4/5$ 时，长度 3 的比值是 $1025/928$，其余五个可选长度的比值都等于 1。滑块取不到无理数 $r$。在 $z=r$ 代入两条多项式，会得到相同的 $6-2\sqrt3$。
+
 ## 多选几个标记
 
 暂时让每段权重都等于 1。在每一种有序拆法中，设两行都写了正数的位置有 $D$ 个。可在这些位置任选 $j$ 个做标记，也可在两行所有段中任选 $j$ 个。前者有 $\binom Dj$ 种，后者有 $\binom Hj$ 种。因为目标向量中有 $s$ 个非零位置，所以 $H=s+D$。
@@ -29,6 +35,18 @@
 | 选 $j$ 个段，$0\le j\le 2n$ | $[x^j]\big((1+x)^nJ_n(1+x)\big)$ | 只有全 2 |
 
 符号 $[x^j]$ 表示取 $x^j$ 的系数。在第二行给每一阶乘上 $(z-1)^j$ 再求和，便得到 $z\ge1$ 时的带权极值。低于 1 时，系数正负交替，需要额外的论证。
+
+## 最大值能高出多少
+
+用每个长度的最大权重除以全 2 的权重。把第一个分界记为 $s=\sqrt{2^{2/3}/(2+2^{1/3})}$，第二个分界记为 $r=\sqrt{\sqrt3-1}$。
+
+| 权重范围 | 比值随长度怎样变化 |
+|---|---|
+| $0<z<s$ | 给定任何正数，长度足够大时比值一直比它大 |
+| $s\le z<r$ | 长度 3 时比值大于 1。每个长度的比值都不超过 $(1+\sqrt{1+8/z^2})/2$ |
+| $z\ge r$ | 比值恒为 1。恰好在 $r$ 处有上面的并列 |
+
+[比值的 Lean 证明](../lean/WordBases/FoldPeakComparison.lean)利用全 2 的二阶递推和[间距增长率](../lean/WordBases/FoldSpaceLimit.lean)给出的双边估计。中间区间的左端包含在内，见[两个阈值的合并结论](../lean/WordBases/FoldPeakSynthesis.lean)。这个区间里，只要保持权重不变，最大值高出全 2 的倍数就始终有限。
 
 ## 长期增长率
 
@@ -51,7 +69,7 @@ $$
 
 ## 用一个间距检验所有长度
 
-在读本的第三栏输入候选底数 $b>1$，问题是对每个正整数 $n$ 和每个长度为 $n$ 的向量，是否都能保证 $F(v,z)\le b^n$。可以先只看 $b$。定义
+在读本的“检验一个上界”中输入候选底数 $b>1$，问题是对每个正整数 $n$ 和每个长度为 $n$ 的向量，是否都能保证 $F(v,z)\le b^n$。可以先只看 $b$。定义
 
 $
 Q_j=(j(b-1)-1)b^{j+1}+2(b^2-1),\qquad
@@ -75,7 +93,7 @@ $
 
 ## 如何复核
 
-- Lean 直接核验[共同切点](../lean/WordBases/FoldMomentCells.lean)、[任意段](../lean/WordBases/FoldMomentHeight.lean)、[有理数权重至少为 1](../lean/WordBases/FoldMomentTilt.lean)与[有理数的递推](../lean/WordBases/FoldMomentRecurrence.lean)。[权重至少为 1 的实数结论](../lean/WordBases/FoldSpaceMixture.lean)、[正实数下的间距分界](../lean/WordBases/FoldSpacePhases.lean)也已证明。有限长度的完整分界、稳定性、周期首项、小权重展开和带权偶数宽度上界仍为纸面论证。
+- Lean 直接核验[共同切点](../lean/WordBases/FoldMomentCells.lean)、[任意段](../lean/WordBases/FoldMomentHeight.lean)、[有理数权重至少为 1](../lean/WordBases/FoldMomentTilt.lean)与[有理数的递推](../lean/WordBases/FoldMomentRecurrence.lean)。[权重至少为 1 的实数结论](../lean/WordBases/FoldSpaceMixture.lean)、[正实数下的间距分界](../lean/WordBases/FoldSpacePhases.lean)也已证明。[有限长度的完整分界及并列情形](../lean/WordBases/FoldPeakThreshold.lean)已由 Lean 证明。[独立复算](../checks/finite_tilt.py)给出短向量的多项式核对。稳定性、周期首项、小权重展开和带权偶数宽度上界仍为纸面论证。
 - [两套枚举](../checks/marked.py)分别使用 Python 与 [C++](../checks/marked.cpp)。[完整表](../evidence/marked-moments.csv)按长度汇总至 10。表中 $4/5$ 的两列已乘 $5^{2n}$。
 - [临界点程序](../checks/marked_threshold.py)用整数检查[归纳不等式](../evidence/marked-threshold.csv)，另枚举[带起始偏移的短向量](../evidence/marked-active.csv)。偏移是当前格到两条未完区段起点的距离。
 - [间距程序](../checks/spacing.py)逐项检查转移矩阵和首尾双切的下界构造。[20 个权重](../evidence/spacing-rates.csv)及[前 32 个分界点](../evidence/spacing-crossings.csv)的上下界均以 $10^{-12}$ 为单位。

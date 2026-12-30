@@ -1,6 +1,6 @@
 {
   "protocol": "file:",
-  "links": 11,
+  "links": 14,
   "viewports": [
     320,
     360,
@@ -20,6 +20,12 @@
   "brackets": 16,
   "changes": 161,
   "trials": 3802,
+  "ratios": 11406,
+  "bands": {
+    "growing": 598,
+    "bounded": 158,
+    "exact": 1145
+  },
   "requests": [],
   "errors": []
 }
