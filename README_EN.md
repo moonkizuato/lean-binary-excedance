@@ -6,11 +6,13 @@ Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This 
 
 ## Unimodular word bases and first arrivals
 
-The [word-basis directory](word-bases/README.md) contains fourteen anonymous drafts, nine offline readers and a standalone project with 3,900 named Lean theorems, including 3,065 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
+The [word-basis directory](word-bases/README.md) contains fifteen anonymous drafts, ten offline readers and a standalone project with 4,059 named Lean theorems, including 3,224 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml) · [Replication guide](word-bases/notes/REPLICATION.md) · [Displaced reflection](word-bases/output/pdf/displaced-reflection.pdf) · [Local six-checker replay](word-bases/evidence/replay.log) · [Download ZIP](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
 
 The [weighted sum-fiber problem](word-bases/output/pdf/marked-cuts.pdf) has two thresholds. The vector of twos attains the best exponential rate from about 0.697814 and maximizes every length from about 0.855600. Open `word-bases/marked.html` after extraction to compare ordered representations.
+
+[Successive support sizes](word-bases/output/pdf/support-switches.pdf) proves that every [fixed initial sequence](word-bases/lean/WordBases/FoldDiluteSequence.lean) of support sizes occurs at every sufficiently large length, with a [quantitative bound](word-bases/lean/WordBases/FoldDiluteTheorem.lean) on each transition weight. The [offline reader](word-bases/switches.html) also shows why short strips can skip sizes. At length eight the sequence is 2, 4, 8.
 
 [The first change of maximizer](word-bases/output/pdf/sparse-ends.pdf) gives the [last optimal length](word-bases/lean/WordBases/FoldEndsCutoff.lean) of the two-site vector at small weights. Lean identifies [all maximizers](word-bases/lean/WordBases/FoldEndsWindow.lean) for $0<z\le1/512$, $n\ge3$ and $(n-1)z^2\le11/2$. Try the [offline reader](word-bases/ends.html) at $1/1231$ for an exact tie at length 8,272,323.
 

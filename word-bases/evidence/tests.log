@@ -158,9 +158,29 @@ test_polynomial_sign (__main__.SparseEndsProofs.test_polynomial_sign) ... ok
 test_range_strings (__main__.SparseEndsProofs.test_range_strings) ... ok
 test_recursive_ties (__main__.SparseEndsProofs.test_recursive_ties) ... ok
 test_small_direct (__main__.SparseEndsProofs.test_small_direct) ... ok
+test_bound_is_sufficient (__main__.SupportSwitches.test_bound_is_sufficient) ... ok
+test_credit_by_count (__main__.SupportSwitches.test_credit_by_count) ... ok
+test_grid_margins (__main__.SupportSwitches.test_grid_margins) ... ok
+test_growth_comparison (__main__.SupportSwitches.test_growth_comparison) ... ok
+test_homogeneous_score (__main__.SupportSwitches.test_homogeneous_score) ... ok
+test_integer_rounding (__main__.SupportSwitches.test_integer_rounding) ... ok
+test_interval_transforms (__main__.SupportSwitches.test_interval_transforms) ... ok
+test_isolated_cells (__main__.SupportSwitches.test_isolated_cells) ... ok
+test_limit_ties (__main__.SupportSwitches.test_limit_ties) ... ok
+test_mirror_interval (__main__.SupportSwitches.test_mirror_interval) ... ok
+test_rank_exchange (__main__.SupportSwitches.test_rank_exchange) ... ok
+test_reject_bad_parameters (__main__.SupportSwitches.test_reject_bad_parameters) ... ok
+test_samples_need_certificate (__main__.SupportSwitches.test_samples_need_certificate) ... ok
+test_skipped_size (__main__.SupportSwitches.test_skipped_size) ... ok
+test_strict_endpoints (__main__.SupportSwitches.test_strict_endpoints) ... ok
+test_switch_log (__main__.SupportSwitches.test_switch_log) ... ok
+test_switch_paper (__main__.SupportSwitches.test_switch_paper) ... ok
+test_switch_reader (__main__.SupportSwitches.test_switch_reader) ... ok
+test_switch_table (__main__.SupportSwitches.test_switch_table) ... ok
+test_switch_theorems (__main__.SupportSwitches.test_switch_theorems) ... ok
 
 ----------------------------------------------------------------------
-Ran 160 tests in 13.234s
+Ran 180 tests in 13.116s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

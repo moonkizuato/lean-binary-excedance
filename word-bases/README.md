@@ -1,10 +1,18 @@
 # 二进制越位词的幺模基
 
-本目录收录 14 篇匿名审阅稿、9 个离线读本和一个可单独构建的 Lean 项目。若从 GitHub 获取，请下载并解压整个项目，再打开本目录中的 HTML。读本的计算可独立运行，文献和证据链接需要保留目录结构。
+本目录收录 15 篇匿名审阅稿、10 个离线读本和一个可单独构建的 Lean 项目。若从 GitHub 获取，请下载并解压整个项目，再打开本目录中的 HTML。读本的计算可独立运行，文献和证据链接需要保留目录结构。
 
 双击 [交互读本](index.html) 可以按权重构造词族、替换单行、查词族和验行列式，页面无需安装或联网。[61 页英文稿](output/pdf/word-bases.pdf) 给出定理、证明、计算依据和 AI 辅助范围。[English replication guide](notes/REPLICATION.md) 列出复现步骤。
 
 For a guided tour in English, see the [replication guide](notes/REPLICATION.md). The [first-arrival classification](output/pdf/first-arrivals.pdf) explains the model. For the growth question, start with [displaced reflection](output/pdf/displaced-reflection.pdf). The analytic upper bounds in [concentration](output/pdf/pascal-concentration.pdf) remain on paper. These drafts do not claim historical priority.
+
+## 最优向量有几格非零
+
+打开[非零格数读本](switches.html)。默认的 8 格纸带在 $z=13/20$ 时，唯一最优向量为 $(2,0,6,0,0,6,0,2)$。把滑块从左拖到右，非零格数从 2 跳到 4，再跳到 8。切换到长纸带，点选 3 → 4 格，两个极限分支在 $X=27/4$ 相交。[中文说明](notes/support-switches.md) · [20 页英文稿](output/pdf/support-switches.pdf) · [非零格数及全部短向量](evidence/support-switches.csv)
+
+**长度足够大后，预先指定的前若干级都会按顺序出现。** 固定任意正整数 $K$。所有足够大的长度 $n$ 都有前 $K$ 个严格递增的正分界权重。第 $r$ 次换位时恰有 $r+1$ 和 $r+2$ 两种最优格数，更高权重下不会降回 $r+1$ 格或更少。令 $\gamma_1=2+2\sqrt3$，$\gamma_r=(r+1)^{r+1}/r^r$（$r\ge2$），则分界位置满足 $\tau_{n,r}=\sqrt{\gamma_r/(n-1)}+O_r((n-1)^{-1})$。
+
+34 个 `FoldDilute` 模块新增 159 条具名定理，覆盖[联合极限](lean/WordBases/FoldDiluteLimit.lean)、[单调性](lean/WordBases/FoldDiluteMonotone.lean)、[有限段](lean/WordBases/FoldDiluteSequence.lean)、[第二次换位的数值界](lean/WordBases/FoldDiluteExplicit.lean)和[收敛速度](lean/WordBases/FoldDiluteTheorem.lean)。长度 2 至 8 的全正权重分类由[整数程序](checks/support_switches.py)另行验证。这里没有断言同一格数下向量唯一，也没有对任意短纸带断言逐级出现。
 
 ## 两端能赢到哪一格
 
@@ -295,11 +303,11 @@ $$
 
 四词等权的逻辑链在 [Census](lean/WordBases/Census.lean)、[Residue](lean/WordBases/Residue.lean)、[Transfer](lean/WordBases/Transfer.lean)、[Certificate](lean/WordBases/Certificate.lean) 中。内核检查所有任意长输入如何投到有限类，以及 16 类尚有自由零串的余数为什么无解。余下 21 类与名单匹配。有限枚举的执行结果保存在 [lean-census.log](evidence/lean-census.log)。整条证明没有通过引入自定义公理来消去这个计算前提。
 
-[六路重放日志](evidence/replay.log) 涵盖 604 个模块和 3,900 条具名定理，含原项目 835 条和 WordBases 的 3,065 条。审计文件逐项列出 2,309 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
+[六路重放日志](evidence/replay.log) 涵盖 638 个模块和 4,059 条具名定理，含原项目 835 条和 WordBases 的 3,224 条。审计文件逐项列出 2,468 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
 
 ## 如何复算
 
-在完整研究包解压后的根目录运行 `python -B checks/integrity.py`，可用标准库核对[清单](SHA256SUMS.txt)中每个文件的 SHA-256。这个检查只检验列出的文件，不证明发布者身份。然后运行以下三十七项复核。
+在完整研究包解压后的根目录运行 `python -B checks/integrity.py`，可用标准库核对[清单](SHA256SUMS.txt)中每个文件的 SHA-256。这个检查只检验列出的文件，不证明发布者身份。然后运行以下三十八项复核。
 
 ```sh
 python -B checks/verify.py
@@ -339,6 +347,7 @@ python -B checks/finite_tilt.py
 python -B checks/spacing.py
 python -B checks/spacing_certificates.py
 python -B checks/sparse_ends.py
+python -B checks/support_switches.py
 ```
 
 第一条读取保存的 209 条带符号记录，并重算 79 个非孤立类的多项式、560 次整除性提升和有理数间距证书。它还从原始排列定义重算 420 个矩阵元素，检验 146 个行列式。第二条检查反例输入、数据与页面一致性、排列计数和截断坐标。第三条检查前缀与六词构造，第四条独立生成并核对权重排列、标准解与替换组合。第五条从三词名单重新构造[每种权重下的示例](evidence/thresholds.csv)，检查无序去重、长度上限和两种行列式。第六条检查 [47 份证书和末段统计](evidence/directions.log)，第七条复算[插入计数和增长率](evidence/packing.log)。第八条核对高度 5 的两套筛选和全部 195 组六词解。第九条复现五至九词短段名单。第十和第十一条复查周期、首轮、末轮和 Lean 名单，高度 8 另核对全部 256 份原始输出。第十二条核对长度分布、首项误差和网页统计。第十三条复核首个零串问题的前缀分类和固定行搜索。第十四条检验两个短词的条件与每词至多两个零的三行结论，第十五条核对[八行以内的单零目录](evidence/single-counts.csv)。
@@ -349,7 +358,7 @@ python -B checks/sparse_ends.py
 
 第二十五条重算[三重行证书与镜像构造](evidence/shift-certificate.log)。第二十六条重算[全部小型行列式](evidence/shift-raw.log)，加 `--quick` 可先看 $N+m\le9$ 的部分。第二十七条检查[同一宽度的构造](evidence/shift-threshold.log)。第二十八条核对[首次偏移的计数](evidence/shift-counts.log)和密度稿中的两种编码，默认逐条走访至宽度 16。另用 `python -B checks/shift_counts.py --native` 可编译 C++17 和 Rust 2021 两个程序，重新生成宽度 1 至 32 的全部分符号计数。
 
-第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十五条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)、[有限长度](evidence/finite-tilt.log)和[间距](evidence/spacing.log)。第三十六条把两张表逐行与 Lean 里的整数列表核对，再用单间距判据验证[区间与切换点](evidence/spacing-certificates.log)。第三十七条复核[端点截止值、奇数并列与反向区间](evidence/sparse-ends.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。160 项回归见[测试记录](evidence/tests.log)。
+第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十五条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)、[有限长度](evidence/finite-tilt.log)和[间距](evidence/spacing.log)。第三十六条把两张表逐行与 Lean 里的整数列表核对，再用单间距判据验证[区间与切换点](evidence/spacing-certificates.log)。第三十七条复核[端点截止值、奇数并列与反向区间](evidence/sparse-ends.log)。第三十八条验证[短纸带全区间表和换位界](evidence/support-switches.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。180 项回归见[测试记录](evidence/tests.log)。
 
 主读本的矩阵编辑器支持一至十二词，短段构造可按序号查看至二十词。完整浏览器测试逐个检查了 290,511 种可行权重排列和 5,928,784 组基础构造。用单行开关得到的 749,856 组已包含在内。前八阶的 21,488 组还通过了两种独立枚举的逐排列集合比对。两张以 `4 5 5` 结尾的六词表另增 12 组和 14 组。加入后，前八阶和前十二阶分别展示 21,514 组和 5,928,810 组。完整名单另逐组检验，其他权重下的构造数一般只是下界。短段构造与基础展示有重叠，另行检验，不能直接相加。 读本中短段的七种长度上限从一至九词逐号核查，其后至二十词抽检序号并核对每一档的总数。
 
@@ -405,6 +414,7 @@ python -B checks/verify.py --lean-log census-local.log --cpp --rust
 
 ## 阅读与分享
 
+- [非零格数稿](notes/support-switches.tex)使用 [compose_marked.py](notes/compose_marked.py) 排版。运行 `node checks/test_switches.cjs` 可离线检查[页面](checks/test_switches.cjs)，包括 8,400 个权重、2,501 个缩放长度和 62 组长度界。见[浏览器记录](evidence/switches-browser.json)。
 - [端点稿](notes/sparse-ends.tex)也用 [compose_marked.py](notes/compose_marked.py) 排版。运行 `node checks/test_ends.cjs` 可在断网模式[检查页面](checks/test_ends.cjs)，覆盖 1,377 个截止值、144 个反向区间、100 项并列和 13 种屏宽。见[离线记录](evidence/ends-browser.json)。
 
 - [标记稿](notes/marked-cuts.tex)和[间距稿](notes/spacing-rates.tex)共用[排版脚本](notes/compose_marked.py)。[带权读本测试](checks/test_marked.cjs)和[离线记录](evidence/marked-browser.json)覆盖滑块的全部 1,901 个取值、3,802 次上下端点检验和 11,406 次最大值比值核对。

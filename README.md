@@ -10,11 +10,13 @@
 
 ## 二进制词幺模基与首次新增
 
-[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 14 篇匿名审阅稿、9 个离线读本和 3,900 条具名 Lean 定理，其中 3,065 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
+[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 15 篇匿名审阅稿、10 个离线读本和 4,059 条具名 Lean 定理，其中 3,224 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml)　[构造证明](word-bases/output/pdf/displaced-reflection.pdf) · [中文推导](word-bases/notes/golden.md) · [本地六路重放](word-bases/evidence/replay.log) · [下载项目并解压](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
 
 [带权向量](word-bases/notes/marked.md)有两个临界点。全 2 向量从约 0.697814 起具有最快的长期增长率，从约 0.855600 起对所有长度都取到最大值。解压后可用 `word-bases/marked.html` 逐对查看拆法。
+
+[非零格数稿](word-bases/output/pdf/support-switches.pdf)证明，对任意预先指定的前若干次换位，长度足够大后，最优向量的非零格数会[逐级增加](word-bases/lean/WordBases/FoldDiluteSequence.lean)。第 $r$ 次从 $r+1$ 格换到 $r+2$ 格的[权重误差界](word-bases/lean/WordBases/FoldDiluteTheorem.lean)为 $O_r(1/(n-1))$。短纸带会跳级。[离线读本](word-bases/switches.html)给出长度 8 的例子。
 
 小权重下的[端点稿](word-bases/output/pdf/sparse-ends.pdf)给出两端向量[最后一次最优的长度](word-bases/lean/WordBases/FoldEndsCutoff.lean)。当 $0<z\le1/512$、$n\ge3$ 且 $(n-1)z^2\le11/2$ 时，已有[全部最优解](word-bases/lean/WordBases/FoldEndsWindow.lean)。在[离线试算](word-bases/ends.html)中取 $1/1231$，可见长度 8,272,323 的精确并列。
 

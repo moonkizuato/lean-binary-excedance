@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=30mm,outer=30mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Successive support sizes in sums of spotted tilings},pdfauthor={},
+  pdfsubject={Joint scaling, optimal supports and finite transitions}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.48}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\tw}{\mathbf{2}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Pe}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cd}[1]{C_{#1}}
+\newcommand{\diagp}[1]{\Delta_{#1}}
+\newcommand{\leantag}[1]{\par{\small\color{mute}Lean\quad\texttt{#1}}\par}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{3pt}
+{\LARGE\bfseries\color{ink}Successive support sizes\\[3pt] in sums of spotted tilings\par}
+\head{Abstract.} Tile each of two rows of length $n$ with intervals. Spot one site in each tile, write the length of the tile there and put zeros elsewhere. For an ordered pair, add the two vectors and give the pair weight $z^H$, where $H$ is the total number of tiles. How many positive entries can a vector of maximum total weight have?
+
+For every fixed $K$, all sufficiently long strips exhibit the successive support sizes $2,3,\ldots,K+1$ as $z$ increases from zero. Each of the first $K$ transitions occurs at a unique positive weight. The transition from size $r+1$ to size $r+2$ has location
+\[
+ \tau_{n,r}=\sqrt{\gamma_r/(n-1)}+O_r(1/(n-1)),
+ \qquad
+ \gamma_1=2+2\sqrt3,\quad
+ \gamma_r=\frac{(r+1)^{r+1}}{r^r}\quad(r\ge2).
+\]
+At this weight both sizes occur and no other size occurs. Beyond it no size at most $r+1$ can return, even at arbitrarily large weights.
+
+\head{The mechanism.} At scale $X=(n-1)z^2$ the normalized maximum is close to the upper envelope of $2+X$ and $(X/r)^r$ for $r\ge2$. The error is at most a constant times $z$ on bounded scales. A comparison with the same polynomial evaluated at half the weight controls how quickly each winning vector gains weight. This second estimate turns the limiting picture into ordered, unique transitions at finite length.
+
+\head{Why length matters.} An exact calculation for $n=8$ gives the sequence $2,4,8$. A finite strip can skip a size. The main results are formalized in Lean 4. A separate integer calculation verifies the complete diagrams through length eight.
+\pp
+\sect{01 \quad SETUP}{Transitions at a fixed length}
+Number sites from $0$ to $n-1$, with $n\ge2$. For a target vector $v$ of $n$ nonnegative integers, write $k(v)$ for its number of occupied (positive) sites. Define
+\[
+ F(v,z)=\sum_{P\ \mathrm{giving}\ v} z^{H(P)},\qquad
+ M_n(z)=\max_v F(v,z),\qquad z>0.
+\]
+Only finitely many targets occur. Each has coordinate sum $2n$. A winner is a target attaining $M_n(z)$. Write $S_n(z)$ for the set of sizes $k(v)$ of all winners. Different vectors may contribute the same size.
+
+\head{Theorem A.} Fix a positive integer $K$. There is an $N$ such that every $n\ge N$ admits $K$ weights
+\[
+ 0=\tau_{n,0}<\tau_{n,1}<\cdots<\tau_{n,K}.
+\]
+For every $1\le r\le K$ the following statements hold.
+\begin{align*}
+ S_n(z)&=\{r+1\} &&(\tau_{n,r-1}<z<\tau_{n,r}),\\
+ S_n(\tau_{n,r})&=\{r+1,r+2\},\\
+ \min S_n(z)&\ge r+2 &&(z>\tau_{n,r}).
+\end{align*}
+Consequently, for $z>0$, size $r+1$ occurs exactly on the closed interval $[\tau_{n,r-1},\tau_{n,r}]$ intersected with the positive axis. Simultaneous optimality of sizes $r+1$ and $r+2$ determines $\tau_{n,r}$ uniquely.
+
+\head{Theorem B.} For each fixed $r\ge1$, the scaled transition location $(n-1)\tau_{n,r}^2$ tends to $\gamma_r$ as $n$ tends to infinity. The error estimate on page 1 holds with an explicit constant given on page 15.
+
+The quantifier on $K$ comes first. The theorem imposes no requirement on the last transitions of an arbitrary fixed strip.
+\pp
+\sect{02 \quad ENDPOINTS}{The exceptional first branch}
+Set $t=z^2$, $X=(n-1)t$ and write $E_n=(n,0,\ldots,0,n)$, with just two entries for $n=2$. Its mass is
+\[
+ F(E_n,z)=2t+(n-1)t^2=t(2+X).
+\]
+The two single-tile rows may choose opposite endpoints in either order. Otherwise both rows split at positive complementary lengths summing to $n$. There are $n-1$ ordered choices of the first lengths. Each split fixes all four spots.
+
+\head{Two occupied sites suffice for a benchmark.} For every $z>0$ the unique maximizer among all $k(v)\le2$ is $E_n$. Here is a proof of the bound from [2]. A single occupied site can contribute at most $t$. For two occupied sites with digits $a,b$ we may assume $a+b=2n$. Index the intermediate states by $(p,q)$ with $p+q=a$. These are the lengths assigned to the two rows at the first site.
+
+The vector of weights for reaching these states has at most two entries $z$ and $a-1$ entries $t$. The vector for finishing has the same bounds with $b$ in place of $a$. Cauchy--Schwarz and the arithmetic-geometric mean give
+\[
+ F(v,z)\le t\sqrt{(2+(a-1)t)(2+(b-1)t)}\le t(2+X).
+\]
+Equality requires $a=b=n$. If the sites are $i<j$, both-split paths require $i<p,q\le j$. To use all $n-1$ positive complementary splits one needs $i=0$ and $j=n-1$. This also works for $n=2$.
+
+Thus every winner has at least two occupied sites. The extra constant $2$ in the first branch will persist as $z$ tends to zero at fixed $X$.
+
+\leantag{FoldEndsPeak.sparse \quad FoldDiluteMonotone.winner\_min}
+\pp
+\sect{03 \quad COUNTING}{A transfer for each positive digit}
+After scanning a prefix of digit sum $s$, an intermediate state belongs to
+\[
+ \Delta_s=\{(a,b)\in\N^2 : a+b=s\}.
+\]
+Each coordinate is the total length of tiles already assigned in that row. The next tile starts at this coordinate. At site $i$ call a state ready if both coordinates are at most $i$, and past if both are greater than $i$.
+
+A digit $w>0$ gives a matrix with rows in $\Delta_s$ and columns in $\Delta_{s+w}$. From any ready state to any past state there is a step of weight $t$. Both rows receive a tile containing $i$. If only one row receives a tile, its coordinate increases by $w$ from at most $i$ to greater than $i$, while the other stays fixed. This step has weight $z$. Each row and each column has at most two such steps. A zero digit leaves the state unchanged.
+
+The entry from $(0,0)$ to $(n,n)$ in the matrix product is $F(v,z)$. Indeed, assigned tiles in each row start where their predecessor ended, and their spots are exactly the sites at which the coordinate increased. The final state forces a tiling of each row. Conversely the spots of either tiling occur in tile order, giving the path uniquely.
+
+\head{Backward sums.} For the suffix beginning at $i$, let $Q_i(p)$ be its total weight from $p$ to $(n,n)$. For any $s$ write
+\[
+ U_i(s)=\sum_{p\in\Delta_s} Q_i(p),\qquad
+ V_i(s,j)=\sum_{\substack{p\in\Delta_s\\p_1,p_2>j}} Q_i(p)\qquad(0\le j<i).
+\]
+At $i=n$ only the final state contributes, with weight one. At a zero site the corresponding sums agree with those for $i+1$. These objects allow estimates independent of the number of occupied sites.
+\pp
+\sect{04 \quad ESTIMATES}{Two scalar inequalities}
+Let $B$ be a positive integer. Throughout pages 5--9 use the regime
+\[
+ n\ge2,\qquad z>0,\qquad nz^2\le B,\qquad 4Ez\le1,
+ \quad E=4^B,\quad D=2(E^2+E+6).
+\]
+We use the functions
+\[
+ W(x)=(1+x/B)^{2B},\qquad
+ T_0(x)=1,\qquad T_k(x)=(x/k)^k\quad(k\ge1).
+\]
+For $0\le x\le B$ and $y\ge0$ one has
+\begin{align}
+ 1+yW(x)&\le W(x+y),\label{eq:w}\\
+ yT_k(x)&\le T_{k+1}(x+y).\label{eq:t}
+\end{align}
+Indeed $1\le W(x)\le E$. Bernoulli's inequality gives
+\[
+ W(x+y)/W(x)=(1+y/(B+x))^{2B}\ge1+2By/(B+x)\ge1+y.
+\]
+This proves (\ref*{eq:w}). For (\ref*{eq:t}) apply the arithmetic-geometric mean to $y$ and $k$ copies of $x/k$, treating $k=0$ directly. Equivalently, for $u>0$ and $v\ge0$ apply Bernoulli to $(v/u)^{k+1}$ to get
+\[
+ ((k+1)v-ku)u^k\le v^{k+1}.
+\]
+Take $u=x/k$, $v=(x+y)/(k+1)$ when $kx>0$. The zero cases follow directly.
+
+The two bounds serve different purposes. The first pays for all steps that mark only one row. The second preserves the leading power for each support size. The dependence on $B$ is deliberately generous.
+
+\leantag{FoldDiluteMeans.product\_step \quad FoldDiluteBuffer.cushion\_step}
+\pp
+\sect{05 \quad ESTIMATES}{A uniform bound for the suffix}
+Write $x_j=(n-1-j)t$ and let $k$ count the occupied sites in the suffix at $i$. We prove, for every admissible index and every $s$,
+\begin{align}
+ U_i(s)&\le E,\qquad V_i(s,j)\le W(x_j),\label{eq:uniform}\\
+ V_i(s,j)&\le T_k(x_j)+2zE W(x_j).\label{eq:main}
+\end{align}
+At the end these bounds hold since the terminal indicator sums to at most one. Zeros give no change. Suppose site $i$ has positive digit $w$. For any subset of $\Delta_s$ with at most $m$ ready states, the sum over that subset is bounded by
+\[
+ mt\, V_{i+1}(s+w,i)+2z U_{i+1}(s+w).
+\]
+The first term sums the double steps. In the second we use the column bound of two for single steps. The whole diagonal allows $m=i+1$. Its restriction to states past $j$ allows $m=i-j$, by counting possible first coordinates.
+
+Put $x=x_i$ and $y=mt$. By induction the bound above is at most
+$y W(x)+2zE\le W(x+y)$. For the whole diagonal $x+y=nt\le B$, giving $W(x+y)\le E$. In the restricted case $x+y=x_j$. This proves (\ref*{eq:uniform}).
+
+For the restricted sum use the sharper induction hypothesis (\ref*{eq:main}) with suffix count $k-1$. The same bound becomes at most
+\[
+ y T_{k-1}(x)+2zE(yW(x)+1)
+ \le T_k(x_j)+2zE W(x_j).
+\]
+This gives (\ref*{eq:main}) by backward induction. Neither estimate depends on the digits beyond their positive locations.
+
+\leantag{FoldDiluteFlow.estimate}
+\pp
+\sect{06 \quad ESTIMATES}{Fixing the number of occupied sites}
+We also need a bound for one starting state. If the suffix contains $k$ occupied sites then
+\[
+ Q_i(p)\le L_k,\qquad L_0=1,\quad L_1=3z,\quad
+ L_k=(E+6)t\quad(k\ge2).
+\]
+At a positive digit there is a double contribution bounded by $tE$ using (\ref*{eq:uniform}), and at most two single steps. Thus it suffices to check $tE+2zL_k\le L_{k+1}$. The case $k=0$ uses $Ez\le1/4$. For $k=1$ we have equality, and for $k\ge2$ use $2z(E+6)\le6$. This proves the bound.
+
+\head{Theorem C, upper estimate.} Let $r\ge2$ and $k(v)=r+1$. At the first positive site $i$ with digit $w$ the suffix after it has $r$ positive digits. The double contribution from $(0,0)$ is at most $t V_{i+1}(w,i)$. This time we bound the single contribution by $2zL_r$. Since $x_i\le X$, we obtain
+\begin{align*}
+ F(v,z)/t
+ &\le T_r(x_i)+2zE W(x_i)+2z(E+6)\\
+ &\le T_r(X)+Dz .
+\end{align*}
+In the last step we used $W(x_i)\le E$. Bounding the first singles by a whole diagonal sum would have lost a factor of $t$.
+
+For size two we already have the bound $2+X$ without the error term. In particular a winner has a support size indexed by a branch within $Dz$ of the limiting maximum, once we establish the lower estimate.
+
+\leantag{FoldDilutePoint.Regime.single\_step \quad FoldDiluteUpper.support\_bound}
+\pp
+\sect{07 \quad CONSTRUCTION}{Rounding the gaps}
+Suppose $2\le r\le X$. Then $(r+1)z\le1$ because $r\le B$, $B+1\le E$ and $4Ez\le1$. Therefore $rz^2\le1$ and $n-1\ge r^2$. Set
+\[
+ q=\lfloor(n-1)/r\rfloor+1,\qquad d=n-1-(r-1)q .
+\]
+Writing $n-1=ar+b$ with $0\le b<r$ gives $d=a+b-r+1\ge1$ and $q\le d+r$. Choose the $r+1$ sites with successive gaps $d,q,\ldots,q$, beginning at zero and ending at $n-1$. Assign the positive digits
+\[
+ d,\quad d+q+1,\quad
+ 2q,\ldots,2q,\quad q+1.
+\]
+There are $r-2$ copies of $2q$, possibly none. The sum is $2n$. At site zero the possible states $(a',d-a')$ with $0\le a'\le d$ have total weight $2z+(d-1)t$. Each is ready at $d$. For every following gap $q$ use both rows at its left site. If that site is $i$, the outgoing states
+\[
+ (i+h,i+q+1-h),\qquad 1\le h\le q
+\]
+are past $i$ and ready at $i+q$. Their sum is $2i+q+1$, as required. The last site uses both rows to reach $(n,n)$. These paths alone give
+\[
+ F(v,z)/t\ge (2z+(d-1)t)(qt)^{r-1}\ge T_r(X)+z.
+\]
+Indeed $qt\ge X/r\ge1$ and $2z+(d-1)t\ge qt+z$ since $(r+1)z\le1$. This proves the lower estimate even when $n-1$ is divisible by $r$.
+
+\leantag{FoldDiluteLower.support\_lower}
+\pp
+\sect{08 \quad SCALING}{The joint limit}
+For $x\ge0$ put
+\[
+ f_1(x)=2+x,\qquad f_r(x)=T_r(x)\ (r\ge2),\qquad
+ A(x)=\max_{r\ge1} f_r(x).
+\]
+For $r\ge2$ with $r\ge x$ one has $f_r(x)\le1$. Thus a finite set of indices suffices on every bounded interval.
+
+\head{Theorem C.} Under the regime on page 5,
+\[
+ \boxed{0\le M_n(z)/z^2-A(X)\le Dz.}
+\]
+If any $r\ge2$ attains $A(X)$, the left inequality strengthens to $z\le M_n(z)/z^2-A(X)$. Indeed such an index satisfies $r<X$, so page 8 applies. For $r=1$ use $E_n$. Pages 3 and 7 prove the upper bound. Thus even at a fixed scaled length in a higher phase, a uniform error of order $o(z)$ is impossible.
+
+\head{Continuity with a constant.} For $0\le x\le B$ we have $T_k(x)\le W(x)$. To see this put $a=x/k$ for $k\ge1$. Then $T_k(x)=aT_{k-1}((k-1)a)$ and use (\ref*{eq:w}) inductively. The slope of $T_{k+1}$ is $(x/(k+1))^k\le E$ by comparison with $T_k(x)$, with value one for $k=0$. The first branch has slope one. The maximum consequently satisfies
+\[
+ \abs{M_n(z)/z^2-A(x)}\le Dz+E\abs{X-x}\qquad(0\le x\le B).
+\]
+In particular $z\to0^+$ and $X\to x\ge0$ imply $M_n(z)/z^2\to A(x)$. Choose any integer $B>x+2$. The regime then holds eventually.
+
+\leantag{FoldDiluteSandwich.sandwich, gain \quad FoldDiluteLimit.joint\_limit}
+\pp
+\sect{09 \quad GEOMETRY}{Every branch has an interval}
+For reference, the first four junctions are
+\[
+ 2+2\sqrt3,\quad 27/4,\quad 256/27,\quad 3125/256.
+\]
+Subtract consecutive branches to get
+\begin{align*}
+ f_2(x)-f_1(x)&=\tfrac14(x+\gamma_1-4)(x-\gamma_1),\\
+ f_{r+1}(x)-f_r(x)&=\frac{x^r}{(r+1)^{r+1}}(x-\gamma_r)\qquad(r\ge2).
+\end{align*}
+For positive $x$ the sign in each case is the sign of $x-\gamma_r$.
+
+The $\gamma_r$ increase strictly. Indeed $\gamma_1<6<\gamma_2$. For $r\ge2$ Bernoulli gives
+\[
+ \left(\frac{r(r+2)}{(r+1)^2}\right)^{r+1}
+ \ge1-\frac1{r+1}=\frac r{r+1}.
+\]
+The ratio $\gamma_{r+1}/\gamma_r$ equals the left side times $(r+2)/r$, hence exceeds one. The junctions are unbounded since $\gamma_r>r+1$ for $r\ge2$.
+
+\head{Active indices.} For $x>0$ the sequence $f_r(x)$ increases until the first junction at or above $x$, then decreases, with a single neighboring equality if $x$ is a junction. For $x=0$ the first branch alone wins. Consequently $f_1$ is active precisely on $[0,\gamma_1]$. Each $f_r$ for $r\ge2$ is active precisely on $[\gamma_{r-1},\gamma_r]$. At $\gamma_r$ exactly the indices $r$ and $r+1$ are active.
+
+\leantag{FoldDiluteIntervals.zones \quad FoldDiluteWinners.junction\_exact}
+\pp
+\sect{10 \quad STABILITY}{Which sizes can win?}
+Say that a winner has rank $r$ when $k(v)=r+1$. In the regime of page 5 every such winner satisfies
+\[
+ A(X)\le f_r(X)+Dz . \tag{5}
+\]
+This follows by applying the lower bound to $M_n$ and the corresponding upper bound to $F(v,z)$.
+
+\head{Stability lemma.} Fix $x\ge0$. For all sufficiently small $z>0$ and sufficiently small $\abs{X-x}$, every winner has a rank active at $x$. The required neighborhood depends on $x$ alone.
+
+Choose $B>x+2$ integral. There is a positive gap $g$ from $A(x)$ to all inactive branches. For indices at least $B$ use $f_r(x)\le1$, then take a minimum over the remaining finitely many inactive indices and $1$. Shrink the neighborhood until the regime holds and
+\[
+ Dz+2E\abs{X-x}<g .
+\]
+Each branch and the envelope have Lipschitz constant $E$ on $[0,B]$. By (5) we have $A(x)-f_r(x)<g$ for every winning rank, as desired.
+
+\head{Sampling.} For $x>0$ put $s_n(x)=\sqrt{x/(n-1)}$. At weight $s_n(x)$ the scaled variable is exactly $x$. If $x$ is interior to the interval of rank $r$, then eventually every winner has rank $r$. At a junction the lemma allows either neighboring rank. It gives no simultaneous optimality at the sampled weight.
+
+We now pass from these samples to a statement valid throughout an interval. Control of the values alone would allow repeated crossings.
+
+\leantag{FoldDiluteSupports.support\_stable \quad FoldDiluteSample.realization}
+\pp
+\sect{11 \quad GROWTH}{A comparison at half weight}
+Strengthen the regime of page 5 by requiring
+\[
+ EDz<1.\tag{6}
+\]
+This condition and the regime persist when $z$ is replaced by any smaller positive weight. Fix a winner $v$ at $z$ of size $k=r+1\ge3$.
+
+\head{First bound the rank.} We must have $r\le B$. Otherwise $T_r(X)\le1$ since $X\le B$. Page 7 then yields $F(v,z)/t\le1+Dz<2$. This contradicts $F(E_n,z)/t=2+X$.
+
+\head{Half-weight lemma.} One has
+\[
+ 4^k F(v,z/2)<2F(v,z).
+\]
+Apply the upper estimate on page 7 to the same vector at $z/2$. Its support is unchanged and the scaled variable is $X/4$. Thus
+\begin{align*}
+ 4^k F(v,z/2)/t
+ &\le 4^r(T_r(X/4)+Dz/2)\\
+ &=T_r(X)+4^r Dz/2\\
+ &\le A(X)+EDz/2\\
+ &<2M_n(z)/t.
+\end{align*}
+The last line uses Theorem C, $A(X)\ge2$ and (6).
+
+Every exponent $H$ in $F(v,z)$ is at most $2k$. Indeed each of the $k$ occupied sites receives at most one spot from each row. Halving the weight and multiplying by $4^k$ multiplies the term of degree $H$ by $2^{2k-H}$. The estimate therefore controls the total contribution from representations with fewer than $2k$ spots.
+
+\leantag{FoldDiluteDegree.degree \quad FoldDiluteHalf.half\_defect}
+\pp
+\sect{12 \quad GROWTH}{Larger weights cannot restore a smaller size}
+Suppose the regime and (6) hold at $z$. For every $y>z$, every winner at $y$ has at least as many occupied sites as every winner at $z$. There is no upper restriction on $y$.
+
+To prove this, let $v$ win at $z$. If $k=k(v)=2$, the result follows from page 3. Assume $k\ge3$ and let $u$ have fewer occupied sites. Set $a=z/y$, so $0<a<1$. For an integer $d\ge0$, Bernoulli gives
+\[
+ 2-a\le a^d+(1-a)2^d.
+\]
+Indeed $a^d\ge1-d(1-a)$ and $2^d\ge1+d$. Take $d=2k-H$ for each term of $F(v,z)$. Multiply by $z^H$ and sum to obtain
+\[
+ (2-a)F(v,z)\le a^{2k}F(v,y)+(1-a)4^kF(v,z/2).
+\]
+The half-weight lemma yields
+\[
+ a F(v,z)<a^{2k}F(v,y).
+\]
+All exponents for $u$ are at most $2k-2$. In particular,
+\[
+ a^{2k} F(u,y)\le a F(u,z)\le a F(v,z)<a^{2k}F(v,y).
+\]
+Thus $u$ cannot win at $y$. This proves the assertion for all pairs of winners, including ties at either weight.
+
+The strict inequality is what is needed at a transition. As soon as the larger size occurs, no smaller size can occur strictly later. At positive weights strictly below the transition one may apply the same argument starting at that lower weight.
+
+\leantag{FoldDiluteMonotone.monotone\_support}
+\pp
+\sect{13 \quad TRANSITIONS}{A unique tie between adjacent ranks}
+Fix $r\ge1$. Choose $0<a<\gamma_r<b$ with $a$ interior to rank $r$ and $b$ interior to rank $r+1$. At $l=s_n(a)$ and $u=s_n(b)$ the ranks of all winners are respectively $r$ and $r+1$ for sufficiently large $n$. Fix an integer $B>b+2$. At $u$ the regime and (6) hold eventually, hence throughout $(0,u]$.
+
+\head{Existence.} By page 13, between $l$ and $u$ only ranks $r$ and $r+1$ can win. For either rank take the maximum of the finitely many polynomials belonging to its represented targets. Each family is nonempty by the endpoint tests. These two continuous functions have differences of opposite sign at $l$ and $u$. Their equality at some $\tau\in(l,u)$ gives two global winners, one of each rank.
+
+\head{Uniqueness.} At every smaller positive weight all winners have rank at most $r$ by comparison with the rank $r$ winner at $\tau$. At every larger weight they have rank at least $r+1$ by comparison with the other winner at $\tau$. Hence $\tau$ is the only simultaneous optimum, even on the entire positive axis.
+
+Take the largest of the finitely many required lengths for $1\le r\le K$. The weights are strictly ordered. Indeed a higher transition at a smaller weight contradicts the bound for smaller weights, and equality would give a third winning size. In each open interval the preceding lower bound and the following upper bound agree. The initial lower bound is page 3. This proves Theorem A.
+
+Finally $a<(n-1)\tau^2<b$. Taking $a,b$ arbitrarily close to $\gamma_r$ proves the convergence in Theorem B.
+
+\leantag{FoldDiluteSwitch.switch\_between \quad FoldDiluteSequence.finite\_segment}
+\pp
+\sect{14 \quad TRANSITIONS}{An error bound for the weight}
+Let $B$ be any integer greater than $\gamma_r+2$, and take $E,D$ as on page 5. Set $C_r=(r+1)^{r+1}D$. For every sufficiently large $n$ write $\tau=\tau_{n,r}$, $X=(n-1)\tau^2$. Then
+\[
+ \abs{X-\gamma_r}\le C_r\tau,\qquad
+ \boxed{\abs{\tau-s_n(\gamma_r)}\le C_r/(n-1).}
+\]
+In fact the first assertion holds for any transition of rank $r$ satisfying the regime and $X\ge1$. These requirements hold eventually, by page 14 and $\gamma_r>5$.
+
+At a transition both ranks occur. By (5) their two branch values lie in $[A(X)-D\tau,A(X)]$. In particular
+\[
+ \abs{f_{r+1}(X)-f_r(X)}\le D\tau .
+\]
+The factorizations on page 10 now apply. For $r=1$ the factor $(X+\gamma_1-4)/4$ is at least $1/4$. For $r\ge2$ the factor $X^r/(r+1)^{r+1}$ is at least $1/(r+1)^{r+1}$. These give the first assertion. Set $s=s_n(\gamma_r)$. Then
+\[
+ (n-1)\abs{\tau-s}(\tau+s)=\abs{X-\gamma_r}\le C_r\tau .
+\]
+Since $s,\tau>0$, division proves the second assertion and finishes Theorem B.
+
+\head{First transition.} For every $n\ge1\,429\,155$ the first transition agrees with the exact endpoint crossing in [2]. At its weight there are two winning vectors when $n$ is odd and three when $n$ is even. The number of distinct support sizes is two in either case.
+
+\leantag{FoldDiluteTheorem.effective\_rate \quad FoldDiluteFirst.first\_threshold}
+\pp
+\sect{15 \quad TRANSITIONS}{A numerical bracket with a proof}
+For every $n\ge7\cdot10^{26}+1$ the first two transitions exist and
+\[
+ \boxed{6.7499 < (n-1)\tau_{n,2}^2 < 6.7501.}
+\]
+Take $a=6.7499$, $b=6.7501$. At $a$ rank two exceeds every other branch by more than $10^{-4}$. At $b$ rank three has the same margin. For ranks one through four substitute directly. Later branches are below rank four by page 10. Both sample weights are below $10^{-13}$. With $B=7$, $E=16384$ and $D=536903692$, the regime, (6) and $Dz<10^{-4}$ follow. Apply (5) and page 14. The first transition is covered by page 15.
+
+\head{Other ranks.} The following rational test is useful when the endpoints $0<a<b$ are interior to successive ranks $r,r+1$. Set $B=\lfloor b\rfloor+1$. At each endpoint subtract from the leading branch the maximum of one and all competing branches of indices below $B$. Let $g$ be the smaller of the two differences. When $g>0$ every competitor is covered since the remaining tail is at most one. Put $m=n-1$. It suffices that
+\begin{align*}
+ m&\ge\max\{ b/(B-b),16E^2b\},\\
+ m&>\max\{ b(ED)^2,bD^2/g^2\}.
+\end{align*}
+These are exactly the regime, (6) and $D s_n(b)<g$ with denominators cleared. Thus $a<(n-1)\tau_{n,r}^2<b$. The script on page 18 applies these tests to the same endpoints as above and gives the smaller sufficient length
+$522\,327\,469\,384\,772\,829\,789\,152\,505$.
+Neither bound claims to be the first length with such a transition.
+
+\leantag{FoldDiluteExplicit.explicit\_second}
+\pp
+\sect{16 \quad FINITE CALCULATION}{Where short strips skip sizes}
+Here is a separate exact calculation for all positive weights through length eight. In each row the sizes occur in the listed order on open intervals. At each dividing weight both adjacent sizes occur. A number $c$ in the last column denotes the open interval $(c,c+1)$ for $10^{12}$ times that weight.
+\begin{center}
+\small
+\begin{tabular}{@{}rcl@{}}
+\toprule
+Length & Sizes & Dividing weights in trillionths\\
+\midrule
+2 & $2$ & none\\
+3 & $2,3$ & $855599677167$\\
+4 & $2,4$ & $695421901110$\\
+5 & $2,4,5$ & $687629194402,\ 730801065080$\\
+6 & $2,4,6$ & $648545322259,\ 697647328747$\\
+7 & $2,4,7$ & $643594252905,\ 686858944796$\\
+8 & $2,4,8$ & $610518518763,\ 685666939664$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Length four.} Only $E_4$ and $(2,2,2,2)$ can win. Their masses divided by $z^2$ are $2+3z^2$ and $4z^2+6z^4+z^6$. Their tie therefore solves $z^6+6z^4+z^2=2$. In particular the first size skipped at a short length is three.
+
+\head{Length eight.} The middle winner is $(2,0,6,0,0,6,0,2)$. Its normalized mass is
+\[
+ 4z^2+14z^4+12z^5+3z^6 .
+\]
+At $z=13/20$ it wins uniquely. At lengths five and seven there are two mirror-image winners throughout the middle open interval. The machine-readable table lists every vector, including such multiplicities.
+\pp
+\sect{17 \quad FINITE CALCULATION}{Checking the whole positive axis}
+The script \fref{checks/support\_switches.py} generates compositions by choosing breaks and takes the Cartesian product of possible spots. It then sums each ordered pair and records the histogram of $H$ for its target. Across lengths 2 through 8 there are $1\,140\,573$ pairs and $145\,077$ represented targets. Grouping equal normalized polynomials at each length leaves $3\,994$ polynomials in total.
+
+Four rational samples propose a list of winning polynomials in order. The difference of the later polynomial and its predecessor has exactly one change of sign in its nonzero coefficients, from negative to positive in ascending order. Dividing by the power at the first positive coefficient gives a strictly increasing function on the positive axis. Integer bisection brackets its sole root as on page 17.
+
+\head{Removing all other candidates.} Split the axis at both endpoints of every bracket and also at one. On each resulting interval select the proposed winner, or both neighboring polynomials inside a bracket. For every unselected polynomial $P$ find a selected $Q$ such that $Q-P$ is strictly positive throughout the interval at positive finite arguments.
+
+For finite endpoints $a/d,b/d$ substitute $z=(a+bu)/(d+du)$ and multiply by $(d+du)^{2n-2}$. For the last interval substitute $z=a/d+u$ and multiply by $d^{2n-2}$. Nonnegative coefficients with at least one positive prove strict positivity inside. At included positive finite endpoints check the corresponding endpoint signs. An already nonnegative, nonzero coefficient vector for $Q-P$ needs no substitution.
+
+All $23\,820$ competitor checks pass. The CSV contains the proposed list and the brackets. The script regenerates both and verifies the inequalities. The small diagrams and the numerical tests beyond the Lean example are supplementary computations.
+\pp
+\sect{18 \quad FORMALIZATION}{A route through the Lean proofs}
+The files are under \fref{lean/WordBases}. In this table prepend \fref{FoldDilute} to each module. The namespace ends in \fref{Spacing.Dilute}. We use $r$ for the branch index, so \fref{Wins n z r} requires exactly $r+1$ occupied sites for at least one winner. The predicate \fref{Only} quantifies over all winners.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Declaration & Purpose\\
+\midrule
+\fref{Flow} & \fref{estimate} & Backward induction\\
+\fref{Upper} & \fref{support\_bound} & Rankwise upper bound\\
+\fref{Lower} & \fref{support\_lower} & Rounded construction\\
+\fref{Sandwich} & \fref{sandwich}, \fref{gain} & Theorem C\\
+\fref{Limit} & \fref{joint\_limit} & Joint convergence\\
+\fref{Intervals} & \fref{zones} & Active intervals\\
+\fref{Supports} & \fref{support\_stable} & Support restriction\\
+\fref{Half} & \fref{half\_defect} & Half-weight bound\\
+\fref{Monotone} & \fref{monotone\_support} & No return\\
+\fref{Switch} & \fref{switch\_between} & Finite transition\\
+\fref{Sequence} & \fref{finite\_segment} & Theorem A\\
+\fref{Sequence} & \fref{Segment.interval\_iff} & Exact intervals\\
+\fref{First} & \fref{first\_threshold} & Agreement with [2]\\
+\fref{Explicit} & \fref{explicit\_second} & Page 16\\
+\fref{Theorem} & \fref{effective\_rate} & Theorem B\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 34 modules add 159 named theorems. The project entry imports \fref{FoldDiluteTheorem}. The audit includes a type check and an axiom report for each addition. Limits are real epsilon-delta or eventual integer statements. The weight estimate is an inequality with a specific constant.
+\pp
+\sect{19 \quad SCOPE}{What the results determine}
+Theorem A determines the support sizes of the earliest winners for a long strip. At a prescribed support size, positive digits and their positions may still vary. Theorem B bounds the error for each fixed rank separately. The constants deteriorate as the rank increases. Determining the transition diagram up to ranks comparable with the length remains open in this analysis.
+
+The input objects come from spotted tilings [1]. The focus here is the largest total weight of representations of a fixed sum vector. The endpoint result [2] supplies a sharp comparison among small supports and an exact first transition. The construction on page 8 uses repeated gaps related to those of [3]. Here $nz^2$ remains bounded in the limiting argument, while [3] studies growth in length at fixed positive weight.
+
+\head{Reproduction.} Use the pinned dependencies and run these commands in the indicated directories.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\fref{lean} & \fref{lake build}\\
+\fref{lean} & \fref{python -B replay.py --all}\\
+Project root & \fref{python -B checks/support\_switches.py}
+\end{tabular}
+\end{center}
+The last command verifies the table on page 17 and tests brackets about $\gamma_r$ for $2\le r\le32$ at radii $10^{-4}$ and $10^{-12}$. Its output is independent of the Lean proof. The offline reader uses integer comparisons and an independent enumeration test.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion manuscript, \emph{The first change of maximizer for sums of spotted tilings}.\par
+[3] Companion manuscript, \emph{Spacing and growth in sums of spotted tilings}.\par}
+\head{AI assistance.} AI assisted with conjecture formulation, proof development, formalization, computations and drafting. This anonymous review draft makes no claim of priority or independent peer review.
+\end{document}

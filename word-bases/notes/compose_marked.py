@@ -6,6 +6,32 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "support-switches": [
+        "Successive support sizes in sums of spotted tilings",
+        "SUPPORT SIZES",
+        [
+            "Overview",
+            "The finite statement",
+            "Two occupied sites",
+            "The transfer",
+            "Scalar bounds",
+            "The uniform estimate",
+            "One prescribed support",
+            "A rounded construction",
+            "The joint limit",
+            "The active branches",
+            "Which sizes can win",
+            "A comparison at half weight",
+            "One-sided monotonicity",
+            "Existence and uniqueness",
+            "Location and error",
+            "Effective brackets",
+            "Short strips",
+            "Checking the full axis",
+            "Formal verification",
+            "Scope and references"
+        ]
+    ],
     "sparse-ends": [
         "The first change of maximizer for sums of spotted tilings",
         "THE FIRST CHANGE",
@@ -97,7 +123,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem == 'sparse-ends'))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>最优向量有几格非零？ · 斑点铺砌</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#123b3b;--muted:#506962;--card:#fffefa;--line:#d6dfd6;--jade:#00685f;--pale:#dceee7;--amber:#a74317;--sand:#fbe5ca;--serif:Georgia,"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+button,select,input{font:inherit;font-variant-numeric:tabular-nums;color:inherit;min-width:0}
+body{font-variant-numeric:tabular-nums}
+a{color:var(--jade);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #de7528;outline-offset:3px}
+button,select,summary{cursor:pointer}
+button,select,input[type=text]{padding:6px 13px;background:var(--card);border:1px solid #afc6ba;border-radius:8px}
+button:hover{border-color:var(--jade);background:#f1f7ed}
+button[aria-pressed=true],.act{background:var(--jade);border-color:var(--jade);color:white}
+.act:hover{background:var(--ink)}
+input[type=range]{accent-color:var(--jade);width:100%;margin:0;cursor:ew-resize;display:block;min-height:32px}
+[hidden]{display:none!important}
+main,header,footer{width:min(1136px,93%);margin:auto}
+header,footer,nav,.brand,.row,.fields,.modes,.pills,.tiny,.head,.formula,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.row,.head,.tabs{justify-content:space-between}
+header{padding:21px 0 17px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font:700 14px/1.4 Georgia,serif;letter-spacing:.13em;gap:12px}
+.brand svg{width:52px;display:block}
+nav{gap:19px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.hero{padding:29px 0 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.3}
+h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;margin-top:8px}
+h2{font-size:25px}
+h3{font-size:20px}
+.hero p{color:#304e49;max-width:35em}
+.label{color:var(--amber);font:bold 12px/1.5 Georgia,serif;letter-spacing:.16em}
+.card{border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 25px #36503506;overflow:hidden}
+.tabs{padding:15px 25px;border-bottom:1px solid var(--line)}
+.modes{gap:6px}
+.modes button{padding:8px 19px}
+.modes button[aria-pressed=false]{border-color:transparent}
+.small,.tabs p,footer,.tiny{font-size:14px;color:var(--muted)}
+.body{display:grid;grid-template-columns:31% 1fr;min-height:424px}
+aside{background:#f1f4ed;border-right:1px solid var(--line);padding:27px 25px}
+.view{padding:27px 31px 24px;min-width:0}
+label,.title{display:block;font-weight:600;margin-bottom:9px}
+.pills{gap:5px}
+.pills button{padding:5px 0;min-width:29px;flex:1 0 29px}
+.fields{gap:8px;flex-wrap:nowrap}
+.fields input{flex:1 1 90px;width:100%}
+.fields button{flex:none}
+.rule{height:1px;background:var(--line);margin:21px 0}
+.block{margin:15px 0 18px}
+.tiny{justify-content:space-between;font:14px Georgia,serif}
+.bad{font-size:14px;color:#982b13;padding-top:6px}
+.bad:empty{display:none}
+.reading{font-family:var(--serif);color:var(--jade);font-size:20px;line-height:1.35}
+.big{font-size:50px;line-height:1;font-weight:500;margin-right:6px;letter-spacing:-.025em}
+.badge{display:inline-block;background:var(--sand);color:#873411;border-radius:99px;padding:4px 13px;font-size:14px;font-weight:600}
+.slab{display:flex;gap:7px;align-items:center;margin-top:15px}
+.cell{height:clamp(50px,5.3vw,70px);flex:1;max-width:109px;border-radius:9px;display:grid;place-items:center;color:white;background:var(--jade);font:600 30px/1 Georgia,serif;position:relative}
+.cell.blank{background:#f1f2eb;color:#7b8e82;font-size:20px;border:1px dashed #c5d1c3}
+#vectors{margin:19px 0 11px}
+#track{display:flex;gap:8px;align-items:stretch;margin:12px 0}
+.phase{flex:1;line-height:1.45;padding:8px 5px;text-align:center;border-color:var(--line);font-size:14px}
+.phase b{display:block;font:600 23px var(--serif)}
+.phase.on{background:var(--pale);color:#004f46;border:1px solid var(--jade)}
+.phase.on b:before{content:"● ";font:14px sans-serif}
+#cuts{display:grid;gap:6px}
+.cut{display:flex;border-top:1px dotted var(--line);padding-top:5px;align-items:center;gap:6px 12px;font-size:14px;flex-wrap:wrap}
+.cut span{flex:1;min-width:min(100%,269px)}
+.cut button{font-size:13px;padding:4px 10px}
+#zRead,#xRead,.data{font-family:Georgia,"Microsoft YaHei",serif}
+#zRead,#xRead{font-size:16px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:20px 0;gap:19px}
+.info{padding:24px 26px}
+.info p{margin-top:10px}
+.info h3,.estimate h3{margin:6px 0 10px}
+.operator{font:20px/1.6 var(--serif);color:var(--jade);margin-top:9px}
+#jumps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#jumps button{font-size:14px}
+#bars{display:grid;gap:5px;margin:16px 0 12px}
+.bar{display:grid;align-items:center;grid-template-columns:58px 1fr 60px;gap:6px;font-size:14px;padding:2px 4px}
+.bar div{height:14px;background:#edf1eb;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#96b9ad}
+.bar strong{text-align:right;font:16px Georgia,serif}
+.bar.lead{font-weight:700;color:var(--amber)}
+.bar.lead i{background:var(--amber)}
+.estimate{padding:26px;margin:20px 0}
+.settings{align-items:center;gap:8px;display:flex;flex-wrap:wrap}
+.settings label{font-size:14px;margin:0}
+.settings select{padding:5px 8px}
+.bound{margin:17px 0 9px;background:#eff4ed;border-radius:10px;padding:15px 18px}
+#bound{font:600 20px/1.5 Georgia,serif;word-break:break-all;color:var(--jade)}
+#bracket{font:18px/1.6 var(--serif);color:var(--ink)}
+footer{padding:0 0 32px;font-size:14px}
+footer nav{gap:7px 15px}
+@media(max-width:940px){
+ .body{grid-template-columns:32% 1fr}
+ aside,.view,.info,.estimate{padding:20px}
+ nav{gap:13px}
+ .pills button{flex-basis:38px}
+}
+@media(max-width:760px){
+ .hero,.below,.body{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:20px 0;gap:12px}
+ .hero p{max-width:none;font-size:15px}
+ .body{min-height:auto}
+ aside{border:0;border-bottom:1px solid var(--line)}
+ .tabs{padding:13px 16px;gap:7px}
+ .modes{width:100%}
+ .modes button{flex:auto;font-size:15px;padding:8px 6px}
+ .pills button{flex-basis:29px}
+ .tabs p{font-size:13px}
+ .slab{gap:4px}
+ .cell{font-size:24px;height:52px}
+ #vectors{margin:12px 0 8px}
+ .big{font-size:40px}
+ .below{margin:14px 0;gap:13px}
+ .rule{margin:14px 0}
+ aside,.view,.info,.estimate{padding:17px}
+ .phase{font-size:13px}
+ .phase b{font-size:20px}
+ .estimate{margin:14px 0}
+ .block{margin:8px 0 11px}
+}
+@media(max-width:370px){
+ .slab{gap:3px}
+ aside,.view,.info,.estimate{padding:13px}
+ .cell{font-size:21px;height:45px}
+ .pills button{flex-basis:27px}
+ .phase{font-size:12px;padding:6px 2px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 52 21" aria-hidden="true"><path stroke="#00685f" stroke-width="1.5" d="M5 5h42M5 16h42"/><g fill="#00685f"><circle cx="5" cy="5" r="4"/><circle cx="47" cy="5" r="4"/></g><g fill="#a44317"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><circle cx="33" cy="16" r="4"/><circle cx="47" cy="16" r="4"/></g></svg>WORD BASES</div>
+ <nav aria-label="材料"><a href="ends.html">第一次换位</a><a href="notes/support-switches.md">中文说明</a><a href="output/pdf/support-switches.pdf">论文 PDF ↗</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div><div class="label">SPOTTED TILINGS　/　14</div><h1>最优向量有几格非零？</h1></div>
+  <p>两条纸带各自切段，每段选一格写上段长，其他格填零。把两行相加，相同结果的权重加在一起。每种排法贡献 <i>z</i><sup>H</sup>，其中 <i>H</i> 是两行总段数。改变 <i>z</i>，哪些结果会赢？</p>
+ </div>
+ <noscript>试算需启用本地 JavaScript。完整结果见论文和中文说明。</noscript>
+ <section class="card" aria-label="比较非零格数">
+  <div class="tabs">
+   <div class="modes" role="group" aria-label="选择模型">
+    <button id="short" aria-pressed="true" aria-controls="finite">短纸带 · 精确解</button>
+    <button id="long" aria-pressed="false" aria-controls="limit">长纸带 · 极限</button>
+   </div>
+   <p id="method">有序对穷举　/　整数多项式区间验证</p>
+  </div>
+  <div class="body" id="finite">
+   <aside>
+    <div class="title" id="nLabel">纸带长度 n</div>
+    <div class="pills" id="lengths" role="group" aria-labelledby="nLabel"></div>
+    <div class="rule"></div>
+    <label for="z">权重 z　<span class="small">正小数或分数</span></label>
+    <div class="fields"><input type="text" autocomplete="off" spellcheck="false" id="z" maxlength="65" value="0.65" aria-describedby="zError"><button class="act" id="go">计算</button></div>
+    <p class="bad" id="zError" role="alert"></p>
+    <div class="block"><input type="range" id="zRange" min="1" max="1000" step="1" value="650" aria-label="快速选择权重，千分之一至一"><div class="tiny"><span>0.001</span><span id="zExtra"></span><span>1</span></div></div>
+    <p id="shortNote" class="small"></p>
+    <div class="rule"></div>
+    <p class="small">分界两侧的按钮可切换到相差万亿分之一的两个权重。恰在分界时，相邻两组向量同时最优。</p>
+   </aside>
+   <div class="view">
+    <div aria-live="polite" aria-atomic="true">
+     <div class="head"><div class="reading"><span id="support" class="big"></span> 个非零格</div><span class="badge" id="ties"></span></div>
+     <div id="vectors"></div>
+     <div class="small" id="zRead"></div>
+    </div>
+    <div class="rule"></div>
+    <div class="row"><h3>按权重从小到大</h3><span class="small">点选区间试算</span></div>
+    <div id="track"></div>
+    <div id="cuts"></div>
+   </div>
+  </div>
+  <div class="body" id="limit" hidden>
+   <aside>
+    <label for="x">缩放长度 X = (n − 1) z²</label>
+    <div class="fields"><input type="text" autocomplete="off" spellcheck="false" id="x" maxlength="65" value="27/4" aria-describedby="xError"><button class="act" id="applyX">比较</button></div>
+    <p class="bad" id="xError" role="alert"></p>
+    <div class="block"><input type="range" id="xRange" min="0" max="2500" step="1" value="675" aria-label="快速选择缩放长度，零至二十五"><div class="tiny"><span>0</span><span>25</span></div></div>
+    <div class="title">精确跳到极限分界</div>
+    <div id="jumps"></div>
+    <div class="rule"></div>
+    <p class="small">先固定 X，再让 n 趋于无穷、z 趋于零。在分界上，有限长度的最优解最终只可能有相邻的两种格数，具体的并列权重仍需单独求解。</p>
+   </aside>
+   <div class="view">
+    <div aria-live="polite">
+     <div class="head"><div class="reading"><span id="limSupport" class="big"></span> 个非零格</div><span class="badge" id="limTies"></span></div>
+     <p class="small" id="xRead"></p>
+    </div>
+    <div id="bars" aria-label="各分支除以最大值"></div>
+    <p class="small">高度按最高分支归一化。显示百分比经过舍入，获胜标记按精确值给出。X ≤ 25 时，未列的分支都低于最大值。</p>
+   </div>
+  </div>
+ </section>
+ <div class="below">
+  <section class="card info">
+   <div class="label">01　/　FINITE</div>
+   <h3>短纸带可以跳级</h3>
+   <p>长度 8 先后出现 2、4、8 格。程序从 1,140,573 个有序对算出长度 2 至 8 的全部多项式，逐段证明每个落选者都严格落后。图中只列出曾经获胜的向量。</p>
+   <p class="small"><a href="evidence/support-switches.csv">完整表格</a>　<a href="checks/support_switches.py">整数验证程序</a>　计算结果单独核验。</p>
+  </section>
+  <section class="card info">
+   <div class="label">02　/　LIMIT</div>
+   <h3>固定前几级，足够长就逐级出现</h3>
+   <p>把最大总权重除以 z²。它的极限是下列分支的最大值，分支编号 r 对应 r + 1 个非零格。</p>
+   <div class="operator">2 + X　与　(X / r)<sup>r</sup>　<span class="small">r ≥ 2</span></div>
+   <p class="small">首个分界是 2 + 2√3。之后的分界是 (r + 1)<sup>r+1</sup> / r<sup>r</sup>。<a href="lean/WordBases/FoldDiluteSequence.lean">Lean 证明</a></p>
+  </section>
+ </div>
+ <section class="card estimate">
+  <div class="head">
+   <div><div class="label">03　/　FINITE GUARANTEE</div><h3>多长能保证分界在指定范围内？</h3></div>
+   <div class="settings">
+    <label for="rank">第几次换位</label><select id="rank"></select>
+    <label for="radius">半径</label><select id="radius"><option value="10000">10⁻⁴</option><option value="1000000000000">10⁻¹²</option></select>
+   </div>
+  </div>
+  <p id="claim"></p>
+  <div class="bound" aria-live="polite"><div class="small">充分长度 n ≥</div><p id="bound"></p><p id="bracket"></p></div>
+  <p class="small">由两侧分支的差值和统一误差界得到。这个数可能远大于实际所需的最小长度。这里用整数运算计算，<a href="lean/WordBases/FoldDiluteExplicit.lean">Lean 中的数值示例</a>对 3 到 4 格给出较宽松的 7 × 10²⁶ + 1。</p>
+ </section>
+</main>
+<footer><span>匿名审阅稿 · AI 辅助范围见文末</span><nav aria-label="证明源码"><a href="lean/WordBases/FoldDiluteSandwich.lean">总量估计</a><a href="lean/WordBases/FoldDiluteMonotone.lean">格数单调性</a><a href="lean/WordBases/FoldDiluteTheorem.lean">误差界</a><a href="notes/REPLICATION.md">复算说明</a></nav></footer>
+<script>
+'use strict';
+const CSV=`n,phase,support,vectors,coefficients_from_h2,next_lower_in_trillionths,next_upper_in_trillionths
+2,1,2,2 2,2 0 1,,
+3,1,2,3 0 3,2 0 2 0 0,855599677167,855599677168
+3,2,3,2 2 2,0 0 4 0 1,,
+4,1,2,4 0 0 4,2 0 3 0 0 0 0,695421901110,695421901111
+4,2,4,2 2 2 2,0 0 4 0 6 0 1,,
+5,1,2,5 0 0 0 5,2 0 4 0 0 0 0 0 0,687629194402,687629194403
+5,2,4,2 2 3 0 3|3 0 3 2 2,0 0 4 0 8 0 2 0 0,730801065080,730801065081
+5,3,5,2 2 2 2 2,0 0 0 0 12 0 8 0 1,,
+6,1,2,6 0 0 0 0 6,2 0 5 0 0 0 0 0 0 0 0,648545322259,648545322260
+6,2,4,3 0 3 3 0 3,0 0 4 0 12 0 4 0 0 0 0,697647328747,697647328748
+6,3,6,2 2 2 2 2 2,0 0 0 0 8 0 24 0 10 0 1,,
+7,1,2,7 0 0 0 0 0 7,2 0 6 0 0 0 0 0 0 0 0 0 0,643594252905,643594252906
+7,2,4,3 0 3 4 0 0 4|4 0 0 4 3 0 3,0 0 4 0 14 0 6 0 0 0 0 0 0,686858944796,686858944797
+7,3,7,2 2 2 2 2 2 2,0 0 0 0 0 0 32 0 40 0 12 0 1,,
+8,1,2,8 0 0 0 0 0 0 8,2 0 7 0 0 0 0 0 0 0 0 0 0 0 0,610518518763,610518518764
+8,2,4,2 0 6 0 0 6 0 2,0 0 4 0 14 12 3 0 0 0 0 0 0 0 0,685666939664,685666939665
+8,3,8,2 2 2 2 2 2 2 2,0 0 0 0 0 0 16 0 80 0 60 0 14 0 1,,`;
+const $=id=>document.getElementById(id);
+const grid=10n**12n;
+const data={};
+for (const line of CSV.trim().split('\n').slice(1)){
+ const [n,i,k,vs,cs,a,b]=line.split(',');
+ (data[n]??=[]).push({n:+n,i:+i,k:+k,vs:vs.split('|').map(v=>v.split(' ').map(Number)),cs:cs.split(' ').map(BigInt),a:a?BigInt(a):null,b:b?BigInt(b):null});
+}
+function node(tag,cls,content){
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ if(content!==undefined)e.textContent=content;
+ return e;
+}
+function btn(parent,label,callback,cls){
+ const el=node('button',cls,label);
+ el.type='button';
+ el.addEventListener('click',callback);
+ parent.append(el);
+ return el;
+}
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a<0n?-a:a};
+function Q(a,b=1n){
+ if(b<=0n)throw new Error('分母需要大于零。');
+ const g=gcd(a,b);
+ return [a/g,b/g];
+}
+function readQ(str){
+ const s=str.trim();
+ if(/^\d{1,32}\/\d{1,32}$/.test(s))return Q(...s.split('/').map(BigInt));
+ if(/^(?:\d{1,32}(?:\.\d{1,32})?|\.\d{1,32})$/.test(s)){
+  const [x,t='']=s.split('.');
+  return Q(BigInt(x+t),10n**BigInt(t.length));
+ }
+ throw new Error('请输入整数、小数或分数，每部分至多 32 位。');
+}
+const fmt=([a,b])=>String(a)+(b===1n?'':'/'+String(b));
+const cmp=([a,b],[c,d])=>a*d-c*b;
+const diff=([a,b],[c,d])=>Q(a*d-b*c,b*d);
+const ratio=([a,b])=>Number(a*10n**14n/b)/1e14;
+const dec=a=>String(a/grid)+'.'+String(a%grid).padStart(12,'0');
+const center=(x,y)=>y===null?'1':dec(((x??0n)+y)/2n);
+function mass(cs,[a,b]){
+ let v=0n,d=1n;
+ for(let j=cs.length-1;j>=0;--j){v=v*a+cs[j]*d;d*=b}
+ return v;
+}
+function phase(n,z){
+ const scores=data[n].map(row=>mass(row.cs,z)),top=scores.reduce((a,b)=>a>b?a:b);
+ return data[n].filter((r,j)=>scores[j]===top);
+}
+let len=8,weight=Q(13n,20n);
+function showShort(){
+ const w=phase(len,weight),all=data[len],v=w.flatMap(r=>r.vs);
+ $('zError').textContent='';
+ $('z').removeAttribute('aria-invalid');
+ $('zRange').value=String(Math.max(1,Math.min(1000,Math.round(ratio(weight)*1000))));
+ $('zExtra').textContent=weight[0]*1000n<weight[1]||weight[0]>weight[1]?'已超出滑块范围':'';
+ for(const b of $('lengths').children)b.setAttribute('aria-pressed',Number(b.textContent)===len);
+ $('ties').textContent=v.length===1?'唯一最优':v.length+' 种并列';
+ $('support').textContent=w.map(r=>r.k).join(' 或 ');
+ $('vectors').replaceChildren();
+ for(const line of v){
+  const slab=node('div','slab');
+  slab.setAttribute('role','img');
+  slab.setAttribute('aria-label','和向量 '+line.join('，'));
+  for(const x of line)slab.append(node('div',x?'cell':'cell blank',x));
+  $('vectors').append(slab);
+ }
+ $('zRead').textContent='n = '+len+'　·　z = '+fmt(weight)+'　·　每个向量的数字之和为 '+2*len;
+ $('shortNote').textContent=({2:'长度 2 的两个端点正好就是全 2 向量，任意正权重都独占。',3:'在长度 3，分界恰好是 √(√3 − 1)。这里首次出现输给端点的全 2 向量。',4:'长度 4 的任意正权重都无法让三格非零的向量最优。',5:'中间一段始终有一对镜像向量并列，都是四格非零。',6:'长度 6 的中间一段只有一种结果，两个相同的三格图样相接。',7:'中间一段的两个获胜向量互为镜像。第二次换位后七格全满。',8:'试着把滑块从左拖到右。短短一段四格非零的区间之后，八格会同时填满。'})[len];
+ $('track').replaceChildren();
+ $('cuts').replaceChildren();
+ all.forEach((r,i)=>{
+  const go=()=>applyZ(center(i?all[i-1].b:null,r.a));
+  const t=btn($('track'),'',go,'phase'+(w.includes(r)?' on':''));
+  t.append(node('b',null,r.k+' 格'),node('span',null,all.length===1?'全区间':(i?'分界 '+i+' 后':'首次换位前')));
+  t.setAttribute('aria-pressed',w.includes(r));
+  if(r.a!==null){
+   const cut=node('div','cut');
+   cut.append(node('span','data','分界 '+(i+1)+' ∈ ('+dec(r.a)+', '+dec(r.b)+')'));
+   for(const [val,title] of [[r.a,'左侧'],[r.b,'右侧']]){
+    const b=btn(cut,title,()=>applyZ(dec(val)));
+    b.setAttribute('aria-label','分界 '+(i+1)+' 的'+title);
+   }
+   $('cuts').append(cut);
+  }
+ });
+}
+function applyZ(str){
+ $('z').value=str;
+ try{
+  const z=readQ(str);
+  if(z[0]===0n)throw new Error('权重需要大于零。');
+  weight=z;
+  showShort();
+ }catch(e){$('zError').textContent=e.message+' 保留上次结果。';$('z').setAttribute('aria-invalid','true')}
+}
+function bind(id,go,action){
+ $(go).onclick=()=>action($(id).value);
+ $(id).addEventListener('keydown',e=>{if(e.key==='Enter')action($(id).value)});
+}
+bind('z','go',applyZ);
+for(let n=2;n<=8;++n)btn($('lengths'),n,()=>{len=n;$('z').value=fmt(weight);showShort()});
+$('zRange').oninput=e=>applyZ(String(+e.target.value/1000));
+function branch([a,b],i){
+ const k=BigInt(i);
+ return i===1?[2n*b+a,b]:[a**k,(b*k)**k];
+}
+function junction(r){
+ const k=BigInt(r);
+ return Q((k+1n)**(k+1n),k**k);
+}
+function leading(x){
+ const scores=Array.from({length:10},(_,i)=>branch(x,i+1));
+ const top=scores.reduce((a,b)=>cmp(a,b)>0n?a:b);
+ return {active:scores.flatMap((v,i)=>cmp(v,top)===0n?[i+1]:[]),
+         portions:scores.map(([a,b])=>ratio([a*top[1],b*top[0]]))};
+}
+function showLimit(s){
+ $('x').value=s;
+ let active,portions,desc,v;
+ try{
+  if(s==='2+2√3'){
+   v=2+2*Math.sqrt(3);
+   desc=s;
+   active=[1,2];
+   portions=Array.from({length:10},(_,i)=>i<2?1:(v/(i+1))**(i+1)/(2+v));
+  }else{
+   const x=readQ(s);
+   if(x[0]>25n*x[1])throw new Error('缩放长度需在 0 和 25 之间。');
+   ({active,portions}=leading(x));
+   desc=fmt(x);v=ratio(x);
+  }
+ }catch(e){$('xError').textContent=e.message+' 保留上次结果。';$('x').setAttribute('aria-invalid','true');return}
+ $('xError').textContent='';$('x').removeAttribute('aria-invalid');
+ $('xRange').value=String(Math.round(v*100));
+ $('limSupport').textContent=active.map(i=>i+1).join(' 或 ');
+ $('limTies').textContent=active.length===1?'单一最高分支':'两个分支相交';
+ $('xRead').textContent='X = '+desc+'　·　各分支相对高度';
+ $('bars').replaceChildren();
+ portions.forEach((f,i)=>{
+  const item=node('div','bar'+(active.includes(i+1)?' lead':''));
+  const t=node('div'),m=node('i');
+  m.style.width=f*100+'%';t.append(m);
+  item.append(node('span',null,(i+2)+' 格'+(active.includes(i+1)?' ●':'')),t,node('strong',null,(100*f).toFixed(2)+'%'));
+  $('bars').append(item);
+ });
+ for(const b of $('jumps').children)b.setAttribute('aria-pressed',active.length===2&&active[0]===+b.dataset.r);
+}
+bind('x','applyX',showLimit);
+$('xRange').oninput=e=>showLimit(String(+e.target.value/100));
+for(let r=1;r<=8;++r){
+ const s=r===1?'2+2√3':fmt(junction(r));
+ const b=btn($('jumps'),(r+1)+' → '+(r+2)+' 格',()=>showLimit(s));
+ b.dataset.r=r;b.title=s;
+}
+function mode(long){
+ $('short').setAttribute('aria-pressed',!long);$('long').setAttribute('aria-pressed',long);
+ $('finite').hidden=long;$('limit').hidden=!long;
+ $('method').textContent=long?'联合极限　/　Lean 已证明分支公式':'有序对穷举　/　整数多项式区间验证';
+}
+$('long').onclick=()=>mode(true);
+$('short').onclick=()=>mode(false);
+function gap(x,r,B){
+ let second=Q(1n);
+ for(let i=1;i<Number(B);++i)if(i!==r){
+  const h=branch(x,i);
+  if(cmp(h,second)>0n)second=h;
+ }
+ const [a,b]=branch(x,r);
+ return [a*second[1]-b*second[0],b*second[1]];
+}
+function cert(r,den){
+ const c=junction(r),a=diff(c,Q(1n,den)),b=diff(c,Q(-1n,den));
+ const [f,g]=b,B=f/g+1n,E=4n**B,D=2n*(E*E+E+6n);
+ const u=gap(a,r,B),v=gap(b,r+1,B),[h,k]=cmp(u,v)<0n?u:v;
+ if(h<=0n)throw new Error('分支间距不足');
+ const n=1n+[(B*g-1n)/(B*g-f),(f*(4n*E)**2n+g-1n)/g,
+    f*(E*D)**2n/g+1n,f*(D*k)**2n/(g*h*h)+1n].reduce((x,y)=>x>y?x:y);
+ return {a,b,n};
+}
+function update(){
+ const r=+$('rank').value,den=BigInt($('radius').value),{a,b,n}=cert(r,den);
+ $('claim').textContent='对每个达到下界的整数长度，从 '+(r+1)+' 格换到 '+(r+2)+' 格的正分界权重 τ 唯一，并且满足下列范围。';
+ $('bound').textContent=String(n);
+ $('bracket').textContent=fmt(a)+' < (n − 1) τ² < '+fmt(b);
+}
+for(let r=2;r<=32;++r)$('rank').append(new Option('第 '+r+' 次',String(r)));
+$('rank').onchange=$('radius').onchange=update;
+showShort();showLimit('27/4');update();
+</script>
+</body>
+</html>

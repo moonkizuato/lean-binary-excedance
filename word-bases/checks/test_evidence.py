@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),2309)
+        self.assertEqual(len(checks),2468)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  604 modules','OK  3900 named theorems','WordBases: 3065 theorem roots',
-                     'Export verified: 3900 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  638 modules','OK  4059 named theorems','WordBases: 3224 theorem roots',
+                     'Export verified: 4059 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,8 +1815,10 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),1114)
-        self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in names),886)
+        self.assertEqual(len(names),1273)
+        prior=[n for n in names if not n.startswith(p+'Collision.Spacing.Dilute.')]
+        self.assertEqual(len(prior),1114)
+        self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in prior),886)
         self.assertEqual(len(set(names)),len(names))
         self.assertIn('public import WordBases.ShiftThreshold',self.text('lean/WordBases.lean'))
         for short in ('window','arrival_iff','first_list','first_count','count','single_all','single_one',
@@ -1828,7 +1830,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  3900 named theorems: 3286 public, 614 private.',log)
+        self.assertIn('OK  4059 named theorems: 3445 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2026,7 +2028,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',750,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',909,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2035,8 +2037,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  3900 named theorems: 3286 public, 614 private.',log)
-        self.assertIn('WordBases: 3065 theorem roots',log)
+        self.assertIn('OK  4059 named theorems: 3445 public, 614 private.',log)
+        self.assertIn('WordBases: 3224 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2432,7 +2434,9 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(565,565))
+        self.assertEqual((len(checks),len(set(checks))),(724,724))
+        checks=[n for n in checks if not n.startswith(ns+'Dilute.')]
+        self.assertEqual(len(checks),565)
         tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
         self.assertEqual(len(tilt),337)
         earlier=[n for n in tilt if not n.startswith(ns+'FiniteTilt.')]
@@ -2854,6 +2858,201 @@ class SparseEndsProofs(unittest.TestCase):
         page=self.read('ends.html')
         for k in ['Transition','Classification','Cutoff','Window','Examples']:
             self.assertIn(f'FoldEnds{k}.lean',page)
+
+class SupportSwitches(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    @classmethod
+    def setUpClass(cls):
+        import support_switches as t
+        cls.t=t
+
+    def test_homogeneous_score(self):
+        t=self.t
+        for p in [(0,0,4,0,6,0,1),(2,0,0,1),(-2,1,-1),(1,)]:
+            for a,b in [(0,1),(9,7),(2,2),(371,999)]:
+                self.assertEqual(t.score(p,a,b),
+                    sum(c*a**j*b**(len(p)-1-j) for j,c in enumerate(p)))
+
+    def test_interval_transforms(self):
+        t=self.t
+        p=(-7,9,4,0,-3)
+        for a,b in [(0,4),(7,15),(8,None)]:
+            q=t.transform(p,a,b,5)
+            for x in range(6):
+                A,D=(a+5*x,5) if b is None else (a+b*x,5*(1+x))
+                self.assertEqual(t.score(q,x,1),t.score(p,A,D))
+
+    def test_strict_endpoints(self):
+        t=self.t
+        self.assertTrue(t.positive((0,1),0,1,1))
+        self.assertTrue(t.positive((-1,1),2,None,1))
+        self.assertFalse(t.positive((0,0),0,None))
+        self.assertFalse(t.positive((1,-1),0,1,1))
+        self.assertFalse(t.positive((-1,1),1,None,1))
+        self.assertFalse(t.positive((1,-4,3),0,1,1))
+        with self.assertRaises(ValueError):
+            t.transform([1],1,1,4)
+
+    def test_isolated_cells(self):
+        t=self.t
+        self.assertEqual(t.isolate((2,0,3,0,0,0,0),(0,0,4,0,6,0,1)),
+                         (695421901110,695421901111))
+        for p in [(2,0,3),(0,4,-1),(0,4,0)]:
+            with self.assertRaises(ValueError):
+                t.isolate((2,0,0),p)
+
+    def test_skipped_size(self):
+        t=self.t
+        count,f=t.small(4)
+        self.assertEqual((count,len(f)),(441,32))
+        c,x,_=t.diagram(f)
+        self.assertEqual([f[h] for h in c],[[(4,0,0,4)],[(2,2,2,2)]])
+        self.assertEqual(len(x),1)
+
+    def test_mirror_interval(self):
+        t=self.t
+        _,f=t.small(5)
+        c,x,_=t.diagram(f)
+        self.assertEqual(len(x),2)
+        self.assertEqual(set(f[c[1]]),{(2,2,3,0,3),(3,0,3,2,2)})
+        self.assertEqual(c[1],max(f,key=lambda p:t.score(p,7,10)))
+
+    def test_samples_need_certificate(self):
+        t=self.t
+        # A hidden middle winner between the 0.1 and 0.66 samples.
+        f={(1,0,0):[],(0,6,0):[],(0,0,17):[]}
+        with self.assertRaisesRegex(ValueError,'uncertified competitor'):
+            t.diagram(f)
+
+    def test_switch_table(self):
+        t=self.t
+        import csv
+        rows=list(csv.DictReader(self.read('evidence/support-switches.csv').splitlines()))
+        self.assertEqual(len(rows),17)
+        self.assertEqual(sum(bool(r['next_lower_in_trillionths']) for r in rows),10)
+        for r in rows:
+            n=int(r['n'])
+            self.assertEqual(len(r['coefficients_from_h2'].split()),2*n-1)
+            for w in r['vectors'].split('|'):
+                v=list(map(int,w.split()))
+                self.assertEqual((len(v),sum(v),sum(x>0 for x in v)),(n,2*n,int(r['support'])))
+        self.assertIn(self.read('evidence/support-switches.csv').strip(),self.read('switches.html'))
+
+    def test_limit_ties(self):
+        t=self.t
+        self.assertEqual(t.leaders(0),(1,))
+        self.assertEqual(t.leaders(5),(1,))
+        self.assertEqual(t.leaders(t.Q(11,2)),(2,))
+        for r in range(2,15):
+            x=t.junction(r)
+            self.assertEqual(t.leaders(x),(r,r+1))
+            self.assertLess(t.junction(r),t.junction(r+1))
+
+    def test_rank_exchange(self):
+        t=self.t
+        for r in range(2,14):
+            for x in [t.Q(1,7),t.Q(11,3),t.Q(37),t.junction(r)]:
+                self.assertEqual(t.branch(x,r+1)-t.branch(x,r),x**r*(x-t.junction(r))/(r+1)**(r+1))
+
+    def test_grid_margins(self):
+        t=self.t
+        a,b,B,g=t.endpoints(2,t.RADIUS)
+        self.assertEqual((a,b,B),(t.Q(67499,10000),t.Q(67501,10000),7))
+        self.assertGreater(g,t.RADIUS)
+        self.assertEqual(t.constants(7),(16384,536903692))
+        self.assertEqual(t.validate(2,t.RADIUS,7*10**26+1),(a,b))
+
+    def test_bound_is_sufficient(self):
+        t=self.t
+        self.assertEqual(t.sufficient(2),522327469384772829789152505)
+        for r in [2,3,8,16,32]:
+            for radius in [t.RADIUS,t.Q(1,10**12)]:
+                n=t.sufficient(r,radius)
+                self.assertEqual(t.validate(r,radius,n),t.validate(r,radius,n+10))
+                with self.assertRaises(ValueError):
+                    t.validate(r,radius,n-1)
+
+    def test_reject_bad_parameters(self):
+        t=self.t
+        for f,args in [(t.small,(1,)),(t.small,(9,)),(t.branch,(4,0)),(t.junction,(1,)),
+                       (t.leaders,(-1,)),(t.endpoints,(2,0)),(t.endpoints,(2,2)),
+                       (t.pattern,(4,2)),(t.witness,(100,3,t.Q(1,10))),
+                       (t.validate,(2,t.RADIUS,1))]:
+            with self.assertRaises(ValueError):
+                f(*args)
+
+    def test_integer_rounding(self):
+        t=self.t
+        for r in range(2,12):
+            for n in range(r*r+1,r*r+1+2*r):
+                k,d,p,v=t.pattern(n,r)
+                self.assertEqual(p[1:],tuple(n-1-i*k for i in reversed(range(r))))
+                self.assertEqual(v,(d,d+k+1)+(2*k,)*(r-2)+(k+1,))
+                self.assertLessEqual(d,k)
+                self.assertEqual(len(set(p)),r+1)
+
+    def test_credit_by_count(self):
+        t=self.t
+        for n in [5,6,7]:
+            _,f=t.small(n)
+            k,d,p,w=t.pattern(n,2)
+            v=tuple(dict(zip(p,w)).get(i,0) for i in range(n))
+            c,= [c for c,vs in f.items() if v in vs]
+            self.assertGreaterEqual(c[3],2*k)
+            self.assertGreaterEqual(c[4],(d-1)*k)
+
+    def test_growth_comparison(self):
+        t=self.t
+        for j in range(1,10):
+            x=t.Q(j,10)
+            for h in range(2,13):
+                self.assertLessEqual((2-x)*x**h, x**12+(1-x)*2**12*(x/2)**h)
+
+    def test_switch_theorems(self):
+        paths=sorted((v.ROOT/'lean/WordBases').glob('FoldDilute*.lean'))
+        self.assertEqual(len(paths),34)
+        prefix='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.Dilute.'
+        names=set()
+        for p in paths:
+            src=p.read_text('utf8')
+            self.assertIn('namespace '+prefix[:-1],src)
+            names.update(prefix+t for t in re.findall(r'^theorem +(\S+)',src,re.M))
+        self.assertEqual(len(names),159)
+        audit=self.read('lean/Audit.lean').splitlines()
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in audit if s.startswith(tag+prefix)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['sandwich','gain','zones','support_stable','joint_limit','half_defect',
+                     'monotone_support','switch_between','finite_segment','Segment.interval_iff',
+                     'explicit_second','first_threshold','effective_rate']:
+            self.assertIn(prefix+name,names)
+        self.assertIn('public import WordBases.FoldDiluteTheorem',self.read('lean/WordBases.lean'))
+
+    def test_switch_reader(self):
+        ui=json.loads(self.read('evidence/switches-browser.json'))
+        self.assertTrue(ui['offline'])
+        self.assertEqual(ui['protocol'],'file:')
+        self.assertEqual(ui['errors']+ui['requests'],[])
+        self.assertEqual([ui[k] for k in ['pairs','vectors','csvRows','weights','edges','samples',
+                         'guarantees','links']],[1140573,145077,17,8400,20,2501,62,11])
+        self.assertGreaterEqual(len(ui['sizes']),16)
+
+    def test_switch_log(self):
+        log=self.read('evidence/support-switches.log')
+        for line in ['comparisons = 23820','cuts = 10','pairs = 1140573','polynomials = 3994',
+                     'vectors = 145077','62 brackets, 527 rounded witnesses',
+                     'Exact monomial checks = 3321','Finite diagram verified for all z > 0']:
+            self.assertIn(line,log)
+
+    def test_switch_paper(self):
+        self.assertTrue((v.ROOT/'output/pdf/support-switches.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/support-switches.md']:
+            for label in ['support-switches.pdf','switches.html','support_switches.py']:
+                self.assertIn(label,self.read(f))
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

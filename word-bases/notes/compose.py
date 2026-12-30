@@ -88,6 +88,7 @@ def math_text_maps(reader,writer, *, small_symbols=False):
         # mapping stable for the older review copies.
         glyphs["CMSY10"].update({48:"′",62:"⊤",94:"∧",107:"‖",112:"√"})
         glyphs["CMSY8"]=glyphs["CMSY10"]
+        glyphs["CMEX10"][112]="√"
     for page in reader.pages:
         for item in page["/Resources"]["/Font"].values():
             font=item.get_object()
