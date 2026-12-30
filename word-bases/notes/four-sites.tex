@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=30mm,outer=30mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Four-site maximizers in sums of spotted tilings},pdfauthor={},
+  pdfsubject={Exact maximizers and the second change of support size}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.53}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\leantag}[1]{\par{\small\color{mute}Lean\quad\texttt{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{T_r}
+\newcommand{\ga}{\gamma_r}
+\newcommand{\ta}{\tau_{n,r}}
+\newcommand{\Sa}{s_{n,r}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{3pt}
+{\LARGE\bfseries\color{ink}Four-site maximizers in sums\\[3pt] of spotted tilings\par}
+\head{Abstract.} Spot one site in each tile of an interval tiling and write its length there. Add two rows and give an ordered representation with $H$ tiles weight $z^H$. Which vector collects the greatest total weight?
+
+For $0<z\le10^{-4}$ and $6.749\le(n-1)z^2\le6.751$, at most four specified vectors need to be compared. Every four-site winner is symmetric. Its outer gaps agree and take one of two consecutive integer values. A quadratic test chooses between them. The nearer integer can lose.
+
+For every $n\ge675\,000\,001$, this interval in the scaled variable contains the second support transition. The number of occupied sites goes from three to four and can never fall below four thereafter. With $N=n-1$ and $s=\sqrt{27/(4N)}$, the transition weight satisfies
+\[
+ \tau_{n,2}=s-\frac2N-\frac{11s}{9N}
+              +\frac{380}{27N^2}+O(N^{-5/2}).
+\]
+We give explicit error bounds here and at the first transition. They show that the first correction overshoots at one transition and undershoots at the other.
+
+\head{Method.} Two consecutive single-row choices give an extra contribution when the outer gaps agree. This effect survives integer rounding. Counting the states missing at a middle cut excludes every other shape.
+
+\tagline{Lean 4 proofs \quad / \quad exact arithmetic \quad / \quad offline examples}
+
+\pp
+\sect{01 \quad MODEL}{What is being maximized?}
+Index the sites of a row by $0,\ldots,N$, where $N=n-1$. A tiling partitions the row into nonempty intervals. Each interval has a single marked site, its spot. The spot carries the interval length and every other site carries zero. The underlying objects are spotted tilings in the sense of Hopkins [1].
+
+Take an ordered pair of rows, add their entries at each site, and call the resulting vector $v$. If $H$ is the total number of tiles in both rows, define
+\[
+ F_z(v)=\sum_{\mathrm{pairs\ giving\ }v} z^H,\qquad
+ M_n(z)=\max_v F_z(v),\qquad z>0 .
+\]
+Only finitely many pairs occur. Every vector with positive mass has digit sum $2n$. A winner is a vector attaining $M_n(z)$. Its support consists of its positive sites. Throughout, a gap means a difference of indices.
+
+\head{Example.} The rows $(2,0,1,1)$ and $(0,3,0,1)$ give the sum $(2,3,1,2)$ with five tiles. For the vector $(1,3,3,1)$, the full mass is $4z^4+4z^6$. Interchanging two different rows counts twice.
+
+\head{Scale.} Use
+\[
+ t=z^2,\qquad X=Nt,\qquad R_d=2z+(d-1)t,\qquad
+ W=(X+4z-2t)/3 .
+\]
+We compare normalized scores $F_z(v)/t$. All divisions by $t$ in the proofs use positivity. Our second zone is
+\[
+ 0<z\le10^{-4}, \qquad 6.749\le X\le6.751. \tag{1}
+\]
+In particular $n\ge4$, $nt\le7$ and $2.249\le W\le2.251$.
+\leantag{FoldQuartetScale \quad Zone, Zone.middle}
+
+\pp
+\sect{02 \quad THEOREM 1}{Four vectors suffice}
+Set $i=\lfloor N/2\rfloor$ and $j=N-i$. The first two candidates have digits $i,n+1,j$ at $0,i,N$ and the reflected arrangement. They agree when $i=j$. Both have score
+\[
+ P=R_i R_j.
+\]
+For positive gaps $a,b,c$ with $a+b+c=N$, write $V(a,b,c)$ for the vector with digits
+\[
+ \begin{array}{c|cccc}
+ \mathrm{site} &0&a&a+b&N\\ \hline
+ \mathrm{digit}& a&a+b+1&b+c+1&c
+ \end{array}
+\]
+and zeros elsewhere. The other candidates are $V(k,N-2k,k)$, with
+\[
+ A=(n-2/z)/3,\qquad a_0=\lfloor A\rfloor,\qquad
+ k\in\{a_0,a_0+1\}.
+\]
+Their scores and their larger score are
+\[
+ Q_k=R_k^2(N-2k)t+2t[2+(k-1)t],
+ \qquad Q=\max(Q_{a_0},Q_{a_0+1}).
+\]
+\head{Theorem 1.} In (1) all four candidates are feasible, $M_n(z)=t\max(P,Q)$, and the complete set of winners consists of the listed vectors attaining the larger score. Keep every equality in these comparisons.
+
+\head{An integer decision.} With $a=a_0$ and $b=N-2a$,
+\[
+ Q_{a+1}-Q_a=t^2 J,\qquad
+ J=-6+4(b-2a)z+[(2a-1)b-2a^2]t .
+ \tag{2}
+\]
+This follows by subtraction. Thus a single quadratic decides which outer gap to keep. An example where rounding to the closest integer fails appears on page 22.
+\leantag{FoldQuartetTheorem \quad window \qquad FoldQuartetTest \quad gap\_difference}
+
+\pp
+\sect{03 \quad THEOREM 2}{Where the support changes}
+A switch of rank $r$ has winners of support sizes $r+1$ and $r+2$ and no others. Every winner at any smaller positive weight has size at most $r+1$, and every winner at a larger weight has size at least $r+2$. Such a weight is unique. Denote it by $\tau_{n,r}$.
+
+\head{Theorem 2.} For all $n\ge675\,000\,001$ the first two switches exist. The second satisfies
+\[
+ 6.749<N\tau_{n,2}^2<27/4,\qquad \tau_{n,2}<10^{-4}.
+\]
+Throughout (1), the sign of $Q-P$ equals the sign of $z-\tau_{n,2}$. Write $s_r=\sqrt{\gamma_r/N}$ and $\Delta_r=N(s_r-\tau_{n,r})$, with
+\[
+ \gamma_1=2+2\sqrt3,\quad \gamma_2=27/4,\quad
+ a_1=2+2/\sqrt3 .
+\]
+Then, with $\alpha=4/3+4\sqrt3/9$ and $\beta=-2/9-16\sqrt3/27$,
+\[
+\begin{aligned}
+ \abs{a_1-\Delta_1-\alpha s_1-\beta s_1^2}&\le20s_1^3,\\
+ \abs{\Delta_2-2-11s_2/9+1520s_2^2/729}&\le20s_2^3 .
+\end{aligned} \tag{3}
+\]
+The first inequality already holds for $n\ge1\,429\,155$. The weights $s_1-a_1/N$ and $s_2-2/N$ have respectively two and four occupied sites in every winning vector [4] and page 21.
+
+The count of occupied sites can stay fixed while the winning gaps change. Theorem 1 covers this distinction. Neither length bound asserts minimality.
+\leantag{FoldQuartetSecond \quad segment, critical \qquad FoldQuartetSeries}
+
+\pp
+\sect{04 \quad TRANSFER}{Reading the two rows}
+A state $p=(p_1,p_2)$ records the first unfilled position of each row once the preceding spots have been processed. A row can stand still, with weight one. If it contributes a positive entry at $i$ it moves from $p_d$ to $q_d$ subject to
+\[
+ p_d\le i<q_d .
+\]
+Its contribution to the digit is $q_d-p_d$ and the step has weight $z$. Start at $(0,0)$ and end at $(n,n)$. Such a path specifies the intervals and their spots uniquely. Multiplication along paths and addition over paths therefore compute $F_z$. Zero digits do nothing.
+
+Write $D_s=\{p\in\N^2:p_1+p_2=s\}$. A prescribed digit $w$ moves the path from $D_s$ to $D_{s+w}$. Call a state ready at $i$ if both coordinates are at most $i$, and past $i$ if both exceed $i$. A step using both rows has weight $t$ and joins every ready state to every past state.
+
+\head{The boundary.} At a first spot $l$ carrying $a>0$, write $\alpha_p$ for its weight at state $p\in D_a$. Moving the spot to zero can only add paths. At zero the profile has values
+\[
+ f_a(x)=z\quad(x=0,a),\qquad f_a(x)=t\quad(0<x<a).
+\]
+Use zero off $[0,a]$. Hence $\alpha_p\le f_a(p_1)$, the full profile sums to $R_a$ and its sum of squares is $t[2+(a-1)t]$. Reversing the rows end to end gives the corresponding last profile. Reversal here preserves the row labels.
+\leantag{FoldSpaceIndex \quad flow\_transfer \qquad FoldEndsBorder \quad border\_eq}
+
+\pp
+\sect{05 \quad COUNTING}{An exact overlap term}
+Consider $V(a,b,c)$. At the two inner sites $i=a$ and $j=a+b$, the intervening state $q$ belongs to $D_{i+j+1}$. Before $i$ every boundary state $p\in D_a$ is ready. Looking backward from the right, the corresponding states $r\in D_c$ are also ready. The forward state just after $j$ is $(n-r_1,n-r_2)$.
+
+If both steps use both rows, each middle coordinate is between $i+1$ and $j$. There are $b$ choices. If only one row moves at $i$, the other coordinate is at most $i$. Its partner exceeds $j$, so the step at $j$ must also use one row. The reverse implication follows in the same way.
+
+Suppose $q_1=p_1$. Then $q_2=i+j+1-p_1$ and the second row stands still at $j$, forcing $r_2=n-q_2=c-p_2$. Equivalently $r_1=p_2$. For each feasible $p_2$ the intermediate choice is unique. The other orientation gives the same sum. With $m=\min(a,c)$ the profile overlap is
+\[
+ \sum_{x=0}^{m} f_a(x) f_c(x)
+   =t[1+\eta+(m-1)t],\qquad
+ \eta=1\ \mathrm{if}\ a=c,\quad \eta=z\ \mathrm{otherwise}.
+\]
+Adding both orientations to the double steps gives the exact score
+\[
+ \frac{F_z(V(a,b,c))}{t}
+  =R_a(bt)R_c+2t[1+\eta+(m-1)t]. \tag{4}
+\]
+This identity holds at every positive weight. Equality of the two outer gaps provides a second product of endpoint weights.
+\leantag{FoldQuartetOverlap \quad inner\_eq \qquad FoldQuartetMass \quad exact\_mass}
+
+\pp
+\sect{06 \quad LOWER BOUND}{A rounded symmetric witness}
+When $N=i+b+m$, the three effective widths have fixed sum
+\[
+ R_i+bt+R_m=X+4z-2t=3W.
+\]
+The smooth comparison value for a symmetric four-site candidate is
+\[
+ T=W^3+t(4+2W-4z).
+\]
+Taking $i=m=a$ and expanding (4) gives the identity
+\[
+ T-Q_a=(W-R_a)^2(W+2R_a)+2t(W-R_a). \tag{5}
+\]
+The last term can have either sign. This is the source of the asymmetric rounding rule.
+
+At $a=a_0$ from page 3,
+\[
+ A=(W-2z+t)/t,\qquad R_a\le W<R_a+t .
+\]
+The lower bound on $W$ gives $a\ge1$. Moreover $2at\le2W-4z+2t$ and $X\ge6.749$, so $N-2a\ge3$. Both $a$ and $a+1$ are feasible. Since $W<3$, (5) bounds the loss of the floor candidate by $11t^2$. In particular
+\[
+ M_n(z)/t\ge T-11t^2\ge W^3+8t. \tag{6}
+\]
+\head{How small is the loss?} The cost of rounding is quadratic in the mesh $t$. We will show that any departure from the required digits or positions costs at least a constant times $t$. This gap separates all other four-site vectors from the winner, even at an exact tie between two integer choices.
+\leantag{FoldQuartetRound \quad feasible, balanced\_loss, target\_lower}
+
+\pp
+\sect{07 \quad ARBITRARY DIGITS}{Cut the transfer in half}
+Take any four-site vector of positive mass. Its sites are $l,i,j,N-k$, its outer digits $a,c$, and its first two digits sum to $s$. Write $b=j-i$ and $m=N-j$, so $N=i+b+m$. Use the left and reversed right boundary profiles $\alpha$ on $D_a$ and $\rho$ on $D_c$. Set
+\[
+ A_L=\sum_{p\ \mathrm{ready\ at}\ i}\alpha_p,\qquad
+ A_R=\sum_{r\ \mathrm{ready\ at}\ m}\rho_r .
+\]
+Within $D_s$, let $L$ be the states past $i$ and $R$ the states ready at $j$. For $q\in D_s$ let $U_q$ be the sum of $\alpha_p$ over predecessors giving a single-row step at $i$. Define $V_q$ from the right by the corresponding sum of $\rho_r$. Thus a right edge with row one unchanged has $q_1+r_1=n$, $q_2\le j$ and $r_2\le m$. Interchange coordinates for row two.
+
+The weight reaching $q$ from the left is $t A_L$ for the double contribution on $L$, plus $zU_q$ everywhere. The right factor is analogous with $R$. Multiplying gives
+\[
+\begin{aligned}
+ F_z/t={}& A_L A_R t\,|L\cap R|+z A_R\sum_{q\in R}U_q\\
+ &+z A_L\sum_{q\in L}V_q+\sum_{q\in D_s}U_q V_q.
+\end{aligned} \tag{7}
+\]
+There are at most $b$ states in $L\cap R$, since each coordinate must be in $(i,j]$. Put $D=b-|L\cap R|$. We retain this integer loss in the next estimates.
+\leantag{FoldQuartetHalf \quad mass\_product \qquad FoldQuartetSplit \quad product\_eq}
+
+\pp
+\sect{08 \quad ESTIMATES}{The cost of one-row steps}
+For each single-row edge, specifying which row did not move determines the other state on its prescribed diagonal. The degree on either side is at most two. At a destination outside $L$ there is at most one incoming left edge, since the unchanged coordinate must be at most $i$. The analogous right assertion holds outside $R$.
+
+Write $S_d=2+(d-1)t$. Summing the two orientations gives $\sum U_q\le2R_a$. By Cauchy's inequality on each list of predecessors, then the outgoing degree bound,
+\[
+ \sum U_q^2\le4\sum\alpha_p^2\le4tS_a.
+\]
+If $a\le i$, every predecessor is ready. No single-row edge reaches $L$, so the incoming factor two can be removed. The same reasoning applies on the right. Thus, for $H=\sum U_q V_q$,
+\[
+ H\le2t(S_a+S_c)\le36t,\qquad
+ H\le t(S_a+S_c)\quad(a\le i,\ c\le m).
+\]
+Here $a+c\le2n$, and $nt\le7$. We used $2U_qV_q\le U_q^2+V_q^2$.
+
+\head{End deficits.} We have $A_L\le R_i$. For $a\le i$, use $A_L\le R_a$. If $a>i$, the two endpoint states are excluded. At most $i$ interior states remain, so $A_L\le it$ and $R_i-A_L\ge z$. Define
+\[
+ d_L=R_i-A_L,\qquad d_R=R_m-A_R .
+\]
+The two deficits are nonnegative. We will keep them in the estimates at their full scale.
+\leantag{FoldQuartetEntry \quad entry\_short \qquad FoldQuartetEnergy \quad Channel.once}
+
+\pp
+\sect{09 \quad LOCALIZATION}{A lower bound on each factor}
+Assume now that the vector in (7) is a global winner. The two mixed sums together are at most $240z$, since each $A$ is at most $8$ and $R_a+R_c\le15$. Along with $36t$ this costs at most $1/40$ throughout (1). With $w=t|L\cap R|$, (6) gives
+\[
+ A_L A_R w\ge W^3-1/40,\qquad A_L+A_R+w\le3W.
+\]
+For nonnegative $x,y,u$ of sum at most $3W$, the elementary two-factor estimate gives
+\[
+ xyu\le u(3W-u)^2/4
+      =W^3-(4W-u)(u-W)^2/4 . \tag{8}
+\]
+If $u\le2.1$, then $4W-u>6$ and $W-u>0.14$. The loss exceeds $1/40$. Applying (8) with each factor in the role of $u$ shows
+\[
+ A_L>2.1,\qquad A_R>2.1,\qquad bt\ge w>2.1 . \tag{9}
+\]
+In particular $L\cap R$ is nonempty.
+
+We also record a bound for the full product with no deficits. Write $B=R_i R_m bt$. Since $4W-bt\ge W>2$, the same identity gives
+\[
+ B\le W^3-(bt-W)^2/2 .
+\]
+The small numerical margin over two in (9) will be used only to pay for exceptional states. No lower bound on the fraction of occupied slots was needed to obtain (9).
+\leantag{FoldQuartetCoarse \quad coarse \qquad FoldQuartetLocal \quad localize}
+
+\pp
+\sect{10 \quad MIXED TERMS}{One shared loss}
+Write $u=|R\setminus L|$, $v=|L\setminus R|$. For $s\le i+j$ the second set is empty. For $s>i+j$ the first is empty. Since the intersection is nonempty, $2i+2\le s\le2j$. Each exceptional state has at least one coordinate in $(i,j]$. For either coordinate, at most $D$ such values are unused in the intersection. Thus $u+v\le2D$.
+
+On $R\setminus L$, $U_q\le z$ by the incoming degree bound. On $L\cap R$, only predecessors with one coordinate at most $i$ and the other greater than $i$ can contribute to $U_q$. Call these the exterior predecessors.
+
+Their total weight is at most $2d_L$. To see this, replace the first profile by $f_a$ and call its ready sum $I$. For $a\le i$ the exterior set is empty. Otherwise the sum over states with first coordinate at most $i$ is $z+it$, as is the sum for the second coordinate. Subtracting $2I$ gives the exterior weight. Since $I\ge A_L$ and $z+it\le R_i$, the claim follows.
+
+Every predecessor is used at most twice. We conclude
+\[
+ \sum_{q\in R} U_q\le4d_L+uz,\qquad
+ \sum_{q\in L} V_q\le4d_R+vz .
+\]
+The sum bound $u+v\le2D$ is essential here. Paying for each orientation independently would erase the strict margin available in (9).
+\leantag{FoldQuartetDegree \quad Channel.mixed \qquad FoldQuartetExceptions \quad scarce}
+
+\pp
+\sect{11 \quad RIGIDITY}{From small errors to exact digits}
+Put $x=A_L$ and $y=A_R$. By (9),
+\[
+ yu+xv+D/5\le 2D\max(x,y)+D/5\le xyD.
+\]
+Also $B-xybt=bt(yd_L+xd_R+d_Ld_R)$, and $(bt-4z)\min(x,y)>2$. Substitution in (7) leaves
+\[
+ F_z/t+\Pi\le B+H,\qquad
+ \Pi=2(d_L+d_R)+tD/5. \tag{10}
+\]
+By (6) and page 10, $\Pi\le28t$. An oversized end digit would cost at least $2z$, so $a\le i$ and $c\le m$.
+
+We may now use $H\le t(S_i+S_m)$. The sum of the two factors is $4+2W-4z-(bt-W)$. Completing a square yields
+\[
+ B+t(S_i+S_m)\le T+t^2/2-(bt-W+t)^2/2.
+\]
+Consequently $\Pi\le 11.5t^2<t/5$. This forces $D=0$. All $b$ values of the first coordinate occur in the intersection, and the same holds for the second. The fixed sum is necessarily $s=i+j+1$.
+
+A digit $a<i$ would lose at least $t$ from $R_i$. If $l>0$ the state $(1,a-1)$ instead loses its entire boundary weight, at least $t$. Thus $a=i$ and $l=0$. Reversing gives $c=m$ and $k=0$. The two middle digits follow by subtraction from $s$ and $2n$. The winning vector is $V(i,b,m)$.
+\leantag{FoldQuartetPayment \quad paid \qquad FoldQuartetRigid \quad rigid}
+
+\pp
+\sect{12 \quad SYMMETRY}{Why equal outer gaps are forced}
+For the vector left by (10), if $i\ne m$, formula (4) gives
+\[
+ F_z/t\le B+t(S_i+S_m)-2t(1-z).
+\]
+The last term comes from losing a product of endpoint weights at the overlap. Its size exceeds the possible gain of $11.5t^2$ over the rounded witness in (6). Thus $i=m$.
+
+\head{The last integer choice.} Take two feasible outer widths $x=R_a$ and $y=R_c$. Subtracting the two instances of (5) gives
+\[
+ Q_a-Q_c=(x-y)[3(W-y)(x+y)+(y-x)(y+2x)+2t].
+\]
+If $x<y\le W$, the bracket is positive. If $x>y\ge W$, then $x-y\ge t$ and $y+2x>2$, so the bracket is negative. Comparing first with $R_{a_0}$ and then with $R_{a_0+1}$ excludes every other integer. Formula (2) resolves the remaining comparison.
+
+\head{Conclusion for four sites.} In (1), whenever a four-site vector wins, it is one of the two symmetric options. Furthermore
+\[
+ T-11t^2\le M_n(z)/t\le T+t^2/2 . \tag{11}
+\]
+The lower estimate holds throughout (1). The upper estimate here requires a four-site winner. In particular, (11) holds at any tie of support sizes three and four.
+
+It remains to exclude support sizes other than three and four without imposing a larger lower bound on the length.
+\leantag{FoldQuartetSymmetry \quad symmetric, sharp\_peak \qquad FoldQuartetChoice}
+
+\pp
+\sect{13 \quad UNIFORM ESTIMATE}{A bound for long suffixes}
+We work temporarily on the larger band $0<z\le10^{-4}$ and $nt\le7$. Define $T_0(x)=1$, $T_r(x)=(x/r)^r$ for $r>0$, and
+\[
+ C(x)=(1+x/7)^7,\qquad B_r(x)=T_r(x)+70zC(x).
+\]
+For $0\le x\le7$, $T_r(x)\le13$. For $r=0,1,2,3$ check at seven. From $r=4$ onward the sequence decreases for positive $x\le7$, since the ratio threshold $(r+1)^{r+1}/r^r$ exceeds seven [3]. Also $1\le C(x)\le128$. Hence $B_r(x)\le14$.
+
+For $y\ge0$, the arithmetic and geometric means give $yT_r(x)\le T_{r+1}(x+y)$ by taking $r$ equal parts of total $x$ and one of size $y$. The case $r=0$ is immediate. For the error term,
+\[
+ \frac{C(x+y)}{C(x)}\ge(1+y/14)^7
+     \ge 1+y/2+3y^2/28\ge y+2/5 .
+\]
+The last inequality follows by completing the square. Multiplication by $C(x)$ and use of $C(x)\ge1$ now give
+\[
+ yB_r(x)+28z\le B_{r+1}(x+y). \tag{12}
+\]
+The fixed slack absorbs a single-row step independently of how many positive digits remain. This replaces the larger general constants from [3] in a short interval of scaled lengths.
+\leantag{FoldQuartetCap \quad cap\_step \qquad FoldQuartetVolume \quad Band.step}
+
+\pp
+\sect{14 \quad INDUCTION}{Three simultaneous estimates}
+Fix the remaining digits from site $i$ onward, with $r$ positives. For each starting state let its value be the path weight reaching $(n,n)$ on that suffix. Sum values over a prescribed diagonal, possibly restricted to states past $j<i$. We prove the following bounds by backward induction.
+
+\begin{itemize}
+\item The full diagonal sum is at most $14$.
+\item The restricted sum is at most $B_r((N-j)t)$.
+\item A single value is at most $1$, $3z$ or $22t$ according as $r=0$, $r=1$ or $r\ge2$.
+\end{itemize}
+
+At the empty suffix at most one state has value one. Zeros preserve the bounds. For a positive digit at $i$ put $x=(N-i)t$. The next restricted sum, on states past $i$, is at most $B_{r-1}(x)$. For a double step there are at most $i-j$ ready sources in the restricted set, or $i+1$ in the full diagonal. Let $y$ be the appropriate count bound times $t$.
+
+The single-row term is at most $2z$ times the next full sum by the incoming degree bound. Thus (12) applies. Here $x+y=(N-j)t$ or $nt$ respectively. In the latter case use $B_r(nt)\le14$.
+
+For a single starting state use $14t$ plus $2z$ times the next single-value bound, by the outgoing degree bound. With one remaining positive digit, $14t+2z\le3z$. With two it is at most $20t$. With more it is at most $14t+44zt\le22t$. This closes the induction.
+\leantag{FoldQuartetVolume \quad Budget.step \qquad FoldQuartetUniform \quad budget}
+
+\pp
+\sect{15 \quad SUPPORT SIZE}{Excluding larger supports}
+Let $r+1\ge3$ be the number of occupied sites. At the first one, say $i$, the double-row term uses the restricted sum past $i$. The single-row term uses at most two values, each bounded by $22t$. Thus
+\[
+ F_z(v)/t\le B_r((N-i)t)+44z\le T_r(X)+9004z. \tag{13}
+\]
+For $n\ge3$, the central triple gives $P\ge X^2/4$ since each rate is at least $X/2$. The vector with digits $n$ at both ends gives $2+X$.
+
+If $r\ge4$, then $T_r(X)\le T_4(X)$. For $X\le4$ this is at most one, and $9004z\le0.9004$. For $4<X\le7$,
+\[
+ T_4(X)\le(49/64)T_2(X),\qquad
+ (15/64)T_2(X)>15/16 .
+\]
+This excludes all winners with five or more occupied sites throughout the band.
+
+Return to (1). The best score on at most two sites is $2+X$ [2], less than $P$. The triple classification in [4] says that for $z\le1/32$ a three-site global winner must be a central split or its reflection. Both have score $P$. Combining this with page 13 proves Theorem 1, including the converse for every equality. \proofend
+
+The comparison for triples used here is a theorem of the companion formalization. The four-site estimate does not assume that any such vector wins.
+\leantag{FoldQuartetRanks \quad ranks \qquad FoldQuartetMaximum \quad classify}
+
+\pp
+\sect{16 \quad EXISTENCE AND ORDER}{The second switch}
+For $N\ge675\,000\,000$ take the weights at $X=6.749$ and $X=27/4$. They satisfy (1). The exact central score obeys
+\[
+ \tfrac94 W^2-t^2/4\le P\le\tfrac94 W^2 ,
+\]
+by multiplying the two central rates. At the lower endpoint $9/4-W\ge1/5000$, so $P>T+t^2/2$. At the upper endpoint $W>9/4$, so (6) excludes a triple. The maxima over supports three and four are continuous, being maxima of finite polynomial lists. Hence the two sizes tie in the interior.
+
+\head{Persistence.} In the band of page 14, let a four-site vector $v$ win at $z$. At $z/2$, $n(z/2)^2\le2$. Applying the general bound from [3] at parameter two, with error constant $556$, gives
+\[
+ 2^8 F_{z/2}(v)\le t[T_3(X)+17792z]<2F_z(v).
+\]
+Indeed $T_3(X)\le(28/27)T_2(X)$, $17792z\le1.7792$ and $M_n(z)/t\ge2$ for $n\ge3$.
+
+At $y>z$, put $x=z/y$. At most two rows can contribute at each of four sites. For each monomial of degree $k\le8$ use $2-x\le x^{8-k}+(1-x)2^{8-k}$. After multiplying by the weight and summing, $(2-x)F_z(v)\le x^8 F_y(v)+(1-x)2^8 F_{z/2}(v)$, so $x^8 F_y(v)>x F_z(v)$. Every smaller support has degree at most six, so it loses strictly. Conversely a four-site win below the tie would exclude its triple, and larger sizes were excluded in (13). This proves the switch property and the sign rule. The first switch is supplied by [2,3].
+\leantag{FoldQuartetPersist \quad four\_half \qquad FoldQuartetSecond \quad second}
+
+\pp
+\sect{17 \quad EXPANSIONS}{The first residual}
+For a switch of rank $r$ write $z=\tau_{n,r}$, $\gamma=\gamma_r$, $a=a_r$ with $a_2=2$, and $e=X+2az-\gamma$. Put $R=\sqrt3$. At the first switch, for $n\ge1\,429\,155$, we use three results of [2,4]. We have $z\le1/32$, $2t<e<4t$ and equality between the endpoint and central scores. The last statement gives
+\[
+ D=(X+4z-2t)^2-4(X+2),\qquad 0\le D\le t^2 .
+\]
+In fact the two possibilities are zero and $t^2$, according to the parity of $N$.
+
+Define $U=2+2R/9$ and $V=4R/27$. Using $R^2=3$ and $2a=4+4R/3$, expand the defect as
+\[
+\begin{aligned}
+ D={}&[4R+2(4-2a)z]\,[e-(Ut+Vzt)]\\
+    &-32t^2/27+(e-2t)^2 .
+\end{aligned}
+\]
+The first bracket exceeds five. The final square lies between zero and $4t^2$, whence
+\[
+ \abs{e-(Ut+Vzt)}\le t^2. \tag{14}
+\]
+In particular the parity term cannot contribute to either of these two coefficients. We will use the identity at both parities without an interpolation in the integer length.
+
+For comparison, at the second switch the leading residual $e$ is negative. The next page obtains it from the overlap contribution.
+\leantag{FoldQuartetInitial \quad first\_identity, first\_residual}
+
+\pp
+\sect{18 \quad EXPANSIONS}{The second residual}
+At the second switch set $q=9/4$ and $d=q-W$. Since $P=M_n(z)/t$, (6) and $P\le qW^2$ give $dW^2\ge8t$. Thus $d>0$. Combining both bounds in (11) with $qW^2-t^2/4\le P\le qW^2$ gives
+\[
+ -11t^2\le E=dW^2-t(4+2W-4z)\le3t^2/4 .
+\]
+Since $W^2\ge5$ and $W\le2.251$, the upper estimate yields $d\le2t$. Consequently
+\[
+ q^2d-(17/2-4z)t=E+d^2(q+W)-2td
+\]
+has absolute value at most $21t^2$. Substituting $e=X+4z-27/4=2t-3d$ gives
+\[
+ U=-82/27,\qquad V=64/27,\qquad
+ \abs{e-(Ut+Vzt)}\le13t^2 . \tag{15}
+\]
+Also $\abs e\le4t$. These inequalities are uniform in the integer rounding and in the parity of $N$.
+
+\head{Where the sign comes from.} The main product for four sites is close to $W^3$. The two single-row steps add $t(4+2W-4z)$ to the smooth score. At a tie, the triple must already have a larger product. The resulting loss $d$ reverses the sign of $e$ compared with the first transition.
+\leantag{FoldQuartetResidual \quad lag\_bounds, lag\_error, second\_residual}
+
+\pp
+\sect{19 \quad CHANGE OF VARIABLE}{Return to the reference weight}
+For each switch let $s=\sqrt{\gamma/N}$, $\delta=a-\Delta_r=N(z-s)+a$. We have $5\le\gamma\le7$, $0<z<s\le1/4$ and $2\le a<7/2$. For the first switch $z<s$ follows from $e<4t$, and for the second it follows from page 17. Write $L=Ne+a^2$. Completing the square gives
+\[
+ \delta [N(z+s)+a]=L,\qquad
+ 2\gamma\delta=sL-s\delta^2 . \tag{16}
+\]
+Since $\abs e\le4t$, $\abs L\le4X+16$. Multiplying the bracket on the left by $s$ gives at least $X+\gamma$. Hence $\abs\delta\le4s$ and $s-z=(a-\delta)/N\le s^2$.
+
+Put $D_0=\gamma U+a^2$ and $D_1=\gamma V-2aU$. Then
+\[
+ L-D_0-D_1z=N[e-Ut-Vzt]+Ue+Vz(X-\gamma).
+\]
+The three absolute errors are at most $91t$, $16t$ and $24t$, by (14)--(15), $\abs U\le4$, $\abs V\le3$ and $\abs{X-\gamma}\le8z$. Their sum is at most $140t$.
+
+For the displayed coefficients $\abs{D_1}\le30$. Substitute in (16) and replace $z$ by $s$ in the linear term. The resulting bound is
+\[
+ \abs{2\gamma\delta-D_0s-D_1s^2}
+    \le (140+30+16)s^3 .
+\]
+Division by $2\gamma$ gives an error at most $20s^3$ in $\delta$.
+\leantag{FoldQuartetChange \quad Expansion.aggregate \qquad FoldQuartetExpansion}
+
+\pp
+\sect{20 \quad CONSEQUENCES}{Two different signs}
+The coefficients $D_0/(2\gamma)$ and $D_1/(2\gamma)$ in (16) reduce to
+\[
+ \begin{array}{c|cc}
+ r & D_0/(2\gamma)&D_1/(2\gamma)\\ \hline
+ 1&4/3+4\sqrt3/9&-2/9-16\sqrt3/27\\
+ 2&-11/9&1520/729
+ \end{array}
+\]
+Since $\delta=a-\Delta_r$, these are precisely the estimates (3). In particular both terms have limits after the appropriate normalization. For instance
+\[
+ \frac{a_1-\Delta_1}{s_1}\longrightarrow\alpha,\qquad
+ \frac{\Delta_2-2-11s_2/9}{s_2^2}\longrightarrow-1520/729 .
+\]
+The quadratic coefficient at rank two becomes $380/27$ in the expansion on page 1 because $s_2^2=27/(4N)$. The absolute error in that weight is at most $20s_2^3/N$.
+
+\head{Testing the first correction.} At rank one, [4] gives $s_1<a_1-\Delta_1<4s_1$. Thus the first corrected point lies below the switch. At rank two, $s_2\le10^{-4}$ and (3) imply $\Delta_2>2+s_2$. Now $s_2-2/N$ is above the switch and below $s_2$. This interval lies in (1). The switch property and Theorem 1 force exactly four occupied sites. This finishes Theorem 2. \proofend
+
+Thus the first correction alone suffices to decide these two boundary cases, once the direction of the next term is known. A first-order estimate with an unsigned error would leave both cases undecided.
+\leantag{FoldQuartetLimits \quad first\_limits, second\_limits}
+
+\pp
+\sect{21 \quad EXAMPLES}{Rounding and a second kind of tie}
+At $n=675\,000\,001$ and $z=1/10000$ the unique winner is
+\[
+  V(224\,993\,334,\ 225\,013\,332,\ 224\,993\,334).
+\]
+Here $X=27/4$ and the two four-site choices are separated by (2). This particular example has a direct Lean proof.
+
+\head{Rounding can fail.} Take $n=675\,054\,001$ and $z=5/50002$. Then $A=225\,011\,333.4$. Even though $a=\lfloor A\rfloor$ is closer to $A$, (2) gives $J>0$. Direct multiplication gives $Q>P$. Thus the unique optimal outer gap is $225\,011\,334$.
+
+\head{Two different four-site winners.} Keep this length fixed. Let $b=N-2a=225\,031\,334$. The quadratic $J$ in (2) has negative constant term and positive leading coefficient. Its unique positive root $z_*$ satisfies
+\[
+ 0.0000999952781003324042211893 < z_*
+ < 0.0000999952781003324042211894 .
+\]
+At both rational endpoints, (1) holds, $Q>P$ and the floor of $A$ is the same $a$. The two signs of $J$ are respectively negative and positive. By monotonicity of $A$ and Theorem 2 the same two candidates remain in contention throughout, with three sites excluded. At $z_*$ both are optimal.
+
+This last change affects the outer gap without changing the support size. The rational signs and the enclosure follow by integer arithmetic. They are checked separately from the general Lean proof.
+\leantag{FoldQuartetTheorem \quad example\_long \qquad checks/four\_sites.py}
+
+\pp
+\sect{22 \quad COMPUTATION}{Reproducible checks}
+For $z=p/q>0$ write $r_d=2q+(d-1)p$. Multiplying every normalized score by $q^6/p^2$ gives integers
+\[
+ q^2 r_i r_j,\qquad
+ p^2(N-2k)r_k^2+2q^2[2q^2+(k-1)p^2].
+\]
+Compute $a_0$ by dividing $np-2q$ by $3p$ and taking the floor. Theorem 2 allows bisection on the sign of the larger four-site score minus the triple score. The two maximizing integers must be recomputed at each test weight.
+
+\head{A certificate.} For $n=675\,000\,001$ this gives
+\[
+\begin{aligned}
+ 0.000099997036855997962957195212 &<\tau_{n,2}\\
+ &<0.000099997036855997962957195213 .
+\end{aligned}
+\]
+The file \fref{quartet-roots.csv} records eighteen exact enclosures using adjacent grid points or a singleton for an exact root. A separate comparison uses the height coefficients of (4) and the centered square for $P$. The checks also bound the residuals in (3) by rational intervals.
+
+\head{Small lengths.} Direct generation of all ordered pairs for $4\le n\le8$ visits $1\,140\,500$ pairs. A separate endpoint calculation agrees coefficient by coefficient for all $21\,915$ four-site vectors. For all $1\,140$ positive gap triples of total at most twenty the same transfer agrees with (4). These are checks of identities valid at short lengths. They do not assume that the zone includes those lengths.
+\tagline{Reproduce the interval with \fref{python -B checks/four\_sites.py --second 675000001}.}
+
+\pp
+\sect{23 \quad VERIFICATION}{Proof map and scope}
+In the Lean project the namespace ending in \fref{Correction.FourSite} contains the following results. Prefix each module name by \fref{FoldQuartet}.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Claim&Module&Declaration\\
+\midrule
+Overlap&Mass&\fref{exact\_mass}\\
+Four-site shape&Symmetry&\fref{symmetric}\\
+All ranks&Uniform&\fref{uniform}\\
+All winners&Theorem&\fref{window}\\
+Sufficient length&Second&\fref{segment}\\
+Sign of the comparison&Test&\fref{test}\\
+Both errors&Series&\fref{first\_series}, \fref{second\_series}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \fref{lake build} and \fref{python -B replay.py --all} in \fref{lean}. The proofs use the two-site, triple and monotonicity lemmas in the companion developments. Exact arithmetic scripts supply the additional examples on pages 22--23. The sharp starting length and the analogous classifications for higher ranks remain open in this work.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion draft, \emph{The first change of maximizer for sums of spotted tilings}.\par
+[3] Companion draft, \emph{Successive support sizes in sums of spotted tilings}.\par
+[4] Companion draft, \emph{A common shift in the support transitions of spotted tilings}.\par}
+\head{AI assistance.} AI assisted with conjectures, proofs, formalization, computations and writing. This anonymous draft makes no priority claim and has not undergone independent peer review.
+\end{document}

@@ -91,6 +91,26 @@ test_loss_reader (__main__.FiniteTiltProofs.test_loss_reader) ... ok
 test_recurrence_coefficients (__main__.FiniteTiltProofs.test_recurrence_coefficients) ... ok
 test_strict_polynomial_check (__main__.FiniteTiltProofs.test_strict_polynomial_check) ... ok
 test_unique_on_both_sides (__main__.FiniteTiltProofs.test_unique_on_both_sides) ... ok
+test_bad_arguments (__main__.FourSites.test_bad_arguments) ... ok
+test_big_unique_example (__main__.FourSites.test_big_unique_example) ... ok
+test_center_coordinates (__main__.FourSites.test_center_coordinates) ... ok
+test_certificates (__main__.FourSites.test_certificates) ... ok
+test_complete_small_census (__main__.FourSites.test_complete_small_census) ... ok
+test_critical_probe (__main__.FourSites.test_critical_probe) ... ok
+test_decimal_directions (__main__.FourSites.test_decimal_directions) ... ok
+test_endpoint_transfer (__main__.FourSites.test_endpoint_transfer) ... ok
+test_first_expansion (__main__.FourSites.test_first_expansion) ... ok
+test_formula_all_gaps (__main__.FourSites.test_formula_all_gaps) ... ok
+test_four_declarations (__main__.FourSites.test_four_declarations) ... ok
+test_four_documentation (__main__.FourSites.test_four_documentation) ... ok
+test_four_reader (__main__.FourSites.test_four_reader) ... ok
+test_more_lengths (__main__.FourSites.test_more_lengths) ... ok
+test_paper_intervals (__main__.FourSites.test_paper_intervals) ... ok
+test_rational_scaling (__main__.FourSites.test_rational_scaling) ... ok
+test_rounding_trap (__main__.FourSites.test_rounding_trap) ... ok
+test_second_expansion (__main__.FourSites.test_second_expansion) ... ok
+test_shape_crossing (__main__.FourSites.test_shape_crossing) ... ok
+test_two_mirrors (__main__.FourSites.test_two_mirrors) ... ok
 test_marked_browser (__main__.MomentChecks.test_marked_browser) ... ok
 test_marked_direct_dimer_counts (__main__.MomentChecks.test_marked_direct_dimer_counts) ... ok
 test_marked_formal_scope (__main__.MomentChecks.test_marked_formal_scope) ... ok
@@ -200,7 +220,7 @@ test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
 test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
 
 ----------------------------------------------------------------------
-Ran 200 tests in 18.093s
+Ran 220 tests in 20.586s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

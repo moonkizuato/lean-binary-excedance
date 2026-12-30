@@ -10,11 +10,13 @@
 
 ## 二进制词幺模基与首次新增
 
-[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 16 篇匿名审阅稿、11 个离线读本和 4,189 条具名 Lean 定理，其中 3,354 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
+[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 17 篇匿名审阅稿、12 个离线读本和 4,360 条具名 Lean 定理，其中 3,525 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml)　[构造证明](word-bases/output/pdf/displaced-reflection.pdf) · [中文推导](word-bases/notes/golden.md) · [本地六路重放](word-bases/evidence/replay.log) · [下载项目并解压](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
 
 [带权向量](word-bases/notes/marked.md)有两个临界点。全 2 向量从约 0.697814 起具有最快的长期增长率，从约 0.855600 起对所有长度都取到最大值。解压后可用 `word-bases/marked.html` 逐对查看拆法。
+
+[四格最优向量稿](word-bases/output/pdf/four-sites.pdf)给出第二次换位附近的全部赢家。在 $0<z\le10^{-4}$ 且 $6.749\le(n-1)z^2\le6.751$ 时，最多只需比较四个向量。四格赢家的外间距有两个候选，四舍五入可能选错。见[分类定理](word-bases/lean/WordBases/FoldQuartetMaximum.lean)、[误差界](word-bases/lean/WordBases/FoldQuartetSeries.lean)和[离线读本](word-bases/quartet.html)。
 
 [换位提前量稿](word-bases/output/pdf/transition-shift.pdf)给出了修正项。对第 $r$ 次换位，记 $N=n-1$。从第二次起，换位点比极限预测提前 $2/N+O_r(N^{-3/2})$，第一次的系数为 $2+2/\sqrt3$。[Lean 误差界](word-bases/lean/WordBases/FoldShiftedRate.lean)和[读本](word-bases/motion.html)可复核这一结论。
 

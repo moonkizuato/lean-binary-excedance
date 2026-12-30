@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>哪四格会赢？ · 斑点铺砌</title>
+<style>
+:root{--paper:#f5f4ed;--ink:#163833;--quiet:#536b63;--sea:#06685e;--green:#d9eee2;--deep:#103f3b;--on:#f6fff8;--sky:#b8dbd0;--line:#cbd9cf;--hot:#a3441b;--light:#ffca91;--white:#fffefa;--serif:Georgia,"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.66 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,ol,dl,dd,dt{margin:0}
+button,input{font:inherit;font-variant-numeric:tabular-nums;color:inherit;border:1px solid #b2c6bc;background:var(--white);border-radius:7px;padding:.5rem .8rem;max-width:100%}
+button,summary{cursor:pointer}
+button{min-height:41px;font-size:.91rem;line-height:1.35}
+button:hover{border-color:var(--sea);background:#eaf2ea}
+button[aria-pressed=true],.action{color:white;background:var(--sea);border-color:var(--sea)}
+button[aria-pressed=true]:hover,.action:hover{background:var(--deep)}
+input{text-align:right;width:100%;line-height:1.48}
+input[type=range]{padding:0;cursor:pointer;accent-color:var(--sea);margin:0;height:36px;display:block}
+:focus-visible{outline:3px solid #d76d32;outline-offset:4px}
+a{color:var(--sea);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--hot)}
+main,nav,footer{width:min(1160px,92%);margin:auto}
+nav,header,.row,.navlinks{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding:1.2rem 0;font-size:.91rem}
+.brand{font-weight:700;display:flex;align-items:center;gap:12px}
+.symbol{width:39px;height:21px;display:inline-grid;grid-template-columns:repeat(4,1fr);border-top:1px solid currentColor;border-bottom:1px solid currentColor;align-items:center}
+.symbol i{background:var(--sea);width:6px;height:6px;border-radius:50%;justify-self:center}
+.symbol i:nth-of-type(2),.symbol i:nth-of-type(3){background:var(--hot);height:12px;border-radius:1px}
+header{padding:2.2rem 0 1.75rem;align-items:flex-end}
+header p{flex:0 1 33rem;color:var(--quiet)}
+h1,h2,.digits,.formula,.large{font-family:var(--serif)}
+h1{font-size:clamp(2.15rem,4vw,3.65rem);line-height:1.23;letter-spacing:-.04em;margin-top:.36rem}
+h2{font-size:clamp(1.3rem,2.1vw,1.72rem);line-height:1.45}
+h3{font-size:1.02rem}
+.meta,.note,dt,small,label{font-size:.87rem;color:var(--quiet)}
+.label{font-size:.78rem;letter-spacing:.09em;font-weight:650;color:var(--sea)}
+.paper,.dark,.band{border-radius:15px}
+.paper,.band{border:1px solid var(--line);background:var(--white)}
+.paper,.dark{padding:clamp(18px,2.5vw,33px)}
+.dark{background:var(--deep);color:var(--on);position:relative;isolation:isolate}
+.dark .note,.dark .label,.dark small{color:var(--sky)}
+.dark strong,.dark .large{color:var(--light)}
+.workspace{display:grid;grid-template-columns:minmax(318px, .9fr) minmax(0,1.8fr);gap:16px}
+#presets{display:grid;gap:7px;grid-template-columns:1fr 1fr;margin:.85rem 0 1.1rem}
+#presets button{padding:.5rem .3rem}
+#presetNote{min-height:3em;line-height:1.56}
+#current{padding-bottom:1.04rem;border-bottom:1px solid var(--line);margin-bottom:.8rem}
+.facts{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.32rem .8rem}
+.facts dd{text-align:right;color:var(--sea);font-weight:650}
+#current .facts{margin-top:.65rem}
+summary{color:var(--sea);font-size:.94rem;font-weight:650;line-height:1.5;padding:.3rem 0}
+.pq{display:grid;grid-template-columns:1fr auto 1fr;gap:.55rem;align-items:center}
+.form{display:grid;gap:.5rem;padding-top:.4rem}
+#invalid:not(:empty){font-size:.9rem;color:var(--hot);background:#fff1e3;border-left:3px solid var(--hot);padding:.7rem;margin-top:.65rem}
+.large{font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.3;margin:.55rem 0 .8rem;letter-spacing:.01em;font-weight:650}
+#badge{padding:.16rem .7rem;border-radius:99rem;background:#23564e;color:var(--on);font-size:.82rem}
+#explain{line-height:1.55;font-size:.96rem}
+#diagrams{display:grid;gap:1rem;margin:1.35rem 0 1.05rem}
+.ribbon{background:#1c504a;border:1px solid #396760;border-radius:10px;padding:1rem}
+.ribbon figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:.87rem;gap:.4rem}
+.line{display:flex;margin:1.12rem 4% 0;border-bottom:2px solid #a8cfc1;position:relative}
+.line span{flex:1;text-align:center;padding:.1rem .08rem 1.15rem;position:relative;font-family:var(--serif);font-size:clamp(.89rem,1.5vw,1.21rem);font-variant-numeric:lining-nums}
+.line:before,.line span:after{position:absolute;bottom:-7px;height:12px;width:12px;background:var(--light);border:3px solid var(--deep);box-sizing:border-box;content:"";transform:rotate(45deg)}
+.line:before{left:-6px}
+.line span:after{right:-6px}
+.positions{display:flex;justify-content:space-between;margin:.85rem 0 .12rem;gap:2px}
+.positions span{text-align:center;line-height:1.42;font-size:.8rem;flex:1;color:#d5ebe2}
+.positions span:first-child{text-align:left}
+.positions span:last-child{text-align:right}
+.positions b{display:block;font-family:var(--serif);font-size:clamp(.85rem,1.55vw,1.13rem);font-weight:500;color:#fff}
+.legend{font-size:.83rem;margin-top:.7rem}
+.dark details{border-top:1px solid #38615b;margin-top:.9rem;padding-top:.65rem}
+.dark summary{color:var(--sky)}
+.exact{white-space:pre-wrap;word-break:break-all;font: .85rem/1.62 Consolas,monospace;margin:.6rem 0 0}
+.band{padding:1.45rem clamp(18px,2.5vw,33px);margin:16px 0 0}
+.band .row{align-items:flex-end}
+.band button{font-size:.87rem}
+.buttons{display:flex;gap:7px;flex-wrap:wrap}
+.scale{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0 .3rem}
+.scale span{font-size:.84rem;color:var(--quiet)}
+.scale span:nth-child(2){text-align:center;color:var(--hot)}
+.scale span:last-child{text-align:right}
+.bar{position:relative;margin:.3rem 9px .1rem;height:9px;border-radius:10px;background:linear-gradient(90deg,#bdd9ce var(--cut),#f4caa8 var(--cut))}
+.bar:after{content:"";position:absolute;left:var(--cut);height:18px;top:-5px;width:2px;background:var(--hot)}
+.bar i{height:15px;top:-3px;width:5px;position:absolute;left:var(--now);transform:translateX(-50%);background:var(--deep);z-index:1}
+.readout{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1rem;margin:1rem 0 0}
+.readout div{padding:.88rem 1rem;background:#eff4ed;border-radius:9px}
+.digits{font-size:clamp(1rem,1.6vw,1.29rem);display:block;color:var(--deep);font-weight:bold}
+.readout div:nth-child(2){background:#fff1e1}
+.readout div:nth-child(2) .digits{color:var(--hot)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 1.25rem}
+.lower p,.lower details,.band details{margin-top:.8rem}
+.formula{font-size:1.1rem;margin:1rem 0;padding:.58rem .95rem;border-left:3px solid var(--sea);background:var(--paper)}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--quiet)}
+.navlinks{justify-content:flex-start;margin:.7rem 0}
+[hidden]{display:none!important}
+@media(max-width:920px){
+header p{flex-basis:100%}
+.workspace{grid-template-columns:1fr}
+#presets{grid-template-columns:repeat(4,1fr)}
+#presetNote{min-height:0}
+.readout{grid-template-columns:1fr 1fr}
+.readout div:nth-child(2){grid-row:1;grid-column:1/-1}
+}
+@media(max-width:710px){.lower{grid-template-columns:1fr}.navlinks{gap:.7rem}.readout{grid-template-columns:1fr}
+header{padding:1.45rem 0}
+#presets{grid-template-columns:1fr 1fr}
+.scale{grid-template-columns:1fr auto 1fr}
+}
+@media(max-width:460px){
+.ribbon{padding:.7rem}.line{margin:.8rem 3% 0}.positions{margin:.8rem 0 0}
+.line span{font-size:.8rem}.positions span,.positions b{font-size:.71rem}
+nav{font-size:.83rem} .buttons button{padding:.5rem .55rem} .scale span{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<nav><span class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>斑点铺砌 · 研究读本</span><a href="motion.html">上一篇 · 换位提前量</a></nav>
+<main>
+<header>
+<div><div class="label">有限长度下的最优向量　/　12</div><h1>哪四格会赢？</h1></div>
+<p>两条纸带各切成若干段，每段在一格写下段长。两行按格相加，同一向量的排法按总段数 <i>H</i> 贡献 <i>z<sup>H</sup></i>。增大 <i>z</i>，最优向量会从三格非零变成四格。四格之间该留多少距离？</p>
+</header>
+<section class="workspace" aria-label="比较最优向量">
+<div class="paper">
+<div class="label">01　/　选择一个精确算例</div>
+<div id="presets">
+<button data-id="round">舍入陷阱</button><button data-id="tie">两种四格并列</button>
+<button data-id="mirror">三格镜像</button><button data-id="start">充分长度</button>
+</div>
+<div id="current">
+<p class="note" id="presetNote"></p>
+<dl class="facts"><dt>纸带长度 <i>n</i></dt><dd id="len"></dd>
+<dt>权重 <i>z</i></dt><dd id="weight"></dd>
+<dt>缩放后 <i>X</i></dt><dd id="scaled"></dd></dl>
+</div>
+<details id="manual"><summary>自定长度与有理权重</summary>
+<div class="form"><label for="n">长度 <i>n</i>，从 675,000,001 至 10<sup>120</sup></label>
+<input id="n" inputmode="numeric" spellcheck="false" autocomplete="off">
+<button id="useN">在这个长度的换位右侧取值</button>
+<label for="p">或输入分数 <i>z = p/q</i></label>
+<div class="pq"><input id="p" aria-label="分子" inputmode="numeric" autocomplete="off"><span>/</span><input id="q" aria-label="分母" inputmode="numeric" autocomplete="off"></div>
+<button id="apply" class="action">比较全部候选</button>
+<p class="note">分子、分母各限 500 位。需满足 0 &lt; z ≤ 0.0001 及 6.749 ≤ (n−1)z² ≤ 6.751。</p>
+</div>
+</details>
+<p id="invalid" role="alert"></p>
+</div>
+<div class="dark">
+<div class="row"><div class="label">02　/　全部最优向量</div><span id="badge"></span></div>
+<div role="status"><h2 id="answer" class="large"></h2><p id="explain"></p></div>
+<div id="diagrams"></div>
+<p class="note legend">◆ 表示非零格。上方是相邻间距，下方是位置和写入的数。位置从 0 起，其他格均为零。图按间距示意，长数缩写。</p>
+<details><summary>查看精确位置、数值和判别依据</summary><pre class="exact" id="sites"></pre></details>
+</div>
+</section>
+<section class="band">
+<div class="row">
+<div><div class="label">03　/　从三格到四格</div><h2>拖动滑块，观察权重增大时的变化</h2></div>
+<div class="buttons"><button id="before">换位左侧</button><button id="after">换位右侧</button><button id="nominal">参考点左邻</button></div>
+</div>
+<div class="scale"><span id="xlo"></span><span>铜线为第二次换位</span><span id="xhi"></span></div>
+<div id="bar" class="bar"><i></i></div>
+<input type="range" min="0" max="4096" value="0" id="seek" aria-label="试取权重，从左向右递增">
+<p class="note" id="why"></p>
+<div class="readout">
+<div><small>连续估算的外间距</small><span class="digits" id="rough"></span><small id="floor"></small></div>
+<div><small>两个四格候选的比较</small><span class="digits" id="compare"></span><small id="quadratic"></small></div>
+<div><small>三格和四格的比较</small><span class="digits" id="test"></span><small id="branch"></small></div>
+</div>
+<details><summary>查看第二次换位与当前权重的精确区间</summary><pre id="bracket" class="exact"></pre></details>
+</section>
+<div class="lower">
+<section class="paper">
+<div class="label">04　/　选间距</div>
+<h2>等距为什么会出错？</h2>
+<p>每个四格最优向量都占住首尾，左右间距相等。两端各有两种单行选择。计入这些选择后，外间距的连续估算缩短到</p>
+<div class="formula">A = (n − 2/z) / 3</div>
+<p>只需看 <i>a</i> = ⌊A⌋ 和 <i>a</i> + 1。即便第一个整数离 A 更近，第二个也有可能反超。选“舍入陷阱”时，A 的小数部分恰好是 0.4。</p>
+<details><summary>用一个二次式做决定</summary>
+<p>令 b = n − 1 − 2a。用大间距的归一化权重减去小间距的归一化权重，差恰好是 z⁴J。</p>
+<div class="formula">J = −6 + 4(b − 2a)z + [(2a − 1)b − 2a²]z²</div>
+<p>J 为正就取大间距，为负取小间距，为零则保留两者。还需要与三格得分比较。</p></details>
+</section>
+<section class="paper">
+<div class="label">05　/　判换位</div>
+<h2>最多比较四个向量</h2>
+<p>令 N = n − 1，t = z²，R(d) = 2z + (d − 1)t。将每个向量的总权重除以 t。三格候选把 N 平分成尽量接近的两个整数，反向排列的得分相同。</p>
+<div class="formula">P = R(⌊N/2⌋) R(⌈N/2⌉)</div>
+<p>四格候选的外间距为 k，中间距为 N − 2k。取下式在 a 和 a+1 处的最大值 Q。</p>
+<div class="formula">Q(k) = R(k)² (N − 2k)t + 2t [2 + (k − 1)t]</div>
+<p>比较 P 和 Q，保留得分最高的所有向量。第二次换位恰在 P = Q 处。</p>
+</section>
+</div>
+</main>
+<footer>
+<p>取值范围是定理保证成立的一个区间，长度起点是充分条件。分数用任意精度整数比较，代数并列例用二次方程及有理夹界。图形位置和显示小数只作示意。</p>
+<div class="navlinks"><a href="notes/four-sites.md">数学说明</a><a href="output/pdf/four-sites.pdf">英文审阅稿</a><a href="lean/WordBases/FoldQuartetTheorem.lean">Lean 定理</a><a href="lean/WordBases/FoldQuartetTest.lean">二次判别式</a><a href="checks/four_sites.py">精确复算</a><a href="evidence/quartet-roots.csv">18 个夹界</a><a href="evidence/four-sites.log">运行记录</a><a href="notes/REPLICATION.md">复现指南</a><a href="README.md">项目首页</a></div>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const write=(id,s)=>$(id).textContent=String(s);
+const group=k=>String(k).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const short=(k,len=11)=>{
+ const s=String(k);return s.length<=len?group(k):s[0]+'.'+s.slice(1,4)+'e'+(s.length-1);
+};
+const min=(x,y)=>x<y?x:y, max=(x,y)=>x>y?x:y;
+const sign=x=>x<0n?-1:x>0n?1:0;
+const mark=x=>x<0?' < ':x>0?' > ':' = ';
+const requireOK=(x,s)=>{if(!x)throw Error(s)};
+function isqrt(x){
+ if(x<2n)return x;
+ let y=1n<<BigInt((x.toString(2).length+1)>>1);
+ for(;;){const t=(y+x/y)>>1n;if(t>=y)return y;y=t}
+}
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function decimal(x,q,d=12){
+ const m=10n**BigInt(d),k=(x*m+q/2n)/q;
+ return k/m+'.'+String(k%m).padStart(d,'0');
+}
+function shown(x,q){
+ const k=Math.max(0,q.toString().length-x.toString().length);
+ if(k<8)return '≈ '+decimal(x,q,14);
+ const e=x*10n**BigInt(k)<q?k+1:k;
+ return '≈ '+decimal(x*(10n**BigInt(e)),q,7)+'e−'+e;
+}
+function validLength(n){requireOK(n>=675000001n&&n<=10n**120n,'请输入从 675000001 到 10 的 120 次方之间的整数长度。')}
+function evaluate(n,p,q){
+ validLength(n);
+ requireOK(0n<p&&10000n*p<=q,'权重必须大于 0 且不超过 1/10000。');
+ const N=n-1n,X=N*p*p,Q=q*q;
+ requireOK(6749n*Q<=1000n*X&&1000n*X<=6751n*Q,'超出第二次换位附近的计算范围。可用上方长度按钮自动选取权重。');
+ const a=(n*p-2n*q)/(3n*p),b=N-2n*a,i=N/2n,j=N-i;
+ const r=k=>2n*q+(k-1n)*p;
+ const four=k=>p*p*(N-2n*k)*r(k)**2n+2n*Q*(2n*Q+(k-1n)*p*p);
+ const y=Q*r(i)*r(j),u=four(a),v=four(a+1n),diff=max(u,v)-y;
+ const J=-6n*Q+4n*(b-2n*a)*p*q+((2n*a-1n)*b-2n*a*a)*p*p;
+ requireOK(v-u===p*p*J,'两个四格判别式不一致。');
+ return {n,N,p,q,a,b,i,j,X,Q,y,u,v,J,diff};
+}
+function isolate(l,r,fn){
+ requireOK(fn(l)<0n&&fn(r)>0n,'两端的符号没有分开。');
+ while(l+1n<r){
+   const t=(l+r)/2n;
+   if(fn(t)>0n)r=t;else l=t;
+ }
+ const value=fn(l);
+ requireOK(value<=0n&&fn(r)>0n,'区间检查失败。');
+ return [l,value===0n?l:r];
+}
+function bracket(n){
+ validLength(n);
+ const N=n-1n,grid=10n**BigInt(3*n.toString().length+36),S=grid*grid;
+ const low=6749n*S,den=1000n*N;
+ let l=isqrt(low/den);
+ if(l*l*den<low)l++;
+ const r=min(grid/10000n,isqrt(6751n*S/den)),ref=isqrt(27n*S/(4n*N));
+ const [a,b]=isolate(l,ref,p=>evaluate(n,p,grid).diff);
+ return {n,grid,l,r,ref,a,b};
+}
+function tieExample(){
+ const n=675054001n,q=10n**45n;
+ const f=p=>evaluate(n,p,q);
+ const [l,r]=isolate(2n*q/20001n+1n,5n*q/50002n,p=>f(p).J);
+ const m=f(l),w=f(r),{a,b}=m;
+ requireOK(m.a===w.a&&m.diff>0n&&w.diff>0n&&b<2n*a&&(2n*a-1n)*b>2n*a*a,'并列证书失败。');
+ return {m,tie:{l,r,q}};
+}
+function options(m,algebraic=false){
+ const {n,N,i,j,a,diff,J}=m,out=[];
+ function tri(k){out.push({gaps:[k,N-k],digits:[k,n+1n,N-k]})}
+ function quad(k){const d=N-2n*k;out.push({gaps:[k,d,k],digits:[k,k+d+1n,k+d+1n,k]})}
+ if(!algebraic&&diff<=0n){tri(i);if(i!==j)tri(j)}
+ if(algebraic||diff>=0n){if(algebraic||J<=0n)quad(a);if(algebraic||J>=0n)quad(a+1n)}
+ return out.map(o=>{
+   const positions=[0n];for(const g of o.gaps)positions.push(positions.at(-1)+g);
+   return {...o,positions};
+ });
+}
+const model={b:null,current:null,id:'',algebraic:false};
+const notes={
+ round:'连续解的小数部分只有 0.4。比较完整得分，较大的整数反而胜出。',
+ tie:'在一个二次方程的正根处，两种外间距同时胜出。展开下方区间可核对根的位置。',
+ mirror:'长度为偶数时，三格解的中间格有两个镜像位置，得分完全相同。',
+ start:'在本版证明给出的充分长度上，取极限模型的参考点 1/10000。',
+ before:'在第二次换位的严格左侧，试取有理数。两边的显示小数可能相同。',
+ after:'在第二次换位的严格右侧，试取有理数。精确结果见下方区间。',
+ nominal:'取不超过参考点的最大网格权重。若恰好落在参考点上，直接取该点。',
+ custom:'当前按输入的分数精确比较。可拖动下方滑块，或改用另一组输入。',
+ seek:'在定理覆盖的范围内试取一个有理数。深绿色短线表示所选权重。'
+};
+function diagram(o,t){
+ const g=o.gaps,tri=g.length===2;
+ const full=o.digits.map((v,i)=>'<span title="'+o.positions[i]+' → '+v+'">'+short(o.positions[i],9)+'<b>'+short(v,9)+'</b></span>').join('');
+ return '<figure class="ribbon"><figcaption><strong>'+(tri?'三格':'四格')+' · '+t+
+  '</strong><small>'+(tri?'中央分割':'两端对称')+'</small></figcaption>'+
+  '<div class="line">'+g.map(x=>'<span title="'+x+'">'+short(x,9)+'</span>').join('')+
+  '</div><div class="positions">'+full+'</div></figure>';
+}
+function cell(l,r,q){
+ const d=String(q).length-1;
+ const show=t=>'0.'+String(t).padStart(d,'0');
+ return l===r?show(l):'['+show(l)+',\n '+show(r)+']';
+}
+function display(m,b,id,tie=null){
+ const {n,N,p,q,X,Q,a,i,j}=m;
+ const J=tie?0:sign(m.J),d=tie?1:sign(m.diff),choices=options(m,!!tie);
+ const u=(n*p-2n*q)%(3n*p),k=p*b.grid/q;
+ const pct=t=>(Number((t-b.l)*1000000n/(b.r-b.l))/10000)+'%';
+ model.b=b;model.id=id;model.current=m;model.algebraic=!!tie;
+ write('invalid','');
+ write('presetNote',notes[id]);
+ for(const el of document.querySelectorAll('[data-id]'))el.setAttribute('aria-pressed',String(el.dataset.id===id));
+ $('n').value=n;
+ const common=gcd(p,q),P=p/common,Z=q/common;
+ $('p').value=P;$('q').value=Z;
+ write('len',short(n,17));
+ write('weight',tie?'J 的正根':String(Z).length<=10?P+' / '+Z:shown(p,q));
+ write('scaled','≈ '+decimal(X,Q,9));
+ write('badge',choices.length===1?'唯一最优':choices.length+' 个并列');
+ $('answer').dataset.phase=d<0?'three':d>0?'four':'both';
+ write('answer',d<0?'三格胜出':d===0?'三格和四格并列':J===0?'两组间距都最优':'四格胜出');
+ write('explain',d<0?(i!==j?'左右间距相差一格，交换它们就得到另一个最优向量。':'中央格恰好平分两端的距离。'):
+  d===0?'第二次换位。在同一个权重下，两种非零格数都能达到全局最大值。':
+  tie?'将两个外间距各增加一格，再把中间距缩短两格，最优得分不变。':
+  '两个外间距都取 '+short(a+(J>0?1n:0n))+'。'+(J===0?'相邻的下一个整数也有同样的得分。':(J>0?'较大的整数':'较小的整数')+'给出了更高的四格得分。'));
+ $('diagrams').innerHTML=choices.map((o,i)=>diagram(o,choices.length===1?'最佳间距':String.fromCharCode(65+i))).join('');
+ write('sites','n = '+n+'\n'+choices.map((o,i)=>String.fromCharCode(65+i)+'    位置 → 数字\n'+o.positions.map((x,j)=>x+' → '+o.digits[j]).join('\n')).join('\n\n')+
+  '\n\n较小外间距 a = '+a+'\n中间距 b = '+m.b+'\n'+(tie?'J = 0，根两侧均为四格胜出。':'q²J = '+m.J/(common*common)+'\n(Q − P) q⁶ / p² = '+m.diff/(common**4n)));
+ $('seek').value=String(((k-b.l)*4096n+(b.r-b.l)/2n)/(b.r-b.l));
+ $('bar').style.setProperty('--cut',pct(b.a));
+ $('bar').style.setProperty('--now',pct(k));
+ write('xlo','X ≈ '+decimal(N*b.l*b.l,b.grid*b.grid,4));
+ write('xhi','X ≈ '+decimal(N*b.r*b.r,b.grid*b.grid,4));
+ write('why',tie?'精确并列例由二次方程确定。滑块显示其近似位置，自定分数字段预填夹界左端。':
+  '滑块按 z 等分。绿色标记代表所选权重，若靠近铜线，请以精确比较为准。');
+ write('rough',short(a)+' + 0.'+String(1000000n*u/(3n*p)).padStart(6,'0')+'…');
+ write('floor','a = '+short(a));
+ write('compare',J===0?'Q(a) = Q(a+1)':J>0?'Q(a+1) > Q(a)':'Q(a) > Q(a+1)');
+ write('quadratic','判别式 J'+mark(J)+'0');
+ write('test','Q'+mark(d)+'P');
+ write('branch',d===0?'恰在第二次换位':d>0?'第二次换位之后':'第二次换位之前');
+ write('bracket','第二次换位 τ 的十进制夹界\n'+cell(b.a,b.b,b.grid)+'\n\n'+(tie?
+   '当前 z 是 J = 0 的唯一正根，其夹界为\n'+cell(tie.l,tie.r,tie.q)+
+   '\n\n两端均满足 Q > P，且 ⌊A⌋ 相同。A 随 z 增大，区间内的两个候选不变。二次式常数项为负，最高项系数为正，正根唯一。':
+   '当前 z = '+P+' / '+Z));
+}
+function known(n){return model.b?.n===n?model.b:bracket(n)}
+function run(f){
+ try{f()}catch(e){write('invalid',e.message+' 上次成功的结果仍保留。')}
+}
+function parse(id,maxDigits){
+ const s=$(id).value.trim();
+ requireOK(/^[1-9][0-9]*$/.test(s)&&s.length<=maxDigits,'请使用位数在限制内的正整数，不加分隔符。');
+ return BigInt(s);
+}
+function probe(b,id){
+ let k=id==='before'?b.a-1n:id==='after'?b.b+1n:id==='nominal'?b.ref:b.l+(b.r-b.l)*BigInt($('seek').value)/4096n;
+ requireOK(b.l<=k&&k<=b.r,'所选位置不在范围内。');
+ display(evaluate(b.n,k,b.grid),b,id);
+}
+function preset(id){
+ if(id==='tie'){const {m,tie}=tieExample();display(m,known(m.n),id,tie);return}
+ const [n,p,q]={round:[675054001n,5n,50002n],mirror:[675000002n,2n,20001n],start:[675000001n,1n,10000n]}[id];
+ display(evaluate(n,p,q),known(n),id);
+}
+for(const el of document.querySelectorAll('[data-id]'))el.onclick=()=>run(()=>preset(el.dataset.id));
+for(const id of ['before','after','nominal'])$(id).onclick=()=>run(()=>probe(model.b,id));
+$('seek').oninput=()=>run(()=>probe(model.b,'seek'));
+$('apply').onclick=()=>run(()=>{
+ const n=parse('n',121),m=evaluate(n,parse('p',500),parse('q',500));
+ display(m,known(n),'custom');
+});
+$('useN').onclick=()=>run(()=>probe(known(parse('n',121)),'after'));
+for(const id of ['n','p','q'])$(id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$(id==='n'?'useN':'apply').click()}};
+preset('round');
+</script>
+</body>
+</html>

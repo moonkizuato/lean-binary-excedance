@@ -6,6 +6,36 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "four-sites": [
+        "Four-site maximizers in sums of spotted tilings",
+        "FOUR-SITE MAXIMIZERS",
+        [
+            "Overview",
+            "What is being maximized?",
+            "Four vectors suffice",
+            "Where the support changes",
+            "Reading the two rows",
+            "An exact overlap term",
+            "A rounded symmetric witness",
+            "Cut the transfer in half",
+            "The cost of one-row steps",
+            "A lower bound on each factor",
+            "One shared loss",
+            "From small errors to exact digits",
+            "Why equal outer gaps are forced",
+            "A bound for long suffixes",
+            "Three simultaneous estimates",
+            "Excluding larger supports",
+            "The second switch",
+            "The first residual",
+            "The second residual",
+            "Return to the reference weight",
+            "Two different signs",
+            "Rounding and a second kind of tie",
+            "Reproducible checks",
+            "Proof map and scope"
+        ]
+    ],
     "transition-shift": [
         "A common shift in the support transitions of spotted tilings",
         "SUPPORT TRANSITIONS",
@@ -149,7 +179,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')
