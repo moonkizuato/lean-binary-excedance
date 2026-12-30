@@ -1,0 +1,26 @@
+{
+  "protocol": "file:",
+  "offline": true,
+  "links": 10,
+  "cutoffs": 1377,
+  "brackets": 144,
+  "oddTies": 100,
+  "csvRows": 20,
+  "sizes": [
+    320,
+    360,
+    390,
+    414,
+    490,
+    640,
+    768,
+    790,
+    791,
+    820,
+    1024,
+    1360,
+    1680
+  ],
+  "requests": [],
+  "errors": []
+}

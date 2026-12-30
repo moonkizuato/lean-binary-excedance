@@ -72,10 +72,10 @@ def frame(i,w,h,running="BINARY EXCEDANCE WORDS"):
 
 
 
-# Some xdvipdfmx versions omit text maps for these two Computer Modern
+# Some xdvipdfmx versions omit text maps for certain Computer Modern
 # Type 1 math fonts. Their original TeX character positions are preserved.
 # This changes extraction only, never the glyphs or the mathematics.
-def math_text_maps(reader,writer):
+def math_text_maps(reader,writer, *, small_symbols=False):
     from pypdf.generic import NameObject, DecodedStreamObject
     glyphs={
         "CMSY10":{0:"−",1:"·",2:"×",6:"±",10:"⊗",17:"≡",18:"⊆",20:"≤",21:"≥",24:"∼",33:"→",49:"∞",
@@ -83,6 +83,11 @@ def math_text_maps(reader,writer):
         "CMEX10":{0:"(",1:")",8:"{",9:"}",12:"⏐",18:"(",19:")",48:"⎛",49:"⎞",64:"⎝",65:"⎠",
                   66:"⎜",67:"⎟",81:"∏",88:"∑",89:"∏"},
     }
+    if small_symbols:
+        # The 8pt and 10pt symbol fonts share TeX slots. Keep the default
+        # mapping stable for the older review copies.
+        glyphs["CMSY10"].update({48:"′",62:"⊤",94:"∧",107:"‖",112:"√"})
+        glyphs["CMSY8"]=glyphs["CMSY10"]
     for page in reader.pages:
         for item in page["/Resources"]["/Font"].values():
             font=item.get_object()

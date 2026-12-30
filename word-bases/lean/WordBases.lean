@@ -35,3 +35,4 @@ public import WordBases.FoldPairAtom
 public import WordBases.FoldMomentExamples
 public import WordBases.FoldSpaceTables
 public import WordBases.FoldPeakSynthesis
+public import WordBases.FoldEndsClassification

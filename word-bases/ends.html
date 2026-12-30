@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>端点何时让位 · 斑点铺砌的第一次换位</title>
+<style>
+:root{--ink:#143f41;--soft:#506862;--jade:#00685f;--jade2:#075748;--jade3:#dceee7;--orange:#a44317;--gold:#f9e4cc;--paper:#f6f5ee;--card:#fffefa;--line:#d1dcd4;--hair:#dfe5dc;--red:#9d3024;--serif:Georgia,"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+body,input,button{font-variant-numeric:tabular-nums}
+body{overflow-wrap:anywhere}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ce621c;outline-offset:3px}
+.wrap{width:min(1160px,93%);margin:0 auto}
+header,footer,.over,.control,.rowhead,.switch,.jump,.rule,.chips,.neighbors{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.rowhead,.over,.rule{justify-content:space-between}
+header{padding:21px 0 17px;border-bottom:1px solid var(--line);font-size:14px}
+nav,.brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font:700 14px/1.4 Georgia,serif;letter-spacing:.13em;gap:12px}
+.brand svg{width:56px;display:block}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.hero{padding:34px 0 25px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5%;align-items:center}
+.mark{font:600 12px/1.5 system-ui;letter-spacing:.14em;color:var(--jade)}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(35px,4.6vw,59px)/1.32 var(--serif);letter-spacing:.02em;margin:5px 0}
+.hero p{color:var(--soft);font-size:16px}
+b,strong{font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:0}
+.main{display:grid;grid-template-columns:minmax(0,338px) minmax(0,1fr);gap:18px;align-items:start}
+section,aside{padding:24px}
+h2{font:700 23px/1.45 var(--serif);letter-spacing:.01em}
+h3{font:600 16px/1.45 system-ui}
+.small,small{font-size:14px;line-height:1.65;color:var(--soft)}
+.small a{color:var(--jade2)}
+label{display:block;margin:14px 0 6px;font-size:14px;font-weight:600}
+input,button{font:inherit;font-size:16px;border-radius:8px;border:1px solid #b5c8bf;padding:8px 13px;min-height:44px;max-width:100%;background:var(--card);color:var(--ink)}
+input{width:100%;background:white;padding-inline:11px;min-width:0}
+input[aria-invalid=true]{border-color:var(--red);background:#fff3e9}
+button{cursor:pointer;transition:background .13s}
+button:hover{background:var(--jade3);border-color:var(--jade)}
+button[aria-pressed=true],.action{background:var(--jade);border-color:var(--jade);color:#fff}
+button[aria-pressed=true]:hover,.action:hover{background:var(--jade2)}
+.control{flex-wrap:nowrap;gap:7px}
+.control button{flex-shrink:0}
+.chips{margin:10px 0 17px;gap:7px}
+.chips button,.switch button,.jump button{font-size:14px;min-height:36px;padding:4px 10px}
+.jump{justify-content:flex-start;margin:11px 0}
+.limit{border-top:1px solid var(--line);padding-top:16px}
+.last,.big{display:block;font:400 clamp(29px,3.4vw,45px)/1.24 Georgia,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;margin:3px 0 6px;color:var(--jade2)}
+.last.long,.big.long{font:600 20px/1.28 system-ui;letter-spacing:0}
+.bad{font-size:14px;font-weight:600;color:var(--red)}
+.bad:not(:empty){margin-top:7px}
+.now{border-top:1px solid var(--line);margin-top:16px;padding-top:6px}
+.formula,.mono{font:400 17px/1.65 var(--serif);font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,monospace;font-size:15px}
+.neighbors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 18px;gap:8px}
+.neighbors button{min-width:0;position:relative;text-align:left;padding:10px 12px;background:#f9faf6;border-color:var(--line)}
+.neighbors button:hover{background:var(--jade3)}
+.neighbors button[aria-pressed=true]{border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade);background:var(--jade3);color:var(--ink)}
+.neighbors span{display:block;font-size:13px;font-weight:600;line-height:1.4}
+.neighbors .num{font:500 21px/1.5 var(--serif);font-variant-numeric:tabular-nums}
+.num.long{font:500 13px/1.45 system-ui;margin-block:4px}
+.over span{font-size:13px;color:var(--soft)}
+.result{border-left:3px solid var(--jade);padding-left:14px;margin:8px 0 18px}
+.result h3{font-size:20px}
+.choice{border-top:1px solid var(--hair);padding:15px 0 12px}
+.choice .kind{font:600 17px/1.6 system-ui}
+.choice small{font-size:13px}
+.status{font-size:13px;color:var(--soft);font-weight:600;border-radius:6px;background:#eeefe9;padding:3px 9px}
+.win .status{background:var(--jade3);color:var(--jade2)}
+.mid.win .status{background:var(--gold);color:var(--orange)}
+.track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:start;position:relative;margin-top:11px;gap:6px}
+.track:before{content:"";position:absolute;top:9px;left:16.666%;right:16.666%;height:2px;background:repeating-linear-gradient(to right,#a3bbb1 0,#a3bbb1 5px,transparent 5px,transparent 10px)}
+.tick{text-align:center;position:relative;min-width:0}
+.dot{display:block;width:20px;height:20px;border-radius:100%;border:4px solid var(--card);background:var(--jade);margin:0 auto 5px;outline:1px solid var(--jade)}
+.mid .dot{background:var(--orange);outline-color:var(--orange)}
+.tick b{font:600 19px/1.4 var(--serif);display:block;font-variant-numeric:tabular-nums}
+.tick:not(.zero) b{color:var(--jade2)}
+.mid .tick b{color:var(--orange)}
+.tick small{display:block;font-size:13px}
+.zero{align-self:center;color:var(--soft);font-size:14px;margin-top:10px}
+.gapbox{padding:13px 15px;background:#f4f4ed;border-radius:9px;margin-top:8px}
+#signed{font-family:Consolas,monospace;font-weight:600}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:14px;color:var(--jade);font-weight:600}
+details p{margin:.6em 0;font-size:14px}
+.secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.secondary h2{margin:3px 0 10px}
+.secondary input{flex:1}
+.interval{border-block:1px solid var(--line);padding:12px 0;font-size:15px;margin:13px 0}
+.interval .mono{font-size:18px;color:var(--jade2)}
+.footpaths{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:10px}
+footer{border-top:1px solid var(--line);margin:26px 0 34px;padding-top:14px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,286px) minmax(0,1fr)}aside,section{padding:19px}.neighbors button{padding:9px}.neighbors .num{font-size:18px}.num.long{font-size:13px}}
+@media(max-width:790px){.main,.hero,.secondary{grid-template-columns:minmax(0,1fr);gap:14px}.hero{padding:23px 0 18px}.hero p{font-size:15px}.panel{border-radius:13px}.now{margin-top:12px}.secondary{margin-top:14px}.neighbors .num{font-size:20px}.num.long{font-size:13px}.chips{margin-bottom:12px}.jump{margin-bottom:0}.brand{letter-spacing:.08em}header{gap:8px;padding:15px 0}nav{gap:16px}h1{margin-bottom:0}}
+@media(max-width:490px){.wrap{width:92%}aside,section{padding:16px}.neighbors{gap:5px}.neighbors button{padding:8px 5px}.neighbors .num{font-size:16px}.num.long{font-size:12px}.neighbors span{font-size:12px}.tick b{font-size:16px}.tick small{font-size:12px}.interval .mono{font-size:16px}.result h3{font-size:18px}h2{font-size:21px}.hero{gap:8px}.track{gap:4px}.zero{font-size:12px}.over{gap:3px}.status{font-size:12px}.choice .kind{font-size:15px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media print{header nav,button,input,label,.jump{display:none}.wrap{width:100%}.panel{break-inside:avoid}body{background:white}.main,.secondary{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><svg viewBox="0 0 56 22" aria-hidden="true"><path stroke="#00685f" stroke-width="1.5" d="M5 5h46M5 17h46"/><g fill="#00685f"><circle cx="5" cy="5" r="4"/><circle cx="51" cy="5" r="4"/></g><g fill="#a44317"><circle cx="5" cy="17" r="4"/><circle cx="28" cy="17" r="4"/><circle cx="51" cy="17" r="4"/></g></svg>WORD BASES</div>
+ <nav aria-label="材料"><a href="marked.html">小规模枚举</a><a href="notes/sparse-ends.md">中文说明</a><a href="output/pdf/sparse-ends.pdf">论文 PDF ↗</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div><div class="mark">SPOTTED TILINGS　/　13</div><h1>端点何时让位？</h1></div>
+  <p>把两条纸带分别切段，每段挑一格写上段长，其余填零，再把两行相加。每种排法按总段数 <i>H</i> 计权 <span class="formula">zᴴ</span>。纸带逐格变长，哪种和向量的总权重最高？</p>
+ </div>
+ <noscript>试算需要启用本地 JavaScript。完整结果也可阅读顶部的论文。</noscript>
+ <div class="main">
+  <aside class="panel" aria-labelledby="select-title">
+   <h2 id="select-title">选定权重</h2>
+   <label for="weight">分数 z　<span class="small">0 &lt; z ≤ 1/512</span></label>
+   <div class="control"><input id="weight" maxlength="245" value="1/1000" spellcheck="false" autocomplete="off" aria-describedby="wError"><button type="button" class="action" id="apply">计算</button></div>
+   <p id="wError" class="bad" role="alert"></p>
+   <div class="chips" aria-label="示例权重">
+    <button data-weight="1/512">1/512</button><button data-weight="1/1000">1/1000</button><button data-weight="1/1231">1/1231 并列</button><button data-weight="3/4096">3/4096</button><button data-weight="1/17137">1/17137 并列</button>
+   </div>
+   <div class="limit">
+    <p class="small" id="using"></p><b>两端仍最优的最后长度 L</b>
+    <output class="last" id="last" for="weight" aria-live="polite"></output>
+    <p class="small" id="lastNote"></p>
+   </div>
+   <div class="now">
+    <label for="length">查看长度 n　<span class="small">整数，至少 3</span></label>
+    <div class="control"><input id="length" inputmode="numeric" maxlength="256" spellcheck="false" autocomplete="off" aria-describedby="nError"><button id="go">查看</button></div>
+    <p class="bad" id="nError" role="alert"></p>
+    <div class="jump"><button id="prev">− 1 格</button><button id="next">+ 1 格</button><button id="jumpL">回到 L</button></div>
+   </div>
+   <details><summary>为什么能直接算出 L？</summary>
+    <p>约分后记 z = a/b，取 c = (b − a)²。先用整数平方根求出</p>
+    <p class="formula">k = ⌊(c + √(b²(b² + 2c))) / a²⌋。</p>
+    <p>L 只可能是 2k + 1 或 2k + 2。检查后一长度的差值 G 是否 ≤ 0 就能选出答案。分子与分母各最多 120 位，长度最多 256 位。所有判定都用整数。</p>
+   </details>
+  </aside>
+  <section class="panel" aria-labelledby="compare-title">
+   <div class="over"><h2 id="compare-title">跨过最后一格</h2><span>选择相邻长度看变化</span></div>
+   <div class="neighbors" id="neighbors" aria-label="临界长度附近"></div>
+   <div class="result" role="status"><p class="small" id="atLength"></p><h3 id="verdict"></h3><p class="small" id="why"></p></div>
+   <p class="small">圆点下方是写入值与格号。格号从 0 开始，虚线省略零格，图距不按比例。</p>
+   <div id="rows"></div>
+   <div class="gapbox">
+    <div class="rule"><b>三点减两端</b><span id="signed"></span></div>
+    <p class="small" id="signNote"></p>
+    <details id="proof"><summary>核对差值和定理范围</summary>
+     <p>令 i = ⌊(n − 1)/2⌋，j = ⌊n/2⌋。两端向量 E 在首尾写 n。三点向量 C(i,j) 在第 0、i、n − 1 格写 i、n + 1、j。交换 i 和 j 得到镜像。</p>
+     <p>记 t = z²，R(k) = 2z + (k − 1)t。两端的总权重是 t(2 + (n − 1)t)，三点的是 tR(i)R(j)。差值乘以正因子 b⁶/a² 得到整数</p>
+     <p class="formula">G = a²(2b + (i − 1)a)(2b + (j − 1)a) − b²(2b² + (n − 1)a²)。</p>
+     <p id="window"></p>
+     <p>若 2(n − 1)a² ≤ 11b²，已证明没有遗漏的最优向量。超出范围仍可严格排除两端，三点向量只提供一个更强的对手。</p>
+    </details>
+   </div>
+  </section>
+ </div>
+ <div class="secondary">
+  <section class="panel" aria-labelledby="solve-title">
+   <div class="mark">01　/　反过来算</div>
+   <h2 id="solve-title">固定长度，改变权重</h2>
+   <p class="small">从 1,429,155 格起，每个长度都有唯一临界权重 zₙ。比它小，两端独占。比它大，两端落败。临界时，奇数长度有两个最优解，偶数有三个。</p>
+   <label for="fixed">固定长度 n</label>
+   <div class="control"><input id="fixed" value="5457796" inputmode="numeric" maxlength="256" aria-describedby="fixedError"><button id="find" class="action">夹逼</button></div>
+   <p class="bad" id="fixedError" role="alert"></p>
+   <div class="jump"><button id="useN">取上方长度</button><button id="minFixed">取 1,429,155</button><button id="fixedNext">+ 1 格</button></div>
+   <div id="bracket" class="interval" role="status">
+    <div id="fixedLabel"></div>
+    <div class="mono" id="lo"></div><div class="mono" id="hi"></div>
+    <div class="small" id="precision"></div>
+   </div>
+   <details><summary>区间能有多窄？</summary><p>把权重写在分母为 10 的幂的网格上，用 G 的正负做二分。下端 G ≤ 0，上端 G &gt; 0，两端只差一个单位。默认保留 18 位小数，超长输入自动增加位数。若下端恰好取等号，直接显示精确值。</p></details>
+  </section>
+  <section class="panel" aria-labelledby="ties-title">
+   <div class="mark">02　/　精确并列</div>
+   <h2 id="ties-title">有理权重也能正好打平</h2>
+   <p class="small">在 0 &lt; z ≤ 1/512 内，奇数长度的有理并列全部由这一列数给出。选一项代入上方，看看差值是否恰好为零。</p>
+   <div class="interval">
+    <div class="rule"><b id="idx"></b><div class="switch"><button id="earlier">上一项</button><button id="later">下一项</button></div></div>
+    <div class="mono" id="pair"></div><div id="tiedLength" class="small"></div>
+   </div>
+   <button class="action" id="usePair">查看这一项的并列</button>
+   <details><summary>递推式与尚未解决的情形</summary>
+    <p>从 (m, u) = (1231, 2131) 出发，每次同时换成 (7m + 4u − 4, 12m + 7u − 8)。此时 z = 1/m，d = (m − 1)² + mu，n = 2d + 1。本页展示前 100 项。</p>
+    <p>偶数长度 2d + 2 的有理并列需要 m 为偶数，且 (2m + d − 1)(2m + d) = m²(2m² + 2d + 1)。本页没有断言这样的并列存在或不存在。</p>
+   </details>
+  </section>
+ </div>
+</main>
+<footer><div><b>逐项复核</b><div class="footpaths">
+ <a href="lean/WordBases/FoldEndsWindow.lean">全部最优解</a><a href="lean/WordBases/FoldEndsCutoff.lean">最后长度</a><a href="lean/WordBases/FoldEndsTransition.lean">固定长度</a><a href="lean/WordBases/FoldEndsClassification.lean">有理并列</a><a href="lean/WordBases/FoldEndsExamples.lean">算例</a><a href="checks/sparse_ends.py">Python 检查</a><a href="evidence/sparse-ends.csv">20 组数据</a>
+</div></div><span class="small">本地整数运算 · 无需联网</span></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const elem=(tag,cls,s)=>{const e=document.createElement(tag);e.className=cls;e.textContent=s;return e};
+function integer(s,min=3n){
+ const v=s.trim();
+ if(!/^[0-9]{1,256}$/.test(v))return null;
+ const n=BigInt(v);
+ return n>=min?n:null;
+}
+function weight(s){
+ const parts=/^([0-9]{1,120})\s*\/\s*([0-9]{1,120})$/.exec(s.trim());
+ if(!parts)return null;
+ let a=BigInt(parts[1]),b=BigInt(parts[2]);
+ if(a===0n||512n*a>b)return null;
+ let x=a,y=b;
+ while(y)[x,y]=[y,x%y];
+ return [a/x,b/x];
+}
+function root(v){
+ if(v<2n)return v;
+ let x=1n<<BigInt(Math.ceil(v.toString(2).length/2));
+ for(;;){
+  const y=(x+v/x)/2n;
+  if(y>=x)return x;
+  x=y;
+ }
+}
+function gap(a,b,n){
+ const i=(n-1n)/2n,j=n/2n,t=a*a,c=(b-a)**2n;
+ return (i*t-c)*(j*t-c)-b*b*(b*b+2n*c);
+}
+function last(a,b){
+ const c=(b-a)**2n,k=(c+root(b*b*(b*b+2n*c)))/(a*a);
+ return 2n*k+(gap(a,b,2n*k+2n)<=0n?2n:1n);
+}
+function info(a,b,n){
+ const g=gap(a,b,n),i=(n-1n)/2n,j=n/2n,inside=2n*(n-1n)*a*a<=11n*b*b;
+ const e=g<=0n,m=g>=0n&&inside;
+ const count=inside?(e?1:0)+(m?(i===j?1:2):0):null;
+ return {g,i,j,inside,e,m,count,label:!inside?'排除两端':g<0n?'两端独占':g===0n?'两类并列':i===j?'三点独占':'镜像并列'};
+}
+function bracket(n){
+ const d=Math.max(18,Math.ceil(String(n).length/2)+12);
+ const b=10n**BigInt(d);
+ let lo=0n,hi=b/512n;
+ while(hi-lo>1n){
+  const mid=(lo+hi)/2n;
+  if(gap(mid,b,n)<=0n)lo=mid;else hi=mid;
+ }
+ return {lo,hi,b,d,exact:gap(lo,b,n)===0n};
+}
+function pair(k){
+ let m=1231n,u=2131n;
+ for(let j=1;j<k;j++)[m,u]=[7n*m+4n*u-4n,12n*m+7n*u-8n];
+ return {m,u,n:2n*((m-1n)**2n+m*u)+1n};
+}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const signed=g=>(g>0n?'+':'')+fmt(g);
+let A,B,L,N,F,K=1;
+function error(id,out,msg=''){
+ $(id).setAttribute('aria-invalid',String(!!msg));put(out,msg);
+}
+function select(s){
+ const val=weight(s);
+ if(!val){error('weight','wError','请填正分数 a/b，至多 1/512，每个整数最多 120 位。保留下方上次结果。');return}
+ error('weight','wError');
+ [A,B]=val;
+ L=last(A,B);
+ const z=A+'/'+B;
+ $('weight').value=z;
+ put('using','当前计算　z = '+z);
+ put('last',fmt(L));$('last').classList.toggle('long',String(L).length>10);
+ put('lastNote',gap(A,B,L)===0n?'到 L 恰好并列。更早时两端独占，此后永远落败。':'到 L 仍独占。再加一格，两端落败且不会重新胜出。');
+ document.querySelectorAll('[data-weight]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weight===z)));
+ $('neighbors').replaceChildren();
+ for(const [n,k] of [[L-1n,'L − 1'],[L,'L'],[L+1n,'L + 1']]){
+  const b=elem('button','','');
+  b.dataset.n=String(n);
+  b.append(elem('span','',k),elem('span',String(n).length>8?'num long':'num',fmt(n)),elem('span','',info(A,B,n).label));
+  b.addEventListener('click',()=>show(n));
+  $('neighbors').append(b);
+ }
+ show(L);
+}
+function choice(name,kind,win,inside,items){
+ const row=elem('div','choice '+kind+(win?' win':''),'');
+ const top=elem('div','rowhead','');
+ top.append(elem('div','kind',name),elem('span','status',win?'最优':!inside&&kind==='mid'?'优于两端 · 排名未定':'落败'));
+ const track=elem('div','track','');
+ for(const item of items){
+  if(item===null){track.append(elem('div','tick zero','其余全零'));continue}
+  const [pos,val]=item;
+  const t=elem('div','tick','');
+  t.append(elem('span','dot',''),elem('b','',fmt(val)),elem('small','','第 '+fmt(pos)+' 格'));
+  track.append(t);
+ }
+ row.append(top,track);$('rows').append(row);
+}
+function show(n){
+ if(n===null||n<3n||String(n).length>256){error('length','nError','请填 3 以上的整数，最多 256 位。保留上次结果。');return}
+ error('length','nError');
+ N=n;$('length').value=n;
+ $('prev').disabled=n===3n;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===String(n))));
+ const {g,i,j,inside,e,m,count,label}=info(A,B,n);
+ put('atLength','n = '+fmt(n)+'　·　'+(n%2n?'奇数':'偶数')+'长度');
+ put('verdict',label+(inside?'　'+count+' 个最优解':'　完整名单未定'));
+ put('why',!inside?'超出全部最优解的证明范围。下方只比较两类候选。':
+  g<0n?'首尾分别写入 n，其余各格为零，这是唯一的最优向量。':
+  (g===0n?'两端与三点的总权重相等。':'三点的总权重更高。')+(i===j?'中点只有一处，翻转后相同。':'两个中间格各给出一个最优向量。'));
+ $('rows').replaceChildren();
+ choice('两端 E','ends',e,inside,[[0n,n],null,[n-1n,n]]);
+ const middle=(x,y,tag)=>choice(tag,'mid',m,inside,[[0n,x],[x,n+1n],[n-1n,y]]);
+ middle(i,j,i===j?'三点 C　·　左右对称':'三点 C　·　中间偏左');
+ if(i!==j)middle(j,i,'三点 C　·　中间偏右');
+ put('signed','G = '+signed(g));
+ put('signNote',g===0n?'整数差恰好为零，没有舍入误差。':'把权重差乘以正数 b⁶/a²，符号保持不变。');
+ put('window','本次比较　'+fmt(2n*(n-1n)*A*A)+(inside?' ≤ ':' > ')+fmt(11n*B*B)+'。');
+}
+function solve(n){
+ if(n===null||n<1429155n||String(n).length>256){
+  error('fixed','fixedError','本定理要求整数 n ≥ 1,429,155，输入最多 256 位。');$('bracket').hidden=true;return
+ }
+ error('fixed','fixedError');F=n;$('fixed').value=n;$('bracket').hidden=false;
+ const {lo,hi,d,exact}=bracket(n),decimal=v=>'0.'+String(v).padStart(d,'0');
+ put('fixedLabel',fmt(n)+' 格　·　临界时 '+(n%2n?'2':'3')+' 个最优解');
+ put('lo',(exact?'zₙ = ':'zₙ > ')+decimal(lo));
+ put('hi',exact?'':'zₙ < '+decimal(hi));
+ put('precision',exact?'网格下端恰好取到临界值。':'区间宽度为 10 的 −'+d+' 次方，两个端点分别给出负差和正差。');
+}
+function setPair(k){
+ K=Math.min(100,Math.max(1,k));
+ const {m,u,n}=pair(K);
+ put('idx','第 '+K+' 项');put('pair','(m, u) = ('+m+', '+u+')');
+ put('tiedLength','z = 1/'+m+'　·　n = '+fmt(n));
+ $('earlier').disabled=K===1;$('later').disabled=K===100;
+}
+function bind(id,button,fn){
+ $(button).onclick=()=>fn($(id).value);
+ $(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)fn($(id).value)});
+}
+bind('weight','apply',select);bind('length','go',s=>show(integer(s)));bind('fixed','find',s=>solve(integer(s)));
+document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>select(b.dataset.weight));
+$('prev').onclick=()=>show(N-1n);$('next').onclick=()=>show(N+1n);$('jumpL').onclick=()=>show(L);
+$('minFixed').onclick=()=>solve(1429155n);$('useN').onclick=()=>solve(N);$('fixedNext').onclick=()=>solve(F+1n);
+$('earlier').onclick=()=>setPair(K-1);$('later').onclick=()=>setPair(K+1);
+$('usePair').onclick=()=>{const {m,n}=pair(K);select('1/'+m);solve(n);$('neighbors').children[1].focus()};
+select('1/1000');solve(5457796n);setPair(1);
+</script>
+</body>
+</html>

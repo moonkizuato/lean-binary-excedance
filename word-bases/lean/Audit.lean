@@ -4346,3 +4346,459 @@ open SequenceProofs
 #print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.FiniteTilt.Zone.base
 #check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.FiniteTilt.Zone.two
 #print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.FiniteTilt.Zone.two
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.half_bound
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.half_bound
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.beyond
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.beyond
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_window
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_window
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.gain_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.gain_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.next
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.next
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.afterwards
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.afterwards
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Single.zero
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Single.zero
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Single.sum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Single.sum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_balance
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_balance
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.terminal
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.terminal
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_nn
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_nn
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_strict
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_strict
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_sum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.border_sum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_nn
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_nn
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_lt
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_lt
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.link_flip
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.link_flip
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.link_toggle
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.link_toggle
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_nn
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_nn
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_both
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_both
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_move
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.bridge_move
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.back_move
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.back_move
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.back_sum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.back_sum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_two
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_two
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.side_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_two
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_two
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_ge
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_ge
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.total_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cost_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cost_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Light.room
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Light.room
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.down
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.down
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.low
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.low
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.point_nn
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.point_nn
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.restricted_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.restricted_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.restrict_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.restrict_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.whole_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.whole_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.point_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.point_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.halves
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.halves
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_gap
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_gap
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ordered
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ordered
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.balanced
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.balanced
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_crossing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_crossing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_crossing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_crossing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_real_ties
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_real_ties
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.explicit_crossing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.explicit_crossing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.distance_nonneg
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.distance_nonneg
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.dist
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.dist
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.full
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.full
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.shift_distance
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.shift_distance
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Control.advance
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Control.advance
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.optimal_iff
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.optimal_iff
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.unique_iff
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.unique_iff
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lost_iff
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lost_iff
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.no_return
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.no_return
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.before
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.before
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.zero_between
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.zero_between
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fixed_tie
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fixed_tie
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.am_three
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.am_three
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_base
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_base
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.slope_three
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.slope_three
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_next
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_next
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_lt
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_lt
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_mono
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cubic_mono
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_range
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_range
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_adjacent
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_adjacent
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.earlier
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.earlier
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.later
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.later
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last_length
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last_length
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_split
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_split
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.decompose
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.decompose
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_cost
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_cost
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.descend
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.descend
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.reaches
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.reaches
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.sequence_tail
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.sequence_tail
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.reaches
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.reaches
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.core_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.core_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.row_square
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.row_square
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.col_square
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.col_square
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_halves
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_halves
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.mirror_ne
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.mirror_ne
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_integer
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_integer
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_denominator
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.even_denominator
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clearing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clearing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_of_adjacent
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_of_adjacent
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.limit_signs
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.limit_signs
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.limit_cutoff
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.limit_cutoff
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_signs
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_signs
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_cutoff
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_cutoff
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_winners
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.thousand_winners
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.term_error
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.term_error
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_rounding
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_rounding
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_estimate
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cutoff_estimate
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.three_top
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.three_top
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_three
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_three
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.exists_best
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.exists_best
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_rate
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_rate
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_side
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_side
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_gap
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.clear_gap
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.integer_equality
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.integer_equality
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.numerator_one
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.numerator_one
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last_square
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.last_square
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.zero_tail
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.zero_tail
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.tail_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.tail_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_out
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_out
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_next
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_next
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_prev
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.arrow_prev
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_outer
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_outer
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.tail_arrow
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.tail_arrow
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.left_outer
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.left_outer
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.right_outer
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.right_outer
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Control.skip
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Control.skip
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.control
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.control
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.many
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.many
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_nn
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_nn
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_short
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_short
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.half_frame
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.half_frame
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.other_half
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.other_half
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fringe_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fringe_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.inside_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Tie.both
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Tie.both
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Both.eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Both.eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_classification
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_classification
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_tie
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.first_tie
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.sparse
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.sparse
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.classify
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.classify
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.light_maximum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.light_maximum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.initial_pell
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.initial_pell
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.advance
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.advance
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.parameters_spec
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.parameters_spec
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.parameters_increase
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.parameters_increase
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.radius_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.radius_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_length
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_length
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_length
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_length
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.one_site
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.one_site
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two_single
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two_single
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two_double
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.two_double
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_mass
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_mass
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_mass
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_mass
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.product_gap
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.product_gap
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.product_test
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.product_test
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_halves
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_halves
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_tie
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_tie
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_integer
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_integer
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.recover_square
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.recover_square
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.recover_pell
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.recover_pell
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rectangle
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rectangle
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_short
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_short
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.rates
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Window.rates
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.margin
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.margin
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.price_spec
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.price_spec
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.price_lt
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.price_lt
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.saving
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Room.saving
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.offset_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.offset_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.term_spec
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.term_spec
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.scale_ge
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.scale_ge
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.index_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.index_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_test
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.odd_test
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.empty_volume
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.empty_volume
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.row_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.row_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.whole_count
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.whole_count
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cut_count
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.cut_count
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.entry_sum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.entry_sum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.volume_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.volume_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_bound
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_bound
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_zero
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_zero
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_short
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.spill_short
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_lt
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_lt
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_exact
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.pair_exact
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.one_lt
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.one_lt
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lead
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lead
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.interior
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.interior
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_skip
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_skip
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.suffix
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.suffix
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_top
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.frame_top
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_top
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_top
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.shape_top
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.shape_top
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_zero
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.count_zero
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.extract
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.extract
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.three_shape
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.three_shape
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_count
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_count
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_count
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.ends_count
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.best_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.best_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Winners.mass
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Winners.mass
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.weight
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.weight
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.identity
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.identity
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.tie
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.Pell.tie
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.infinite_ties
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.infinite_ties
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.weights
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.weights
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.operator
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.operator
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.step
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.step
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.crossing_spec
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.crossing_spec
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.crossing_unique
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.crossing_unique
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.decreasing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.decreasing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fixed_length
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.fixed_length
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.at_crossing
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.at_crossing
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_eq
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_eq
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_factor
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.table_factor
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_length
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_length
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_mass
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.challenger_mass
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.initial
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.initial
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.upper
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.upper
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.factor_pos
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.factor_pos
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.factor_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.factor_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.normalized_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.normalized_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.scaled_gap
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.scaled_gap
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.higher_weight
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.higher_weight
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lower_weight
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.lower_weight
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_bounds
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.rate_bounds
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.gap_upper
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.gap_upper
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.global_upper
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.global_upper
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.best_le
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.best_le
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.window_maximum
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.window_maximum
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.candidate_beats
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.candidate_beats
+#check WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.winner_three
+#print axioms WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.winner_three

@@ -1,4 +1,4 @@
-"""Frame the moment and spacing papers with anonymous metadata and bookmarks."""
+"""Frame the spotted-tiling papers with anonymous metadata and bookmarks."""
 from pathlib import Path
 import sys
 
@@ -6,6 +6,33 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "sparse-ends": [
+        "The first change of maximizer for sums of spotted tilings",
+        "THE FIRST CHANGE",
+        [
+            "Overview",
+            "Two competing vectors",
+            "Main results",
+            "Endpoint transfers",
+            "The two outer marks",
+            "The light bound",
+            "The cost of a positive site",
+            "The middle transfer",
+            "One-sided middle steps",
+            "Three occupied sites",
+            "Recursive sums",
+            "Cubic estimates",
+            "Four or more sites",
+            "The last optimal length",
+            "The bounded remainder",
+            "A single tie in weight",
+            "Rational ties",
+            "A complete descent",
+            "Examples",
+            "Formal verification",
+            "Evidence and scope"
+        ]
+    ],
     "marked-cuts": [
         "Marked cuts in pairs of spotted tilings",
         "MARKED CUTS",
@@ -70,7 +97,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out)
+    compose.math_text_maps(out, out, small_symbols=(source.stem == 'sparse-ends'))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=30mm,outer=30mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The first change of maximizer for sums of spotted tilings},pdfauthor={},
+  pdfsubject={Extremal fibers, length cutoffs and rational ties}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.48}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\taghead}[1]{{\small\color{mute}#1\par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ov}[2]{#1^{\overline{#2}}}
+\newcommand{\detmag}{A}
+\newcommand{\sbin}[2]{\binom{#1}{#2}}
+\newcommand{\cc}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lc}[2]{C_{#1}(#2)}
+\newcommand{\strip}[2]{[#1,#2)}
+\newcommand{\st}[1]{\zeta_{#1}}
+\newcommand{\su}[1]{\mathcal{U}_{#1}}
+\newcommand{\dsum}[2]{\sum_{#1}^{#2}}
+\newcommand{\hl}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\tw}{\mathbf{2}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Pe}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cd}[1]{C_{#1}}
+\newcommand{\diagp}[1]{\Delta_{#1}}
+\newcommand{\leantag}[1]{\par{\small\color{mute}Lean\quad\texttt{#1}}\par}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{3pt}
+{\LARGE\bfseries\color{ink}The first change of maximizer\\[3pt] for sums of spotted tilings\par}
+\head{Abstract.} Two marked tilings of a strip give an integer vector. Each tile contributes its length at its marked site and a factor $z>0$ to the weight of the pair. We maximize the total weight of all ordered representations of one vector.
+
+For small weights the maximizer initially has just two positive entries, at the ends of the strip. We prove a finite comparison with a three-entry vector and rule out every larger support near the first change. The last optimal length of the two-entry vector is
+\[
+ (2+2\sqrt3)z^{-2}-(4+4/\sqrt3)z^{-1}+R(z),
+ \qquad 1<R(z)<14/3
+\]
+for $0<z\le 1/512$. One square root and a scalar comparison recover the length exactly. At odd lengths the rational ties in this range form one explicit infinite sequence. At every sufficiently large even length there is a real weight with exactly three maximizers.
+
+\head{An example.} At $z=1/1000$ the first change is visible in two consecutive lengths. The entries below are listed in order, with unmarked positions suppressed.
+\begin{center}
+\small
+\begin{tabular}{@{}rcl@{}}
+\toprule
+Length & Winners & Positive entries\\
+\midrule
+$5\,457\,795$ & 1 & $5\,457\,795,\ 5\,457\,795$\\
+$5\,457\,796$ & 2 & $2\,728\,897,\ 5\,457\,797,\ 2\,728\,898$ and its reverse\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second example the middle entry occurs at site $2\,728\,897$ or $2\,728\,898$, counting from zero. The transfer uses two endpoint coordinates at a time. It never has to list the millions of zero entries.
+\pp
+\sect{01 \quad MODEL}{The two competing vectors}
+Tile the sites $0,\ldots,n-1$ by consecutive nonempty intervals. Choose one site in each interval, put its length there and put zero at the remaining sites. Reading the positive entries in order recovers the intervals. This is the spotted-tiling representation of a colored composition [1], with each length recorded at its spot.
+
+For an ordered pair $\pi$ of tilings let $v$ be the sum of their two vectors and $H$ the total number of intervals. Write
+\[
+ F(v,z)=\sum_{\pi\mapsto v} z^{H(\pi)},\qquad
+ M_n(z)=\max_{\lvert v\rvert=n} F(v,z),\qquad t=z^2 .
+\]
+An empty fiber contributes zero. Every represented $v$ has sum $2n$. A site is \emph{occupied} when $v$ is positive there.
+
+\head{Two positions.} For $n\ge2$, put $n$ at sites $0,n-1$, zero elsewhere, and call the vector $E_n$. Its mass is $tS_n$, where $S_n=2+(n-1)t$.
+
+\head{Three positions.} For $i,j\ge1$ with $i+1+j=n$, let $C_{i,j}$ have entries $i,n+1,j$ at sites $0,i,n-1$, respectively. Reversal interchanges $i,j$. Define
+\[
+ R_i=2z+(i-1)t,\quad l=\lfloor(n-1)/2\rfloor,\quad
+ h=\lfloor n/2\rfloor,\quad P_n=R_lR_h .
+\]
+We show that $F(C_{i,j},z)=tR_iR_j$. The product is largest at $\{i,j\}=\{l,h\}$. Indeed if $i\le j$,
+\[
+ P_n-R_iR_j=(l-i)(j-l)t^2.
+\]
+The challenge is excluding other digits and other occupied positions, including supports that grow with $n$.
+
+\head{Five sites.} In the following ordered pair the top row uses intervals of lengths $2,3$ and the lower row uses lengths $3,2$. Vertical bars indicate cuts.
+\[
+\begin{array}{cc|ccc}2&0&3&0&0\end{array}
+\quad+\quad\begin{array}{ccc|cc}0&0&3&0&2\end{array}
+\quad=\quad(2,0,6,0,2)=C_{2,2}.
+\]
+This pair contributes $z^4$. The full mass is $4z^4+4z^5+z^6$.
+\pp
+\sect{02 \quad RESULTS}{When the maximum changes}
+\head{Theorem A.} For $n\ge2$ and $z>0$, $E_n$ is the unique maximizer among targets with at most two occupied sites. It is the unique global maximizer if
+\[
+ ((n-1)t)^2+8t<4 .
+\]
+This sufficient condition works well above the small weights in the next result. Length two needs no restriction.
+
+\head{Theorem B.} For $n\ge3$, $0<z\le 1/512$ and $(n-1)t\le11/2$,
+\[
+ \boxed{M_n(z)=t\max(S_n,P_n).}
+\]
+The complete list contains $E_n$ if $S_n\ge P_n$ and the two vectors $C_{l,h},C_{h,l}$ if $P_n\ge S_n$, with repetitions removed. At every length $n\ge3$ and the same small weights, $E_n$ is optimal exactly when $P_n\le S_n$, and uniquely so exactly when the inequality is strict.
+
+\head{Theorem C.} At each $n\ge1\,429\,155$ a single positive weight $z_n$ satisfies $S_n=P_n$. The vector $E_n$ is uniquely optimal below $z_n$, shares the maximum with the central vectors at $z_n$, and is strictly suboptimal above it. The weights $z_n$ decrease strictly.
+
+\head{Scope.} The constants $1/512$ and $1\,429\,155$ are sufficient for the proofs. We make no minimality claim. For a fixed small $z$ the first change occurs at lengths of order $1/t$. The analysis does not identify every subsequent maximizer. Other questions about exponential growth at fixed $z$ and the uniform optimality of the vector of twos are treated in [2,3].
+\pp
+\sect{03 \quad PATHS}{A transfer at a single site}
+Scan from left to right. A state $p=(p_1,p_2)$ records the lengths already assigned to intervals in the two rows. For a prefix with sum $s$ the states belong to $\Delta_s=\{(a,b)\in\N^2:a+b=s\}$. The value $a$ means that the next interval in that row starts at site $a$. Its spot may occur later. Write
+\[
+ A_i(p)=[p_1,p_2\le i],\qquad D_i(q)=[q_1,q_2>i],
+\]
+where the brackets require both inequalities. At site $i$ with digit $w>0$, the matrix from $\Delta_s$ to $\Delta_{s+w}$ has entries
+\[
+ T_i(p,q)=t\,1_{A_i(p)\wedge D_i(q)}+z\,1_{J_i(p,q)}.
+\]
+Here $J_i$ means that one coordinate stays equal and the other moves from at most $i$ to strictly above $i$. A zero digit leaves the state unchanged.
+
+\head{Why the transfer counts.} If both coordinates change, both new intervals must contain site $i$. The new lengths are $q_r-p_r$ and sum to $w$. If only one changes, its length must be $w$. These rules choose precisely the intervals spotted at this site. Starting at $(0,0)$ and finishing at $(n,n)$ forces both rows to cover the full strip without overlap within either row. Thus the corresponding matrix product entry equals $F(v,z)$.
+
+\head{One-sided steps.} Each row and each column has at most two $J_i$ entries. A row outside $A_i$ or a column outside $D_i$ has at most one. On a $J_i$ entry, $A_i(p)$ holds exactly when $D_i(q)$ fails. These statements follow by fixing the unchanged coordinate. They control the effect of paths on which the two rows choose different spots.
+
+\head{Example.} In the five-site example the successive states are $(0,0)$, $(2,0)$, $(5,3)$ and $(5,5)$, ignoring zeros. The middle digit 6 marks two intervals of length 3, giving the product $z\cdot t\cdot z$.
+\pp
+\sect{04 \quad TWO SITES}{The cost of moving a spot}
+The first occupied site of size $a$ gives a row vector with two possible one-sided entries of weight $z$ and at most $a-1$ entries of weight $t$. The last occupied site of size $b$ gives a column with the same bounds with $b$ in place of $a$. Their squared Euclidean norms are bounded by $tS_a$ and $tS_b$. A single occupied site can only give mass $t$ or zero.
+
+With two occupied sites, $a+b=2n$ for every represented vector. Cauchy--Schwarz gives
+\[
+ F(v,z)\le t\sqrt{S_aS_b}\le t(S_a+S_b)/2=tS_n .
+\]
+Since $t>0$, equality forces $a=b=n$. Suppose these two entries have $u$ empty sites to their left and $v'$ to their right. Then
+\[
+ F(v,z)=2t+\max(0,n-1-2\max(u,v'))t^2 .
+\]
+Indeed the two extreme intermediate states $(0,n),(n,0)$ contribute $t$ each. For an interior state $(r,n-r)$ both coordinates must exceed $u$ and be at most $n-1-v'$. The number of possible $r$ is exactly the displayed coefficient. In particular the endpoints alone attain $tS_n$ for every $z>0$ among these targets.
+
+\head{The remaining question.} With at least three occupied sites, the same boundary rows and columns enclose a product of nontrivial matrices. The next two pages give a short sufficient test for strict loss. Pages 8--13 sharpen the comparison when $z$ is small enough to see the first change of maximizer.
+
+\leantag{FoldEndsPositions.pair\_mass \quad FoldEndsPeak.sparse}
+\pp
+\sect{05 \quad OPERATOR NORM}{A bound for an interior digit}
+For $w>0$ let $\lambda_w$ be the positive solution of
+\[
+ \lambda_w^2=(wt/2)\lambda_w+2t .
+\]
+We claim $\|T_i\|_2\le\lambda_w$. If any double step is possible, put $a=2i+1-s$ and $b=s+w-2i-1$. Both are positive and $a+b=w$. There are at most $a$ rows in $A_i$ and $b$ columns in $D_i$, by counting the first coordinate. If no double step is possible take $a=b=0$. For the row count the first coordinate must lie between $s-i$ and $i$. For the column count it must lie between $i+1$ and $s+w-i-1$. Intersecting these intervals with the nonnegative coordinate ranges can only reduce their sizes.
+
+Give columns in $D_i$ weight $u>0$ and the others weight $v>0$, forming a vector $c$. Put $G_b(u,v)=bt u+2zv$. By the one-sided step counts, $T_i c$ is bounded by $G_b(u,v)$ on $A_i$ and by $zu$ elsewhere. Applying the transpose gives bounds
+\[
+ G_a(G_b(u,v),zu)\quad\mathrm{and}\quad zG_b(u,v)
+\]
+on the two column classes. For $a=b=0$ take $u=v=1$. Otherwise use $u=\lambda_w^2-2t>0$ and $v=zbt>0$. The second bound equals $\lambda_w^2 v$ and the first is at most $\lambda_w^2u$ because
+\[
+ abt^2\lambda_w^2\le (wt\lambda_w/2)^2=(\lambda_w^2-2t)^2.
+\]
+Thus $T_i^{\top}T_i c\le\lambda_w^2 c$. Weighted Cauchy--Schwarz gives the norm bound. In detail, square each row sum against a vector $f$ using weights $T_i(p,q)c_q$. Summing over $p$ bounds the squared norm by $\sum_q f_q^2(T_i^{\top}T_i c)_q/c_q$.\proofend
+\pp
+\sect{06 \quad THEOREM A}{Strict loss from each interior mark}
+Fix the first digit $a>0$. When the remaining positive digits sum to $b>0$, set $H(a,b)=(S_a+S_b)/2$. At the beginning this is $S_n$. Removing an interior digit $w$ changes the budget from $y=H(a,w+b)$ to $x=H(a,b)$, so $y-x=wt/2$ and $2\le x<y$.
+
+Suppose $(S_n-2)^2+8t<4$. Then $(y-2)^2+8t<4$ at every removal and $2t<1$. Completing a square gives
+\[
+\begin{aligned}
+ &4(y-2t)\{y^2-(y-x)yx-2tx^2\}\\
+ &\qquad=\{2(y-2t)x-y^2\}^2+y^2\{4y-8t-y^2\}>0.
+\end{aligned}
+\]
+The quadratic defining $\lambda_w$ is therefore positive at $y/x$. Its negative constant term gives exactly one positive root, so
+\[
+ \lambda_w H(a,b)<H(a,w+b).
+\]
+At the last digit the endpoint norms give at most $t\sqrt{S_aS_b}\le t H(a,b)$. Multiplying by the intervening norm bounds, each removal saves strictly. Any target with at least three positive digits therefore has mass strictly below $tS_n$. The two-site calculation on page 5 finishes Theorem A.\proofend
+
+\head{Why a different estimate is useful.} This argument has treated the interior matrices separately. It does not use the fact that the output state from one double step must be an admissible input at the next site. That intersection depends on the distance between the sites and provides the sharper comparison below.
+\pp
+\sect{07 \quad THREE SITES}{Reflect the last endpoint}
+Let the middle occupied site be $i$ and write $j=n-1-i$. Let $a,b$ be the first and last positive digits, with $u,v'$ empty sites before and after them. The middle digit is $2n-a-b>0$. Use a state $p\in\Delta_a$ after the first mark. Immediately before the last mark write the state as $(n-r_1,n-r_2)$ with $r\in\Delta_b$.
+
+Write $W_u(p)=T_u((0,0),p)$ for the first step and $W(p)=W_0(p)$. Reflection gives $W_{v'}(r)$ at the last step. For positive $a$,
+\[
+ W_u(p)\le W(p)=
+ \begin{cases}z & p_1p_2=0,\\t & p_1p_2>0.\end{cases}
+ \qquad \sum_{p\in\Delta_a} W(p)=R_a .
+\]
+If $u>0$ the sum of $W_u$ is strictly smaller. The state $(1,a-1)$ already loses its contribution.
+
+The middle step contributes $t$ on $A_i(p)\wedge A_j(r)$ and $z$ on a link
+\[
+ p_1+r_1=n,\quad p_2\le i,\quad r_2\le j
+\]
+or the same condition with coordinates exchanged. Otherwise it contributes zero. Summing the product of the three factors over $p,r$ gives the exact mass. Terms with a coordinate beyond $n$ vanish by these conditions.
+
+If $a\le i$ and $b\le j$, every middle step is double. Thus $F\le tR_aR_b\le tR_iR_j$. Equality in the last bound requires $a=i,b=j$ and $u=v'=0$, precisely $C_{i,j}$. This also proves its formula on page 2.
+\pp
+\sect{08 \quad ONE-SIDED STEPS}{Charging the links}
+On a link, exactly one of $A_i(p)$ and $A_j(r)$ fails. For an upper bound move both outside marks to the endpoints. Write
+\[
+ X=\sum_{p\in\Delta_a:A_i(p)}W(p),\qquad
+ Y=\sum_{r\in\Delta_b:A_j(r)}W(r).
+\]
+Let $L$ be the sum of $W(p)W(r)$ over links where $A_i(p)$ fails. If $a\le i$ then $L=0$ and $X=R_a\le R_i$.
+
+Suppose $a>i$. Every ready state $p$ has both coordinates positive and there are at most $i$ of them, so $X\le it$. Let $U$ be the sum of $W(p)$ over states with just one coordinate at most $i$. Summing separately over each of the two conditions $p_s\le i$ gives
+\[
+ 2X+U=2(it+z).
+\]
+Each such $p$ has at most one linked $r$. For fixed $r$ there are at most two linked $p$, one per choice of unchanged coordinate. Consequently
+\[
+ L\le tU+2t+4z^3.
+\]
+Indeed use $t$ for the weight of $r$, then allow an extra $z$ for either of the two $r$ with a zero coordinate. Among those exceptional links, at most two start at an extreme $p$ of weight $z$, and at most four start at an interior $p$ of weight $t$.
+
+For $0<z\le1/32$, setting $D=it-X\ge0$ gives
+\[
+ L/z\le 2zD+2z+6t < \tfrac65(D+2z-t)=\tfrac65(R_i-X).
+\]
+The last inequality uses $2z<6/5$ and $36z<2$. In particular $X\le R_i$. Interchanging the ends gives the other link estimate.
+\pp
+\sect{09 \quad THREE-SITE MAXIMUM}{A rectangle inequality}
+Put $A=R_i$, $B=R_j$ and $K=6/5$. In the range $0<z\le1/32$ we have $0\le X\le A$ and $0\le Y\le B$. The total contribution of the double middle steps is at most $tXY$. The links of each orientation cost $z$ times their respective sums on page 9. Therefore
+\[
+ F(v,z)/t\le XY+K(A-X)+K(B-Y).
+\]
+This inequality is strict if $a>i$ or $b>j$. The expression on the right is affine in each argument separately. Its maximum on the rectangle occurs at a corner and equals
+\[
+ \max\{AB,K(A+B)\}.
+\]
+For example, if $X\le K$, the term $XY$ is at most $KY$. If $X,Y\ge K$, complete the rectangle from $(X,Y)$ to $(A,B)$ and the increase in the product pays both linear terms.
+
+If $(n-1)t\le 11/2$ then
+\[
+ K(A+B)=\tfrac65\{4z+(n-3)t\}\le2+(n-1)t=S_n,
+\]
+since $24z+(n-1)t\le10$. We also have $AB\le P_n$ by the balanced product identity. Hence a three-site maximizer competing with both $E_n$ and the central vectors cannot cross either outside bound on $a,b$.
+
+In the remaining case page 8 forces $a=i,b=j$ and no empty sites at the two ends. Page 2 then forces $(i,j)=(l,h)$ or $(h,l)$. Thus the comparison and all equality cases of Theorem B already hold among targets on at most three sites, even with $1/32$ in place of $1/512$.\proofend
+\pp
+\sect{10 \quad LARGER SUPPORTS}{Three sums for a suffix}
+For a fixed target suffix let $f(p)$ be the weight of all paths from $p$ to $(n,n)$ along that suffix. At the end $f$ is the indicator of $(n,n)$. Throughout this section take $0<z\le1/512$ and $X=(n-1)t\le11/2$.
+
+For a diagonal $\Delta_s$, write $U=\sum_p f(p)$ and let $V_j$ denote the sum restricted to $D_j(p)$, where $j$ is any earlier site. Let $Q$ be a uniform bound for $f(p)$ on all states. A zero digit changes none of these quantities. Suppose the next positive digit is $w$ at site $i$. Primes indicate the remaining suffix on $\Delta_{s+w}$. Then
+\[
+\begin{aligned}
+ U &\le (i+1)t V'_i+2zU',\\
+ V_j &\le (i-j)t V'_i+2zU',\\
+ f(p)&\le t V'_i+2zQ'.
+\end{aligned}
+\]
+For the first two estimates sum by columns. Double steps come from ready rows. There are at most $i+1$ choices of the first endpoint, reduced to $i-j$ under $D_j$. A one-sided step has at most two predecessors. The third estimate sums a single row instead.
+
+\head{The simultaneous bounds.} With $k$ positive digits remaining, and $x=(n-1-j)t$ for the restricted sum, our bounds are
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$k$ & $U$ & $V_j$ & $Q$\\
+\midrule
+0 & 1 & 1 & 1\\
+1 & 8 & $x+2z$ & $3z$\\
+2 & 8 & $x^2/4+27z$ & $12t$\\
+$\ge3$ & 8 & $x^3/25+1/8$ & $12t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry is an upper bound. The constant bound for the whole diagonal controls the error from one-sided steps.
+\pp
+\sect{11 \quad INDUCTION}{The cubic bound}
+Write $B_k(x)$ for the restricted column of the table. Put $x=(n-1-i)t$, $y=(i-j)t$, so $x,y\ge0$ and $x+y\le11/2$. Let $k$ be the number of positive digits \emph{after} site $i$. For $k=0$ the restricted estimate is $y+2z$. For $k=1$,
+\[
+ y(x+2z)+16z\le (x+y)^2/4+27z.
+\]
+For $k=2$ use $yx^2/4\le(x+y)^3/27$, obtained from $(x-2y)^2(4x+y)\ge0$. With $u=x+y$ the remaining allowance suffices because
+\[
+ \frac{27u+16}{512}\le\frac{2u^3}{675}+\frac18 .
+\]
+To check this multiply out $(u-5/2)^2(u+5)\ge0$ and use $u\ge0$. Hence $y B_2(x)+16z\le B_3(x+y)$.
+
+\head{Closing the recursion.} Put $B(x)=x^3/25+1/8$. For every subsequent step we need $y B(x)+16z\le B(x+y)$. The difference before subtracting $16z$ is
+\[
+ \frac{x^2\{(1-y)x+3y\}+3xy^2+y^3}{25}+\frac{1-y}{8}.
+\]
+The brace is nonnegative. For $y>1$ substitute the upper bound $11/2-y$ for $x$ and complete the square in $y$. Also
+\[
+ \frac{y^3}{25}+\frac{1-y}{8}\ \ge\ \frac1{32}\ \ge\ 16z .
+\]
+For the first inequality expand $(y-21/20)^2(y+21/10)\ge0$. This proves all restricted bounds, assuming the preceding whole-diagonal bound.
+
+\head{Choice of coefficients.} The first two restrictions come from products of two or three nonnegative numbers with fixed sum. Enlarging the cubic coefficient from $1/27$ to $1/25$ leaves room for the single-step terms. Keeping that cubic for every later step makes the bound independent of the number of marks.
+\pp
+\sect{12 \quad EXCLUSION}{From four sites onward}
+For $U$ use $y=(i+1)t$ in place of the preceding gap. Now $x+y=nt\le551/100$. We check $y B_k(x)+2z U'\le8$ in the same induction. At $k=0$ use $y+2z$. For $k\ge1$, $2zU'\le16z\le1/32$. The estimates
+\[
+ xy\le (5.51)^2/4,\quad
+ yx^2/4\le (5.51)^3/27<25/4,\quad
+ yx^3/25\le x
+\]
+give the bound for $k=1,2,\ge3$ respectively, retaining the terms $2yz$, $27yz$ or $y/8$ in the three cases. The decimals denote exact rationals.
+
+For the single row, at $k=0$ use $t+2z\le3z$. At $k=1$ use $t(x+2z)+6t\le12t$. For $k\ge2$ we have $B_k(x)\le8$, so $8t+24zt\le12t$. This finishes the simultaneous induction starting from the empty suffix.
+
+\head{Return to the first site.} If there are at least four occupied sites and the first is $i$, then at least three remain. With $x=(n-1-i)t$ the single-row estimate gives
+\[
+ \frac{F(v,z)}t\le x^3/25+1/8+24z < 2+x\le S_n .
+\]
+For the strict inequality use $x^3\le(11/2)^2 x$, $x\le11/2$ and $z\le1/512$. Thus no larger support ties. Pages 5 and 10 give precisely the maximizers of Theorem B inside its window.\proofend
+
+\leantag{FoldEndsControl.Control.advance \quad FoldEndsMany.many}
+\pp
+\sect{13 \quad CUTOFF}{The last optimal length}
+Continue with $0<z\le1/512$. If $X=(n-1)t\ge11/2$, then $R_h\ge R_l\ge X/2$. Indeed $l\ge(n-2)/2$ and $2z\ge3t/2$. Consequently $P_n\ge X^2/4>2+X=S_n$. The central candidate beats $E_n$ even without a classification of all other targets. This proves the remaining assertions of Theorem B.
+
+\head{No return.} Increasing $n$ by one replaces $(l,h)$ by $(h,l+1)$. Hence
+\[
+ (P_{n+1}-S_{n+1})-(P_n-S_n)=t(R_h-1).
+\]
+If $P_n\ge S_n$, then $R_h^2\ge S_n\ge2$. The difference becomes strictly positive and stays positive thereafter. In particular there is at most one tie in length involving $E_n$.
+
+\head{The exact rule.} Put $c=(1-z)^2$, $b=\sqrt{1+2c}$ and $D=(c+b)/t$. Expanding the two products gives
+\[
+ P_n-S_n=(lt-c)(ht-c)-b^2.
+\]
+For odd $n=2d+1$, optimality of $E_n$ is equivalent to $d\le D$, since $dt-c\ge-c\ge-b$. Set $k=\lfloor D\rfloor$. The last optimal length $L$ is
+\[
+ L=\begin{cases}
+ 2k+2,&(kt-c)((k+1)t-c)\le b^2,\\
+ 2k+1,&\mathrm{otherwise}.
+ \end{cases}
+\]
+Indeed $2k+1$ succeeds and $2k+3$ fails. The no-return argument covers every other length. The maximizer is unique at every $2\le n<L$. At $L$ itself one compares $P_L,S_L$ for possible equality.
+\pp
+\sect{14 \quad ASYMPTOTICS}{An error smaller than five sites}
+For the same range of weights define the explicit real expression
+\[
+ A(z)=\frac{2+2\sqrt3}{z^2}-\frac{4+4/\sqrt3}{z}.
+\]
+The exact rule yields $2D-1<L\le2D+2$. We claim that
+\[
+ \boxed{\quad A(z)+1<L<A(z)+14/3.\quad}
+\]
+This controls the integer rounding and the curvature of the square root separately.
+
+Write $r=\sqrt3$, $u=r(1-2z/3)$ and use $b,c$ from page 14. Since $u>1$ and $b\ge1$, we have
+\[
+ (b-u)(b+u)=1+2(1-z)^2-3(1-2z/3)^2=\tfrac23 z^2.
+\]
+Thus $0<b-u<z^2/3$. Direct substitution gives
+\[
+ 2D-A(z)-2=2(b-u)/z^2\in(0,2/3).
+\]
+Combining the bounds proves the claim. In particular $z^2L$ tends to $2+2\sqrt3$ as $z$ decreases to zero, and the next correction to $L$ is of order $1/z$.\proofend
+
+\head{Two scales.} The simple test of Theorem A already shows that the two endpoint digits win when $(n-1)t$ stays below a fixed constant less than 2 and $z$ is sufficiently small. The three-site comparison moves the limiting boundary to $2+2\sqrt3$. This difference comes from using the intersection of consecutive endpoint ranges throughout the suffix.
+
+\leantag{FoldEndsCutoff.last\_length \quad FoldEndsExpansion.cutoff\_estimate}
+\pp
+\sect{15 \quad THEOREM C}{Changing the weight at fixed length}
+Fix $n\ge3$ and set $G(z)=P_n-S_n$. We have
+\[
+ G(z)=z^2\{(2+(l-1)z)(2+(h-1)z)-(n-1)\}-2 .
+\]
+The expression in braces is nondecreasing on the positive axis. Wherever $G(z)\ge0$ the brace is positive. Every larger weight therefore gives strictly positive $G$. This proves uniqueness of any positive root.
+
+At weight $1/512$ direct integer comparison gives $G<0$ at $n=1\,429\,154$ and $G>0$ at $n=1\,429\,155$ (page 19). The no-return argument gives $G(1/512)>0$ for every larger length. Since $G(0)=-2$, continuity gives a root $z_n$ in $(0,1/512)$ throughout this range.
+
+\head{An elementary existence proof.} The formalization uses an order bound. For $0\le x\le y\le1$,
+\[
+ R_i(y)-R_i(x)\le2i(y-x),\qquad 0\le R_i(y)\le i+1.
+\]
+For $i=l,h$ this bounds $G(y)-G(x)$ above by $K(y-x)$ with $K=2l(h+1)+2h(l+1)$. At the supremum of the negative set in $[0,1/512]$, a positive value contradicts approximation from below. A negative value would remain negative just to the right. Hence the supremum is a zero.
+
+Below the root apply Theorem B. At the root the same theorem gives the full tie. Above the root $C_{l,h}$ strictly beats $E_n$, including for $z>1/512$. At the next length the same root weight already gives positive difference, so $z_{n+1}<z_n$.\proofend
+\pp
+\sect{16 \quad ARITHMETIC}{Which rational weights can tie?}
+Suppose $z=a/m>0$ in lowest terms. Clearing $m^4$ in $P_n=S_n$ gives the integer equality
+\[
+ a^2(2m+(l-1)a)(2m+(h-1)a)=m^2(2m^2+(n-1)a^2).
+\]
+It follows that $a^2\mid2m^4$ and hence $a^2\mid2$. Thus $a=1$. This necessary condition uses no smallness assumption.
+
+\head{Odd length.} Put $n=2d+1$ and $a=1$. The equality reads $(2m+d-1)^2=(2m^2+2d)m^2$. In particular $2m+d-1\ge m^2$. Moving the center gives
+\[
+ \{d-(m-1)^2\}^2=m^2(3m^2-4m+2).
+\]
+The expression in braces is nonnegative and divisible by $m$. Equivalently, for some positive integer $u$,
+\[
+ u^2=3m^2-4m+2,\qquad d=(m-1)^2+mu .
+\]
+For $m\ge512$, every such solution produces exactly two maximizers. Their occupied supports have sizes two and three.
+
+\head{Even length.} Put $n=2d+2$. The test becomes
+\[
+ (2m+d-1)(2m+d)=m^2(2m^2+2d+1).
+\]
+The left side is even, so $m$ must be even. For $m\ge512$ this equality is also sufficient for a three-way tie. At each large even length Theorem C gives such a tie over the reals. We leave open here whether one occurs at a rational weight in the indicated range.
+\pp
+\sect{17 \quad ODD LENGTHS}{An exhaustive recurrence}
+\head{Theorem D.} Every rational weight $0<z\le1/512$ at which $E_n$ ties for the maximum at some odd $n\ge3$ occurs in the following sequence. Start at $(m,u)=(1231,2131)$ and iterate
+\[
+ (m,u)\longmapsto(7m+4u-4,\ 12m+7u-8).
+\]
+Use $z=1/m$ and $n=2((m-1)^2+mu)+1$. Every term gives a tie, and the denominators increase strictly.
+
+\head{Proof.} With $X=3m-2$ the equation on page 17 is $X^2-3u^2=-2$. Multiplying $X+u\sqrt3$ by $7+4\sqrt3$ gives the displayed recurrence. We can also verify by substitution that it preserves $u^2+4m=3m^2+2$.
+
+If $m\ge2$, the inverse sends $(m,u)$ to
+\[
+ m'=7m-4u-4,\qquad u'=7u-12m+8 .
+\]
+These integers satisfy $0<m'<m$ and $u'>0$. For example
+\[
+\begin{aligned}
+ (7m-4)^2-16u^2&=m^2+8m-16>0,\\
+ 16u^2-(6m-4)^2&=12m^2-16m+16>0,\\
+ 49u^2-(12m-8)^2&=3m^2-4m+34>0 .
+\end{aligned}
+\]
+Descent ends at $(1,1)$. Its first three successors are $(7,11)$, $(89,153)$ and $(1231,2131)$. This proves completeness after imposing $m\ge512$. The strict increase also gives infinitely many different rational weights approaching zero.\proofend
+\pp
+\sect{18 \quad INTEGER CHECKS}{Examples at large lengths}
+For the rational input $a/m$ let $G_n=m^4(P_n-S_n)$, the left side minus the right side of the integer comparison on page 17. One can equally evaluate
+\[
+ G_n=(la^2-(m-a)^2)(ha^2-(m-a)^2)
+       -m^2\{m^2+2(m-a)^2\}.
+\]
+The following signed differences suffice to locate two exact cutoffs. The first row also supplies the sign used in Theorem C.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$z$ & $L$ & $G_L$ & $G_{L+1}$\\
+\midrule
+$1/512$ & $1\,429\,154$ & $-193\,104$ & $260\,352$\\
+$1/1000$ & $5\,457\,795$ & $-1\,037\,184$ & $693\,712$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both successor lengths satisfy $(n-1)t\le11/2$, so the larger mass belongs to the central candidates and no others. For $1/512$ these coincide. For $1/1000$ they are distinct.
+
+\head{An exact tie.} At $m=1231$ choose $u=2131$ in Theorem D. Then $d=4\,136\,161$ and $n=8\,272\,323$. At $z=1/m$ the only winners are $E_n$ and $C_{d,d}$. In particular $z_n=1/1231$.
+
+\head{An integer square root.} To evaluate page 14 exactly put $q=(m-a)^2$. Then
+\[
+ k=\left\lfloor\frac{q+\lfloor\sqrt{m^2(m^2+2q)}\rfloor}{a^2}\right\rfloor .
+\]
+The inner floor cannot change the outer one because $q$ and $a^2$ are integers. This calculation and a separate search on $G_n$ are implemented in \fref{sparse\_ends.py}.
+\pp
+\sect{19 \quad VERIFICATION}{Where to find the Lean proofs}
+The 48 Lean 4.36.0 source files for this paper begin with \fref{WordBases/FoldEnds}. In the list below, the left column completes that file name. The right column gives a declaration within the namespace ending in \fref{Spacing.SparseEnds}. The vector, total weight and finite maximum are \fref{List $\N$}, \fref{Spacing.mass} and \fref{Spacing.peak}.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+File suffix & Declaration & Role\\
+\midrule
+\fref{Positions} & \fref{pair\_mass} & Positions of equal digits\\
+\fref{Peak} & \fref{light\_maximum} & Theorem A\\
+\fref{Triple} & \fref{challenger\_mass} & Three-site formula\\
+\fref{FirstThree} & \fref{first\_three} & At most three sites\\
+\fref{Many} & \fref{many} & Larger support\\
+\fref{Window} & \fref{window\_maximum} & Theorem B\\
+\fref{Criterion} & \fref{unique\_iff} & Unique optimality\\
+\fref{Cutoff} & \fref{last\_length} & Exact cutoff\\
+\fref{Expansion} & \fref{cutoff\_estimate} & Remainder bound\\
+\fref{Transition} & \fref{fixed\_length} & Theorem C\\
+\fref{Odd} & \fref{odd\_classification} & Theorem D\\
+\fref{Classification} & \fref{even\_crossing} & Integer criterion\\
+\fref{Examples} & \fref{thousand\_winners} & Page 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entry module \fref{FoldEndsClassification} imports the proof chain. The 228 named additions are checked in \fref{Audit.lean}, with an axiom report for each. Use \fref{lake build} and \mbox{\fref{python -B replay.py --all}} in the Lean project to rebuild and replay the export. Standard library and mathematical dependencies are fixed by the accompanying manifest.
+\pp
+\sect{20 \quad SCOPE}{Checks and references}
+\head{A second calculation.} The script \fref{checks/sparse\_ends.py} uses composition and spot enumeration from \fref{marked.py} for $2\le n\le8$. This counts $1\,140\,573$ ordered pairs in $145\,077$ nonempty fibers. It checks all 84 placements of the two equal digits and all 21 central and noncentral splits from page 2.
+
+For each rival, form the degree-$d$ polynomial difference from $E_n$. Round the upper endpoint in Theorem A upward to a multiple of $1/1000$, say $r$. After substituting $z=rX/(1+X)$ and multiplying by $(1+X)^{d}$, nonnegative coefficients and a positive leading coefficient certify strict positivity on $0<z\le r$. A separate quadratic test treats every sparse rival for all positive weights.
+
+The script also compares two cutoff algorithms on 1,799 inputs and checks 64 recursive ties. Scanning denominators $512$ through $10^6$ gives $1231,17137,238679$ at odd lengths and no even-length example. The last observation is finite. The script and the offline reader are supplementary checks. They are not used as proof assumptions.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion manuscript, \emph{Marked cuts in pairs of spotted tilings}.\par
+[3] Companion manuscript, \emph{Spacing and growth in sums of spotted tilings}.\par}
+\head{AI assistance.} AI assisted with conjecture formulation, proofs, formalization, numerical checks and drafting. This anonymous review draft makes no claim of priority or independent peer review.
+\end{document}

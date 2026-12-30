@@ -142,9 +142,25 @@ test_polynomial_identities (__main__.SpacingProofs.test_polynomial_identities) .
 test_real_limit_statement (__main__.SpacingProofs.test_real_limit_statement) ... ok
 test_real_scope (__main__.SpacingProofs.test_real_scope) ... ok
 test_trial_browser (__main__.SpacingProofs.test_trial_browser) ... ok
+test_all_light_edges (__main__.SparseEndsProofs.test_all_light_edges) ... ok
+test_binary_agreement (__main__.SparseEndsProofs.test_binary_agreement) ... ok
+test_bracket_grid (__main__.SparseEndsProofs.test_bracket_grid) ... ok
+test_descent (__main__.SparseEndsProofs.test_descent) ... ok
+test_domain (__main__.SparseEndsProofs.test_domain) ... ok
+test_ends_lean (__main__.SparseEndsProofs.test_ends_lean) ... ok
+test_ends_paper (__main__.SparseEndsProofs.test_ends_paper) ... ok
+test_ends_reader (__main__.SparseEndsProofs.test_ends_reader) ... ok
+test_exact_cutoff_table (__main__.SparseEndsProofs.test_exact_cutoff_table) ... ok
+test_gap_identity (__main__.SparseEndsProofs.test_gap_identity) ... ok
+test_large_thresholds (__main__.SparseEndsProofs.test_large_thresholds) ... ok
+test_light_log (__main__.SparseEndsProofs.test_light_log) ... ok
+test_polynomial_sign (__main__.SparseEndsProofs.test_polynomial_sign) ... ok
+test_range_strings (__main__.SparseEndsProofs.test_range_strings) ... ok
+test_recursive_ties (__main__.SparseEndsProofs.test_recursive_ties) ... ok
+test_small_direct (__main__.SparseEndsProofs.test_small_direct) ... ok
 
 ----------------------------------------------------------------------
-Ran 144 tests in 12.441s
+Ran 160 tests in 13.234s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),2081)
+        self.assertEqual(len(checks),2309)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  556 modules','OK  3672 named theorems','WordBases: 2837 theorem roots',
-                     'Export verified: 3672 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  604 modules','OK  3900 named theorems','WordBases: 3065 theorem roots',
+                     'Export verified: 3900 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,8 +1815,8 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),886)
-        self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.FiniteTilt.') for n in names),741)
+        self.assertEqual(len(names),1114)
+        self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in names),886)
         self.assertEqual(len(set(names)),len(names))
         self.assertIn('public import WordBases.ShiftThreshold',self.text('lean/WordBases.lean'))
         for short in ('window','arrival_iff','first_list','first_count','count','single_all','single_one',
@@ -1828,7 +1828,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  3672 named theorems: 3058 public, 614 private.',log)
+        self.assertIn('OK  3900 named theorems: 3286 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2026,7 +2026,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',522,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',750,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2035,8 +2035,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  3672 named theorems: 3058 public, 614 private.',log)
-        self.assertIn('WordBases: 2837 theorem roots',log)
+        self.assertIn('OK  3900 named theorems: 3286 public, 614 private.',log)
+        self.assertIn('WordBases: 3065 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2432,8 +2432,10 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(337,337))
-        earlier=[n for n in checks if not n.startswith(ns+'FiniteTilt.')]
+        self.assertEqual((len(checks),len(set(checks))),(565,565))
+        tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
+        self.assertEqual(len(tilt),337)
+        earlier=[n for n in tilt if not n.startswith(ns+'FiniteTilt.')]
         self.assertEqual(len(earlier),192)
         self.assertEqual(len(list((v.ROOT/'lean/WordBases').glob('FoldSpace*.lean'))),42)
         for t in ('exact_fiber','one_inequality','attain','unique_high','phase','two_sided',
@@ -2696,6 +2698,162 @@ class FiniteTiltProofs(unittest.TestCase):
             self.assertEqual(entries,names)
         for n in ['all_lengths','maximizers','three_unique','between','eventually_loses']:
             self.assertIn(prefix+n,names)
+
+
+class SparseEndsProofs(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    def test_polynomial_sign(self):
+        import sparse_ends as se
+        # z^2 (2-2z+z^2) and a perturbed polynomial with a root at 1/2.
+        self.assertTrue(se.gap_positive((0,0,2,-2,1),1,2))
+        self.assertFalse(se.gap_positive((0,0,2,-4,0),1,2))
+        self.assertFalse(se.gap_positive((0,0,-1,3,0),1,2))
+
+    def test_all_light_edges(self):
+        import sparse_ends as se
+        for n in range(2,200):
+            a,b=se.light_edge(n)
+            p=lambda k: (n-1)**2*k**4+8*b*b*k*k
+            self.assertLess(p(a-1),4*b**4)
+            self.assertGreaterEqual(p(a),4*b**4)
+
+    def test_gap_identity(self):
+        import sparse_ends as se
+        for a,b in [(1,1),(1,2),(17,20),(10,9),(1,512),(7,999999)]:
+            for n in range(3,151):
+                self.assertEqual(se.gap(a,b,n),se.product(a,b,n))
+
+    def test_large_thresholds(self):
+        import sparse_ends as se
+        for z,n in [('1/512',1429154),('1/1000',5457795),('1/1231',8272323)]:
+            self.assertEqual(se.cutoff(z),n)
+            self.assertEqual(se.binary_cutoff(z),n)
+            self.assertEqual(se.cutoff('2/'+str(2*int(z.split('/')[1]))),n)
+            self.assertEqual(se.names(z,n-1),('ends',))
+            self.assertNotIn('ends',se.names(z,n+1))
+
+    def test_exact_cutoff_table(self):
+        import sparse_ends as se
+        import csv
+        self.assertEqual(se.table().decode('ascii'),self.read('evidence/sparse-ends.csv'))
+        rows=list(csv.DictReader(se.table().decode('ascii').splitlines()))
+        self.assertEqual((len(rows),sum(int(r['tie']) for r in rows)),(20,10))
+        for r in rows:
+            self.assertLess(int(r['gap_before']),0)
+            self.assertGreater(int(r['gap_next']),0)
+            self.assertLessEqual(int(r['gap_last']),0)
+
+    def test_recursive_ties(self):
+        import sparse_ends as se
+        for m,u in se.pell_pairs(32):
+            d=(m-1)**2+m*u
+            self.assertEqual((3*m-2)**2-3*u*u,-2)
+            self.assertEqual(se.names(f'1/{m}',2*d+1),('ends',f'C({d},{d})'))
+            self.assertEqual(se.names(f'1/{m}',2*d+2),(f'C({d},{d+1})',f'C({d+1},{d})'))
+
+    def test_descent(self):
+        import sparse_ends as se
+        x,y=89,153
+        for m,u in se.pell_pairs(20):
+            self.assertEqual((7*m-4*u-4,7*u-12*m+8),(x,y))
+            self.assertLess(x,m)
+            x,y=m,u
+        self.assertEqual(se.scan(20000),([(1231,2131),(17137,29681)],[]))
+
+    def test_bracket_grid(self):
+        import sparse_ends as se
+        for n in range(1429155,1429176):
+            a,c,b=se.bracket(n)
+            self.assertEqual(c,a+1)
+            self.assertLess(se.product(a,b,n),0)
+            self.assertGreater(se.product(c,b,n),0)
+            self.assertLess(se.bracket(n+1)[1],a)
+
+    def test_binary_agreement(self):
+        import sparse_ends as se
+        for j in range(1,32):
+            z=se.Fraction(10**j-1,513*10**j+7)
+            self.assertEqual(se.binary_cutoff(z),se.cutoff(z))
+            self.assertNotIn('ends',se.names(z,se.cutoff(z)+1))
+
+    def test_domain(self):
+        import sparse_ends as se
+        for z in ['0','-2/1024','1/511','3/512','1/0']:
+            with self.assertRaises((ValueError,ZeroDivisionError)):
+                se.cutoff(z)
+        with self.assertRaises(ValueError): se.bracket(1429154)
+        with self.assertRaises(ValueError): se.names('1/512',2)
+        self.assertEqual(se.names('1/512',10**20),('ends excluded',))
+        self.assertEqual(se.names('1/1000',5500001)[0][:2],'C(')
+        self.assertEqual(se.names('1/1000',5500002),('ends excluded',))
+
+    def test_small_direct(self):
+        import sparse_ends as se
+        for n in range(3,7):
+            _,out=se.census(n)
+            i,j=(n-1)//2,n//2
+            w=se.central(i,j)
+            self.assertEqual(w[::-1],se.central(j,i))
+            self.assertEqual(sum(w),2*n)
+            self.assertEqual(len(w),n)
+            for a,b in [(1,1),(1,2),(3,4),(1,512)]:
+                f=lambda v: sum(a**h*b**(6-h)*c for h,c in out[v].items())
+                self.assertEqual(f(w)-f(se.ends(n)),a*a*se.gap(a,b,n))
+
+    def test_light_log(self):
+        log=self.read('evidence/sparse-ends.log')
+        for line in ['pairs = 1140573','vectors = 145077','strict gaps = 145070',
+                     'sparse rivals = 664','two placements = 84','three splits = 21',
+                     'Odd lengths [1231, 17137, 238679]','Even lengths [] (finite scan only)',
+                     '20 stored cutoff rows verified']:
+            self.assertIn(line,log)
+
+    def test_ends_lean(self):
+        paths=sorted((v.ROOT/'lean/WordBases').glob('FoldEnds*.lean'))
+        self.assertEqual(len(paths),48)
+        prefix='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.SparseEnds.'
+        names=set()
+        for p in paths:
+            src=p.read_text('utf-8')
+            self.assertIn('namespace '+prefix[:-1],src)
+            names.update(prefix+t for t in re.findall(r'^theorem +(\S+)',src,re.M))
+        self.assertEqual(len(names),228)
+        audit=self.read('lean/Audit.lean').splitlines()
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in audit if s.startswith(tag+prefix)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['sparse','light_maximum','many','window_maximum','odd_classification',
+                     'fixed_length','cutoff_estimate','even_real_ties','last_length','explicit_crossing']:
+            self.assertIn(prefix+name,names)
+        self.assertIn('public import WordBases.FoldEndsClassification',self.read('lean/WordBases.lean'))
+
+    def test_range_strings(self):
+        self.assertIn('1429155 ≤ n',self.read('lean/WordBases/FoldEndsTransition.lean'))
+        self.assertIn('z ≤ 1/512',self.read('lean/WordBases/FoldEndsWindow.lean'))
+        self.assertIn('11/2',self.read('lean/WordBases/FoldEndsRectangle.lean'))
+        self.assertIn('Tie (1/1231) 4136161',self.read('lean/WordBases/FoldEndsOdd.lean'))
+        self.assertIn('cutoff (1/1000) = 5457795',self.read('lean/WordBases/FoldEndsExamples.lean'))
+
+    def test_ends_paper(self):
+        self.assertTrue((v.ROOT/'output/pdf/sparse-ends.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/sparse-ends.md']:
+            for label in ['sparse-ends.pdf','ends.html','sparse_ends.py']:
+                self.assertIn(label,self.read(f))
+
+    def test_ends_reader(self):
+        check=json.loads(self.read('evidence/ends-browser.json'))
+        self.assertTrue(check['offline'])
+        self.assertEqual(check['requests']+check['errors'],[])
+        self.assertEqual(check['csvRows'],20)
+        self.assertGreaterEqual(check['cutoffs'],1000)
+        self.assertGreaterEqual(check['brackets'],100)
+        self.assertGreaterEqual(len(check['sizes']),10)
+        page=self.read('ends.html')
+        for k in ['Transition','Classification','Cutoff','Window','Examples']:
+            self.assertIn(f'FoldEnds{k}.lean',page)
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

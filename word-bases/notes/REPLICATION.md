@@ -14,10 +14,13 @@ The [displaced-reflection paper](../output/pdf/displaced-reflection.pdf) constru
 
 [Marked cuts](../output/pdf/marked-cuts.pdf) proves simultaneous moment maxima and the threshold for optimality at every length. [Spacing and growth](../output/pdf/spacing-rates.pdf) gives the exact exponential growth of the largest sum fiber, including the spacing transitions, stability and an application to even Pascal widths. Try the [eighth reader](../marked.html) or its [Chinese guide](marked.md). These are local fibers. The exact global growth of first arrivals is open in this work.
 
+[The first change of maximizer](../output/pdf/sparse-ends.pdf) treats the opposite end of the weight range. Try the [ninth reader](../ends.html) at $1/1000$ and then at $1/1231$. Adding one site changes the winners in the first example. The second reaches an exact tie at length 8,272,323. The [Chinese guide](sparse-ends.md) starts with a five-site calculation.
+
 ## What each check establishes
 
 | Claim | How to check it | Scope |
 |---|---|---|
+| First change of maximizer | [Window](../lean/WordBases/FoldEndsWindow.lean), [last length](../lean/WordBases/FoldEndsCutoff.lean), [fixed length](../lean/WordBases/FoldEndsTransition.lean) | For $0<z\le1/512$ and $n\ge3$, all winners are known when $(n-1)z^2\le11/2$. Beyond this window the two-site vector loses. At each $n\ge1{,}429{,}155$ the first crossing is unique over positive real weights. |
 | Marked cuts and cells | [FoldMomentCells](../lean/WordBases/FoldMomentCells.lean), [FoldMomentHeight](../lean/WordBases/FoldMomentHeight.lean), [FoldMomentTilt](../lean/WordBases/FoldMomentTilt.lean), [FoldMomentExamples](../lean/WordBases/FoldMomentExamples.lean) | Lean proves both moment maxima, the cleared rational tilt at or above one and the obstruction at length three. |
 | All positive real weights | [Limit](../lean/WordBases/FoldSpaceLimit.lean), [transitions](../lean/WordBases/FoldSpacePhases.lean), [single spacing](../lean/WordBases/FoldSpacePivot.lean) | Lean proves the sharp exponential rate with constants at every length, the real nth-root limit and the complete classification of spacings. |
 | All finite lengths | [Exact threshold](../lean/WordBases/FoldPeakThreshold.lean), [three sites](../lean/WordBases/FoldPeakThreePeak.lean), [relative loss](../lean/WordBases/FoldPeakComparison.lean) | Lean proves the necessary and sufficient condition, uniqueness and tie at the threshold, the three-site winner below it, and the threshold for a bounded ratio. |
@@ -68,7 +71,7 @@ A weight is a Hamming weight. Decimal codes always denote ordinary binary expans
 
 ## 1. Check the distributed data
 
-Use Python 3.10 or newer. These thirty-one commands require only its standard library.
+Use Python 3.10 or newer. These thirty-seven commands require only its standard library.
 
 ```sh
 python -B checks/verify.py
@@ -107,6 +110,7 @@ python -B checks/marked_threshold.py
 python -B checks/finite_tilt.py
 python -B checks/spacing.py
 python -B checks/spacing_certificates.py
+python -B checks/sparse_ends.py
 ```
 
 The verifier reads [209 signed records](../evidence/reduced.txt), checks the saved [Lean output](../evidence/lean-census.log), and reads the lists in the Lean sources. It verifies 146 Gram determinants by direct permutation counting with a subset dynamic program. The independent tests also enumerate all permutations through order seven. They reject missing or duplicate records, an altered sign, a false or missing Boolean result and a malformed lifting certificate.
@@ -147,6 +151,14 @@ The Lean statements `table_rates` and `switch_ranges` prove the real intervals, 
 
 Within `WordBases.Pieces.WindowPoly.Path.Shift`, the additional audit covers 58 declarations in `Golden`, 70 in `Sparse` and 185 in `Collision`, including 96 under `Collision.Moment`. In particular `Golden.golden` quantifies over rational approximants with integer arithmetic, `Sparse.necessary_dyadic` gives a necessary inequality and `Collision.maximum` proves uniqueness of the maximizing sum vector. No Lean result in this package asserts the global upper bound or the value of the growth rate.
 
+### The two-site cutoff
+
+Run `python -B checks/sparse_ends.py --weight 1/1000 --length 5457796`. The last optimal length of the two-site vector is 5,457,795. The next length has two reflected three-site winners. Run `python -B checks/sparse_ends.py --length 1429155` for a signed interval of width $10^{-18}$ around the critical weight. Without arguments the [program](../checks/sparse_ends.py) checks every row of [the table](../evidence/sparse-ends.csv). The columns are the reduced weight, last length, three scaled differences, the two middle indices at the successor and a tie bit. Read all integer columns without floating point conversion.
+
+The [log](../evidence/sparse-ends.log) covers 1,140,573 ordered pairs through length eight, 1,799 comparisons of two cutoff algorithms and 64 exact ties. The scan of denominators 512 through one million is finite. No search is needed in the Lean proofs. [The odd-length classification](../lean/WordBases/FoldEndsOdd.lean) gives all rational ties with the two-site vector at $0<z\le1/512$ for odd lengths at least three. [The even case](../lean/WordBases/FoldEndsClassification.lean) reduces to an integer equation. We do not decide the existence of a rational tie at even lengths.
+
+The 48 `FoldEnds` files add 228 named results. See page 20 of the [paper](../output/pdf/sparse-ends.pdf) for declaration names. [Positions](../lean/WordBases/FoldEndsPositions.lean) evaluates the loss from moving either endpoint inward. [Three sites](../lean/WordBases/FoldEndsFirstThree.lean) and [larger supports](../lean/WordBases/FoldEndsMany.lean) give the complete list in the window. [Expansion](../lean/WordBases/FoldEndsExpansion.lean) bounds the remainder in the two-term last-length formula by $1<R<14/3$.
+
 ### First arrivals and their relative frequency
 
 These four checks concern adjacent weights and at most one zero in each word. The namespace for the new formal statements is `WordBases.Pieces.WindowPoly.Path.Shift`. In `added 0 q k` the width is $q+k+1$ and the heavy count is $k+1$. Page 22 of the classification paper gives the declaration names. In particular `RangeFamily.threshold` proves the exact threshold at four heavy rows and `RangeFamily.common_width` supplies simultaneous lower bounds. These results concern the first step. General offsets are covered by the determinant reduction and the stability theorems for one and two heavy rows.
@@ -170,7 +182,7 @@ The [C++17 counter](../checks/shift.cpp) uses the interval crossing a fixed posi
 
 [paths.py](../checks/paths.py) applies the bit recurrence, followed by integer elimination. It reconstructs every [histogram row](../evidence/path-histogram.csv) for widths 1 through 11. A blank gap index marks the zero level. The [summary](../evidence/path-lists.json) also covers 43,906 contractions through chain size ten in an independent enumeration by domain and image, the one-light profile at all heights through width eight and offsets zero to four, and the six-row counterexample at offset one. Compare the [log](../evidence/paths.log). Positive offsets require separate treatment. The first list of 65 sets persists, and one more set appears. The figure 66 is the result of finite enumeration.
 
-Both programs compare their evidence by default. Use `--write` only in a working copy to regenerate the CSV and JSON files. Selected paper matrices and binary strings are read back from the TeX source by [test_evidence.py](../checks/test_evidence.py). The 91 regression tests also include exact coefficient checks of the rational series, numerical comparisons at selected large widths, and invalid inputs. These checks do not by themselves prove any limiting assertion.
+Both programs compare their evidence by default. Use `--write` only in a working copy to regenerate the CSV and JSON files. Selected paper matrices and binary strings are read back from the TeX source by [test_evidence.py](../checks/test_evidence.py). The 160 regression tests also include exact coefficient checks of the rational series, numerical comparisons at selected large widths, and invalid inputs. These checks do not by themselves prove any limiting assertion.
 
 The rank enumeration of partial injective contractions has a published form in [Ahmed et al., Theorem 2.4](https://doi.org/10.55016/ojs/cdm.v19i2.62669), with totals [A094864](https://oeis.org/A094864). Distinguish this known enumeration from its realization by determinant levels. The two papers include the precise scope of formalization and references.
 
@@ -407,7 +419,7 @@ lake env leanchecker --fresh WordBases
 lake env lean -DwarningAsError=true --run CheckProfiles.lean
 ```
 
-The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 3,672 named roots from 556 project modules, including 2,837 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 2,081 type checks with axiom reports. Of 3,672 theorem roots, 3,058 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
+The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 3,900 named roots from 604 project modules, including 3,065 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 2,309 type checks with axiom reports. Of 3,900 theorem roots, 3,286 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
 
 [CheckProfiles.lean](../lean/CheckProfiles.lean) is an optional separate computation. It visits every admissible profile through arity twelve, calculates the product with the same function used in Corollary 20, and counts the extra four-row examples. The [output](../evidence/lean-profiles.csv) contains 5,864,776 product choices and 64,008 additional examples. The regression suite checks each row against the independent recurrence below. This enumeration is not a premise of a formal theorem.
 
@@ -478,7 +490,7 @@ tectonic -X compile --untrusted --outdir paper-build notes/arrival-density.tex
 python -B notes/compose_shift.py paper-build/arrival-density.pdf paper-build/arrival-density-review.pdf
 ```
 
-Use [compose_golden.py](compose_golden.py) for the three papers on first-arrival growth. Use [compose_marked.py](compose_marked.py) for the two weighted sum-fiber papers. Each input name selects a page plan. Keep the raw TeX render and the composed review copy separate.
+Use [compose_golden.py](compose_golden.py) for the three papers on first-arrival growth. Use [compose_marked.py](compose_marked.py) for the three weighted sum-fiber papers. Each input name selects a page plan. Keep the raw TeX render and the composed review copy separate.
 
 ```sh
 tectonic -X compile --untrusted --outdir paper-build notes/displaced-reflection.tex
@@ -490,7 +502,9 @@ python -B notes/compose_golden.py paper-build/pascal-concentration.pdf paper-bui
 tectonic -X compile --outdir paper-build notes/marked-cuts.tex
 python -B notes/compose_marked.py paper-build/marked-cuts.pdf paper-build/marked-cuts-review.pdf
 tectonic -X compile --outdir paper-build notes/spacing-rates.tex
+tectonic -X compile --outdir paper-build notes/sparse-ends.tex
 python -B notes/compose_marked.py paper-build/spacing-rates.pdf paper-build/spacing-rates-review.pdf
+python -B notes/compose_marked.py paper-build/sparse-ends.pdf paper-build/sparse-ends-review.pdf
 ```
 
 The build used Tectonic 0.17.0, Python 3.12, ReportLab 4.4.10 with its Vera fonts and pypdf 6.21.4. The paper can also be typeset with XeLaTeX in two passes if the page breaks are preserved. A rebuild can change metadata and font encoding. Check the visible pages and bookmark structure.
@@ -509,6 +523,7 @@ node checks/test_path.cjs
 node checks/test_shift.cjs
 node checks/test_golden.cjs
 node checks/test_marked.cjs
+node checks/test_ends.cjs
 ```
 
 The [browser transcript](../evidence/browser.json) records the tested versions. The test compares both signed determinants for all 146 rows with the CSV data, verifies 164 parameter choices, checks eight viewport widths and exercises the input limits. The shorter test checks the entire 100-bit six-word subfamily and the supplied profile table. The optional `--all-profiles` flag additionally traverses every feasible profile through arity twelve and checks every combination of the displayed local replacements. Across arities one through twelve the full test covered 290,511 feasible profiles and 5,928,784 sets from the baseline construction. The 749,856 combinations of one-row switches form a subset. The baseline does not generally exhaust a profile. Separately the test checks the codes, binary strings, lengths, signs, trailing runs and chart controls for all 195 rows of the four complete lists. These add 12 and 14 sets to the baseline in the two mixed-ending cases. The explorer thus shows 21,514 sets through arity eight and 5,928,810 through arity twelve. The test also verifies the density display against the 20-row table, all 47 seed families, the four independent controls and one explicit inserted example per marked profile in the tested range. The browser log records the profile counts for this additional test separately. Allow several minutes for the full browser test. Network requests and page errors are treated as failures. The rank tests additionally compare the seven maximum-length filters with all unfiltered ranks through size nine. They check selected ranks at sizes ten through twenty and compare every filter count with the separate recurrence. These constructed sets overlap the other tables and must not be added to them.
@@ -528,6 +543,8 @@ The [eighth command](../checks/test_golden.cjs) compares all 305 heights, seven 
 The [ninth command](../checks/test_marked.cjs) checks 1,901 slider settings, 3,802 exact endpoint trials, 11,406 maximum-to-twos ratios, 24,276 ordered pairs and 4,873 nonempty targets across six lengths, including the shared-cut tie. It checks ten viewport widths without network access. See [the transcript](../evidence/marked-browser.json).
 
 All eight HTML pages run locally without installing software or starting a server.
+
+The [tenth command](../checks/test_ends.cjs) tests the ninth reader against all 20 saved rows. An independent length search using the unshifted masses checks 1,377 cutoffs, including inputs longer than 100 digits. The test checks 144 weight brackets, 100 exact odd ties and 13 viewport widths, including inputs outside the classification window. See [the transcript](../evidence/ends-browser.json).
 
 ## Scope and integrity
 
