@@ -1,0 +1,17 @@
+Boundary lengths, early changes 6061 509
+Cubic sign checks per boundary length 2
+Two explicit families, lengths 2030
+Endpoint certificates 24
+Scaled subintervals 512
+All changes at length 1000000000001 20
+Reciprocal excess 0.0000329077340014 0.0000329077340015
+Length 675054001
+Four-site winner at the second switch ((0, 225011333), (225011333, 450042668), (450042667, 450042668), (675054000, 225011333))
+All winners at the second switch 2
+Unique winner at the nominal weight ((0, 225011334), (225011334, 450042667), (450042666, 450042667), (675054000, 225011334))
+Endpoint gaps 225011333 225011334 225011334 at scaled cap 337527/50000
+Changes before and after the nominal weight 1 0
+Distinct four-site winners 2
+Inclusive change labels 225011333 225011333
+Irrational gap switch 0.0000999952781003324042211893 0.0000999952781003324042211894
+All gap-switch checks passed

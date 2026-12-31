@@ -1,0 +1,551 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=32mm,outer=32mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Gap switches among four-site maximizers},pdfauthor={},
+  pdfsubject={Ordered pairs of spotted tilings and exact integer rounding}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.60}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\leantag}[1]{\par{\small\color{mute}Lean\quad\texttt{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\definecolor{cloud}{RGB}{232,242,239}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-20pt\relax}{\small\color{ink}\raggedright #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\sr}{\sqrt{27/(4N)}}
+\newcommand{\lo}{675\,000\,001}
+\newcommand{\hi}{675\,100\,001}
+\newcommand{\act}{k_{\tau}}
+\newcommand{\nom}{k_s}
+\newcommand{\bx}{B(x)}
+\newcommand{\byy}{B(y)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{3pt}
+{\LARGE\bfseries\color{ink}Gap switches among\\[3pt]four-site maximizers\par}
+\head{Abstract.} Add two spotted tilings of length $n$, recording each tile length at its spot. Give each ordered representation with $H$ tiles weight $z^H$. An optimal sum can change even when its number of occupied sites stays fixed.
+
+In a window about the second support transition, we determine the complete sequence of changes between four-site winners. A strictly increasing real coordinate crosses one integer at each change. The weights there are quadratic irrationals, and even their squares are irrational. No such change coincides with the support transition.
+
+Put $N=n-1$. For fixed $6.75\le u<v\le6.751$, the number of changes in $u<Nz^2<v$ differs from
+\[
+   \frac{2\sqrt N}{3}\left(\frac1{\sqrt u}-\frac1{\sqrt v}\right)
+\]
+by less than $1.0001$ for all $n\ge\hi$. Between the support transition and the estimate $\sr$ there is at most one change. Two integer square roots decide whether it occurs. Both outcomes occur infinitely often.
+
+\boxnote{\textbf{One length in numbers.} At $n=10^{12}+1$ there are twenty changes between the true support switch and $Nz^2=6.751$. One has already occurred by $Nz^2=6.75$. Pages 21--22 give exact checks.}
+
+\tagline{Lean 4 proofs \quad / \quad exact arithmetic \quad / \quad offline examples}
+
+\pp
+\sect{01 \quad MODEL}{Sums of spotted tilings}
+Tile the sites $0,\ldots,n-1$ by nonempty intervals. Each tile has one distinguished site, its spot. Record the length at the spot and zero at every other site of the tile. This is the spotted-tiling model for $n$-color compositions [1]. Throughout this draft $n$ denotes the length of the board.
+
+For example, with five sites one row may have a length-three tile followed by a length-two tile. Put the spots at sites $1$ and $4$. A second two-tile row can have lengths two and three with spots at $0$ and $4$. The sum is
+\[
+ (0,3,0,0,2)+(2,0,0,0,3)=(2,3,0,0,5).
+\]
+These two rows can also occur in the reverse order. Together the two representations contribute $2z^4$ to the displayed sum.
+
+\begin{center}
+\begin{tabular}{c|ccc|cc}
+Site&0&1&2&3&4\\
+\midrule
+First row&0&\color{ink}\textbf{3}&0&0&\color{ink}\textbf{2}\\
+\end{tabular}
+\quad
+\begin{tabular}{c|cc|ccc}
+Site&0&1&2&3&4\\
+\midrule
+Second row&\color{ink}\textbf{2}&0&0&0&\color{ink}\textbf{3}\\
+\end{tabular}
+\end{center}
+\head{The question.} Sum $z^H$ over all ordered representations of a given vector, where $H$ counts tiles in both rows. Call this sum its mass. A winner has the largest mass among all vectors of the same length. The support consists of the nonzero sites.
+
+How can the set of winners change as $z$ increases, even on an interval where every winner has exactly four occupied sites?
+
+\pp
+\sect{02 \quad INPUTS}{The input classification}
+Put $N=n-1$, $t=z^2$, $X=Nt$. We use the following theorem from the companion draft [2], including its stated window
+\[
+   0<z\le10^{-4},\qquad 6.749\le X\le6.751.                   \tag{1}
+\]
+Divide mass by $t$ to obtain a score. Set $R_j=2z+(j-1)t$, $i=\floor{N/2}$ and $j=N-i$. The only possible winners are as follows, with all other entries zero.
+
+\head{Three sites.} At $0,i,N$ put $i,n+1,j$, or reflect this vector. Both have score $P=R_iR_j$.
+
+\head{Four sites.} The vector $V_k$ has entries $k,n-k,n-k,k$ at $0,k,N-k,N$. Test $k=a,a+1$, where
+\[
+ A(z)=\frac{n-2/z}{3},\qquad a=\floor{A(z)}.
+\]
+Its score is
+\[
+ Q_k=R_k^2(N-2k)t+2t\,[2+(k-1)t].
+\]
+The maximum of $P,Q_a,Q_{a+1}$ gives the winning score. Take every candidate attaining this maximum. Thus a four-site candidate wins exactly when it has the better four-site score, possibly tied, and this score is at least $P$.
+
+\leantag{FoldQuartetMaximum.classify \quad (module and declaration)}
+
+\pp
+\sect{03 \quad RESULTS}{An exact rounding rule}
+In (1), write $r=1/z$, $M=n-3+4r$. Define
+\[
+ Y=\frac{\sqrt{M^2+3(4r^2-1)}-M}{3},\quad
+ \delta=\frac{1-Y}{2},\quad B(z)=A(z)-\delta.
+\]
+Both $Y$ and $\delta$ depend on $z$ and $n$. We suppress these arguments when there is no ambiguity.
+
+\head{Theorem 1.} Whenever four sites win in (1), all four-site winners are exactly the vectors $V_k$ with
+\[
+                   B(z)\le k\le B(z)+1.                      \tag{2}
+\]
+Moreover $0.3518<\delta<0.3519$. The coordinate $B$ is continuous and strictly increasing in $z$. A gap switch occurs at an integral value of $B$ while four sites win. There, the two consecutive gaps give distinct winners. Both the weight and its square are irrational.
+
+\boxnote{A nonintegral value of $B$ gives $k=\ceil B$. At $B=a\in\Z$ the gap can be $a$ or $a+1$. The corresponding interior sites move one step inward, and the two outside entries increase by one.}
+
+\head{The second support transition.} For $n\ge\lo$, [2] gives a weight $\tau$ with $6.749<N\tau^2<6.75$. Three and four sites both win at $\tau$. Above it in (1) only four sites win. Below it in (1) only three sites win. We prove that at $\tau$ exactly one four-site vector wins. Counting the three-site vectors as well gives two winners for odd $n$ and three for even $n$.
+
+\pp
+\sect{04 \quad RESULTS}{A schedule of changes}
+\head{Theorem 2.} Let $x<y$ lie in (1), and suppose four sites win at $x$. The weights in $(x,y)$ carrying two distinct winners correspond in order to the integers $a$ with $\bx<a<\byy$. Set $b=N-2a$ and
+\[
+ H=b-2a,\quad C=(2a-1)b-2a^2,\quad D=4H^2+6C.
+\]
+The corresponding weight is
+\[
+                 z_a=\frac{6}{\sqrt D+2H}.                   \tag{3}
+\]
+At this weight exactly $V_a,V_{a+1}$ win. The number $J$ of switches and the number of distinct winners seen on the open interval are respectively
+\[
+ J=\ceil{\byy}-\floor{\bx}-1,\qquad J+1 .
+\]
+Each of those vectors wins alone somewhere in the same interval.
+
+\head{Spacing.} For any two such labels $a<c$,
+\[
+   0<\frac1{z_a}-\frac1{z_c}-\frac32(c-a)<\frac3{20000}.
+\]
+The bound applies to the total discrepancy across all intervening changes. The letter $H$ in (3) denotes a gap expression only. Tile counts will not be used again.
+
+\pp
+\sect{05 \quad RESULTS}{Two integer square roots}
+\head{Theorem 3.} Suppose $n\ge\lo$. Put $s=\sr$ and let $\operatorname{isqrt}(d)=\floor{\sqrt d}$. Write $\operatorname{div}$ for integer division with the quotient rounded down. Use the following three operations.
+\[
+ \begin{aligned}
+ d_\tau&=(89+\operatorname{isqrt}(1728n+4465))\operatorname{div}54,\\[3pt]
+ d_s&=(57+\operatorname{isqrt}(1728n+1305))\operatorname{div}54,\\[3pt]
+ k_e&=(n+2-d_e)\operatorname{div}3\qquad (e=\tau,s).
+ \end{aligned}
+\]
+The unique four-site winner at $e$ is $V_{k_e}$. At $s$ this is the only winner of any kind. The number of gap switches in $(\tau,s)$ is $\nom-\act\in\{0,1\}$.
+
+There is one such switch exactly when an integer $d\ge0$ satisfies $d\equiv n\bmod 3$ and
+\[
+ 27d^2-89d+31 < 16n \le 27d^2-57d+17.                       \tag{4}
+\]
+That integer is unique and the switch is given by (3) for $a=\act$. Both alternatives occur for arbitrarily large lengths.
+
+The input to this calculation is the length alone. In particular one need not first isolate the root defining $\tau$. For instance, the length $675\,054\,001$ yields two successive gaps $225\,011\,333$ and $225\,011\,334$. Page 21 places their switch in an interval of width $10^{-28}$.
+\pp
+\sect{06 \quad ROUNDING}{The offset equation}
+For a fixed $n$ the expression for $Y$ is the positive solution of
+\[
+          3Y^2+2MY=4r^2-1.                                  \tag{5}
+\]
+Here $r\ge10^4$ and $M>0$. Multiplication by $t$ gives
+\[
+          3tY^2+2(X+4z-2t)Y=4-t .
+\]
+Since $6.749\le X+4z-2t\le6.7514$, dropping the first term gives $Y<0.2964$. Using $Y^2<1$ in the same equation then gives $Y>0.2962$. These prove the asserted bounds for $\delta$.
+
+\head{Why the small correction matters.} If the fractional part of $A$ is below $\delta$, condition (2) keeps only $\floor A$. Above $\delta$ it keeps only $\floor A+1$. At equality both remain. Thus a fractional part of $0.4$ already favors the upper candidate. The two gaps differ by one, so resolving this distinction is essential to describing all the winners.
+
+The constants follow from the window. In particular the limiting offset as $z$ tends to zero with $Nz^2\to27/4$ is $19/54$, by (5) after multiplication by $t$. We give finite bounds at two special weights on pages 16--17.
+\leantag{FoldOrbitCoordinate.skew\_spec, skew\_bounds, offset\_bounds}
+
+\pp
+\sect{07 \quad ROUNDING}{Which neighboring score is higher?}
+Take $a=\floor{A}$, $b=N-2a$. The score formula gives
+\[
+ \frac{Q_{a+1}-Q_a}{t^2}
+      =-6+4(b-2a)z+[(2a-1)b-2a^2]t.                  \tag{6}
+\]
+To see the role of the offset, put $D_0=1-2(A-a)$. Dividing the right hand side by $t$ and substituting $A=(n-2r)/3$ gives
+\[
+ \frac{4r^2-1-2MD_0-3D_0^2}{2}
+     =(B-a)\,[2M+3(Y+D_0)] .                                 \tag{7}
+\]
+We used (5) and $Y-D_0=2(B-a)$. The bracket in (7) is positive because $D_0>-1$, $Y>0$ and $M\ge4r-3$.
+
+It follows that $a$ attains the better four-site score if and only if $B\le a$. The upper candidate does so if and only if $B\ge a$. As $0<\delta<1$, the only integers in $[B,B+1]$ are drawn from $\{a,a+1\}$. These two tests therefore give exactly (2), by the input classification.
+
+Notice that the comparison was derived before discarding either tied value. Distinct selected indices have different entries at site zero.
+\boxnote{Reading the sign of (6) for the four-site candidates}\vspace{-4pt}
+\begin{center}
+\begin{tabular}{ccc}
+$B<a$&$B=a$&$B>a$\\
+$Q_a>Q_{a+1}$&$Q_a=Q_{a+1}$&$Q_a<Q_{a+1}$\\
+$V_a$&$V_a$, $V_{a+1}$&$V_{a+1}$\\
+\end{tabular}
+\end{center}
+\leantag{FoldOrbitSign.factor \quad FoldOrbitSelect.select, winners}
+
+\pp
+\sect{08 \quad ROUNDING}{Motion of the coordinate}
+For $x<y$ in (1) set $p=1/x$, $q=1/y$, $U=Y(x)$ and $V=Y(y)$. Subtract the equations (5) at the two weights. With $M_x=n-3+4p$ this gives
+\[
+ (2M_x+3U+3V)(U-V)=[4(p+q)-8V](p-q).
+\]
+Both factors on the right are positive. Also $M_x\ge6.7p^2$, so
+\[
+  0<U-V<\frac{8p}{13.4p^2}(p-q)<\frac{p-q}{16000}.
+\]
+The last step uses $p\ge10^4$. Consequently
+\[
+ \frac{63997}{96000}(p-q)<B(y)-B(x)<\frac23(p-q).             \tag{8}
+\]
+In particular $\delta$ increases with $z$. Its total increase on this window is less than $1/10000$ by page 7.
+
+The formula for $B$ is continuous. One can also read a direct Lipschitz bound from (8). On any closed subinterval beginning at $x>0$, the coordinate changes by at most $1/x^2$ times the weight difference. The formal proof applies an elementary zero-between lemma to $B$ minus a trial value. Each intermediate value is attained exactly once.
+\leantag{FoldOrbitMonotone.cut\_change \quad FoldOrbitRange.cut\_between}
+
+\pp
+\sect{09 \quad ARITHMETIC}{An irrational tie}
+Suppose $B(z)=a$ is integral. This forces $a=\floor A$. With $H,C,D$ from page 5, equality in (6) is equivalent to
+\[
+ -6r^2+4Hr+C=0,\qquad (6r-2H)^2=D .
+\]
+Since $A=a+\delta$ and $H=N-4a$,
+\[
+ 6r-2H=n+2-a-9\delta\in(n-a-2,n-a-1).                       \tag{9}
+\]
+The interval has positive lower endpoint by feasibility of the gaps. This selects the positive square root in (3). It lies strictly between consecutive integers, so $\sqrt D$ is irrational. The switch weight is consequently a quadratic irrational.
+
+\head{An elementary descent.} For completeness let $m<R<m+1$ for an integer $m$, with $R^2$ integral. If $R$ is rational, choose the least positive integer $d$ for which $dR$ is integral. Now $d'=d(R-m)$ is a positive integer smaller than $d$. Yet $d'R=dR^2-mdR$ is integral. This proves the irrationality used above without a square-free factorization.
+
+The stronger assertion for $z^2$ will follow from the size of the other root.
+\leantag{FoldOrbitDescent.square\_gap \quad FoldOrbitRadical.irrational}
+
+\pp
+\sect{10 \quad ARITHMETIC}{The other root}
+The second root of (6) in reciprocal weight is $r'=2H/3-r$. We claim
+\[
+                    r'<-N/6<-r.                             \tag{10}
+\]
+Indeed $M\ge6.7r^2$ implies $N\ge6.7r^2-4r+2$. Substituting $a=(n-2r)/3-\delta$ into $r'$ gives
+\[
+ r'=-2n/9-2/3+7r/9+8\delta/3.
+\]
+The two bounds in (10) follow using $r\ge10^4$ and $\delta<0.3519$.
+
+\head{Transferring a zero.} Both $r+r'$ and $rr'$ are rational. Reduce a rational polynomial modulo the monic quadratic with roots $r,r'$. Its remainder has the form $Lx+K$ with $L,K$ rational. If the polynomial vanishes at $r$, irrationality forces $L=K=0$, so it also vanishes at $r'$. Only degrees two and three are needed here.
+
+If $r^2$ were rational, the polynomial $x^2-r^2$ would vanish at both roots, contrary to (10). Thus $z^2=1/r^2$ is irrational too. In particular there can be no four-site tie at $s$.
+
+\boxnote{Any rational choice of the scaled endpoint $X=Nz^2$ has this same advantage. At fixed length it forces a rational square, so it cannot be a gap switch. This explains the open endpoints of the numerical counts.}
+\leantag{FoldOrbitConjugate.conjugate\_zero \quad FoldOrbitSquare.square\_irrational}
+
+\pp
+\sect{11 \quad COEXISTENCE}{Counting winners at coexistence}
+At a gap tie, the simultaneous equality $Q_a=P$ would give $F(r)=0$ with
+\[
+ \begin{aligned}
+ F(w)={}&b(2w+a-1)^2\\
+        &+w^2[2(a-1)-2(N-2)w-(i-1)(j-1)] .
+ \end{aligned}
+\]
+In fact $Q_a-P=z^6 F(1/z)$. The fourth powers cancel, leaving a cubic with integer coefficients. Hence $F(r')=0$ by page 11.
+
+But $(i-1)(j-1)\le(N-2)^2/4$, whereas
+\[
+           -2(N-2)r' > (N-2)N/3 .
+\]
+As $a\ge1$ and $N\ge3$, the bracket at $r'$ is strictly positive. The first summand is nonnegative and $r'$ is nonzero. This contradicts $F(r')=0$.
+
+At the support transition there is therefore just one four-site winner. The three-site vector and its mirror are equal precisely when $i=j$, or equivalently $n$ is odd. They are distinct from the four-site winner by their support sizes. This proves the multiplicities in Theorem 1.\proofend
+
+\leantag{FoldOrbitCubic.no\_collision \quad FoldOrbitCount.second\_count}
+\pp
+\sect{12 \quad SCHEDULE}{Gaps visited on an interval}
+Assume the hypotheses of Theorem 2. The support monotonicity result of [2] ensures that every winner at a strictly larger weight has at least four sites. In (1) there are at most four. Thus (2) describes every winner on $(x,y)$.
+
+By (8) and continuity, the interior integral values of $B$ correspond bijectively and in order to the weights with two distinct winners. At $B=a$ the choices are $a$ and $a+1$. Their weight is (3). The open endpoints matter. The first possible label is $\floor{\bx}+1$ and the last is $\ceil{\byy}-1$. This gives $J$ as stated on page 5.
+
+\head{Which gaps occur?} A gap $k$ can occur in the open interval precisely when
+\[
+                 \bx<k<\byy+1 .
+\]
+Necessity follows from (2) and strict increase. For sufficiency, the two open intervals $(\bx,\byy)$ and $(k-1,k)$ overlap. At the unique weight corresponding to any point in their intersection, the only choice is $k$.
+
+These integers range from $\floor{\bx}+1$ through $\ceil{\byy}$, giving exactly $J+1$ distinct vectors. Between consecutive switches the upper gap of the first switch persists until the next tie.
+\leantag{FoldOrbitSchedule.label\_bij \quad FoldOrbitVisits.visits\_alone}
+
+\pp
+\sect{13 \quad SCHEDULE}{Reciprocal spacing and growth}
+Subtracting the coordinates gives
+\[
+ \byy-\bx=\frac23(1/x-1/y)-(\delta(y)-\delta(x)).
+\]
+The final difference lies strictly between zero and $1/10000$. At two switch weights $z_a,z_c$ the left side is $c-a$. This proves the spacing estimate on page 5 and completes Theorem 2.\proofend
+
+\head{Corollary.} For $6.75\le u<v\le6.751$ and $n\ge\hi$, let $J_n$ count switches in $u<Nz^2<v$. Put
+\[
+ \rho=\frac23\left(\frac1{\sqrt u}-\frac1{\sqrt v}\right).
+\]
+Then
+\[
+     -1.0001<J_n-\rho\sqrt N<1 .
+\]
+Indeed $x=\sqrt{u/N}$, $y=\sqrt{v/N}$ lie in (1), and only four sites win there by [2]. Replacing $\byy-\bx$ by $J_n$ adds an error at least $-1$ and strictly less than $1$, by the floor and ceiling formula.
+
+Consequently $J_n/\sqrt N\to\rho>0$. For each fixed positive integer $m$, every sufficiently large length exhibits more than $m$ changes with exactly four occupied sites throughout this interval.
+\leantag{FoldOrbitSpacing.total\_spacing \quad FoldOrbitLimit.count\_limit}
+
+\pp
+\sect{14 \quad EARLY CHANGES}{The short interval before the estimate}
+We turn to Theorem 3. For the rest of the argument $n\ge\lo$ and $s=\sr$. Both $\tau$ and $s$ lie in (1), with $\tau<s\le10^{-4}$. By pages 11--12 neither endpoint has an integral value of $B$.
+
+Write $k_e=\ceil{B(e)}$ for $e=\tau,s$. By (2) this gives the unique four-site gap at either endpoint. Theorem 2 gives exactly $k_s-k_\tau$ changes in $(\tau,s)$.
+
+\boxnote{The distinction between the two events is small on the weight axis. Even when $\tau$ and $s$ agree to several decimal places, comparing their rounded gaps can detect a change of vector.}
+
+\head{Quantitative inputs.} With $T=N(s-\tau)$ we use the finite bounds from [2]
+\[
+ 2+s<T\le2+4s,\qquad
+ \left|T-\left(2+\frac{11}{9}s-\frac{1520}{729}s^2\right)\right|
+      \le20s^3 ,
+\]
+together with
+\[
+            |N\tau^2+4\tau-27/4|\le4\tau^2.
+\]
+The first two estimates give the displacement in reciprocal weight. The last one controls the rounding bias at the actual switch. Keeping the second-order errors below a fixed multiple of $s^2$ will make the final integer comparisons exact.
+
+\leantag{FoldQuartetSeries.second\_series \quad FoldOrbitBias.travel\_bounds}
+
+\pp
+\sect{15 \quad EARLY CHANGES}{The shift in reciprocal weight}
+Put $L=1/\tau-1/s>0$. The identity $Ns\tau=27/4-sT$ gives
+\[
+                     (27/4-sT)L=T.                          \tag{11}
+\]
+Here $27/4-sT>6$ and $T<2.1$, so $L<1$. Using $T>2+s$ gives $L>8/27+4s/27$. The estimate $T\le2+4s$ in $(27/4)L=T+sTL$ then gives $L<8/27+s$.
+
+It follows already that $B(s)-B(\tau)<2L/3<1$. Thus at most one change can intervene. To locate it, refine (11). The estimates just obtained imply
+\[
+             0<TL-16/27<6s
+\]
+by writing the difference as $(T-2)L+2(L-8/27)$. By page 15 we also have $|T-2-11s/9|\le3s^2$. Subtract $2+(11/9+16/27)s$ from the expression $T+sTL$ to get
+\[
+          \left|L-\frac8{27}-\frac{196}{729}s\right|<2s^2.   \tag{12}
+\]
+This expansion is in the small parameter $s$. Treating the weight difference $s-\tau$ as a reciprocal difference would lose the constant term.
+\leantag{FoldOrbitDelay.lag\_id \quad FoldOrbitRefine.lag\_fine}
+
+\pp
+\sect{16 \quad EARLY CHANGES}{Two width expansions}
+Write $W(z)=n-3B(z)=2/z+3\delta(z)$. Rearranging (5) gives
+\[
+ 27(\delta-19/54)=2(X+4z-27/4)Y+t(1-4Y+3Y^2).
+\]
+The last parenthesis lies in $(0,1)$ by page 7. Hence $|\delta(\tau)-19/54|<\tau^2$, while
+$0<\delta(s)-19/54<0.09s$.
+
+At $s$ the first term on the right equals $8sY$. Replace $Y$ by $8/27-2(\delta-19/54)$ to obtain
+\[
+   |3(\delta(s)-19/54)-64s/243|<s^2.
+\]
+At $\tau$ combine the corresponding offset estimate with (12). The result in both cases is
+\[
+    W(e)=2/s+m+w,\qquad |w-us|<7s^2,                         \tag{13}
+\]
+where the constants are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Endpoint $e$&$m$&$u$\\
+\midrule
+$s$&$19/18$&$64/243$\\
+$\tau$&$89/54$&$392/729$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $89/54$ includes $2(8/27)$ from the reciprocal shift. In the second row the error from $2L$ is below $4s^2$ by (12), and the error from the offset is below $3\tau^2$. These sum to less than $7s^2$.
+\leantag{FoldOrbitRefine.nominal\_fine, actual\_fine}
+
+\pp
+\sect{17 \quad INTEGER TESTS}{Exact inequalities on the lattice}
+For each endpoint choose $b=54m$ in the table below and put $P_e(d)=27d^2-bd+c-16n$. We will show
+\[
+                  -1<P_e(W(e))<0.                           \tag{14}
+\]
+Indeed $108/s^2=16N$ and $n=N+1$, so (13) gives
+\[
+       P_e(W(e))=108w/s+27w^2+c-16-27m^2 .
+\]
+As $|w|<2s$ and $s\le10^{-4}$, the change on replacing the first two terms by $108u$ has absolute value at most $756s+108s^2<0.1$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$e$&$b$&$c$&$108u+c-16-27m^2$\\
+\midrule
+$s$&57&17&$-23/36$\\
+$\tau$&89&31&$-29/108$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves (14). For any nonnegative integer $d$, the sign of $P_e(d)-P_e(W(e))$ is that of $d-W(e)$ since $27(d+W(e))-b>0$. The value $P_e(d)$ is integral. Therefore
+\[
+                     d>W(e)\iff P_e(d)\ge0.
+\]
+In particular $d\le W(e)$ is equivalent to $P_e(d)\le-1$. This is where the extra unit under the square-root calculation enters. Omitting it would change a strict integer inequality to a weak one.
+\leantag{FoldOrbitEndpoints.nominal\_test, actual\_test}
+\pp
+\sect{18 \quad INTEGER TESTS}{Computing the two indices}
+At each endpoint $d_e=\floor{W(e)}$ is the largest nonnegative integer satisfying
+\[
+   27d^2-bd+c+1\le16n.
+\]
+Completing the square gives
+\[
+   (54d-b)^2\le1728n+b^2-108(c+1).
+\]
+The upper root yields $d_e$ by integer square root followed by integer division. This gives the constants on page 6. Since $0<W(e)<n$,
+\[
+ \ceil{B(e)}=\ceil{(n-W(e))/3}
+            =\floor{(n+2-d_e)/3}.
+\]
+A change occurs precisely when an integer $a$ satisfies $B(\tau)<a<B(s)$. Neither endpoint is integral. Substitution $d=n-3a$ gives
+\[
+       d\equiv n\bmod 3,\qquad d_s<d\le d_\tau .
+\]
+The inverse substitution is valid since $d_\tau<n$. The tests on page 18 give (4). The open interval has length less than one, so $a$ is unique when present and equals $\act$.
+
+The intervals in (4) are even disjoint before imposing the residue condition for $d\ge3$. The next lower bound exceeds the current upper bound by $22d-48$. Every relevant $d$ exceeds $20000$.
+\leantag{FoldOrbitInteger.endpoint\_indices \quad FoldOrbitBlocks.block\_rule}
+
+\pp
+\sect{19 \quad INTEGER TESTS}{Two infinite families}
+Both outcomes can be seen without a search. For integers $k\ge1667$, the following lengths meet the bound $\lo$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$n$&$\act$&$\nom$\\
+\midrule
+$243k^2+1$&$81k^2-4k$&$81k^2-4k$\\
+$243k^2-18k+1$&$81k^2-10k$&$81k^2-10k+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Direct check.} For the first row take $d=12k+1$. At this length $P_s(d)=-36k-29$ and $P_\tau(d)=-420k-47$. Both values are negative and both quadratics are positive at $d+1$. Hence $d_s=d_\tau=d$.
+
+For the second row use the same $d$. Reducing $n$ by $18k$ adds $288k$ to each polynomial. Thus $P_s(d)>0$ but $P_\tau(d)<0$. Also $P_s(d-1)<0$ and $P_\tau(d+1)>0$. This gives $d_s=d-1$, $d_\tau=d$. In both rows $n\equiv d\bmod 3$. Substitution in the gap formulas proves the table and completes Theorem 3.\proofend
+
+The formal proof obtains the same families by bounding the fractional parts of the continuous estimate and controlling the offset at both endpoints.
+\leantag{FoldOrbitFamilies.quiet\_choice, active\_choice}
+
+\pp
+\sect{20 \quad EXAMPLE}{A tie between the endpoints}
+Set $n=675\,054\,001$. The two integer square roots in Theorem 3 both equal $1\,080\,043$. The different numerators give
+\[
+    d_\tau=20002,\quad d_s=20001,\quad
+    \act=225\,011\,333,\quad \nom=\act+1.
+\]
+Thus one gap switch lies strictly between $\tau$ and $s$. Taking $a=\act$ in (3) gives $H=-224\,991\,332$ and
+\[
+                 D=202\,538\,401\,970\,404\,888.
+\]
+The weight lies strictly between the two numbers
+\[
+ 0.0000999952781003324042211893,\quad
+ 0.0000999952781003324042211894 .
+\]
+At this weight exactly $V_a$ and $V_{a+1}$ win. At $z=5/50002$ the continuous estimate is $A=a+2/5$. This weight lies between the gap switch and $s$. The unique winner $V_{a+1}$ has entries $225\,011\,334$ on the outside and $450\,042\,667$ on the inside.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Gap&Left interior site&Right interior site\\
+\midrule
+$a$&$225\,011\,333$&$450\,042\,667$\\
+$a+1$&$225\,011\,334$&$450\,042\,666$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This example exhibits both a failure of nearest rounding and a change missed by replacing the true threshold with $s$.
+\leantag{FoldOrbitTrap.rounding\_trap \quad FoldOrbitExample.narrow\_example}
+\leantag{FoldOrbitTheorem.example\_indices, example\_early}
+
+\pp
+\sect{21 \quad EXAMPLE}{Twenty changes at one length}
+Take $n=10^{12}+1$. At $\tau$ the four-site gap is $333\,333\,076\,733$. By $s$ it has advanced one place. At $X=6.751$ it is $333\,333\,076\,753$. These endpoints give 20 changes, with 21 different four-site vectors.
+
+The first and last labels differ by 19. Their reciprocal weights differ by $28.5$ plus a positive excess between $0.0000329077340014$ and $0.0000329077340015$. The theoretical bound for this excess is $0.00015$.
+
+\head{Increasing the length.} Early changes occur strictly between $\tau$ and $s$. The final column counts later changes from $s$ to $X=6.751$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Length&Early&Later\\
+\midrule
+$675\,270\,028$&0&1\\
+$10^{12}$&0&19\\
+$10^{12}+1$&1&19\\
+$10^{14}+1$&1&190\\
+$10^{18}+1$&0&19\,005\\
+$10^{24}$&1&19\,005\,304\\
+$10^{30}$&0&19\,005\,304\,595\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are integer calculations. Computing the last row requires no enumeration of the intervening weights.
+
+\pp
+\sect{22 \quad VERIFICATION}{How to check the results}
+From the project directory, run
+\par{\small\raggedright
+\fref{python -B checks/gap\_switches.py}\par
+\fref{python -B checks/gap\_switches.py --length 675054001}\par
+\fref{python -B checks/gap\_switches.py --move 675054001 225011333}\par}
+The first command checks the 24 rows of \fref{gap-switches.csv} and additional examples. It compares the integer rule with the earlier support search and with direct comparisons of the scores at rational $z^2$. These scores, after a common scaling, have the form $u+v\sqrt d$. Their signs follow by comparing squares when the terms have opposite signs.
+
+For a scheduled switch, evaluate both four-site polynomials in the same quadratic field. They must agree exactly and beat the three-site score. When $C>0$, (3) is also $(\sqrt D-2H)/C$. This gives consecutive decimal ticks by integer square root. On each side the program checks the winning vector against the enumerator by tile count from [2].
+
+\head{Formal project.} Run \fref{lake build} and \fref{python -B replay.py --all} in \fref{lean}. The new files have prefix \fref{FoldOrbit}. Their 171 theorem names lie in the namespace ending in \fref{Correction.FourSite.Movement}. The entry module is \fref{FoldOrbitTheorem}. The numerical table on page 22 is an extra computation.
+
+\pp
+\sect{23 \quad NOTES}{Scope and references}
+The hypotheses in (1) matter. Within the window the classification [2] reduces the problem to adjacent four-site gaps and a three-site score. We use this reduction and the finite estimates on page 15. The schedule does not by itself describe weights beyond the window. The stated lower bounds on $n$ are sufficient. Smaller lengths may also exhibit the same behavior.
+
+The model starts with spotted tilings [1]. Balanced $n$-color compositions [3] impose a balance condition on a composition. Here the object being maximized is the total weight of ordered pairs with a prescribed sum vector. The integer rule concerns the change of the maximizing vector.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion draft, \emph{Four-site maximizers in sums of spotted tilings}. Classification, second support transition and error estimates. Included with the formal project.\par
+[3] J. Sistos Barr\'on and H. Wang. \href{https://math.colgate.edu/~integers/a2Proc23/a2Proc23.pdf}{Balanced $n$-Color Compositions}. Integers 24A (2024), A2.\par}
+
+\head{AI assistance.} AI assisted with conjectures, mathematical arguments, formal proofs, computation and drafting. This anonymous review draft makes no priority claim and has not undergone independent peer review.
+\end{document}

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>四格之间，赢家怎样移动？ · 斑点铺砌</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#153537;--quiet:#526964;--deep:#0c393c;--edge:#cad7ce;--accent:#006759;--gold:#f9be73;--sea:#9be3c7;--rust:#a74822;--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit;max-width:100%;font-variant-numeric:tabular-nums}
+button,summary{cursor:pointer}
+button{border:1px solid var(--edge);border-radius:8px;background:transparent;font-size:.91rem;min-height:40px;line-height:1.4;padding:.55rem .91rem}
+button:not(:disabled):hover{background:#e3eee7}
+button:disabled{opacity:.42;cursor:default}
+input{border:1px solid #a7bcb3;background:#fffef7;padding:.5rem .77rem;border-radius:8px}
+:focus-visible{outline:3px solid #be610e;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+h1,h2,h3,figure,p,dl,dd,dt{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1,h2,.serif{font-family:var(--serif)}
+h1{font-size:clamp(2.05rem,3.52vw,3.05rem);letter-spacing:-.045em}
+h1 span{display:inline-block}
+h2{font-size:clamp(1.5rem,2.65vw,2rem)}
+h3{font-size:1.02rem}
+.wrap{width:min(1140px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;border-bottom:1px solid var(--edge);padding:22px 0;flex-wrap:wrap}
+.brand,.inline,nav,.presets,.controls,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.04em}
+.brand span{font-weight:500;font-size:.79rem;padding-left:10px;border-left:1px solid #afc5bb;color:var(--quiet)}
+nav{gap:22px;font-size:.88rem}
+nav a{text-decoration:none;border-bottom:1px solid #9ab5a9}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;align-items:center;padding:36px 0 30px}
+.intro p{max-width:32em;font-size:.97rem;margin-top:12px;color:var(--quiet)}
+label,.kicker{font-size:.84rem;font-weight:650}
+#lengthBox{display:grid;grid-template-columns:1fr auto;gap:8px;margin:5px 0 10px}
+#lengthBox input{width:100%;font-size:1.05rem;letter-spacing:.025em}
+.primary{background:var(--deep);color:white;border-color:var(--deep);min-height:46px;font-weight:650;padding-inline:1.35rem}
+.primary:not(:disabled):hover{background:#036458}
+.presets{gap:6px}
+.presets button{font-size:.81rem;padding:6px 10px;min-height:34px;border-radius:17px}
+.presets button[aria-pressed="true"]{color:var(--accent);background:#d8ede3;border-color:#7aab96;font-weight:650}
+small,.muted{font-size:.84rem;color:var(--quiet)}
+#err,#errStep{color:#a43416;font-weight:650;font-size:.9rem}
+#err:not(:empty),#errStep:not(:empty){padding-top:8px}
+.board{background:var(--deep);color:#fbfff9;border-radius:18px 18px 0 0;padding:30px 34px 23px}
+.top{display:grid;grid-template-columns:minmax(185px,24%) minmax(0,1fr);gap:30px;align-items:center}
+.counter{border-right:1px solid #38625d;padding-right:24px}
+.counter p{font-size:.93rem;color:#c5e3d9}
+.counter b{font-size:clamp(3.5rem,6.2vw,5.45rem);font-family:Georgia,serif;line-height:1.1;font-weight:500;margin-right:.12em}
+#metrics{padding-top:14px;border-top:1px solid #396460;margin-top:15px;display:grid;gap:8px}
+#metrics div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#metrics dt{color:#c5e3d9;font-size:.89rem;flex:none}
+#metrics dd{font-weight:600;text-align:right;font-size:1.08rem}
+#metrics .warm{color:var(--gold)}
+#metrics .cool{color:var(--sea)}
+.headline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.headline p{font-size:.8rem;color:#c1ded5}
+#diagram{width:100%;height:184px;touch-action:pan-y;margin:7px 0 3px}
+#diagram .point{cursor:pointer}
+#diagram .point:hover .core{stroke:white;stroke-width:3}
+.caption{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:#c1ded5;font-size:.81rem}
+.legend{display:inline-flex;align-items:center;gap:7px}
+.legend::before{content:"";width:10px;height:10px;background:var(--gold);border-radius:50%}
+.legend.late::before{background:var(--sea)}
+#range{border:0;padding:0;width:100%;accent-color:var(--gold);cursor:pointer;margin:12px auto 0;display:block}
+.controls{margin-top:21px;border-top:1px solid #376561;padding-top:18px;justify-content:space-between;gap:15px}
+.controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:400;font-size:.91rem;color:#daf0e6}
+.controls input{color:#123331;width:98px;line-height:1.4}
+.controls button{border-color:#628c87;color:white;min-height:41px}
+.controls button:not(:disabled):hover{background:#2d625e}
+.controls #go{border-color:#cbe5d9}
+.board :focus-visible{outline-color:var(--gold)}
+#errStep{color:#ffceb2}
+.result{border-radius:0 0 18px 18px;background:#fffef8;border:1px solid var(--edge);border-top:0;padding:25px 34px 24px}
+#timing{color:var(--rust);font-size:.9rem}
+#note{font-size:.91rem;color:var(--quiet);margin:7px 0 13px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cards.solo{grid-template-columns:1fr}
+.card{padding:15px 20px 16px;background:#f1f5ef;border-radius:10px}
+.card.next{background:#e9f3ef}
+.card h3{font-weight:500;font-size:.85rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.card strong{font-size:clamp(1.35rem,2.25vw,1.82rem);font-weight:600;color:var(--accent);font-family:Georgia,serif;letter-spacing:.005em}
+.line{margin:6px 0 9px}
+.card svg{height:31px;width:100%}
+.digits{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:.9rem}
+.digits dt{font-size:.8rem;color:var(--quiet)}
+.digits dd{font-weight:600}
+#rootline{padding:15px 0 0;font-size:.94rem}
+.num{font-family:Consolas,"SFMono-Regular",monospace;font-size:.96em;letter-spacing:.01em}
+#rootline .num{color:var(--accent)}
+details{margin-top:12px}
+summary{font-weight:650;color:var(--accent);padding:.25rem 0;font-size:.91rem}
+.proof{margin-top:7px;background:#f8f8ef;border-left:3px solid #4a8d7a;padding:14px 20px;font-size:.9rem}
+.proof p+p{margin-top:9px}
+.explore{margin:34px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:17px 0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--edge)}
+.grid article{background:#fffef7;padding:19px 22px}
+.grid h3{font-size:.9rem;color:var(--quiet);font-weight:500}
+.grid b{font-family:Georgia,serif;font-size:1.6rem}
+.grid p{font-size:.86rem;color:var(--quiet)}
+.grid article span{font-size:.88rem}
+.explore .text{font-size:.96rem;max-width:65em}
+.why{padding:25px 0;border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.why p{margin:10px 0;font-size:.94rem}
+.eq{background:#e6eee5;font:1.04rem/1.8 Georgia,var(--serif);border-radius:8px;padding:12px 15px}
+footer{border-top:1px solid var(--edge);padding:19px 0 32px;gap:6px 18px;font-size:.87rem}
+footer small{width:100%;padding-top:8px}
+.long .counter b,.long .grid b,.long .card strong{font-size:1.07rem;line-height:1.5}
+.long .card,.long .grid article{font-size:.9rem}
+.long #metrics div{flex-wrap:wrap;gap:1px 8px}
+.long #metrics dd{font-size:.94rem;text-align:left}
+.long #metrics dt{max-width:100%}
+.long #heading{font-size:1.32rem}
+.long .controls label{flex-wrap:wrap}
+.long .controls input{max-width:55vw}
+#radical .proof .num{word-break:break-all}
+@media(max-width:970px){
+ .intro{grid-template-columns:1fr 1fr;gap:4%}
+ .board,.result{padding:22px}
+ .top{gap:20px}
+ .counter{padding-right:15px}
+ .controls .inline{gap:6px}
+ .controls button{padding-inline:12px}
+ .digits{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:790px){
+ .intro,.top,.why{grid-template-columns:1fr;gap:20px}
+ .intro{padding:26px 0 20px}
+ .intro p{max-width:unset}
+ .counter{border-right:0;border-bottom:1px solid #396460;padding:0 0 16px;display:flex;align-items:center;gap:20px}
+ .counter>div{flex:1}
+ #metrics{padding:0 0 0 20px;flex:1.65;border:0;border-left:1px solid #396460;margin:0;gap:3px}
+ .counter b{font-size:2.9rem}
+ .controls{justify-content:center}
+ .grid{grid-template-columns:1fr}
+ .grid article{padding:13px 18px}
+ .grid b{font-size:1.38rem}
+ .why{gap:10px}
+}
+@media(max-width:570px){
+ header{padding:16px 0}
+ nav{gap:16px;font-size:.82rem}
+ .brand{font-size:.94rem}
+ .board,.result{padding:17px}
+ .intro p{font-size:.9rem}
+ .counter{gap:10px}
+ .counter p{font-size:.79rem}
+ #metrics{padding-left:12px}
+ #metrics dt{font-size:.8rem}
+ #metrics dd{font-size:.97rem}
+ .headline p{font-size:.77rem}
+ #diagram{height:144px}
+ #cards{grid-template-columns:1fr;gap:10px}
+ .card{padding:12px 15px}
+ .controls{margin-top:12px;padding-top:12px;gap:8px}
+ .controls .inline{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+ .controls button{font-size:.83rem;padding:6px}
+ .controls label{font-size:.85rem}
+ .controls input{width:70px}
+ .digits{grid-template-columns:1fr 1fr;gap:5px 12px}
+ .digits dd{font-size:.83rem}
+ .eq{font-size:.92rem}
+ .result h2{font-size:1.35rem}
+}
+@media(max-width:395px){
+ .wrap{width:94%}
+ .counter b{font-size:2.25rem}
+ .controls .inline{gap:4px}
+ .controls .inline button{font-size:.78rem;padding:4px 2px}
+ .board,.result{padding:14px}
+ .digits{grid-template-columns:1fr}
+}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header nav,.controls,.presets,#range,#lengthBox button,footer{display:none}
+ .board{print-color-adjust:exact}
+ .result,.board,.grid{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 49 32" width="45" height="30"><path d="M2 26h13v-9h15V7h17" stroke="#006759" fill="none" stroke-width="3"/><circle cx="15" cy="26" r="4" fill="#ca6328"/><circle cx="30" cy="17" r="4" fill="#006759"/><circle cx="45" cy="7" r="4" fill="#006759"/></svg>
+    斑点铺砌 <span>四格间距</span>
+  </div>
+  <nav><a href="quartet.html">四格分类</a><a href="notes/gap-switches.md">中文说明</a><a href="output/pdf/gap-switches.pdf">英文稿 PDF ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+  <div>
+    <h1>四格之间，<span>赢家怎样移动？</span></h1>
+    <p>把两条纸带逐格相加。同一向量的所有排法贡献的权重相加，得分最高的向量获胜。这里看格数保持为四时，两个内侧位置如何一步步向中间靠拢。</p>
+  </div>
+  <div>
+    <label for="length">纸带长度 n</label>　<small id="limit">675,000,001 至 10²⁰⁰</small>
+    <form id="lengthBox">
+      <input id="length" value="1000000000001" maxlength="220" inputmode="numeric" aria-describedby="err limit" autocomplete="off">
+      <button class="primary" type="submit">计算</button>
+    </form>
+    <div class="presets">
+      <button data-n="1000000000001">变 20 次</button>
+      <button data-n="675054001">提前一次</button>
+      <button data-n="675000001">不变</button>
+      <button data-n="10^30">10³⁰ 格</button>
+    </div>
+    <p id="err" role="alert"></p>
+  </div>
+</div>
+<div id="results">
+  <section class="board" aria-label="间距切换图">
+    <div class="top">
+      <div class="counter">
+        <div><p>间距共变化</p><b id="total"></b> 次</div>
+        <dl id="metrics">
+          <div><dt>四格赢家</dt><dd id="distinct"></dd></div>
+          <div><dt>预测点之前</dt><dd id="early" class="warm"></dd></div>
+          <div><dt>预测点之后</dt><dd id="late" class="cool"></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="headline"><h3>外间距 k 每次增加 1</h3><p id="shown"></p></div>
+        <svg id="diagram" role="img" aria-label="间距变化的次序，横轴按次数等距，纵轴为外间距"></svg>
+        <div class="caption">
+          <span class="legend">预测点前</span><span class="legend late">预测点后</span>
+          <span>每个圆点有两个赢家，横轴按次序等距排列。</span>
+        </div>
+        <input id="range" type="range" min="1" max="20" value="1" aria-label="选择间距变化的次序">
+      </div>
+    </div>
+    <form class="controls" id="moveBox">
+      <div class="inline">
+        <button type="button" id="first">首次</button>
+        <button type="button" id="prev">← 上一次</button>
+        <button type="button" id="next">下一次 →</button>
+        <button type="button" id="last">末次</button>
+      </div>
+      <label for="ordinal">第 <input id="ordinal" maxlength="205" inputmode="numeric" autocomplete="off"> 次
+        <button type="submit" id="go">跳转</button>
+      </label>
+    </form>
+    <div id="errStep" role="alert"></div>
+  </section>
+  <section class="result" aria-live="polite" aria-atomic="true">
+    <div class="headline"><h2 id="heading"></h2><b id="timing"></b></div>
+    <p id="note"></p>
+    <div id="cards"></div>
+    <div id="rootline"></div>
+    <details id="radical">
+      <summary>查看精确权重和整数夹界</summary>
+      <div class="proof" id="cert"></div>
+    </details>
+  </section>
+  <section class="explore">
+    <h2>看清三个位置</h2>
+    <p id="lengthReadout" class="muted"></p>
+    <div class="grid">
+      <article><h3>第二次换位 τ</h3><span>k = </span><b id="actual"></b><p id="parity"></p></article>
+      <article><h3>理论预测点 s</h3><span>k = </span><b id="nominal"></b><p>此时 X = 6.75，唯一赢家是四格向量。</p></article>
+      <article><h3>本次窗口上端</h3><span>k = </span><b id="upper"></b><p id="edge"></p></article>
+    </div>
+    <p id="phaseText" class="text"></p>
+    <details>
+      <summary>用两次整数平方根核对</summary>
+      <div class="proof" id="endpointProof"></div>
+    </details>
+  </section>
+</div>
+<section class="why">
+  <div>
+    <h3>纸带和权重</h3>
+    <p>将每条长为 n 的纸带切成若干段，每段选一格写入段长，其他格写零。两行逐格相加。每种有序排法贡献 z<sup>H</sup>，其中 H 是两行的总段数。把得到同一向量的贡献相加，就有了它的得分。</p>
+    <p>这里取 N = n − 1，X = Nz²。读本从第二次换位 τ 开始，到 X = 6.751 或 z = 1/10000 为止，取先达到者。预测点 s = √(27/(4N))。若改变输入，图和数字都会在本机重新计算。</p>
+  </div>
+  <div>
+    <h3>为什么有时会提前变一次？</h3>
+    <p>从 τ 到 s，间距最多只会变化一次。有变化的充要条件是存在一个非负整数 d，与 n 除以 3 的余数相同，并且</p>
+    <div class="eq">27d² − 89d + 31 &lt; 16n ≤ 27d² − 57d + 17。</div>
+    <p>每次间距并列的权重都是二次无理数，连平方也不是有理数。两个相邻的并列点之间，只有一个向量能赢。界限和等号可查阅 <a href="lean/WordBases/FoldOrbitTheorem.lean">Lean 定理</a>。</p>
+  </div>
+</section>
+</main>
+<footer>
+  <a href="lean/WordBases/FoldOrbitInteger.lean">整数公式</a>
+  <a href="lean/WordBases/FoldOrbitSchedule.lean">变化次数</a>
+  <a href="checks/gap_switches.py">精确复算</a>
+  <a href="evidence/gap-switches.csv">24 个样例</a>
+  <a href="notes/REPLICATION.md">复现步骤</a>
+  <a href="README.md">项目目录</a>
+  <small>离线读本 · 所有整数使用 BigInt。图中间距与格位示意均为局部放大，完整数字见各图下方。链接需保留原目录。</small>
+</footer>
+<noscript>请启用浏览器内置的 JavaScript 计算，或打开页面顶部的英文稿。</noscript>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const START=675000001n, LIMIT=10n**200n, FULL=675100001n;
+const state={now:null,i:0n};
+const check=(condition,message)=>{if(!condition)throw new Error(message)};
+function number(raw){
+  let s=raw.trim();
+  if(/^10\^(?:[1-9]\d{0,2})$/.test(s)){
+    const e=BigInt(s.slice(3));check(e<=200n,'最高支持 10^200。');return 10n**e;
+  }
+  if(/^\d{1,3}(,\d{3})+$/.test(s))s=s.replaceAll(',','');
+  check(/^\d{1,201}$/.test(s),'请填入十进制正整数，例如 675054001。');
+  return BigInt(s);
+}
+function sqrt(n){
+  check(n>=0n,'平方根参数超出范围。');
+  if(n<2n)return n;
+  let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));
+  while(true){const y=(x+n/x)>>1n;if(y>=x)return x;x=y}
+}
+function signS(u,v,d){
+  if(u===0n)return v>0n?1:v<0n?-1:0;
+  if(v===0n||u*v>0n)return u>0n?1:-1;
+  const r=u*u-v*v*d;return (u>0n?1:-1)*(r>0n?1:r<0n?-1:0);
+}
+function indexAt(n,D,Q){
+  // Reciprocal weight sqrt(D / Q), score difference multiplied by Q.
+  let m=sqrt(4n*D/Q);if(m*m*Q<4n*D)m++;
+  const k=(n-m)/3n,b=n-1n-2n*k,H=b-2n*k,C=(2n*k-1n)*b-2n*k*k;
+  const sign=signS(C*Q-6n*D,4n*H,D*Q);
+  check(sign!==0,'给定端点不应有四格并列。');
+  return k+(sign>0?1n:0n);
+}
+function calculate(n){
+  check(n>=START&&n<=LIMIT,'长度应在 675,000,001 与 10^200 之间。');
+  const N=n-1n,T=sqrt(1728n*n+4465n),S=sqrt(1728n*n+1305n);
+  const A=(89n+T)/54n,B=(57n+S)/54n,a=(n+2n-A)/3n,b=(n+2n-B)/3n;
+  const c=n>=FULL?indexAt(n,1000n*N,6751n):indexAt(n,100000000n,1n);
+  const d=n-3n*a,F=27n*d*d-89n*d+31n,G=27n*d*d-57n*d+17n;
+  check(0n<a&&a<=b&&b<=a+1n&&b<=c&&c*2n<N,'间距超出了可用范围。');
+  check(b===indexAt(n,4n*N,27n),'预测点交叉比较失败。');
+  check((F<16n*n&&16n*n<=G)===(b>a),'整数区间复核失败。');
+  return {n,N,T,S,A,B,a,b,c,d,F,G,total:c-a,early:b-a};
+}
+
+function exact(m,a){
+  const b=m.N-2n*a,H=b-2n*a,C=(2n*a-1n)*b-2n*a*a,D=4n*H*H+6n*C;
+  check(a>=m.a&&a<m.c&&C>0n&&D>0n,'该间距不在本次窗口内。');
+  const places=2*m.n.toString().length+10,G=10n**BigInt(places);
+  const l=(sqrt(D*G*G)-2n*H*G)/C,r=l+1n;
+  const test=p=>C*p*p+4n*H*p*G-6n*G*G;
+  check(test(l)<0n&&test(r)>0n,'夹界复核失败。');
+  const show=p=>'0.'+p.toString().padStart(places,'0');
+  return {a,b,H,C,D,places,G,l,r,lo:show(l),hi:show(r)};
+}
+function svgNode(tag,attrs,label){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  if(label!==undefined)el.textContent=label;
+  return el;
+}
+function diagram(){
+  const m=state.now,i=state.i;
+  if(!m||$('results').hidden)return;
+  const e=$('diagram'),W=e.clientWidth,h=e.clientHeight;
+  if(W<100||!h)return;
+  e.replaceChildren();e.setAttribute('viewBox','0 0 '+W+' '+h);
+  const txt=(x,y,label,anchor='middle',fill='#b4dacf',size=12)=>{
+    e.append(svgNode('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-family':'system-ui, sans-serif'},label));
+  };
+  const path=(d,color,width=1,more={})=>e.append(svgNode('path',{d,stroke:color,'stroke-width':width,fill:'none',...more}));
+  const span=Math.min(21,Math.max(4,Math.floor((W-20)/36)));
+  const cnt=Number(m.total>BigInt(span)?BigInt(span):m.total);
+  const distance=BigInt(Math.floor(cnt/2));
+  const start=i<=distance?1n:i-distance>m.total-BigInt(cnt)+1n?m.total-BigInt(cnt)+1n:i-distance;
+  const last=start+BigInt(cnt)-1n,large=m.total>999n;
+  const l=6,r=W-6,base=h-30,top=17,dx=(r-l)/(cnt+1),dy=(base-top)/Math.max(cnt,1);
+  if(cnt===0){
+    $('shown').textContent='整个区间保持一个外间距';
+    path('M10 '+h/2+' H'+(W-10),'#9be3c7',3);
+    txt(W/2,h/2-13,'k 保持不变','middle','#b9ead8',15);
+    return;
+  }
+  $('shown').textContent=(cnt===1?'只变一次':large?'局部放大 · 标注相对当前的次数':'第 '+fmt(start)+' 至 '+fmt(last)+' 次');
+  for(let j=0;j<=cnt;j+=Math.max(1,Math.floor(cnt/4))){
+    const y=base-j*dy;path('M'+l+' '+y+'H'+r,'#3e6662',1,{'stroke-dasharray':'3 5'});
+  }
+  for(let j=0;j<cnt;j++){
+    const d=start+BigInt(j),selected=i===d;
+    const x=l+(j+1)*dx, y=base-(j+0.5)*dy;
+    const col=d<=m.early?'#f9be73':'#9be3c7';
+    const left=j===0?l:x-dx/2,right=j===cnt-1?r:x+dx/2;
+    const str='M'+left+' '+(y+dy/2)+'H'+x+'V'+(y-dy/2)+'H'+right;
+    if(selected){
+      e.append(svgNode('rect',{x:x-dx*.42,y:1,width:dx*.84,height:h-3,rx:7,fill:'#ffffff','fill-opacity':.085}));
+      path('M'+x+' '+(y+8)+'V'+(h-24),col,1.5,{'stroke-dasharray':'3 4'});
+    }
+    path(str,col,selected?3.7:2.4,{'stroke-linejoin':'round'});
+    const g=svgNode('g',{class:'point'});
+    if(selected)g.append(svgNode('circle',{cx:x,cy:y,r:10,fill:'#0c393c',stroke:col,'stroke-width':1.8}));
+    g.append(svgNode('circle',{cx:x,cy:y,r:selected?5.5:4.5,fill:col,stroke:'#0c393c','stroke-width':1.2,class:'core'}));
+    g.append(svgNode('title',{},'第 '+fmt(d)+' 次，外间距 '+fmt(m.a+d-1n)+' → '+fmt(m.a+d)));
+    e.append(g);
+    const label=large?(selected?'当前':(d-i>0n?'+':'')+String(d-i)):String(d);
+    const thin=dx<45&&label.length>4;
+    if(!thin||selected||Math.abs(Number(d-i))>=2&&j%2===0)txt(x,h-7,label,'middle',selected?'#ffffff':'#b5dbd4',selected?13:11);
+    const hit=svgNode('rect',{x:x-dx*.5,y:0,width:dx,height:h,fill:'transparent',class:'point'});
+    hit.addEventListener('click',()=>choose(d));e.append(hit);
+  }
+}
+function card(m,k,which){
+  const t=m.n-k,r=m.N-k;
+  const side=which===1?'变化前':which===2?'变化后':'整个窗口';
+  const html='<article class="card'+(which===2?' next':'')+'" data-k="'+k+'"><h3>'+side+
+    '<strong>k = '+fmt(k)+'</strong></h3><div class="line"></div><dl class="digits">'+
+    '<div><dt>内侧位置（从 0 开始）</dt><dd>'+fmt(k)+' 和 '+fmt(r)+'</dd></div>'+
+    '<div><dt>两个内侧数字各为</dt><dd>'+fmt(t)+'</dd></div></dl></article>';
+  $('cards').insertAdjacentHTML('beforeend',html);
+  const line=$('cards').lastElementChild.querySelector('.line'),g=svgNode('svg',{'aria-hidden':true});
+  g.append(svgNode('line',{x1:'4%',x2:'96%',y1:15,y2:15,stroke:'#87afa6','stroke-width':2}));
+  for(const x of [4,35,65,96]){
+    const inside=x===35||x===65;
+    const w=(x+(inside&&which===2?(x===35?3:-3):0))+'%';
+    if(inside&&which===2)g.append(svgNode('circle',{cx:x+'%',cy:15,r:6,fill:'none',stroke:'#85aba0','stroke-dasharray':'2 2'}));
+    g.append(svgNode('circle',{cx:w,cy:15,r:6,fill:inside?'#006759':'#fffef8',stroke:'#006759','stroke-width':2}));
+  }
+  line.append(g);
+}
+function showMove(){
+  const m=state.now,i=state.i;
+  const k=m.a+i-1n,t=m.total,changed=t>0n;
+  $('moveBox').hidden=$('range').hidden=t<=1n;$('radical').hidden=!changed;
+  $('first').disabled=$('prev').disabled=i<=1n;
+  $('last').disabled=$('next').disabled=i>=t;
+  $('ordinal').value=i.toString();$('ordinal').style.width=Math.min(18,Math.max(5,i.toString().length+3))+'em';
+  $('range').max=(t>1000n?1000n:t||1n).toString();
+  $('range').value=(t>1000n?(1n+((i-1n)*999n+(t-1n)/2n)/(t-1n)):i).toString();
+  $('range').setAttribute('aria-valuetext',changed?'第 '+fmt(i)+' 次':'无变化');
+  $('errStep').textContent='';$('cards').replaceChildren();$('cards').classList.toggle('solo',!changed);
+  $('heading').textContent=changed?'第 '+fmt(i)+' 次变化':'唯一的四格赢家';
+  $('timing').textContent=changed?(i<=m.early?'在预测点之前':'在预测点之后'):'没有间距变化';
+  $('note').textContent=changed?'在这个权重，下面两个向量同时得分最高。两端位置固定在 0 和 n − 1，写入的数都等于 k。其余格写零。':'从第二次换位起，能赢的四格向量始终相同。两端位置固定在 0 和 n − 1，写入的数都等于 k。';
+  $('rootline').replaceChildren();$('cert').replaceChildren();
+  if(changed){
+    card(m,k,1);card(m,k+1n,2);
+    const o=exact(m,k),first=o.lo.search(/[1-9]/);
+    const approx=first>17?o.lo.slice(first,first+1)+'.'+o.lo.slice(first+1,first+12)+'… × 10^'+String(1-first):o.lo.slice(0,first+14)+'…';
+    $('rootline').innerHTML='并列权重　<span class="num">z ≈ '+approx+'</span>';
+    $('cert').innerHTML='<p>取较小间距 a = '+fmt(k)+'，中间距 b = n − 1 − 2a = '+fmt(o.b)+'。两个向量分数之差的符号由 C z² + 4H z − 6 决定。</p>'+
+      '<p class="num">H = b − 2a = '+o.H+'<br>C = (2a − 1)b − 2a² = '+o.C+'<br>D = 4H² + 6C = '+o.D+'</p>'+
+      '<p>精确并列权重 z = (√D − 2H) / C。程序使用整数平方根，检查二次式在以下两个相邻刻度上分别为负和正。</p>'+
+      '<p class="num">'+o.lo+' &lt; z &lt; <br>'+o.hi+'</p>';
+  }else card(m,m.a,0);
+  diagram();
+}
+function choose(i){
+  if(!state.now)return;
+  const t=state.now.total;
+  check(i>=1n&&i<=t,'请输入 1 至 '+fmt(t)+' 之间的序号。');
+  state.i=i;showMove();
+}
+
+function present(n){
+  const m=calculate(n);
+  state.now=m;state.i=m.total?1n:0n;
+  $('results').hidden=false;$('results').classList.toggle('long',n>=10n**17n);
+  $('lengthReadout').textContent='纸带长度 n = '+fmt(n)+'。下列 k 是对应权重下获胜的四格向量的外间距。';
+  for(const id of ['total','early'])$(id).textContent=fmt(m[id]);
+  $('total').style.fontSize=m.total>=100000000000n?'1.3rem':m.total>=100000n?'1.85rem':m.total>=1000n?'2.5rem':'';
+  $('late').textContent=fmt(m.c-m.b);
+  $('distinct').textContent=fmt(m.total+1n)+' 个';
+  $('actual').textContent=fmt(m.a);
+  $('nominal').textContent=fmt(m.b);
+  $('upper').textContent=fmt(m.c);
+  $('parity').textContent=n%2n?'还有一个三格向量并列，共两个赢家。':'还有两个互为镜像的三格向量并列，共三个赢家。';
+  $('edge').textContent=n>=FULL?'X = 6.751，仍是唯一四格赢家。':
+    '在 z = 1/10000 处到达上限，X = '+String(m.N/100000000n)+'.'+String(m.N%100000000n).padStart(8,'0').replace(/0+$/,'')+'。';
+  $('phaseText').textContent=(m.early?'从 τ 到 s 已经变过一次。若直接采用预测点的间距，就会把真实换位处的 k 多算 1。':'从 τ 到 s 没有间距变化，两个端点的四格赢家相同。')+
+   (m.total?'整个窗口内，上述 '+fmt(m.total+1n)+' 个四格向量都在某段开区间内独占最高分。':'');
+  $('endpointProof').innerHTML='<p>把正平方根向下取整，再做向下取整的整数除法。记除法为 div。</p>'+
+    '<p class="num">T = ⌊√(1728n + 4465)⌋ = '+m.T+'<br>S = ⌊√(1728n + 1305)⌋ = '+m.S+'</p>'+
+    '<p class="num">dτ = (89 + T) div 54 = '+m.A+'<br>ds = (57 + S) div 54 = '+m.B+'</p>'+
+    '<p>代入 k = (n + 2 − d) div 3，得到 τ 和 s 各自的间距。若要检验下方不等式，取 d = n − 3kτ = '+m.d+'。</p>'+
+    '<p class="num">左端 = '+m.F+'<br>16n = '+(16n*n)+'<br>右端 = '+m.G+'</p>';
+  for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',String(number(b.dataset.n)===n));
+  showMove();
+}
+function submit(){
+  $('err').textContent='';$('length').removeAttribute('aria-invalid');
+  try{present(number($('length').value))}catch(e){
+    state.now=null;$('results').hidden=true;$('err').textContent=e.message;$('length').setAttribute('aria-invalid','true');
+  }
+}
+$('length').addEventListener('input',()=>{$('err').textContent='';$('length').removeAttribute('aria-invalid')});
+$('lengthBox').addEventListener('submit',e=>{e.preventDefault();submit()});
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{$('length').value=b.dataset.n;submit()}));
+$('moveBox').addEventListener('submit',e=>{
+  e.preventDefault();try{choose(number($('ordinal').value))}catch(ex){$('errStep').textContent=ex.message}
+});
+$('prev').onclick=()=>choose(state.i-1n);
+$('next').onclick=()=>choose(state.i+1n);
+$('first').onclick=()=>choose(1n);
+$('last').onclick=()=>choose(state.now.total);
+$('range').oninput=()=>{
+  const t=state.now.total,j=BigInt($('range').value);
+  choose(t>1000n?1n+(j-1n)*(t-1n)/999n:j);
+};
+new ResizeObserver(diagram).observe($('diagram'));
+submit();
+</script>
+</body>
+</html>

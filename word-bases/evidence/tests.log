@@ -111,6 +111,26 @@ test_rounding_trap (__main__.FourSites.test_rounding_trap) ... ok
 test_second_expansion (__main__.FourSites.test_second_expansion) ... ok
 test_shape_crossing (__main__.FourSites.test_shape_crossing) ... ok
 test_two_mirrors (__main__.FourSites.test_two_mirrors) ... ok
+test_actual_cut (__main__.GapSwitches.test_actual_cut) ... ok
+test_additive (__main__.GapSwitches.test_additive) ... ok
+test_domain (__main__.GapSwitches.test_domain) ... ok
+test_endpoint_table (__main__.GapSwitches.test_endpoint_table) ... ok
+test_first_block (__main__.GapSwitches.test_first_block) ... ok
+test_gap_declarations (__main__.GapSwitches.test_gap_declarations) ... ok
+test_gap_documentation (__main__.GapSwitches.test_gap_documentation) ... ok
+test_gap_reader (__main__.GapSwitches.test_gap_reader) ... ok
+test_invalid_label (__main__.GapSwitches.test_invalid_label) ... ok
+test_length_bounds (__main__.GapSwitches.test_length_bounds) ... ok
+test_moving_families (__main__.GapSwitches.test_moving_families) ... ok
+test_neighbors (__main__.GapSwitches.test_neighbors) ... ok
+test_quadratic_field (__main__.GapSwitches.test_quadratic_field) ... ok
+test_rational_weights (__main__.GapSwitches.test_rational_weights) ... ok
+test_reciprocal (__main__.GapSwitches.test_reciprocal) ... ok
+test_rounding_switch (__main__.GapSwitches.test_rounding_switch) ... ok
+test_surd (__main__.GapSwitches.test_surd) ... ok
+test_twenty (__main__.GapSwitches.test_twenty) ... ok
+test_vectors (__main__.GapSwitches.test_vectors) ... ok
+test_width_cutoffs (__main__.GapSwitches.test_width_cutoffs) ... ok
 test_marked_browser (__main__.MomentChecks.test_marked_browser) ... ok
 test_marked_direct_dimer_counts (__main__.MomentChecks.test_marked_direct_dimer_counts) ... ok
 test_marked_formal_scope (__main__.MomentChecks.test_marked_formal_scope) ... ok
@@ -220,7 +240,7 @@ test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
 test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
 
 ----------------------------------------------------------------------
-Ran 220 tests in 20.586s
+Ran 240 tests in 17.898s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.
