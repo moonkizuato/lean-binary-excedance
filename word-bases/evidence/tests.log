@@ -79,6 +79,26 @@ test_transfer_and_probability_negative_controls (__main__.CrossChecks.test_trans
 test_two_zero_controls (__main__.CrossChecks.test_two_zero_controls) ... ok
 test_two_zero_proofs (__main__.CrossChecks.test_two_zero_proofs) ... ok
 test_witness_evaluation_from_source (__main__.CrossChecks.test_witness_evaluation_from_source) ... ok
+test_cdf_bisection (__main__.EarlyFrequency.test_cdf_bisection) ... ok
+test_complete_sum (__main__.EarlyFrequency.test_complete_sum) ... ok
+test_distribution_edges (__main__.EarlyFrequency.test_distribution_edges) ... ok
+test_exact_scaling (__main__.EarlyFrequency.test_exact_scaling) ... ok
+test_exact_thresholds (__main__.EarlyFrequency.test_exact_thresholds) ... ok
+test_first_jump (__main__.EarlyFrequency.test_first_jump) ... ok
+test_frequency_declarations (__main__.EarlyFrequency.test_frequency_declarations) ... ok
+test_frequency_documentation (__main__.EarlyFrequency.test_frequency_documentation) ... ok
+test_frequency_reader (__main__.EarlyFrequency.test_frequency_reader) ... ok
+test_inputs (__main__.EarlyFrequency.test_inputs) ... ok
+test_large_ranks (__main__.EarlyFrequency.test_large_ranks) ... ok
+test_pair_neighbors (__main__.EarlyFrequency.test_pair_neighbors) ... ok
+test_period_rebuilt (__main__.EarlyFrequency.test_period_rebuilt) ... ok
+test_rank_near_squares (__main__.EarlyFrequency.test_rank_near_squares) ... ok
+test_sharp_residues (__main__.EarlyFrequency.test_sharp_residues) ... ok
+test_starting_point (__main__.EarlyFrequency.test_starting_point) ... ok
+test_step_profile (__main__.EarlyFrequency.test_step_profile) ... ok
+test_stored_tables (__main__.EarlyFrequency.test_stored_tables) ... ok
+test_threshold_examples (__main__.EarlyFrequency.test_threshold_examples) ... ok
+test_uniform_rate (__main__.EarlyFrequency.test_uniform_rate) ... ok
 test_audit_additions (__main__.FiniteTiltProofs.test_audit_additions) ... ok
 test_bad_weight (__main__.FiniteTiltProofs.test_bad_weight) ... ok
 test_ceiling_is_least (__main__.FiniteTiltProofs.test_ceiling_is_least) ... ok
@@ -240,7 +260,7 @@ test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
 test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
 
 ----------------------------------------------------------------------
-Ran 240 tests in 17.898s
+Ran 260 tests in 24.765s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

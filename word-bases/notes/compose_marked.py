@@ -6,6 +6,36 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "early-frequency": [
+        "Frequency and fluctuations of early gap switches",
+        "EARLY GAP SWITCHES",
+        [
+            "Frequency and fluctuations",
+            "Two competing gaps",
+            "Counting and selection",
+            "The limiting laws",
+            "One progression per label",
+            "A periodic correction",
+            "Exact prefix counts",
+            "The inverse in one square root",
+            "The cells of the count",
+            "The discrepancy profile",
+            "Sharp envelopes",
+            "Density estimates",
+            "Testing a cut level",
+            "Two ranks for one interval",
+            "Uniformity on each cell",
+            "Aggregating the errors",
+            "Conditioning on a switch",
+            "The joint distribution",
+            "Paired approximation",
+            "All limit values",
+            "Worked examples",
+            "Distribution checks",
+            "The Lean proof map",
+            "Scope and references"
+        ]
+    ],
     "gap-switches": [
         "Gap switches among four-site maximizers",
         "GAP SWITCHES",
@@ -209,7 +239,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

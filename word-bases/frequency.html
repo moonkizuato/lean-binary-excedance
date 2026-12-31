@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>哪些长度会提前换位？ · 斑点铺砌</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#133739;--quiet:#4c6563;--deep:#0d3c3c;--line:#c5d1c8;--teal:#00665a;--mint:#9ee2ce;--light:#fdfdf8;--rust:#a74424;--orange:#ffbd77;--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.24em}
+a:hover{color:var(--rust)}
+h1,h2,p,figure,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid var(--line);background:var(--light);border-radius:7px;padding:.45em .88em;line-height:1.45}
+button:hover:not(:disabled){border-color:var(--teal);background:#e0f2e9}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #c85b2e;outline-offset:4px}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer;margin:0}
+input[type=text]{background:white;border:1px solid #9eb6ac;border-radius:7px;padding:9px 12px;line-height:1.46;flex:1;font-family:Consolas,monospace;font-size:19px}
+input[aria-invalid=true]{border-color:#be492b}
+small,.small{font-size:14px;color:var(--quiet)}
+i{font-family:Georgia,serif}
+main,header,footer{max-width:1120px;padding-inline:36px;margin-inline:auto}
+header,nav,.line,.title,.search,.row,.controls,.options,.mode,.links,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;min-height:64px;padding-top:15px}
+.brand,.eyebrow,.number{font:700 12px/1.35 "Segoe UI",sans-serif;letter-spacing:.15em}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand svg{width:36px;height:28px}
+nav{font-size:14px;gap:22px}
+.title{justify-content:space-between;padding-block:30px 26px;gap:16px 30px;border-top:1px solid var(--line);margin-top:12px}
+.title>div:first-child{flex:1 1 605px}
+h1,h2{font-family:var(--serif);letter-spacing:.005em;line-height:1.38}
+h1{font-size:clamp(29px,4vw,46px);margin-bottom:11px}
+.intro{color:var(--quiet);max-width:715px;line-height:1.85}
+.ratio{display:flex;align-items:center;gap:16px}
+.ratio strong{font:normal 61px/1 var(--serif);color:var(--teal);letter-spacing:-.055em}
+.ratio em{font-size:41px;color:#65978b;margin-inline:5px}
+.ratio span{font-size:14px;line-height:1.55}
+.pane{border:1px solid var(--line);background:var(--light);border-radius:14px;overflow:hidden}
+.pad{padding:22px 25px}
+.search{gap:12px}
+.mode{gap:0;flex-wrap:nowrap;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:white}
+.mode button{border:0;border-radius:0;min-height:45px;font-size:15px;white-space:nowrap;padding-inline:17px}
+.mode button[aria-pressed=true],button.primary{background:var(--teal)!important;color:white;border-color:var(--teal)}
+.mode button:focus-visible{outline-offset:-4px}
+button.primary{padding:10px 22px}
+button.primary:hover{background:#0d4846!important}
+.entry{display:flex;gap:9px;flex:1 1 350px}
+.options{font-size:13px;gap:6px 15px;margin-top:11px}
+.options button{background:none;color:var(--teal);border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.options button:hover{color:var(--rust);background:none!important}
+#message{color:#953516;font-size:14px;font-weight:600;margin-top:10px}
+#message:empty{margin:0}
+.focus{background:var(--deep);color:var(--light);padding:24px 27px 21px}
+.focus .small{color:#c1dcd2}
+.focus .line{justify-content:space-between;gap:14px;margin-bottom:15px}
+.status{font-size:15px;padding:6px 14px;border-radius:25px;background:#335859;color:#f5f9f5;white-space:nowrap}
+.status.yes{color:#39230b;background:var(--orange)}
+.value{font:normal clamp(24px,3.3vw,36px)/1.28 Georgia,serif;letter-spacing:.01em;overflow-wrap:anywhere;display:block}
+.length{flex:1 1 250px}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:22px;border-top:1px solid #386463;padding-top:16px}
+.stats dt{font-size:13px;line-height:1.55;color:#c1dcd2}
+.stats dd{font:normal clamp(22px,2.4vw,28px)/1.37 Georgia,serif;color:var(--mint);margin-top:3px}
+.stats dd.long,.long{font-size:17px;line-height:1.52;font-family:Consolas,monospace}
+#plot{position:relative;height:200px;margin:7px 0 4px;cursor:crosshair;touch-action:pan-y}
+#plot svg{width:100%;height:100%;display:block}
+#plot text{font:13px 'Microsoft YaHei',sans-serif}
+#scrub{height:26px;accent-color:var(--orange);display:block}
+#scrub:focus-visible,.focus button:focus-visible{outline-color:var(--orange)}
+.marks{display:flex;justify-content:space-between;gap:12px;font:14px/1.6 Georgia,serif;color:#cee6e0;margin-top:5px}
+.marks span{max-width:48%;text-align:right}
+.marks span:first-child{text-align:left}
+.explain{font-size:13px;line-height:1.65;color:#c1dcd2}
+.subhead{justify-content:space-between;gap:14px}
+h2{font-size:clamp(22px,3vw,28px)}
+.legend{gap:16px;font-size:13px;color:var(--quiet)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:10px;height:10px;border:1px solid #7a9790;border-radius:50%}
+.legend .on{background:var(--rust);border-color:var(--rust)}
+.legend .sel{border-radius:2px;border:2px solid var(--teal)}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:17px 0 9px}
+.strip button{position:relative;padding:14px 0 9px;background:#f4f6f1;border:1px solid #d6e0d9;border-radius:7px;display:flex;gap:9px;flex-direction:column;align-items:center;justify-content:center;font:14px/1.3 Georgia,serif}
+.strip button:before{content:'';border:1.4px solid #74948b;width:10px;height:10px;border-radius:50%}
+.strip button.marked{background:#fbe9d6;color:#793311}
+.strip button.marked:before{background:var(--rust);border-color:var(--rust)}
+.strip button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--teal);color:var(--ink);font-weight:700}
+.strip button:disabled:before{visibility:hidden}
+.controls{gap:8px;margin-top:16px}
+.controls button{font-size:14px}
+.controls .edge{margin-left:auto}
+#localHint{min-height:24px}
+.details{border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+summary{font-size:15px;color:var(--teal);font-weight:600}
+details[open] summary{margin-bottom:14px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:13px 22px}
+.more dt{font-size:13px;color:var(--quiet)}
+.more dd{font-family:Consolas,"Microsoft YaHei",monospace;line-height:1.55;margin-top:4px}
+.part{display:grid;grid-template-columns:.84fr 1.16fr;gap:30px 48px;margin-block:36px 29px}
+.part h2{margin:8px 0 15px}
+.eyebrow{color:var(--rust)}
+.part p{font-size:15px;color:var(--quiet);line-height:1.9}
+.part .note{font-size:14px;margin-top:13px}
+.dist{align-self:center}
+.dist h3{margin:0;font:normal 20px/1.4 var(--serif)}
+.dist .line{justify-content:space-between}
+.dist .line strong{font:normal 29px/1.25 Georgia,serif;color:var(--teal)}
+#cut{margin:12px 0 9px;height:25px}
+.barrow{margin-top:14px}
+.bar{height:9px;background:#dfe9e1;border-radius:5px;position:relative}
+.bar span{position:absolute;left:0;top:0;height:100%;background:var(--teal);border-radius:5px}
+.bar i{position:absolute;top:-3px;bottom:-3px;border-left:2px solid #162f30}
+.barrow:nth-child(2) .bar span{background:#b4512c}
+.barline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:4px 0}
+.barline span:nth-child(2){font:15px/1.55 Georgia,serif;flex:1;text-align:right;color:var(--quiet)}
+.barline strong{font:700 15px Georgia,serif;min-width:77px;text-align:right}
+.notes{padding-block:18px 22px;border-block:1px solid var(--line)}
+.notes p{max-width:880px;margin-block:10px;color:var(--quiet)}
+.notes .math{font:18px/1.65 Georgia,serif;color:var(--ink)}
+footer{padding-block:23px 38px;font-size:14px}
+.links{gap:12px 21px;margin-bottom:10px}
+@media(max-width:880px){
+ main,header,footer{padding-inline:23px}
+ .part{grid-template-columns:1fr;gap:18px}
+ .title{padding-block:20px}
+ .title>div:first-child{flex-basis:100%}
+ .ratio strong{font-size:42px}.ratio em{font-size:30px}.ratio span br{display:none}
+ .controls .edge{margin-left:0}
+ .stats{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:630px){
+ body{font-size:15px}
+ main,header,footer{padding-inline:15px}
+ header{align-items:start;gap:13px}
+ nav{font-size:13px;gap:10px 16px}
+ .brand{font-size:11px}.brand svg{width:30px}
+ .pad,.focus{padding:18px 16px}
+ .mode,.entry{width:100%;flex-basis:100%}.mode button{flex:1}
+ .entry input{font-size:16px}button.primary{padding:9px 15px;white-space:nowrap}
+ .options{gap:3px 12px}
+ #limit{width:100%}
+ .stats{gap:13px 9px;grid-template-columns:1fr 1fr}
+ .stats .wide{grid-column:1/-1}
+ .stats dd{font-size:21px}
+ .stats dd.long,.long{font-size:15px}
+ .stats dt{font-size:12px}
+ .strip{gap:3px}
+ .strip button{border-radius:5px;font-size:13px}
+ #plot{height:172px}
+ #plot text{font-size:12px}
+ .controls{display:grid;grid-template-columns:1fr 1fr}
+ .controls button{padding:.58em .2em}
+ .more{grid-template-columns:1fr}
+ .barline{font-size:12px;gap:5px}
+ .barline span:nth-child(2),.barline strong{font-size:13px}
+ .barline strong{min-width:unset}
+ .ratio{gap:12px}
+}
+@media(max-width:490px){
+ .strip{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .strip button:nth-child(-n+3),.strip button:nth-child(n+11){display:none}
+ .barline span:nth-child(2){order:3;flex-basis:100%;text-align:left}
+ .focus .line .length{flex-basis:100%}
+ #plot{height:156px}
+ .stats dd{font-size:19px}
+ .marks{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 28" aria-hidden="true">
+    <rect x="0" y="1" width="39" height="11" rx="3" fill="#c5ddd3"/><rect x="0" y="16" width="39" height="11" rx="3" fill="#c5ddd3"/>
+    <path d="M16 1v11M25 16v11" stroke="#f6f5ed" stroke-width="2"/>
+    <circle cx="6" cy="6.5" r="3.5" fill="#00665a"/><circle cx="23" cy="6.5" r="3.5" fill="#00665a"/>
+    <circle cx="16" cy="21.5" r="3.5" fill="#a74424"/><circle cx="34" cy="21.5" r="3.5" fill="#a74424"/></svg>WORD BASES　/　斑点铺砌</div>
+  <nav aria-label="读本与论文"><a href="gaps.html">间距读本</a><a href="notes/early-frequency.md">中文说明</a><a href="output/pdf/early-frequency.pdf">英文论文 ↗</a></nav>
+</header>
+<main>
+  <section class="title">
+    <div><h1>哪些长度会提前换位？</h1>
+    <p class="intro">随着权重增加，赢家从三格变为四格。到达预测的换位点之前，四格赢家有时还会再换一次外间距。选个纸带长度，或按出现的先后次序反查。</p></div>
+    <div class="ratio" aria-label="提前换位的自然密度为八十一分之十六"><strong>16<em>/</em>81</strong><span>极限占比<br> 约 19.7531%</span></div>
+  </section>
+  <section class="pane" aria-label="按长度或序号查询">
+    <div class="pad">
+      <form class="search" id="query">
+        <div class="mode" role="group" aria-label="查询方式">
+          <button type="button" id="byN" aria-pressed="true">按长度</button>
+          <button type="button" id="byR" aria-pressed="false">按序号</button>
+        </div>
+        <div class="entry">
+          <input id="input" type="text" autocomplete="off" spellcheck="false" maxlength="300" aria-label="纸带长度 n" aria-describedby="limit message" value="675054001">
+          <button class="primary" type="submit">查询</button>
+        </div>
+      </form>
+      <div class="options"><span id="limit" class="small"></span>
+        <button type="button" id="start">首次换位</button>
+        <button type="button" id="far">第 10¹² 次</button>
+        <button type="button" id="trillion">长度 10¹² + 1</button>
+        <button type="button" id="huge">长度 10³⁰</button>
+      </div>
+      <p id="message" role="alert"></p>
+    </div>
+    <div class="focus">
+      <div class="line" aria-live="polite" aria-atomic="true">
+        <div class="length"><span class="small">纸带长度 <i>n</i></span><strong class="value" id="n"></strong></div>
+        <div class="status" id="flag"></div>
+      </div>
+      <div class="stats">
+        <dl class="wide"><dt>累计提前换位的长度数 <i>C(n)</i></dt><dd id="count"></dd></dl>
+        <dl><dt>样本中的占比</dt><dd id="percent"></dd></dl>
+        <dl><dt>归一化偏差 <i>Y(n)</i></dt><dd id="norm"></dd></dl>
+      </div>
+      <figure>
+        <div id="plot" aria-label="当前区间的偏差走势" role="img"><svg id="curve" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+        <figcaption class="explain" id="chartCaption">横轴为长度，纵轴为中心化误差 Δ。线段连接区间端点与极值，亮点为实际值。拖动下方滑块换位置。</figcaption>
+      </figure>
+      <input type="range" id="scrub" min="0" max="1000000" step="1" aria-label="在当前长度区间内定位">
+      <div class="marks"><span id="a"></span><span id="end"></span></div>
+    </div>
+    <div class="pad">
+      <div class="line subhead">
+        <h2>看前后几步</h2>
+        <div class="legend"><span><b></b>不换</span><span><b class="on"></b>提前换位</span><span><b class="sel"></b>当前长度</span></div>
+      </div>
+      <div class="strip" id="strip" role="group" aria-label="相对当前长度的增减量"></div>
+      <p id="localHint" class="small"></p>
+      <div class="controls">
+        <button id="prev" type="button">← 上一个换位长度</button>
+        <button id="next" type="button">下一个换位长度 →</button>
+        <button id="low" type="button" class="edge">本组最低点</button>
+        <button id="high" type="button">本组最高点</button>
+      </div>
+      <details class="details" id="values">
+        <summary>展开精确数值和外间距</summary>
+        <div class="more">
+          <dl><dt>本组标签 d</dt><dd id="d"></dd></dl>
+          <dl><dt>本组提前换位的长度数</dt><dd id="size"></dd></dl>
+          <dl><dt>本组首次提前换位的长度</dt><dd id="first"></dd></dl>
+          <dl><dt>本组末次提前换位的长度</dt><dd id="last"></dd></dl>
+          <dl><dt>真实第二次换位点的四格外间距</dt><dd id="actual"></dd></dl>
+          <dl><dt>预测点的四格外间距</dt><dd id="nominal"></dd></dl>
+          <dl><dt>累计提前换位数 / 适用长度数</dt><dd id="fraction"></dd></dl>
+          <dl><dt>中心化误差 Δ</dt><dd id="delta"></dd></dl>
+          <dl><dt>本组最小 Δ</dt><dd id="minD"></dd></dl>
+          <dl><dt>本组最大 Δ</dt><dd id="maxD"></dd></dl>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="part" aria-label="截至十亿的分布">
+    <div>
+      <span class="eyebrow">固定样本　/　675,000,001 — 10⁹</span>
+      <h2>只看提前换位，分布会变吗？</h2>
+      <p>用 <i>Y</i> 衡量累计次数偏离长期规律的程度。把长度分成提前换位和没有提前换位两类，样本越来越大时，两类的 <i>Y</i> 都趋于在 35 到 57 之间均匀分布。</p>
+      <p class="note">这里的 17 个阈值来自同一份 <a href="evidence/early-distribution.csv">整数计算表</a>，与上方查询相互独立。竖线是极限占比。有限样本中，仍有数值落在区间之外。</p>
+    </div>
+    <div class="pane pad dist">
+      <div class="line"><h3>不超过阈值的比例</h3><strong id="cutLabel"></strong></div>
+      <input type="range" id="cut" aria-label="偏差阈值" min="0" max="16" step="1" value="8">
+      <div id="bars" aria-live="polite"></div>
+      <p id="target" class="note"></p>
+    </div>
+  </section>
+  <details class="notes" id="method">
+    <summary>推导与数值精度</summary>
+    <p>纸带从 675,000,001 格开始纳入统计。每个适用长度在真实换位点与预测点之间只可能变化零次或一次。外间距从 k 增至 k + 1 时，两格向中间各移动一步。</p>
+    <p class="math">Δ(n) = 81 C(n) − 16 n + 10,801,080,027<br>Y(n) = Δ(n) ÷ (4 √(n / 27))</p>
+    <p>每组从最低点的下一个长度起，每隔三个长度发生一次提前换位。未换位时 Δ 减 16，提前换位时 Δ 加 65。本页用 48 项周期表求累计数，再用一次整数平方根反查给定序号。</p>
+    <p>计算使用任意精度整数。比例与 Y 向下截到 6 位小数。图形按像素定位，位置滑块分为一百万份。输入框可精确指定整数，也可输入 10^30 这样的十的幂。切换查询方式后按回车计算。</p>
+    <p>从 2,025,000,000 起，两类样本的分布误差都有统一上界。上下界及适用范围见论文第 16–20 页。本文只讨论指定权重窗口中的提前变化。</p>
+  </details>
+  <noscript>此读本需启用 JavaScript 和 BigInt。也可以打开英文论文或查阅整数表。</noscript>
+</main>
+<footer>
+  <div class="links">
+    <a href="notes/REPLICATION.md">复现步骤</a><a href="lean/WordBases/FoldFrequencyTheorem.lean">Lean 主定理</a>
+    <a href="lean/WordBases/FoldFrequencySelect.lean">反查证明</a><a href="checks/early_frequency.py">整数程序</a>
+    <a href="evidence/early-frequency.csv">长度表</a><a href="evidence/early-frequency.log">计算记录</a>
+    <a href="README.md">本项目</a>
+  </div>
+  <span class="small">页面可在本机离线运行。保留解压目录即可使用资料链接。</span>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const START=675000001n,MAX=10n**200n,RANK=10n**198n,BASE=START-1n;
+const E=[0,-1,-1,-3,-1,-1,0,2,2,3,2,2,3,2,2,3,5,5,6,5,5,6,8,8,6,5,5,6,5,5,3,2,2,0,-1,-1,0,2,2,3,2,2,0,2,2,0,-1,-1].map(BigInt);
+const TABLE=[[182,0,182],[20230421,3992340,16238081],[40541564,8004096,32537468],[60853012,12016484,48836528],[81164686,16028693,65135993],[101476316,20041355,81434961],[121789787,24053383,97736404],[142103636,28065769,114037867],[162417356,32078249,130339107],[182730898,36090459,146640439],[203044777,40103120,162941657],[223358847,44115509,179243338],[243672234,48127625,195544609],[263986298,52140285,211846013],[284299971,56152674,228147297],[304611910,60164883,244447027],[324923640,64177543,260746097]];
+const format=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const clamp=(n,l,r)=>n>r?r:n<l?l:n;
+function squareRoot(n){
+  if(n<0n)throw Error('平方根输入必须非负。');
+  if(n<2n)return n;
+  let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));
+  while(true){
+    const y=(x+n/x)>>1n;
+    if(y>=x)return x;
+    x=y;
+  }
+}
+function parseValue(value,mode){
+  const plain=value.trim();
+  let x;
+  if(/^10\^(?:0|[1-9][0-9]{0,2})$/.test(plain)){
+    const e=BigInt(plain.slice(3));
+    if(e>200n)throw Error('指数过大，长度最大为 10^200，序号最大为 10^198。');
+    x=10n**e;
+  }else{
+    if(!/^(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)$/.test(plain))
+      throw Error('请输入十进制整数或 10^30 这样的十的幂。逗号需按三位分组。');
+    x=BigInt(plain.replaceAll(',',''));
+  }
+  if(mode==='r'&&(x<1n||x>RANK))throw Error('序号应在 1 到 10^198 之间。');
+  if(mode==='n'&&(x<START||x>MAX))throw Error('长度应在 675,000,001 到 10^200 之间。');
+  return x;
+}
+function fraction(x,digits){
+  const g=10n**BigInt(digits);
+  return String(x/g)+'.'+String(x%g).padStart(digits,'0');
+}
+const percent=(a,b)=>fraction(a*100000000n/b,6)+'%';
+const corr=k=>E[Number(k%48n)];
+const width=n=>(57n+squareRoot(1728n*n+1305n))/54n;
+const cap=k=>(27n*k*k-57n*k+17n)/16n;
+const left=d=>(27n*d*d-105n*d+31n)/48n;
+const right=d=>(27n*d*d-73n*d+17n)/48n;
+const prior=k=>(k*k+corr(k)-400040001n)/3n;
+function count(n){
+  if(n<START)return 0n;
+  const k=width(n),d=k+1n,j=(n-d)/3n-left(d);
+  return prior(k)+(j>0n?j:0n);
+}
+function select(r){
+  if(r<1n)throw Error('序号从 1 开始。');
+  const t=3n*r+400040001n,j=squareRoot(t);
+  const d=j*j+corr(j)<t?j+1n:j;
+  return d+3n*(left(d)+r-prior(d-1n));
+}
+function isEarly(n){return n>=START&&count(n)>count(n-1n)}
+function delta(n){return 81n*count(n)-16n*n+10801080027n}
+function normFloor(n,y,places=6){
+  const s=y*10n**BigInt(places);
+  return fraction(squareRoot(27n*s*s/(16n*n)),places);
+}
+function cellInfo(n){
+  const k=width(n),d=k+1n;
+  const first=d+3n*(left(d)+1n),last=d+3n*right(d);
+  const a=cap(k)+1n,b=cap(d),turn=first-1n;
+  return {d,a:a<START?START:a,b,turn,first,last,size:right(d)-left(d)};
+}
+function calculate(n){
+  const g=cellInfo(n),c=count(n),y=delta(n),early=c>count(n-1n);
+  const actual=(n+2n-(89n+squareRoot(1728n*n+4465n))/54n)/3n;
+  const nominal=(n+3n-g.d)/3n;
+  if(nominal-actual!==BigInt(early))throw Error('两种计算不一致。');
+  return {...g,n,c,y,early,actual,nominal,norm:normFloor(n,y),ratio:percent(c,n-BASE)};
+}
+const written=(id,v)=>{$(id).textContent=v};
+function integer(id,v){
+  written(id,format(v));
+  $(id).classList.toggle('long',String(v).length>14);
+}
+let state,mode='n',plotPad=13,plotSpan=1;
+function clearError(){
+  $('input').setAttribute('aria-invalid','false');
+  written('message','');
+}
+function switchMode(want,selectText=false){
+  mode=want;
+  $('byN').setAttribute('aria-pressed',String(mode==='n'));
+  $('byR').setAttribute('aria-pressed',String(mode==='r'));
+  $('input').setAttribute('aria-label',mode==='n'?'纸带长度 n':'从一开始的换位序号');
+  written('limit',mode==='n'?'长度 675,000,001 至 10^200':'提前换位序号 1 至 10^198');
+  if(state){
+    const v=mode==='n'?state.n:clamp(state.c,1n,RANK);
+    $('input').value=String(v);
+  }
+  clearError();
+  if(selectText){$('input').focus();$('input').select()}
+}
+function draw(){
+  const {a,b,turn,last,y,n}=state;
+  const box=$('plot');
+  const W=Math.max(170,box.clientWidth),H=box.clientHeight;
+  const pad=plotPad,span=plotSpan=W-2*pad;
+  const low=delta(turn),high=delta(last),height=H-61;
+  const pos=k=>pad+span*Number((k-a)*1000000n/(b-a))/1e6;
+  const v=q=>28+height*(1-Number((q-low)*1000000n/(high-low))/1e6);
+  const p=pos(turn),u=pos(n),w=pos(last),start=v(delta(a)),bottom=v(low),top=v(high),right=pos(b),yy=v(y);
+  const svg=$('curve');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const path='M'+pad+' '+start+' L'+p+' '+bottom+' L'+w+' '+top+' L'+right+' '+v(delta(b));
+  const label=W<370?'最低':String(low).length<13?'最低点  '+format(low):'最低点 · 随后开始换位';
+  const peak=W>420&&String(high).length<13?'最高点  '+format(high):'最高点';
+  const selectLabel=W<390?'当前':'当前长度';
+  const leftward=u>=W*.69;
+  const tx=leftward?u-8:u+8,ty=yy<top+32?Math.min(yy+31,H-18):yy-12;
+  const noText=(Math.abs(u-p)<(W<370?48:111)&&Math.abs(ty-bottom)<34)||(w-u<196&&ty<43);
+  svg.innerHTML=
+    '<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop stop-color="#78d2b6" stop-opacity=".26"/><stop offset="1" stop-color="#78d2b6" stop-opacity=".025"/></linearGradient></defs>'+
+    [top,top+height/2,bottom].map(vv=>'<path d="M'+pad+' '+vv+'H'+right+'" stroke="#44716b" stroke-dasharray="3 6" fill="none"/>').join('')+
+    '<path d="'+path+' V'+bottom+' H'+pad+'Z" fill="url(#wash)"/>'+
+    '<path d="'+path+'" stroke="#9ee2ce" fill="none" stroke-linecap="round" stroke-width="2.5"/>'+
+    '<path d="M'+u+' 18 V'+(bottom+7)+'" stroke="#ffbd77" stroke-dasharray="4,4"/>'+
+    '<g fill="#9ee2ce"><circle cx="'+p+'" cy="'+bottom+'" r="4"/><circle cx="'+w+'" cy="'+top+'" r="4"/>'+
+    '<text x="'+p+'" y="'+(H-6)+'" text-anchor="middle">'+label+'</text>'+
+    '<text x="'+w+'" y="16" text-anchor="end">'+peak+'</text></g>'+
+    '<circle cx="'+u+'" cy="'+yy+'" r="11" fill="#ffbd77" opacity=".21"/>'+
+    '<circle cx="'+u+'" cy="'+yy+'" r="6" fill="#ffbd77" stroke="#133739" stroke-width="2"/>'+
+    (noText?'':'<text x="'+tx+'" y="'+ty+'" text-anchor="'+(leftward?'end':'start')+'" fill="#ffcb90">'+selectLabel+'</text>');
+  box.setAttribute('aria-label','当前长度 '+n+' 的中心化误差 '+y+'。最低点在 '+turn+'，最高点在 '+last+'。');
+}
+function show(n,as='n'){
+  if(n<START||n>MAX)throw Error('长度超出读本的查询区间。');
+  state=calculate(n);
+  const {a,b,d,turn,first,last,size,c,y,early,actual,nominal,norm,ratio}=state;
+  switchMode(as);
+  for(const [id,v] of Object.entries({n,count:c,d,first,last,size,actual,nominal,delta:y,minD:delta(turn),maxD:delta(last)}))integer(id,v);
+  written('fraction',format(c)+' / '+format(n-BASE));
+  written('percent',ratio);
+  written('norm',norm);
+  written('flag',early?'此长度提前换位':'此长度没有提前换位');
+  $('flag').classList.toggle('yes',early);
+  $('scrub').value=String((n-a)*1000000n/(b-a));
+  $('scrub').setAttribute('aria-valuetext','长度 '+n);
+  written('a',format(a));
+  written('end',format(b));
+  written('chartCaption','横轴为长度，纵轴为中心化误差 Δ。线段连接区间端点与极值，亮点为实际值。'+
+    (b>MAX?'本组有部分长度超出输入上限。':'点击图形或拖动下方滑块换位置。'));
+  const prev=c-(early?1n:0n);
+  const next=select(c+1n);
+  $('prev').disabled=prev<1n;
+  $('prev').onclick=()=>show(select(prev));
+  $('next').disabled=next>MAX;
+  $('next').onclick=()=>show(next);
+  $('low').disabled=turn===n||turn>MAX;
+  $('low').onclick=()=>show(turn);
+  $('high').disabled=last===n||last>MAX;
+  $('high').onclick=()=>show(last);
+  const steps=$('strip');
+  if(!steps.children.length){
+    for(let j=-6;j<=6;j++){
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=j>0?'+'+j:j;
+      steps.append(b);
+    }
+  }
+  for(let j=-6;j<=6;j++){
+    const key=steps.children[j+6],m=n+BigInt(j),valid=m>=START&&m<=MAX;
+    const yes=valid&&isEarly(m);
+    const info=valid?'长度 '+format(m)+(yes?'，提前换位':'，不提前换位'):'超出查询范围';
+    key.setAttribute('aria-current',String(j===0));
+    key.setAttribute('aria-label',info);
+    key.title=info;
+    key.disabled=!valid;
+    key.classList.toggle('marked',yes);
+    key.onclick=()=>{if(valid)show(m)};
+  }
+  const info=n<turn?'尚未到本组的第一次提前换位。':n===turn?'到达最低点。下一个长度会提前换位。':
+    n===last?'到达本组最后一次提前换位。':n>last?'本组的提前换位已经结束。':
+    '本段每 3 个长度提前换位一次。';
+  written('localHint','数字是相对当前长度的增减量。'+info);
+  draw();
+}
+function seek(t){
+  const {a,b}=state;
+  const k=clamp(BigInt(Math.round(t)),0n,1000000n);
+  show(clamp(a+((b-a)*k+500000n)/1000000n,START,MAX));
+}
+function apply(){
+  try{
+    const input=parseValue($('input').value,mode);
+    show(mode==='n'?input:select(input),mode);
+  }catch(err){
+    $('input').setAttribute('aria-invalid','true');
+    written('message',err.message+' 下方保留上次的有效结果。');
+    $('input').focus();
+  }
+}
+function cut(){
+  const j=Number($('cut').value),T=35+22*j/16;
+  const values=TABLE[j],samples=[325000000,64196779,260803221];
+  const groups=['全部长度','提前换位','没有提前换位'];
+  written('cutLabel','Y ≤ '+T);
+  $('cut').setAttribute('aria-valuetext','阈值 '+T);
+  $('bars').innerHTML=groups.map((name,i)=>{
+    const v=values[i],a=samples[i],p=percent(BigInt(v),BigInt(a));
+    return '<div class="barrow"><div class="barline"><span>'+name+'</span><span>'+format(v)+' / '+format(a)+
+      '</span><strong>'+p+'</strong></div><div class="bar" aria-hidden="true"><span style="width:'+p+
+      '"></span><i style="left:min('+j*6.25+'%, calc(100% - 2px))"></i></div></div>';
+  }).join('');
+  written('target','极限占比 '+(j*6.25)+'%　·　'+(j===0?'182 个值不超过 35。':j===16?'仍有 76,360 个值超过 57。':'分子是通过阈值的长度数。'));
+}
+$('query').addEventListener('submit',e=>{e.preventDefault();apply()});
+$('input').addEventListener('input',clearError);
+$('byN').onclick=()=>switchMode('n',true);
+$('byR').onclick=()=>switchMode('r',true);
+$('start').onclick=()=>show(select(1n),'r');
+$('far').onclick=()=>show(select(10n**12n),'r');
+$('trillion').onclick=()=>show(10n**12n+1n);
+$('huge').onclick=()=>show(10n**30n);
+$('plot').onclick=e=>seek((e.clientX-$('plot').getBoundingClientRect().left-plotPad)*1000000/plotSpan);
+$('scrub').oninput=e=>seek(Number(e.target.value));
+$('scrub').onkeydown=e=>{
+  if(['ArrowRight','ArrowUp','ArrowLeft','ArrowDown'].includes(e.key)){
+    e.preventDefault();
+    const dir=['ArrowRight','ArrowUp'].includes(e.key)?1n:-1n;
+    show(clamp(state.n+dir,START,MAX));
+  }
+};
+$('cut').oninput=cut;
+window.addEventListener('resize',draw);
+show(675054001n);
+cut();
+</script>
+</body>
+</html>

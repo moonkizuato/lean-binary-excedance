@@ -6,11 +6,13 @@ Which permutations have a prescribed set of positions $i$ with $\pi(i)>i$? This 
 
 ## Unimodular word bases and first arrivals
 
-The [word-basis directory](word-bases/README.md) contains eighteen anonymous drafts, thirteen offline readers and a standalone project with 4,531 named Lean theorems, including 3,696 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
+The [word-basis directory](word-bases/README.md) contains nineteen anonymous drafts, fourteen offline readers and a standalone project with 4,686 named Lean theorems, including 3,851 in WordBases. For two adjacent weights and at most one zero per word, the first increment is unbounded at fixed heavy count precisely from four heavy rows onwards. Other results include a rational golden-ratio lower bound and an exact local multiplicity theorem. The global upper bounds are paper arguments.
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml) · [Replication guide](word-bases/notes/REPLICATION.md) · [Displaced reflection](word-bases/output/pdf/displaced-reflection.pdf) · [Local six-checker replay](word-bases/evidence/replay.log) · [Download ZIP](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
 
 The [weighted sum-fiber problem](word-bases/output/pdf/marked-cuts.pdf) has two thresholds. The vector of twos attains the best exponential rate from about 0.697814 and maximizes every length from about 0.855600. Open `word-bases/marked.html` after extraction to compare ordered representations.
+
+[Frequency and fluctuations](word-bases/output/pdf/early-frequency.pdf) counts lengths with an extra change of the four-site winner between the true and predicted second switches. They have natural density $16/81$. The count and its inverse each take one integer square root. The normalized error has the same uniform limit in both classes. See the [joint law](word-bases/lean/WordBases/FoldFrequencyTheorem.lean), [proof of inversion](word-bases/lean/WordBases/FoldFrequencySelect.lean) and [offline reader](word-bases/frequency.html).
 
 [Gap switches](word-bases/output/pdf/gap-switches.pdf) gives the weight of each change between four-site winners. For $n\ge675\,000\,001$, [two integer square roots](word-bases/lean/WordBases/FoldOrbitInteger.lean) recover their outer gaps at the actual and nominal second support switches. Compare lengths $10^{12}$ and $10^{12}+1$ in the [offline reader](word-bases/gaps.html) to see the extra change before the nominal weight.
 

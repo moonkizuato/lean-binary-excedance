@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=32mm,outer=32mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Frequency and fluctuations of early gap switches},pdfauthor={},
+  pdfsubject={An exact counting function, its inverse and conditional limit laws}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.61}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{11pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\leantag}[1]{\par{\small\raggedright\color{mute}Lean\quad\texttt{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\definecolor{cloud}{RGB}{232,242,239}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-20pt\relax}{\small\color{ink}\raggedright #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\base}{675\,000\,000}
+\newcommand{\lo}{675\,000\,001}
+\newcommand{\HH}{400\,040\,001}
+\newcommand{\RR}{10\,801\,080\,027}
+\newcommand{\isqrt}{\operatorname{isqrt}}
+\newcommand{\dx}{\Delta}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{5pt}
+{\LARGE\bfseries\color{ink}Frequency and fluctuations\\[3pt]of early gap switches\par}
+
+\head{Abstract.} Add two spotted tilings, recording each tile length at its spot. The most heavily represented sum changes as the weight per tile increases. At some lengths a four-site winner changes its outer gap before the weight predicted for the onset of four occupied sites.
+
+We count these lengths. Starting at $\lo$, their natural density is $16/81$. The count up to any bound and the length at any positive rank each require one integer square root and a bounded number of integer operations. A table of 48 small integers supplies the periodic correction.
+
+Let $C(n)$ count the selected lengths through $n$. The statistic
+\[
+ Y(n)=\frac{81C(n)-16n+\RR}{4\sqrt{n/27}}
+\]
+has the uniform limiting law on $[35,57]$. The same law holds separately on the selected and unselected lengths, with explicit finite-sample error bounds. Every limit value is approached by both members of suitable consecutive pairs, the first unselected and the second selected.
+
+\boxnote{The proof begins with a companion classification of the two maximizing gaps. From that point it uses disjoint arithmetic progressions, a telescoping identity and integer counts on two halves of a cell.}
+
+\tagline{Lean 4 \quad / \quad exact counting \quad / \quad conditional distributions}
+\pp
+\sect{01 \quad MODEL}{Two competing gaps}
+
+Tile a row of $m$ sites by intervals. Choose one spot in each tile and write the tile length there, filling the remaining sites with zeros. This uses the spotted tilings of Hopkins [1]. Add two rows entry by entry. Each ordered pair with $H$ tiles in all contributes $z^H$ to the score of its sum. A winner maximizes that score over all sums.
+
+At the second support switch, denoted by $\tau_m$, a four-site winner ties with one or more three-site winners. The corresponding large-length estimate is
+\[
+ s_m=\sqrt{\frac{27}{4(m-1)}}.
+\]
+We take $m\ge\lo$. The companion results [2] give $\tau_m<s_m$ and a unique four-site winner at each of these two weights. With sites numbered from zero, its description reduces to an outer gap $g$.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Site & $0$ & $g$ & $m-1-g$ & $m-1$\\
+Value & $g$ & $m-g$ & $m-g$ & $g$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+During $(\tau_m,s_m)$ the gap either stays fixed or increases once by one. Call the latter event an \emph{early switch}. We write $I_m=1$ if it occurs and $I_m=0$ otherwise. At $m=10^{12}$ the gap stays fixed. Increasing the length by one produces an early switch.
+
+\leantag{FoldOrbitTheorem \quad actual\_winners, nominal\_winner, early\_exact}
+\pp
+\sect{02 \quad STATEMENTS}{Counting and selection}
+
+\head{Arithmetic input.} By the block criterion of [2], $I_m=1$ precisely when some integer $d\ge0$ satisfies
+\[
+ \begin{split}
+ m&\equiv d\pmod 3,\\
+ 27d^2-89d+31 &<16m\le 27d^2-57d+17 .
+ \end{split}\tag{1}
+\]
+For eligible $m$ this label is unique. The left endpoint is excluded. All results below can also be read just as statements about (1).
+
+Put $M=\base$, $H_0=20001^2=\HH$ and
+\[
+ C(n)=\sum_{M<m\le n} I_m,\qquad S(n)=n-M\quad(n>M).
+\]
+We use $\isqrt(t)=\floor{\sqrt t}$ and $[t]_+=\max(0,t)$.
+
+\head{Theorem A.} For $n>M$ put $k=\floor{(57+\isqrt(1728n+1305))/54}$ and $d=k+1$. With the table $E$ on page 6 and $A_d$ on page 5,
+\[
+ C(n)=\frac{k^2+E(k)-H_0}{3}
+       +[\floor{(n-d)/3}-A_d]_+ .\tag{2}
+\]
+Inverting $C$ at a positive rank also takes one integer square root. The first selected length is $675\,023\,749$. For $n\le M$ we set $C(n)=0$.
+
+The formulas count arithmetic operations. Their bit cost grows with the size of the inputs. Pages 5--8 prove Theorem A and give the inverse.
+
+\leantag{FoldFrequencyExact \quad exact\_card \\\hspace*{2.95em}FoldFrequencySelect \quad inverse}
+\pp
+\sect{03 \quad STATEMENTS}{The limiting laws}
+
+Write $\rho(n)=4\sqrt{n/27}$ and define
+\[
+ \dx(n)=81C(n)-16n+27H_0,\qquad Y(n)=\dx(n)/\rho(n).
+\]
+The constant $27H_0$ removes the starting offset in (2). The interval in the limiting law describes the distribution at large lengths. Finite samples can include values outside it.
+
+\head{Theorem B.} The lengths with $I_m=1$ have natural density $16/81$. Give each $m\in(M,n]$ the same probability. In the limit $I_m$ and $Y(m)$ are independent, with $Y$ uniform on $[35,57]$.
+
+More precisely, for $0\le x\le1$ let $F(x)$ be the proportion with $Y\le35+22x$ and let $F_1,F_0$ be the analogous proportions within the two classes. For $n\ge2\,025\,000\,000$,
+\[
+ \abs{F(x)-x}\le\frac{152}{\rho(n)},\quad
+ \abs{F_1(x)-x}\le\frac{160}{\rho(n)},\quad
+ \abs{F_0(x)-x}\le\frac{184}{\rho(n)} .
+\]
+Each bound holds simultaneously at all cut levels $x$.
+
+\head{Theorem C.} The limit values of $Y$ form exactly $[35,57]$. Every value in that interval occurs as a common limit along pairs $m,m+1$ with $I_m=0$ and $I_{m+1}=1$. Pages 10--11 also give exact extrema for $\dx$ within each cell and sharp additive constants for their envelopes.
+
+\leantag{FoldFrequencyConditional \quad simultaneous \\\hspace*{2.95em}FoldFrequencyCluster \quad limit\_set}
+\pp
+\sect{04 \quad PROOF OF A}{One progression per label}
+
+Write $m=d+3j$ in (1). Define
+\[
+ A_d=\floor{(27d^2-105d+31)/48},\qquad
+ B_d=\floor{(27d^2-73d+17)/48} .
+\]
+The resulting condition is $A_d<j\le B_d$. The integers for any fixed $d$ thus form a progression with step three. Write $L_d=B_d-A_d$ for its size when $d\ge20002$.
+
+The upper quadratic $27d^2-57d+17$ attains its maximum on $0\le d\le20001$ at $d=20001$. Even there its quotient by 16 has floor $674\,996\,249<M$. At $d=20002$ the first possible length is already above $M$.
+
+The gap between the next lower quadratic and the present upper one is
+\[
+ 27(d+1)^2-89(d+1)+31-(27d^2-57d+17)
+ =22d-48>0 .
+\]
+Thus the progressions are disjoint and in order. The two arguments of the floors defining $B_d,A_d$ differ by $(32d-14)/48>1$, so each progression is nonempty.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & First & Last & $L_d$\\
+\midrule
+20002 & $675\,023\,749$ & $675\,063\,748$ & $13\,334$\\
+20003 & $675\,091\,253$ & $675\,131\,255$ & $13\,335$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\leantag{FoldFrequencyBlocks \quad min\_label, block\_param, blocks\_apart}
+\pp
+\sect{05 \quad PROOF OF A}{A periodic correction}
+
+Let $a_d,b_d$ be the least nonnegative residues modulo 48 of the numerators defining $A_d,B_d$, respectively. Subtract the two divisions to get
+\[
+ 48L_d=32d-14+a_d-b_d.
+\]
+For $r=d\bmod48$, define $E(d)$ by the following table. Each row begins at the indicated residue and proceeds from left to right.
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrrrr}
+$r$ & $+0$&$+1$&$+2$&$+3$&$+4$&$+5$&$+6$&$+7$&$+8$&$+9$&$+10$&$+11$\\
+\midrule
+0  &0&$-1$&$-1$&$-3$&$-1$&$-1$&0&2&2&3&2&2\\
+12 &3&2&2&3&5&5&6&5&5&6&8&8\\
+24 &6&5&5&6&5&5&3&2&2&0&$-1$&$-1$\\
+36 &0&2&2&3&2&2&0&2&2&0&$-1$&$-1$\\
+\end{tabular}
+\end{center}
+
+The 48 checks for this table are
+\[
+ 16\bigl(E(d)-E(d-1)\bigr)=2+a_d-b_d.
+\]
+For example $r=0$ gives $a_d=31$, $b_d=17$ and $E(d)-E(d-1)=1$. Since the residues repeat, the checks prove
+\[
+ 3L_d=2d-1+E(d)-E(d-1).\tag{3}
+\]
+The linear part $2d-1$ is the increment of a square. This choice of normalization makes summation exact.
+
+\boxnote{The Lean function \texttt{correction} stores $E+3$ so that all entries are natural numbers. The Python and browser implementations store the signed entries.}
+\leantag{FoldFrequencyResidue \quad table, periodic, left\_div, right\_div, step}
+\pp
+\sect{06 \quad PROOF OF A}{Exact prefix counts}
+
+Put $P(k)=\sum_{20001<d\le k}L_d$ for $k\ge20001$. Since $20001$ has residue 33 and $E(20001)=0$, summing (3) gives
+\[
+ 3P(k)=k^2+E(k)-H_0 .\tag{4}
+\]
+Let $U_j=\floor{(27j^2-57j+17)/16}$. For $n>M$, the index $k$ of Theorem A is uniquely specified by $U_k<n\le U_{k+1}$. Indeed the test $U_j<n$ on $j\ge20001$ is equivalent to either of the following inequalities.
+\[
+ \begin{aligned}
+ 27j^2-57j+18 &\le16n,\\
+ (54j-57)^2 &\le1728n+1305 .
+ \end{aligned}
+\]
+The adjustment from 17 to 18 accounts for strict inequality. The right side of the first line is an integer. Taking the integer square root in the second line recovers $k$.
+
+The labels from 20002 through $k$ are complete. At $d=k+1$, the possible indices $j$ in $m=d+3j$ must satisfy
+\[
+ A_d<j\le\floor{(n-d)/3}\le B_d .
+\]
+Only this label can be partly present. The number it contributes is the positive part appearing in (2). This argument allows the last point of a progression to precede $U_d$ by up to two positions. In particular the partial term may already equal $L_d$.
+
+\leantag{FoldFrequencyCount \quad count\_total \\\hspace*{2.95em}FoldFrequencyExact \quad total\_formula}
+\pp
+\sect{07 \quad PROOF OF A}{The inverse in one square root}
+
+Number the selected lengths from one. Given the desired rank $r\ge1$, put $T=3r+H_0$ and $h=\isqrt(T)$. Choose
+\[
+ d=\begin{cases}
+ h,&T\le h^2+E(h),\\
+ h+1,&T>h^2+E(h).
+ \end{cases}
+\]
+Then the length at rank $r$ is
+\[
+ m_r=d+3\bigl(A_d+r-P(d-1)\bigr).\tag{5}
+\]
+Here $P$ is evaluated by (4). The branch test and (5) require no search.
+
+\head{Proof.} We have $h\ge20001$. If $h>20001$, then $(h-1)^2+E(h-1)<h^2\le T$ since $E\le8$. If $h=20001$, the first branch is impossible because $P(20001)=0$.
+
+At the other end, $(h+1)^2>T$ and $E(h+1)\ge-3$. The corrected square can be at most two below $T$. Both numbers are congruent to $H_0$ modulo three by (4), so $(h+1)^2+E(h+1)\ge T$.
+
+Thus $P(d-1)<r\le P(d)$. Taking the $(r-P(d-1))$th point gives (5), with $C(m_r-1)=r-1$ and $C(m_r)=r$. For every $n$, $m_r\le n$ if and only if $r\le C(n)$. This proves the inverse statement.\proofend
+
+\leantag{FoldFrequencyLocate \quad label\_spec \\\hspace*{2.95em}FoldFrequencySelect \quad nth\_le}
+\pp
+\sect{08 \quad GEOMETRY}{The cells of the count}
+
+Fix a label $d\ge20002$. Its cell consists of the integers
+\[
+ U_{d-1}<m\le U_d,\qquad m>M.
+\]
+Only the first cell is shortened by the condition $m>M$. Define the turning point $p_d=d+3A_d+2$ and the last selected point $q_d=d+3B_d$. Selection in this cell begins at $p_d+1$.
+
+Direct multiplication gives
+\[
+ \begin{aligned}
+ 16p_d &=27d^2-89d+63-a_d,\\
+ 16q_d &=27d^2-57d+17-b_d.
+ \end{aligned}\tag{6}
+\]
+In particular $0\le U_d-q_d\le2$. If $c_j$ is the remainder of $27j^2-57j+17$ modulo 16, the two half lengths satisfy
+\[
+ \begin{aligned}
+ 16(p_d-U_{d-1})&=22d-38-a_d+c_{d-1},\\
+ 16(U_d-p_d)&=32d-46+a_d-c_d .
+ \end{aligned}\tag{7}
+\]
+These identities use the whole first cell before truncation. They give $U_{d-1}<p_d<q_d\le U_d$, and $p_{20002}=675\,023\,748>M$. The full cell length is at most $4d$.
+
+\boxnote{Among the $j$ steps after $p_d$, the number of selected steps is $\ceil{j/3}$. This holds even at $U_d$ because the interval extends by at most two steps beyond $q_d$.}
+\leantag{FoldFrequencyCells \quad cell\_iff, cell\_points \\\hspace*{2.95em}FoldFrequencyHalves \quad half\_lengths}
+\pp
+\sect{09 \quad GEOMETRY}{The discrepancy profile}
+
+Write $p=p_d$, $q=q_d$ and $D_d=\dx(p)$. Each unselected length contributes a step of $-16$ to $\dx$. A selected length contributes $81-16=65$. From page 9,
+\[
+ \begin{aligned}
+ \dx(m)&=D_d+16(p-m) &&(m\le p),\\
+ \dx(p+j)&=D_d+11j+27(3\ceil{j/3}-j) &&(1\le j\le U_d-p).
+ \end{aligned}\tag{8}
+\]
+The term in parentheses runs through $2,1,0$. Along any one of these three residue classes $\dx$ increases by 33 every three steps.
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+$j$ & $-2$&$-1$&0&1&2&3&4&5&6&7\\
+\midrule
+$I_{p+j}$ &0&0&0&1&0&0&1&0&0&1\\
+$\dx(p+j)-D_d$ &32&16&0&65&49&33&98&82&66&131
+\end{tabular}
+\end{center}
+
+It follows that the unique minimum is at $p$. On the rising part, the largest value occurs at $q$. Indeed $q-p=3L_d-2$, so the last point of the residue class with the highest offset is present. The other two progressions end below it.
+
+\head{The descending part.} For $m\le p$ use (4) with $k=d-1$. Since $16m\ge27k^2-57k+18$,
+\[
+ \dx(m)=27k^2+27E(k)-16m\le57k-18+27E(k).
+\]
+Page 11 checks that this bound lies strictly below $\dx(q)$.
+
+\leantag{FoldFrequencyProfile \quad falling, rising, peak\_gap, overshoot}
+\pp
+\sect{10 \quad GEOMETRY}{Sharp envelopes}
+
+At $p_d$ and $q_d$ the two prefix counts are $P(d-1)$ and $P(d)$, respectively. Subtracting (6) from the scaled version of (4) gives
+\[
+ \begin{aligned}
+ D_d &=35d-36+a_d+27E(d-1),\\
+ W_d=\dx(q_d)&=57d-17+b_d+27E(d).
+ \end{aligned}\tag{9}
+\]
+For $k=d-1$ subtract the preceding page's upper bound for the descending part from $W_d$. The result is
+\[
+ 58+b_d+27(E(d)-E(d-1))\ge39 .
+\]
+The minimum follows by the 48 substitutions from page 6. Thus $q_d$ is the unique maximum in the entire cell.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Offset & Minimum & $d\bmod48$ & Maximum & $d\bmod48$\\
+\midrule
+$D_d-35d$ & $-74$ &4&223&23\\
+$W_d-57d$ & $-57$ &3&244&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This table uses the same 48 substitutions in (9). Every listed residue occurs at arbitrarily large lengths. In particular
+\[
+ 35d-74\ \le\ \dx(m)\ \le\ 57d+244\tag{10}
+\]
+throughout the cell, and neither additive constant can be improved, even after discarding a finite initial interval.
+
+\leantag{FoldFrequencyExtrema \quad extrema \\\hspace*{2.95em}FoldFrequencySharp \quad sharp}
+\pp
+\sect{11 \quad FREQUENCY}{Density estimates}
+
+Let $n$ lie in cell $d$. The two defining endpoint inequalities give
+\[
+ 27d^2+101<16n+111d,\qquad 16n+57d\le27d^2+17.
+\]
+As $d\ge20002$, the first implies $d^2\le n$. Comparing with $27\rho(n)^2=16n$ yields
+\[
+ \rho(n)<d<\rho(n)+3 .\tag{11}
+\]
+For the upper bound use $27(d-3)^2<27d^2-111d+101$. Substitution into (10) gives
+\[
+ 35-\frac{74}{\rho(n)}\le Y(n)\le57+\frac{415}{\rho(n)} .\tag{12}
+\]
+
+\head{Two denominators.} Since $\dx(n)=O(\sqrt n)$, dividing its definition by $81n$ gives $C(n)/n\to16/81$. To measure frequency within the eligible sample, use
+\[
+ 81C(n)-16S(n)=\dx(n)-1\,080\,027 .
+\]
+By (10) the expression on the left lies between $-20d$ and $58d$. In particular $\abs{C(n)-(16/81)S(n)}\le d$. For $n\ge2M$ we have $n\le2S(n)$ and $d\,\rho(n)<d^2\le n$. Consequently
+\[
+ \left|\frac{C(n)}{S(n)}-\frac{16}{81}\right|\le\frac2{\rho(n)} .
+\]
+This proves the density assertion for both sampling conventions.
+
+\leantag{FoldFrequencyDensity \quad density\_limit \\\hspace*{2.95em}FoldFrequencyScale \quad radius\_bounds}
+\pp
+\sect{12 \quad DISTRIBUTION}{Testing a cut level}
+
+Fix $0\le x\le1$ and write $T=35+22x$. A length passes our test if $Y(m)\le T$. In cell $d$ the bounds (11) give two implications,
+\[
+ \begin{aligned}
+ \mathrm{pass}&\ \Longrightarrow\ \dx(m)\le T d,\\
+ \mathrm{fail}&\ \Longrightarrow\ T d <\dx(m)+171 .
+ \end{aligned}\tag{13}
+\]
+Indeed $T>0$ and $T(d-\rho(m))<3T\le171$. No replacement of the variable denominator by a constant is needed in the test itself.
+
+Read a full cell from its minimum outward, assigning ranks $j$ from one in each half. Write $w$ for the number of ranks in that half. On the descending side reverse the order. The following data are immediate from (8).
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Length & Rank $j$ & Slope $s$ & $\dx(m)-D_d-sj$\\
+\midrule
+$m\le p_d$ & $p_d+1-m$ &16& $-16$\\
+$m>p_d$ & $m-p_d$ &11& $0,27,54$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Using (7) and (9), both halves satisfy
+\[
+ \begin{aligned}
+ 35d+sj-90&\le\dx(m)\le35d+sj+277,\\
+ 22d-85&\le sw\le22d+1 .
+ \end{aligned}\tag{14}
+\]
+The common span $22d$ is what makes the two halves give the same limiting distribution.
+
+\leantag{FoldFrequencyTest \quad threshold\_window \\\hspace*{2.95em}FoldFrequencyHalves \quad half\_lengths}
+\pp
+\sect{13 \quad DISTRIBUTION}{Two ranks for one interval}
+
+Consider any list of $w$ tests with forward ranks $1,\ldots,w$. Its reverse ranks are $w+1-j$. For $B\ge0$ suppose
+\[
+ \begin{aligned}
+ \mathrm{pass}\ (j) &\ \Longrightarrow\ j\le xw+B,\\
+ \mathrm{fail}\ (j) &\ \Longrightarrow\ w+1-j\le(1-x)w+B .
+ \end{aligned}\tag{15}
+\]
+Then the number $V$ of passes satisfies $\abs{V-xw}\le B$.
+
+Indeed the distinct positive ranks of the passes are bounded by $\floor{xw+B}$. Applying the same argument to the failures in reverse order bounds $w-V$. This counts every test, including any that meet the threshold exactly. It also works when neighboring ranks alternate between the two outcomes.
+
+\head{Bounds for the two ranks.} Allow $sw\le22d+t$ in (14), where $t\ge0$. If a length passes, (13) and the lower estimate for $\dx$ imply
+\[
+ sj\le22xd+90\le xsw+175.
+\]
+If it fails, (13) and the upper estimate give $22xd<sj+448$. Hence
+\[
+ s(w+1-j)<s(1-x)w+s+448+t .
+\]
+It suffices that $sB\ge175$ and $s(B-1)\ge448+t$. These inequalities leave the same additive allowance for every cut $x$.
+
+\leantag{FoldFrequencyRanks \quad forward, backward, combine \\\hspace*{2.95em}FoldFrequencyTest \quad rank\_test}
+\pp
+\sect{14 \quad DISTRIBUTION}{Uniformity on each cell}
+
+For each complete cell beyond the first, set $t=1$. Use $B=30$ on the descending part and $B=42$ on the ascending part. The smaller of the two values of $s(B-1)$ is $11\cdot41=451$, which exceeds 449. The rank argument therefore gives the following bound.
+
+\head{Cell estimate.} Write $V_d(x)$ for the number of passes in $U_{d-1}<m\le U_d$. For every $d\ge20003$,
+\[
+ \abs{V_d(x)-x(U_d-U_{d-1})}\le72 .\tag{16}
+\]
+No two cells need have the same number of lengths. The right side stays fixed even when a cell contains billions of tests.
+
+\head{Where the law comes from.} The lengths of the descending and ascending parts are $22d/16+O(1)$ and $22d/11+O(1)$. The share in the ascending part tends to
+\[
+ \frac{1/11}{1/16+1/11}=\frac{16}{27}.
+\]
+Within this part one out of every three steps is selected, up to a possible final incomplete triple. Thus the same two slopes also explain the factor $16/81$ in the density.
+
+\boxnote{If $x=1/2$, (16) says that the number with $Y\le46$ differs from half a cell by at most 72. This estimate treats the entire integer interval, including the tail after its last selected point.}
+
+\leantag{FoldFrequencyHalves \quad fall\_error, rise\_error, cell\_error}
+\pp
+\sect{15 \quad DISTRIBUTION}{Aggregating the errors}
+
+Let $V(n,x)$ count all passing lengths in $(M,n]$. The bound
+\[
+ \abs{V(n,x)-xS(n)}\le76d \tag{17}
+\]
+holds for every $n$ in cell $d$. Here is a proof that includes the shortened first cell and the possibly unfinished final one.
+
+For any interval the absolute error is at most its length. The eligible part of cell 20002 has $63\,750$ lengths, below $72\cdot20002$. The same bound covers any prefix of this cell. After it, each complete cell increases the absolute error by at most 72 by (16). Through the end of cell $d-1$ this gives a bound of $72(d-1)$ whenever $d>20002$.
+
+The remaining interval has length at most $4d$ by (7). This proves (17) without assuming that the sampling endpoint is past the turning point.
+
+\head{Distribution function.} Divide (17) by $S(n)$. If $n\ge2M$, (11) and $d^2\le n$ give
+\[
+ \sup_{0\le x\le1}\abs{F(x)-x}
+   \le\frac{76d}{S(n)}\le\frac{152}{\rho(n)} .
+\]
+At thresholds below 35 the mass is at most $F(0)$. Above 57 the missing mass is at most $1-F(1)$. This extends the same bound to the full distribution function of the uniform law on $[35,57]$.
+
+\leantag{FoldFrequencyUniform \quad uniform\_error, uniform\_rate, uniform\_law}
+\pp
+\sect{16 \quad DISTRIBUTION}{Conditioning on a switch}
+
+The $j$th selected length of cell $d$ is
+\[
+ m_{d,j}=d+3(A_d+j)=p_d+3j-2,\qquad 1\le j\le L_d.
+\]
+By (8), $\dx(m_{d,j})=D_d+33j+32$. The division identity on page 6 gives $2d-3\le3L_d\le2d+1$. For the upper endpoint use $a_d-b_d\le30$, again a check of 48 residues. Consequently
+\[
+ 22d-33\le33L_d\le22d+11 .
+\]
+The discrepancy on this list lies between $35d+33j-42$ and $35d+33j+255$. Thus (14) with the modified upper bound holds for $s=33$, $w=L_d$, $t=11$.
+
+Take $B=15$. Then $s(B-1)=462\ge459$ and (15) applies. The error in the number of selected passes is at most 15 per complete progression. This includes the first progression, all of whose points exceed $M$.
+
+Let $V_1(n,x)$ count the selected passes up to $n$. The final progression, even if truncated, adds at most $L_d\le d$ to the error. It follows that
+\[
+ \abs{V_1(n,x)-xC(n)}\le16d .\tag{18}
+\]
+For $V_0=V-V_1$ and $C_0=S-C$, subtraction from (17) yields $\abs{V_0(n,x)-xC_0(n)}\le92d$.
+
+\leantag{FoldFrequencyMarked \quad marked\_step, mark\_error \\\hspace*{2.95em}FoldFrequencyJoint \quad marked\_error}
+\pp
+\sect{17 \quad DISTRIBUTION}{The joint distribution}
+
+For $n\ge3M$, the estimates on page 12 imply
+\[
+ C(n)\ge n/10,\qquad C_0(n)\ge n/2 .
+\]
+Indeed $2n/3\le S(n)\le n$ and $d\le n/20002$ because $20002\le d\le\sqrt n$. Use $16S-20d\le81C\le16S+58d$.
+
+Dividing (18) by $C(n)$ and its counterpart by $C_0(n)$ gives
+\[
+ \abs{F_1(x)-x}\le\frac{160}{\rho(n)},\qquad
+ \abs{F_0(x)-x}\le\frac{184}{\rho(n)}.
+\]
+Both denominators are positive for these lengths. For shorter samples the count inequalities still apply when one class is empty.
+
+\head{Joint counts.} The bound $\abs{C-(16/81)S}\le d$ gives
+\[
+ \begin{aligned}
+ \abs{V_1-(16/81)xS}&\le17d,\\
+ \abs{V_0-(65/81)xS}&\le93d .
+ \end{aligned}
+\]
+For $n\ge2M$ division by $S$ bounds the two errors in probability by $34/\rho(n)$ and $186/\rho(n)$. These tend uniformly to zero. This proves Theorem B.\proofend
+
+The independence here concerns the event at the sampled length and its normalized cumulative discrepancy. Consecutive lengths themselves cannot both have an early switch.
+
+\leantag{FoldFrequencyTheorem \quad product\_error, joint\_rate, joint\_limit}
+\pp
+\sect{18 \quad LIMIT VALUES}{Paired approximation}
+
+For any $x\in[0,1]$, choose a rank in each cell by
+\[
+ j=\max(1,\floor{xL_d}),\qquad m=m_{d,j}.
+\]
+Then $1\le j\le L_d$. By the bounds for $33L_d$ on page 17 and $\abs{j-xL_d}\le1$,
+\[
+ 22xd-66\le33j\le22xd+44.
+\]
+With $T=35+22x$ the formula for $\dx(m_{d,j})$ implies
+\[
+ Td-108\le\dx(m)\le Td+299 .
+\]
+The point $m-1$ belongs to the same cell. It is unselected by (1), and $\dx(m-1)=\dx(m)-65$. The lower bound therefore decreases by 65 if we require it for both points.
+
+For either $u=m-1$ or $u=m$, inequality (11) yields
+\[
+ T\rho(u)-173\le\dx(u)\le T\rho(u)+470 .
+\]
+In the upper estimate the additional term is at most $3T\le171$. Division gives the following simultaneous approximation.
+\[
+ \boxed{\quad\abs{Y(u)-T}\le\frac{470}{\rho(u)}
+             \quad(u=m-1,m).\quad}
+\]
+This holds in every cell including the first and at both endpoints $x=0,1$.
+
+\leantag{FoldFrequencyNeighbor \quad before\_point, choose\_approx \\\hspace*{2.95em}FoldFrequencyFill \quad fill\_cell}
+\pp
+\sect{19 \quad LIMIT VALUES}{All limit values}
+
+Every $y\in[35,57]$ equals $35+22x$ for a unique $x\in[0,1]$. Use that $x$ on page 19. The cells are ordered, their labels tend to infinity, and both members of the pair in cell $d$ are at least $d^2$. These two sequences of lengths therefore give a common limit $y$, with indicators zero and one in that order.
+
+Conversely, any subsequence of lengths tending to infinity has the same eventual bounds (12). Any limit must be at least 35 and at most 57. This proves Theorem C.\proofend
+
+\head{Why the centering matters.} The constant $27H_0$ makes the finite profile especially simple. If one wishes to center at the eligible sample instead, then
+\[
+ \frac{81C(n)-16S(n)}{\rho(n)}
+   =Y(n)-\frac{1\,080\,027}{\rho(n)} .
+\]
+This difference tends to zero. Thus the two conventions give the same limit values and the same limiting distribution. At the first admissible lengths the difference is substantial. All finite tables here use $Y$.
+
+\boxnote{The argument for the distribution under the second convention is a squeeze. Discard a fixed initial segment so the two coordinates differ by at most a chosen tolerance. Compare the two distribution functions at thresholds shifted by that tolerance, then use continuity of the uniform law.}
+
+\leantag{FoldFrequencyCluster \quad paired, in\_interval, limit\_set}
+\pp
+\sect{20 \quad EXAMPLES}{Worked examples}
+
+\head{The first block boundary.} Formula (5) gives
+\[
+ m_1=675\,023\,749,\quad m_{13334}=675\,063\,748,\quad
+ m_{13335}=675\,091\,253.
+\]
+The gap between the last two lengths is $27\,505$. The two selected lengths just before that jump are three apart.
+
+\head{The rounding example.} At $n=675\,054\,001$ the first progression contributes $(n-675\,023\,749)/3+1=10\,085$ terms. Here $I_n=1$ and $Y(n)$ lies between $51.64273$ and $51.64274$. This is the length at which rounding the continuous outer gap to the nearest integer can fail in the companion example [2].
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $C(n)$ & $I_n$ & $\dx(n)$\\
+\midrule
+$10^9$ & $64\,196\,779$ &0&$1\,019\,126$\\
+$10^{12}$ & $197\,397\,852\,656$ &0&$27\,145\,163$\\
+$10^{12}+1$ & $197\,397\,852\,657$ &1&$27\,145\,228$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Two trillion-scale queries.} At $10^{12}$ the next selected length is $10^{12}+1$. To ask instead for the trillionth selected length, set $r=10^{12}$ in (5). The answer is
+\[
+ m_{10^{12}}=5\,063\,170\,598\,826.
+\]
+The two large prefix counts and this inverse value have explicit Lean certificates. The supplementary program also sums (1) directly through $10^{12}$.
+
+\leantag{FoldFrequencyExamples \quad first\_early, trillion\_count, trillion\_hit}
+\pp
+\sect{21 \quad COMPUTATION}{Distribution checks}
+
+For $n=10^9$ the eligible sample has $325\,000\,000$ lengths, of which $64\,196\,779$ are selected. The following are exact counts with $Y(m)\le T$ in the whole sample and its two parts.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$T$ & All & Selected & Unselected\\
+\midrule
+35 & 182&0&182\\
+40.5 & $81\,164\,686$ & $16\,028\,693$ & $65\,135\,993$\\
+46 & $162\,417\,356$ & $32\,078\,249$ & $130\,339\,107$\\
+51.5 & $243\,672\,234$ & $48\,127\,625$ & $195\,544\,609$\\
+57 & $324\,923\,640$ & $64\,177\,543$ & $260\,746\,097$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Since all terms are positive, the test at $T=u/v$ can be made by comparing $27v^2\dx(m)^2$ with $16mu^2$. The program uses binary search on the descending part and separately on each of the three ascending progressions. In the latter case
+\[
+ m(\dx+33)^2-(m+3)\dx^2
+     =3\dx(22m-\dx)+1089m>0
+\]
+by (10) and $m\ge d^2$. The normalized value therefore increases along each such progression.
+
+\head{Independent checks.} The endpoint formulas in [2] are recomputed for 210,001 consecutive lengths. At six prefixes, all nine tested cut levels agree with direct tallying. Separately 6,958 boundary probes, 2,712 rank queries and a table of 24 lengths check (2) and (5).
+
+\tagline{Data\quad \texttt{checks/early\_frequency.py} \quad \texttt{evidence/early-distribution.csv}}
+\pp
+\sect{22 \quad VERIFICATION}{The Lean proof map}
+
+This paper uses Lean 4.36.0. The names of its 25 modules begin with \texttt{FoldFrequency}. Append a suffix below to locate a file. Importing \texttt{FoldFrequencyTheorem} brings all 155 results into scope.
+
+\head{Arithmetic.} The inherited statement \texttt{Movement.block\_rule} expresses the cardinality of the set of actual changes between the two weights by (1). \texttt{Blocks}, \texttt{Count}, \texttt{Residue} and \texttt{Exact} prove the arithmetic formulas. \texttt{Locate} and \texttt{Select} prove (5). The predicate counted by \texttt{lengths} refers directly to the real changes.
+
+\head{Fluctuations.} \texttt{Cells}, \texttt{Envelope}, \texttt{Profile}, \texttt{Extrema} and \texttt{Sharp} give (6)--(10) and the equality cases. \texttt{Scale} and \texttt{Density} treat growth and natural density. The definition of \texttt{delta} uses subtraction on natural numbers. The identity \texttt{delta\_add} proves that there is no truncation at eligible lengths.
+
+\head{Limits.} \texttt{Ranks}, \texttt{Test}, \texttt{Halves} and \texttt{Uniform} prove the unconditional bound. \texttt{Marked}, \texttt{Joint}, \texttt{Conditional} and \texttt{Theorem} establish the two conditional bounds and the joint law. All limiting statements use explicit tolerances. \texttt{Neighbor}, \texttt{Fill} and \texttt{Cluster} give the exact set of paired limits. \texttt{Examples} certifies specific values.
+
+\boxnote{From the extracted project run \texttt{python -B checks/early\_frequency.py}. In the Lean subdirectory use \texttt{lake build} and \texttt{python replay.py --all} with the pinned dependencies. The browser reader runs directly from \texttt{frequency.html}.}
+\pp
+\sect{23 \quad CONTEXT}{Scope and references}
+
+The combinatorial input is the transition in a weighted sum of two spotted tilings. Its reduction to (1) is proved in [2] and imported by the Lean development. The frequency calculation applies to every length above the indicated threshold, with no assertion that the threshold is minimal.
+
+\head{Related questions.} Uniform distribution of the fractional parts of $\alpha\sqrt n$ and its quantitative discrepancy have a substantial literature. Baxa [3] studies a one-sided discrepancy quantity for rational $\alpha^2$. Here the variable whose distribution we study is itself a centered integer count. The exact progressions allow conditioning on the very event being counted. No theorem about fractional parts is needed in the proof.
+
+The comments about the second centering on page 20 and the implementation of the numerical searches on page 22 are supplementary paper arguments. The formal limit theorems use $Y$ as defined on page 4.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] Companion drafts, \emph{Gap switches among four-site maximizers} and \emph{Four-site maximizers in sums of spotted tilings}. Included with the formal project.\par
+[3] C. Baxa. \href{https://dml.cz/bitstream/handle/10338.dmlcz/120536/ActaOstrav_06-1998-1_4.pdf}{Some remarks on the discrepancy of the sequence $(\alpha\sqrt n)$}. Acta Math. Inform. Univ. Ostraviensis 6 (1998), 27--30.\par}
+
+\head{AI assistance.} AI assisted in developing conjectures, arguments, formal proofs, programs and prose. This anonymous review draft makes no priority claim and has not undergone independent peer review.
+\end{document}

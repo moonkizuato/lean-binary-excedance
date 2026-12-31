@@ -1,0 +1,24 @@
+Periodic offsets, minimum and maximum -74 223 -57 244
+Cells and boundary probes 432 6958
+Positive ranks 2712
+Direct lengths and distribution comparisons 210001 54
+Direct block sum through 1000000000 64196779
+Direct block sum through 1000000000000 197397852656
+Table early-frequency.csv 24
+Table early-distribution.csv 17
+Length, eligible lengths, early changes 1000000000000 999325000000 197397852656
+Exact proportion 12337365791/62457812500
+Early change here 0
+Last change length through n 999999999998
+Next change length 1000000000001
+Label, first and last change in cell, size 769802 999999981638 1000001521238 513201
+Centered discrepancy, normalized floor at twelve digits 27145163 35.262601121804
+Length, eligible lengths, early changes 1000000000001 999325000001 197397852657
+Exact proportion 197397852657/999325000001
+Early change here 1
+Last change length through n 1000000000001
+Next change length 1000000000004
+Label, first and last change in cell, size 769802 999999981638 1000001521238 513201
+Centered discrepancy, normalized floor at twelve digits 27145228 35.262685559263
+Selected length at rank 1000000000000 5063170598826
+All early-frequency checks passed
