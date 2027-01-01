@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),3095)
+        self.assertEqual(len(checks),3230)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  770 modules','OK  4686 named theorems','WordBases: 3851 theorem roots',
-                     'Export verified: 4686 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  798 modules','OK  4821 named theorems','WordBases: 3986 theorem roots',
+                     'Export verified: 4821 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,7 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),1900)
+        self.assertEqual(len(names),2035)
         prior=[n for n in names if not n.startswith(p+'Collision.Spacing.Dilute.')]
         self.assertEqual(len(prior),1114)
         self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in prior),886)
@@ -1830,7 +1830,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  4686 named theorems: 4072 public, 614 private.',log)
+        self.assertIn('OK  4821 named theorems: 4207 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2028,7 +2028,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',1536,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',1671,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2037,8 +2037,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  4686 named theorems: 4072 public, 614 private.',log)
-        self.assertIn('WordBases: 3851 theorem roots',log)
+        self.assertIn('OK  4821 named theorems: 4207 public, 614 private.',log)
+        self.assertIn('WordBases: 3986 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2434,7 +2434,7 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(1351,1351))
+        self.assertEqual((len(checks),len(set(checks))),(1486,1486))
         checks=[n for n in checks if not n.startswith(ns+'Dilute.')]
         self.assertEqual(len(checks),565)
         tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
@@ -3228,7 +3228,7 @@ class TransitionShift(unittest.TestCase):
             names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
         self.assertEqual((len(names),len(set(names))),(130,130))
         for tag in ['#check ','#print axioms ']:
-            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns) and not s.startswith(tag+ns+'FourSite.')]
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns) and not s.startswith((tag+ns+'FourSite.',tag+ns+'Growth.'))]
             self.assertEqual(sorted(found),sorted(names))
         for name in ['edge_cost','through_link','corrected','triple_exact','uniform_profile','support_test',
                      'shift_rate','decision','second_four','precision','first_sharp','simultaneous']:
@@ -3852,6 +3852,217 @@ class EarlyFrequency(unittest.TestCase):
         self.assertTrue((v.ROOT/'output/pdf/early-frequency.pdf').read_bytes().startswith(b'%PDF-'))
         for f in ['README.md','notes/REPLICATION.md','notes/early-frequency.md']:
             for label in ['early-frequency.pdf','frequency.html','early_frequency.py','16/81']:
+                self.assertIn(label,self.read(f))
+
+
+class CubicSwitches(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    @classmethod
+    def setUpClass(cls):
+        import cubic_switches as t
+        cls.t=t
+
+    def test_inputs(self):
+        t=self.t
+        for fn,args in [(t.size,(0,)),(t.guaranteed,(1,)),(t.cube_root,(-1,)),
+                        (t.side,(t.size(12)-1,12,1,2)),(t.side,(t.DEFAULT,3,-1,4)),
+                        (t.quotient,(1,)),(t.gap,(7,0,2)),(t.gap,(6,1,4097)),
+                        (t.count_range,(t.DEFAULT,0)),(t.bracket,(t.DEFAULT,1,0)),
+                        (t.approximate,(-1,)),(t.candidate,(49,7))]:
+            with self.assertRaises(ValueError):
+                fn(*args)
+
+    def test_cube_boundaries(self):
+        t=self.t
+        self.assertEqual(t.cube_root(0),0)
+        for p in range(1,67):
+            for k in [10**p,2**p-1,3**p+5]:
+                for j in [-1,0,1]:
+                    self.assertEqual(t.cube_root(k**3+j),k-(j<0))
+
+    def test_inverse(self):
+        t=self.t
+        for k in [1,2,5,10,310,311,31248,10**60+71]:
+            n=32768*(k+2)**3+1
+            self.assertEqual(t.size(k),n)
+            self.assertEqual(t.guaranteed(n-1),k-1)
+            self.assertEqual(t.row(n),(n,32*(k+2),k,n,t.size(k+1)))
+        self.assertEqual(t.guaranteed(t.DEFAULT),310)
+        self.assertEqual(t.guaranteed(10**18+1),31248)
+
+    def test_junctions(self):
+        t=self.t
+        for a in [-10**8,0,1,2,5]:
+            self.assertLess(t.gap(a,1,1),0)
+        self.assertLess(t.gap(54641016,10**7,1),0)
+        self.assertGreater(t.gap(54641017,10**7,1),0)
+        self.assertEqual(t.quotient(2),(27,4))
+        prev=t.Q(27,4)
+        for r in range(3,200):
+            p,q=t.quotient(r)
+            self.assertEqual(t.gap(17*p,17*q,r),0)
+            self.assertGreaterEqual(t.Q(p,q)-prev,2)
+            self.assertLessEqual(t.Q(p,q),3*(r+1))
+            prev=t.Q(p,q)
+
+    def test_brackets(self):
+        t=self.t
+        for r in [1,2,9,14,59,107,310]:
+            n=t.size(r)
+            a,b,d=t.bracket(n,r,5)
+            signs=[t.side(n,r,i,d) for i in range(max(0,a-3),b+4)]
+            self.assertEqual(signs,[-1]*min(4,a+1)+[0]*(b-a-1)+[1]*4)
+            aa,bb,dd=t.bracket(n,r,15)
+            self.assertTrue(a*dd<=aa*d<bb*d<=b*dd)
+        self.assertEqual(t.bracket(t.DEFAULT,310),(290441731175,290600851176,10**16))
+
+    def test_side(self):
+        t=self.t
+        for r in (2,3,7,100,310):
+            n=t.size(r)
+            g=t.Q(*t.quotient(r))
+            a,b,d=t.bracket(n,r,9)
+            for k in (0,a,a+1,(a+b)//2,b-1,b,d):
+                z=t.Q(k,d)
+                u=(n-1)*z*z-g
+                e=51*(r+2)*z
+                result=-1 if u<=-t.Q(1,2) or u < -e else 1 if u>=t.Q(1,2) or u>e else 0
+                self.assertEqual(t.side(n,r,k,d),result)
+
+    def test_plateau(self):
+        t=self.t
+        for k in [1,2,10,310]:
+            n=t.size(k)
+            lo,hi=0,10**12
+            while hi-lo>1:
+                m=(hi+lo)//2
+                if t.gap(2*(n-1)*m*m-10**24,2*10**24,k)<0:
+                    lo=m
+                else:
+                    hi=m
+            self.assertEqual(t.count_range(n,t.Q(hi,10**12)),(k+2,k+2))
+            self.assertEqual(t.count_range(n,t.Q(1)),(k+2,n))
+
+    def test_near(self):
+        t=self.t
+        self.assertEqual(t.count_range(t.DEFAULT,t.Q(29,10**6)),(310,311))
+        self.assertEqual(t.count_range(t.DEFAULT,t.Q(58027,2*10**9)),(311,311))
+        self.assertEqual(t.count_range(t.DEFAULT,t.Q(58027,2*10**9),256),(258,t.DEFAULT))
+        self.assertEqual(t.count_range(8,t.Q(1,10)),(2,8))
+        self.assertEqual(t.count_range(2,t.Q(1,3)),(2,2))
+
+    def test_transfer_closed(self):
+        t=self.t
+        for n in [2,3,4,8,90001,10**90]:
+            for a,b,u in [(2,3,1),(7,9,2)]:
+                self.assertEqual(t.transfer(n,[(0,2*n)],a,b,u)[0],a*a)
+                self.assertEqual(t.transfer(n,[(0,1),(n-1,2*n-1)],a,b,u)[0],2*a**3*b*u)
+                self.assertEqual(t.transfer(n,[(0,n),(n-1,n)],a,b,u)[0],
+                                 2*(a*b*u)**2+(n-1)*a**4)
+            self.assertEqual(t.transfer(n,[(0,2*n-1)],1,1)[0],0)
+
+    def test_transfer_invalid(self):
+        t=self.t
+        for sites in [[(-1,2)],[(1,2),(1,2)],[(1,1),(0,3)],[(2,4)],[(0,0)]]:
+            with self.assertRaises(ValueError):
+                t.transfer(2,sites,1,1)
+        for a,b,u in [(0,1,1),(1,0,1),(1,2,3)]:
+            with self.assertRaises(ValueError):
+                t.transfer(2,[(1,4)],a,b,u)
+
+    def test_reversal(self):
+        t=self.t
+        for r in range(2,23):
+            for n in [r*r+1,10**15+r]:
+                w=t.candidate(n,r)
+                rev=[(n-1-i,v0) for i,v0 in reversed(w)]
+                for u in (1,2):
+                    self.assertEqual(t.transfer(n,w,3,5,u)[0],t.transfer(n,rev,3,5,u)[0])
+
+    def test_witness(self):
+        t=self.t
+        for r in [2,3,4,15,60,310]:
+            n=t.DEFAULT
+            w=t.candidate(n,r)
+            self.assertEqual(len(w),r+1)
+            self.assertEqual(sum(c for _,c in w),2*n)
+            self.assertTrue(all(a<b for (a,_),(b,_) in zip(w,w[1:])))
+            a,_,b=t.bracket(n,r)
+            z=t.Q(a,b)
+            q=t.pattern_audit(n,r,z)
+            self.assertEqual(q[:4],(r,r+1,z.numerator,z.denominator))
+            self.assertGreaterEqual(t.Q(q[5]),1)
+
+    def test_reweight(self):
+        t=self.t
+        for r in range(2,19):
+            n=10**14+19
+            w=t.candidate(n,r)
+            z=t.Q(3,7)
+            self.assertEqual(t.score(n,w,z,2)[0],4**len(w)*t.score(n,w,z/2)[0])
+            self.assertEqual(t.transfer(n,w,9,21)[0],3**(2*len(w))*t.transfer(n,w,3,7)[0])
+
+    def test_exact_small(self):
+        self.assertEqual(self.t.small_direct(6),(24276,4873,14619))
+
+    def test_floors(self):
+        t=self.t
+        for k in [1,5,12,42]:
+            for a,b in [(1,3),(0,5),(10**80+7,10**42),(1,10**72)]:
+                x=t.Q(a,b)
+                v0=t.Q(t.approximate(x,k))
+                self.assertTrue(v0<=x<v0+t.Q(1,10**k))
+
+    def test_lengths_table(self):
+        t=self.t
+        lines=self.read('evidence/cubic-lengths.csv').splitlines()
+        self.assertEqual(len(lines),25)
+        self.assertEqual(lines[1:],[','.join(map(str,t.row(n))) for n in t.LENGTHS])
+
+    def test_switch_table(self):
+        t=self.t
+        lines=self.read('evidence/cubic-switches.csv').splitlines()
+        self.assertEqual(len(lines),23)
+        self.assertEqual(lines[1:],[','.join(map(str,t.certificate(t.DEFAULT,r))) for r in t.RANKS])
+
+    def test_growing_declarations(self):
+        files=sorted((v.ROOT/'lean/WordBases').glob('FoldGrowing*.lean'))
+        self.assertEqual(len(files),28)
+        ns='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.Dilute.Correction.Growth.'
+        names=[]
+        for file in files:
+            source=file.read_text('utf8')
+            self.assertIn('namespace '+ns[:-1],source)
+            names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
+        self.assertEqual((len(names),len(set(names))),(135,135))
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['cubic_segment','cubic_rate','cubic_location','growing_prefix','from_length',
+                     'guaranteed_iff','trillion_segment','trillion_only','uniform_scaled','count_at']:
+            self.assertIn(ns+name,names)
+        self.assertIn('public import WordBases.FoldGrowingTheorem',self.read('lean/WordBases.lean'))
+
+    def test_cubic_reader(self):
+        d=json.loads(self.read('evidence/cubic-browser.json'))
+        self.assertEqual((d['offline'],d['protocol'],d['requests'],d['errors']),(True,'file:',[],[]))
+        self.assertEqual([d[k] for k in ('links','lengths','intervals','probes','brackets','slider','rejected')],
+                         [12,24,22,4096,262,1001,32])
+        self.assertEqual((len(d['sizes']),d['layoutsPerSize']),(29,6))
+        self.assertEqual(d['bounds'],['310..310','310..311','311..311','311..1000000000001',
+                                      '312..1000000000001','312..312'])
+
+    def test_cubic_documentation(self):
+        log=self.read('evidence/cubic-switches.log')
+        for item in ['Inverse probes 4096','left witnesses 512','1140574 145078 435234',
+                     '310 290441731175 290600851176','29/1000000 310 311','All cubic-switch checks passed']:
+            self.assertIn(item,log)
+        self.assertTrue((v.ROOT/'output/pdf/cubic-switches.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/cubic-switches.md']:
+            for label in ['cubic-switches.pdf','cubic.html','cubic_switches.py','310']:
                 self.assertIn(label,self.read(f))
 
 

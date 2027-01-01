@@ -1,10 +1,20 @@
 # 二进制越位词的幺模基
 
-本目录收录 19 篇匿名审阅稿、14 个离线读本和一个可单独构建的 Lean 项目。若从 GitHub 获取，请下载并解压整个项目，再打开本目录中的 HTML。读本的计算可独立运行，文献和证据链接需要保留目录结构。
+本目录收录 20 篇匿名审阅稿、15 个离线读本和一个可单独构建的 Lean 项目。若从 GitHub 获取，请下载并解压整个项目，再打开本目录中的 HTML。读本的计算可独立运行，文献和证据链接需要保留目录结构。
 
 双击 [交互读本](index.html) 可以按权重构造词族、替换单行、查词族和验行列式，页面无需安装或联网。[61 页英文稿](output/pdf/word-bases.pdf) 给出定理、证明、计算依据和 AI 辅助范围。[English replication guide](notes/REPLICATION.md) 列出复现步骤。
 
 For a guided tour in English, see the [replication guide](notes/REPLICATION.md). The [first-arrival classification](output/pdf/first-arrivals.pdf) explains the model. For the growth question, start with [displaced reflection](output/pdf/displaced-reflection.pdf). The analytic upper bounds in [concentration](output/pdf/pascal-concentration.pdf) remain on paper. These drafts do not claim historical priority.
+
+## 长纸带能保证多少次逐级换位？
+
+[离线查询](cubic.html) · [中文说明](notes/cubic-switches.md) · [24 页英文匿名稿](output/pdf/cubic-switches.pdf) · [长度表](evidence/cubic-lengths.csv) · [权重区间](evidence/cubic-switches.csv)
+
+两条长为 $n$ 的纸带分别切成若干段，在每段挑一格写入段长，其余格写零。把两行逐格相加。每对有序排法按总段数 $h$ 给对应的向量贡献 $z^h$。当权重 $z$ 增加时，总分最高的向量会改变非零格数。
+
+**只要 $n-1\ge[32(K+2)]^3$，前 $K$ 次换位就一定逐级发生。** 从两格到 $K+2$ 格，每个格数都有一段权重能单独胜出。第 $r$ 次换位恰有 $r+1$ 和 $r+2$ 两种格数并列。权重再大，也不会退回到 $r+1$ 格或更少。这个长度是充分条件，没有证明最优。见[主定理](lean/WordBases/FoldGrowingTheorem.lean)、[整数立方根反查](lean/WordBases/FoldGrowingRoot.lean)和[定位误差](lean/WordBases/FoldGrowingUniform.lean)。
+
+例如 $n=10^{12}+1$ 时，至少保证 310 次。在 $z=0.0000290135$ 时，所有赢家都恰有 311 个非零格。[Lean 样例](lean/WordBases/FoldGrowingTrillion.lean)用两个相邻分界的有理界证明了这个结论。这个定理只确定格数，同一格数可能有多个最优向量。
 
 ## 哪些长度会提前换位？
 
@@ -358,7 +368,7 @@ $$
 
 四词等权的逻辑链在 [Census](lean/WordBases/Census.lean)、[Residue](lean/WordBases/Residue.lean)、[Transfer](lean/WordBases/Transfer.lean)、[Certificate](lean/WordBases/Certificate.lean) 中。内核检查所有任意长输入如何投到有限类，以及 16 类尚有自由零串的余数为什么无解。余下 21 类与名单匹配。有限枚举的执行结果保存在 [lean-census.log](evidence/lean-census.log)。整条证明没有通过引入自定义公理来消去这个计算前提。
 
-[六路重放日志](evidence/replay.log) 涵盖 770 个模块和 4,686 条具名定理，含原项目 835 条和 WordBases 的 3,851 条。审计文件逐项列出 3,095 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
+[六路重放日志](evidence/replay.log) 涵盖 798 个模块和 4,821 条具名定理，含原项目 835 条和 WordBases 的 3,986 条。审计文件逐项列出 3,230 组类型检查和公理报告。审计对全项目检查占位、公理及不安全声明。导出的公理仅有 `propext`、`Classical.choice`、`Quot.sound`。六个程序来自同一份 Lean 发行包，不能当作六份独立的人工审稿。另有 [fresh 重放](evidence/fresh.log)。
 
 ## 如何复算
 
@@ -407,6 +417,7 @@ python -B checks/transition_shift.py
 python -B checks/four_sites.py
 python -B checks/gap_switches.py
 python -B checks/early_frequency.py
+python -B checks/cubic_switches.py
 ```
 
 第一条读取保存的 209 条带符号记录，并重算 79 个非孤立类的多项式、560 次整除性提升和有理数间距证书。它还从原始排列定义重算 420 个矩阵元素，检验 146 个行列式。第二条检查反例输入、数据与页面一致性、排列计数和截断坐标。第三条检查前缀与六词构造，第四条独立生成并核对权重排列、标准解与替换组合。第五条从三词名单重新构造[每种权重下的示例](evidence/thresholds.csv)，检查无序去重、长度上限和两种行列式。第六条检查 [47 份证书和末段统计](evidence/directions.log)，第七条复算[插入计数和增长率](evidence/packing.log)。第八条核对高度 5 的两套筛选和全部 195 组六词解。第九条复现五至九词短段名单。第十和第十一条复查周期、首轮、末轮和 Lean 名单，高度 8 另核对全部 256 份原始输出。第十二条核对长度分布、首项误差和网页统计。第十三条复核首个零串问题的前缀分类和固定行搜索。第十四条检验两个短词的条件与每词至多两个零的三行结论，第十五条核对[八行以内的单零目录](evidence/single-counts.csv)。
@@ -417,7 +428,7 @@ python -B checks/early_frequency.py
 
 第二十五条重算[三重行证书与镜像构造](evidence/shift-certificate.log)。第二十六条重算[全部小型行列式](evidence/shift-raw.log)，加 `--quick` 可先看 $N+m\le9$ 的部分。第二十七条检查[同一宽度的构造](evidence/shift-threshold.log)。第二十八条核对[首次偏移的计数](evidence/shift-counts.log)和密度稿中的两种编码，默认逐条走访至宽度 16。另用 `python -B checks/shift_counts.py --native` 可编译 C++17 和 Rust 2021 两个程序，重新生成宽度 1 至 32 的全部分符号计数。
 
-第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十五条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)、[有限长度](evidence/finite-tilt.log)和[间距](evidence/spacing.log)。第三十六条把两张表逐行与 Lean 里的整数列表核对，再用单间距判据验证[区间与切换点](evidence/spacing-certificates.log)。第三十七条复核[端点截止值、奇数并列与反向区间](evidence/sparse-ends.log)。第三十八条验证[短纸带全区间表和换位界](evidence/support-switches.log)。第三十九条验证[提前量的数值区间、充分长度和边界贡献](evidence/transition-shift.log)。第四十条复核[四格得分、间距和前两次换位的误差界](evidence/four-sites.log)。第四十一条复核[间距切换、整数端点和区间计数](evidence/gap-switches.log)。第四十二条复核[提前换位频率、反查和分布](evidence/early-frequency.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。260 项回归见[测试记录](evidence/tests.log)。
+第二十九至三十一条依次复算[错位反射](evidence/golden.log)、[整数截止值与分带估计](evidence/sparse.log)和[局部集中与填充](evidence/concentration.log)。第三十二至三十五条复算[标记计数](evidence/marked.log)、[临界点不等式](evidence/marked-threshold.log)、[有限长度](evidence/finite-tilt.log)和[间距](evidence/spacing.log)。第三十六条把两张表逐行与 Lean 里的整数列表核对，再用单间距判据验证[区间与切换点](evidence/spacing-certificates.log)。第三十七条复核[端点截止值、奇数并列与反向区间](evidence/sparse-ends.log)。第三十八条验证[短纸带全区间表和换位界](evidence/support-switches.log)。第三十九条验证[提前量的数值区间、充分长度和边界贡献](evidence/transition-shift.log)。第四十条复核[四格得分、间距和前两次换位的误差界](evidence/four-sites.log)。第四十一条复核[间距切换、整数端点和区间计数](evidence/gap-switches.log)。第四十二条复核[提前换位频率、反查和分布](evidence/early-frequency.log)。第四十三条复核[三次方界、权重判据和稀疏向量得分](evidence/cubic-switches.log)。用 `python -B checks/marked.py --native` 可从 C++17 重新生成至长度 10 的完整计数。280 项回归见[测试记录](evidence/tests.log)。
 
 主读本的矩阵编辑器支持一至十二词，短段构造可按序号查看至二十词。完整浏览器测试逐个检查了 290,511 种可行权重排列和 5,928,784 组基础构造。用单行开关得到的 749,856 组已包含在内。前八阶的 21,488 组还通过了两种独立枚举的逐排列集合比对。两张以 `4 5 5` 结尾的六词表另增 12 组和 14 组。加入后，前八阶和前十二阶分别展示 21,514 组和 5,928,810 组。完整名单另逐组检验，其他权重下的构造数一般只是下界。短段构造与基础展示有重叠，另行检验，不能直接相加。 读本中短段的七种长度上限从一至九词逐号核查，其后至二十词抽检序号并核对每一档的总数。
 
@@ -477,6 +488,7 @@ python -B checks/verify.py --lean-log census-local.log --cpp --rust
 - [四格稿](notes/four-sites.tex)同样由 [compose_marked.py](notes/compose_marked.py) 排版。`node checks/test_quartet.cjs` 核对[四格读本](quartet.html)的 2,412 组输入和 768 次换位求解。见[页面检查](evidence/quartet-browser.json)。
 - [间距稿](notes/gap-switches.tex)沿用 [compose_marked.py](notes/compose_marked.py) 排版。`node checks/test_gaps.cjs` 核对[间距读本](gaps.html)中的 4,096 个长度、24 行端点和 474 个并列点区间。见[页面检查](evidence/gaps-browser.json)。
 - [频率稿](notes/early-frequency.tex)沿用 [compose_marked.py](notes/compose_marked.py) 排版。`node checks/test_frequency.cjs` 比对[频率读本](frequency.html)中的 4,096 个长度、1,024 个序号和 17 个阈值。见[页面检查](evidence/frequency-browser.json)。
+- [逐级换位稿](notes/cubic-switches.tex)沿用 [compose_marked.py](notes/compose_marked.py) 排版。`node checks/test_cubic.cjs` 检查[三次方界读本](cubic.html)中的 4,096 个长度、262 个权重区间和 1,001 个滑块位置。见[页面记录](evidence/cubic-browser.json)。
 - [非零格数稿](notes/support-switches.tex)使用 [compose_marked.py](notes/compose_marked.py) 排版。运行 `node checks/test_switches.cjs` 可离线检查[页面](checks/test_switches.cjs)，包括 8,400 个权重、2,501 个缩放长度和 62 组长度界。见[浏览器记录](evidence/switches-browser.json)。
 - [端点稿](notes/sparse-ends.tex)也用 [compose_marked.py](notes/compose_marked.py) 排版。运行 `node checks/test_ends.cjs` 可在断网模式[检查页面](checks/test_ends.cjs)，覆盖 1,377 个截止值、144 个反向区间、100 项并列和 13 种屏宽。见[离线记录](evidence/ends-browser.json)。
 

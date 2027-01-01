@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>长纸带的逐级换位 · 斑点铺砌</title>
+<style>
+:root{--bg:#f6f5ee;--ink:#143d3b;--muted:#496461;--paper:#fffefa;--main:#006a60;--rule:#c8d5cc;--rust:#a44123;--mint:#a9e4ce;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--main);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+h1,h2,h3,figure,p,dl,dd{margin:0}
+h1,h2,h3,.large{font-family:var(--serif);line-height:1.3}
+h1{font-size:clamp(30px,4.2vw,49px);letter-spacing:.01em;margin-bottom:10px}
+h2{font-size:clamp(22px,2.8vw,29px)}
+h3{font-size:19px}
+p{max-width:52em}
+.muted,small{color:var(--muted)}
+small,.small{font-size:14px}
+i{font-family:Georgia,serif}
+button,input{font:inherit;line-height:1.4;color:inherit}
+button,summary{cursor:pointer}
+button{min-height:39px;padding:7px 14px;background:var(--paper);border-radius:8px;border:1px solid var(--rule)}
+button:hover:not(:disabled){border-color:var(--main);background:#e2f3e8;color:var(--main)}
+button:disabled{cursor:default;opacity:.46}
+input[type=text]{display:block;width:100%;border:1px solid #a2bdb2;background:white;border-radius:8px;font:17px/1.45 Consolas,monospace;padding:10px 12px}
+input[aria-invalid=true]{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+input[type=range]{accent-color:var(--main);cursor:pointer}
+:focus-visible{outline:3px solid #ce6426;outline-offset:3px}
+[hidden]{display:none!important}
+.primary{background:var(--main);color:white;border-color:var(--main);font-weight:700}
+main,header,footer{max-width:1112px;padding-inline:34px;margin-inline:auto}
+header,.brand,nav,.flex,.lead,.topline,.jump,.legend,.examples,.query,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-block:22px 17px;justify-content:space-between}
+nav{gap:20px;font-size:14px}
+.brand,.eyebrow,.tag{font:700 12px/1.45 "Segoe UI",system-ui,sans-serif;letter-spacing:.13em}
+.brand svg{width:43px;height:30px}
+.lead{border-top:1px solid var(--rule);padding-block:32px 27px;justify-content:space-between;gap:20px 34px}
+.lead>div:first-child{flex:1 1 600px}
+.rule{border-left:3px solid #bc6131;padding:5px 0 5px 20px;flex:0 1 255px}
+.rule b{display:block;font:25px/1.6 Georgia,serif;margin-top:3px}
+.query{align-items:flex-end;gap:12px}
+.query label{flex:1 1 230px}
+label,.micro{font-size:14px;font-weight:600}
+label i{font-size:17px}
+label input{margin-top:4px}
+.query button{height:47px;flex:0 1 154px}
+.examples{font-size:14px;margin:12px 0 19px;gap:8px}
+.examples button{font-size:14px;min-height:34px;padding:5px 11px;background:transparent}
+.alert{color:var(--rust);font-size:15px;font-weight:600;min-height:0}
+.alert:not(:empty){padding:10px 0}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:17px}
+.result{background:#103f3d;color:white;padding:27px 30px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;border-radius:16px 16px 0 0}
+.result>div+div{border-left:1px solid #49726c;padding-left:27px}
+.result .tag{display:block;color:#b4d8cb;letter-spacing:.08em;font-size:14px}
+.result small{display:block;color:#cee1d9;font-size:14px;margin-top:6px}
+.large{font-size:clamp(36px,4.8vw,56px);display:block;color:var(--mint);letter-spacing:.005em;margin-top:5px}
+.large.near{color:#ffd09d}
+.result .value{display:block;font:28px/1.5 Georgia,var(--serif);margin-top:7px;color:white}
+.result .long{font-size:20px;font-family:Consolas,monospace}
+.topline{justify-content:space-between;gap:16px}
+.flow{padding:25px 30px 29px}
+.eyebrow{color:var(--rust);display:block;margin-bottom:9px}
+.jump{gap:6px}
+.jump button{padding-inline:12px}
+.jump input[type=text]{width:80px;text-align:center;height:40px}
+.caption{margin-top:12px;color:var(--muted);font-size:15px}
+.legend{gap:10px 24px;font-size:14px;margin-top:17px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.swatch{height:11px;width:19px;border-radius:3px;background:#91d4bb}
+.uncertain,.band{background:repeating-linear-gradient(-45deg,#f5d4a8 0,#f5d4a8 4px,#fce7ce 4px,#fce7ce 8px);border:1px solid #c27b36}
+.needle{display:inline-block;width:3px;height:14px;background:var(--rust)}
+figure{margin-top:14px}
+#bar{position:relative;margin:35px 9px 16px;border-radius:6px;height:54px;background:#e2e9e2;box-shadow:inset 0 0 0 1px #ccdbd0}
+#bar>div{position:absolute;height:100%;top:0}
+#bar .band{min-width:1px}
+#safe{background:#91d4bb;color:#073d33;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+#marker{width:3px;transform:translateX(-50%);background:var(--rust);height:calc(100% + 19px)!important;top:-11px!important;box-shadow:0 0 0 2px #fffefa}
+#marker:before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--rust);left:-5px;top:-6px;box-shadow:0 0 0 2px #fffefa}
+#slide{display:block;margin:0;width:100%;height:23px}
+.ends{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:13px;font-family:Consolas,monospace;line-height:1.4}
+.ends span{max-width:48%}
+.ends span+span{text-align:right}
+.actions{gap:9px;font-size:14px;margin:18px 0 16px}
+.note{padding:13px 16px;background:#edf5eb;border-radius:8px;color:#284d44}
+.note.attention{background:#fff1da;color:#744213}
+.boundaries{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.bound{padding:16px 19px;border:1px solid var(--rule);border-radius:10px}
+.bound p{color:var(--muted);margin-top:4px;font-size:14px}
+.bound .exact,.equation{font:17px/1.7 Georgia,"Microsoft YaHei",serif;color:var(--ink)}
+.bound button{margin-top:10px;font-size:14px}
+.pair{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair article,.catalog{padding:25px 28px}
+.pair p,.catalog p{margin:12px 0;color:var(--muted)}
+.pair .equation{font-size:20px;color:var(--ink);line-height:1.55}
+#need{font-size:24px;font-weight:700;color:var(--main);line-height:1.35;margin-top:9px}
+#need.long{font-size:17px}
+#goal{flex:1 1 100px}
+.catalog{margin-bottom:26px}
+details{border-top:1px solid var(--rule);margin-top:16px}
+summary{font-weight:700;padding:15px 0}
+.records{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.records button{padding:11px 12px;text-align:left;font-size:14px;line-height:1.6}
+.records b{display:block;color:var(--main);font-size:15px}
+footer{padding-bottom:45px}
+footer .flex{border-top:1px solid var(--rule);padding-top:18px;font-size:14px;gap:9px 21px}
+footer p{margin-top:14px}
+@media(max-width:850px){
+main,header,footer{padding-inline:22px}
+.result{grid-template-columns:1fr 1fr;gap:20px}
+.result>div:first-child{grid-column:1 / -1}
+.result>div:nth-child(2){border:0;padding-left:0}
+.rule{display:flex;align-items:baseline;gap:10px 18px;flex:1 1 100%;padding-block:0;flex-wrap:wrap}
+.rule b{font-size:22px;margin-top:0}
+.query button{flex-basis:112px}
+.pair{grid-template-columns:1fr}
+}
+@media(max-width:690px){
+main,header,footer{padding-inline:14px}
+header{gap:14px;padding-top:16px}
+nav{gap:16px}
+.lead{padding-block:23px;gap:16px}
+.query{display:grid;grid-template-columns:1fr}
+.query button{width:100%}
+.result,.flow,.pair article,.catalog{padding:20px 17px}
+.result{gap:13px;grid-template-columns:1fr}
+.result>div+div{padding-left:0;border:none;border-top:1px solid #49726c;padding-top:12px}
+.result .value{font-size:22px;margin-top:3px}
+.result .long{font-size:18px}
+.result small{margin-top:3px}
+.boundaries,.records{grid-template-columns:1fr}
+.legend{gap:8px 15px}
+.jump{gap:5px}
+.jump button{padding-inline:10px}
+.jump input[type=text]{width:67px}
+.actions{gap:7px}
+.actions button{padding-inline:10px}
+#bar{height:45px}
+#safe{font-size:13px}
+.caption{font-size:14px}
+.ends{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 46 30" aria-hidden="true"><g fill="#16645c"><rect x="0" y="2" width="18" height="11" rx="2"/><rect x="20" y="2" width="26" height="11" rx="2"/><rect x="0" y="17" width="29" height="11" rx="2"/><rect x="31" y="17" width="15" height="11" rx="2"/></g><g fill="#ffcb8d"><circle cx="6" cy="7.5" r="2.6"/><circle cx="34" cy="7.5" r="2.6"/><circle cx="16" cy="22.5" r="2.6"/><circle cx="40" cy="22.5" r="2.6"/></g></svg>WORD BASES &nbsp; / &nbsp; 斑点铺砌</div>
+ <nav><a href="notes/cubic-switches.md">中文说明</a><a href="output/pdf/cubic-switches.pdf">英文论文</a><a href="lean/WordBases/FoldGrowingTheorem.lean">Lean 证明</a></nav>
+</header>
+<main>
+ <section class="lead">
+  <div><h1>长纸带会逐格换位吗？</h1>
+   <p class="muted">权重增加时，最优向量从两格开始。纸带足够长，就能保证前几次每次多一个非零格。输入长度和权重，看看能确定多少。</p>
+  </div>
+  <div class="rule"><span class="micro">保证前 <i>K</i> 次的充分条件</span><b><i>n</i> − 1 ≥ [32(<i>K</i> + 2)]³</b></div>
+ </section>
+ <div class="query">
+  <label for="length">纸带长度 <i>n</i><input type="text" id="length" value="1000000000001" maxlength="225" autocomplete="off" spellcheck="false"></label>
+  <label for="weight">每段权重 <i>z</i><input type="text" id="weight" value="0.0000290135" maxlength="450" autocomplete="off" spellcheck="false"></label>
+  <button class="primary" id="apply">查看结果</button>
+ </div>
+ <div class="examples"><span class="muted">试一试</span><button id="closeCase">紧贴分界</button><button id="openCase">尚难判定</button><button id="centerCase">落在两界之间</button><button id="firstCase">首次保证</button><button id="shortCase">短纸带</button></div>
+ <p class="alert" id="error" role="alert"></p>
+ <section class="panel">
+  <div class="result" role="status" aria-live="polite">
+   <div><span class="tag">最优向量的非零格数</span><strong class="large" id="answer"></strong><small id="answerNote"></small></div>
+   <div><span class="tag">逐级换位保证</span><strong class="value" id="prefix"></strong><small id="minNote"></small></div>
+   <div><span class="tag">缩放权重　<i>X</i> = (<i>n</i> − 1)<i>z</i>²</span><strong class="value" id="scaled"></strong><small id="gross"></small></div>
+  </div>
+  <div class="flow">
+   <div id="viewer">
+    <div class="topline"><div><span class="eyebrow">01 &nbsp; / &nbsp; SWITCHES</span><h2 id="windowTitle">相邻换位点</h2></div>
+     <div class="jump"><button id="back" aria-label="上一次换位">←</button><label for="rank">第</label><input id="rank" type="text" maxlength="6" inputmode="numeric" value="310"><label for="rank">次</label><button id="forward" aria-label="下一次换位">→</button><button id="jump">定位</button></div>
+    </div>
+    <p class="alert" role="alert" id="rankError"></p>
+    <p class="caption" id="caption"></p>
+    <div class="legend"><span><b class="swatch uncertain"></b>分界所在区间</span><span><b class="swatch"></b>已确定格数</span><span><b class="needle"></b>当前权重</span></div>
+    <figure>
+     <div id="bar" aria-hidden="true"><div id="pre" class="band"></div><div id="safe"></div><div id="post" class="band"></div><div id="marker"></div></div>
+     <input id="slide" type="range" min="0" max="1000" step="1" aria-label="在图中调整权重">
+     <div class="ends"><span id="leftEnd"></span><span id="rightEnd"></span></div>
+    </figure>
+    <div class="actions"><button id="middle">取绿色区间中点</button><button id="toBand">试分界附近</button><button id="locate">回到当前权重</button></div>
+    <p class="note" id="explain"></p>
+    <div class="boundaries"><div class="bound" id="leftCard"></div><div class="bound" id="rightCard"></div></div>
+    <p id="cap" class="caption"></p>
+   </div>
+   <div id="empty" hidden><h2>当前长度还没达到第一个充分界</h2><p class="caption">长度 884,737 起，公式保证第一次换位。更短时，公式给出的次数为零。各长度仍可能发生换位或跳级。</p>
+    <p class="caption"><a href="switches.html">查看长度 2 到 8 的完整相图</a></p>
+    <div class="actions"><button id="goFirst">查看长度 884,737</button></div></div>
+  </div>
+ </section>
+ <section class="pair">
+  <article class="panel"><span class="eyebrow">02 &nbsp; / &nbsp; LENGTH</span><h2>反查需要多长</h2>
+   <p>选一个想保证的次数，比较充分长度和少一格时的结果。</p>
+   <div class="flex"><label for="goal">换位次数 <i>K</i></label><input type="text" id="goal" value="310" autocomplete="off" maxlength="70" spellcheck="false"><button id="inverse">计算</button></div>
+   <p class="alert" id="goalError" role="alert"></p>
+   <div id="need" role="status"></div>
+   <small id="needLabel"></small>
+   <div class="actions"><button id="oneLess">少一格</button><button id="atBound">恰好达到</button></div>
+   <small>这里只反查三次方界。较短纸带也可能满足要求。</small>
+  </article>
+  <article class="panel"><span class="eyebrow">03 &nbsp; / &nbsp; MODEL</span><h2>这里的换位指什么？</h2>
+   <p>将两条等长纸带各自切成若干段，每段在一格写入段长，其余格写零。逐格相加，得到一个向量。</p>
+   <p>总段数为 <i>h</i> 的每对有序排法给对应向量贡献 <i>z</i><sup>h</sup>。总贡献最高的向量获胜。第 <i>r</i> 次换位时，<i>r</i> + 1 格和 <i>r</i> + 2 格的赢家并列。</p>
+   <small>只统计非零格数的变化。若赢家换了位置而格数不变，可另看<a href="gaps.html">间距切换</a>。</small>
+  </article>
+ </section>
+ <section class="panel catalog">
+  <span class="eyebrow">04 &nbsp; / &nbsp; VERIFICATION</span><h2>从判据到复算</h2>
+  <details id="method"><summary>换位区间怎样计算？</summary>
+   <p>先取 <i>n</i> − 1 的整数立方根，除以 32 后向下取整，再减 2，负数按零处理。这给出能保证的换位次数。对其中第 <i>r</i> 次，记 <i>c</i> = 51(<i>r</i> + 2)，第一处分界的预测值为 γ₁ = 2 + 2√3，其余为 γᵣ = (<i>r</i> + 1)<sup>r + 1</sup> / <i>r</i><sup>r</sup>。</p>
+   <p>若 <i>X</i> + ½ ≤ γᵣ 或 <i>X</i> + <i>cz</i> &lt; γᵣ，当前权重在第 <i>r</i> 次换位之前。若 <i>X</i> − ½ ≥ γᵣ 或 <i>X</i> − <i>cz</i> &gt; γᵣ，则已过这次换位。最后一次换位之后，γᵣ + ½ ≤ <i>X</i> ≤ γᵣ + ¾ 也能确定恰有 <i>r</i> + 2 格。</p>
+   <p>橙色区间两端是按上述判据向外取到的十进制网格点。网格的小数位数等于长度的十进制位数加三。实际分界严格位于其间。移动滑块时，读本沿图示区间取 1,001 个网格样本。相邻样本间还有权重可手动输入。</p>
+   <p>长度接受 2 到 10^200 的整数，也可以写成 10^12+1。权重接受正整数、小数或分数，分子和分母各至多 220 位。反查次数最多为 10^64。次数保证适用于所有这些长度，权重定位最多使用前 4,096 次换位。计算只用整数，图上位置取近似值。</p>
+  </details>
+  <details id="switchRows"><summary>22 组换位区间　·　长度 10¹² + 1</summary>
+   <p>点选一组，在图中查看该次换位之前的确定区间。两端数字均为权重 <i>z</i>。</p><div class="records" id="switchList"></div>
+  </details>
+  <details id="lengthRows"><summary>24 个长度的保证次数</summary>
+   <p>点选长度，查看公式在这里给出的结论。大数可自动换行。</p><div class="records" id="lengthList"></div>
+  </details>
+ </section>
+</main>
+<footer>
+ <div class="flex"><a href="checks/cubic_switches.py">复算程序</a><a href="evidence/cubic-lengths.csv">长度表</a><a href="evidence/cubic-switches.csv">换位表</a><a href="lean/WordBases/FoldGrowingTests.lean">权重判据</a><a href="lean/WordBases/FoldGrowingTrillion.lean">万亿样例</a><a href="notes/REPLICATION.md">复现步骤</a><a href="index.html">项目读本</a></div>
+ <p class="muted small">离线读本 · 所有输入留在本页。配套论文为匿名审阅稿，尚未经过同行评审。</p>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const LIMIT=4096, MAX=10n**200n, EXAMPLE=10n**12n+1n;
+const size=k=>(32n*(k+2n))**3n+1n;
+function prefix(n){
+ let lo=0n,hi=1n;
+ while(size(hi)<=n){lo=hi;hi*=2n}
+ while(hi-lo>1n){const m=(hi+lo)/2n;if(size(m)<=n)lo=m;else hi=m}
+ return lo;
+}
+function natural(t,top,allowOne=false){
+ t=t.trim();const pow=/^10\^([0-9]{1,3})([+-]1)?$/.exec(t);
+ let n;
+ if(pow&&Number(pow[1])<=200)n=10n**BigInt(pow[1])+(pow[2]?BigInt(pow[2]):0n);
+ else if(/^[0-9]{1,201}$/.test(t))n=BigInt(t);
+ else throw Error('整数格式');
+ if(n<(allowOne?1n:2n)||n>top)throw Error('整数范围');
+ return n;
+}
+function positive(t){
+ t=t.trim();
+ let a,b,j=/^([0-9]{1,220})\/([0-9]{1,220})$/.exec(t);
+ if(j){a=BigInt(j[1]);b=BigInt(j[2])}
+ else {
+   j=/^([0-9]{1,220})(?:\.([0-9]{1,219}))?$/.exec(t);
+   if(!j||(j[1]+(j[2]||'')).replace(/^0+/,'').length>220)throw Error('权重格式');
+   a=BigInt(j[1]+(j[2]||''));b=10n**BigInt((j[2]||'').length);
+ }
+ if(a<=0n||b<=0n)throw Error('权重范围');
+ return [a,b];
+}
+const powers=new Map();
+function cmp(p,q,r){
+ if(r===1)return p<=2n*q?-1n:(p-2n*q)**2n-12n*q*q;
+ const k=BigInt(r);
+ if(!powers.has(r)){
+   if(powers.size>=100)powers.delete(powers.keys().next().value);
+   powers.set(r,[(k+1n)**(k+1n),k**k]);
+ }
+ const [num,den]=powers.get(r);
+ return p*den-q*num;
+}
+function side(n,r,a,b){
+ const x=(n-1n)*a*a,d=b*b,c=51n*BigInt(r+2)*a*b;
+ if(cmp(2n*x+d,2n*d,r)<=0n||cmp(x+c,d,r)<0n)return -1;
+ if(cmp(2n*x-d,2n*d,r)>=0n||cmp(x-c,d,r)>0n)return 1;
+ return 0;
+}
+function classify(n,a,b,k=prefix(n)){
+ const stop=Number(k>4096n?4096n:k);
+ function last(t){
+   let lo=0,hi=stop+1;
+   while(hi-lo>1){const m=(hi+lo)>>1;if(side(n,m,a,b)>=t)lo=m;else hi=m}
+   return lo;
+ }
+ const j=last(1),r=last(0);
+ let high=r<stop?BigInt(r+2):n;
+ const x=(n-1n)*a*a,d=b*b;
+ const edge=stop>0&&j===stop&&cmp(2n*x-d,2n*d,j)>=0n&&cmp(4n*x-3n*d,4n*d,j)<=0n;
+ if(edge)high=BigInt(j+2);
+ return {j,r,low:BigInt(j+2),high,x,d,edge,stop};
+}
+function bracket(n,r){
+ const base=10n**BigInt(String(n).length+3);
+ function search(t){
+   let lo=0n,hi=base;
+   while(hi-lo>1n){const m=(lo+hi)/2n;if(side(n,r,m,base)>=t)hi=m;else lo=m}
+   return hi;
+ }
+ return {lo:search(0)-1n,hi:search(1),base};
+}
+function decimal(n,d){
+ const p=String(d).length-1;
+ const s=String(n%d).padStart(p,'0').replace(/0+$/,'');
+ return String(n/d)+(s?'.'+s:'');
+}
+function fraction(n,d){
+ const q=10n**12n,f=n*q/d;
+ if(f===0n)return '小于 10⁻¹²';
+ return (f*d===n*q?'':'约 ')+decimal(f,q)
+}
+function group(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+let current, view, desired;
+function clear(id){$(id).removeAttribute('aria-invalid')}
+function reject(field,id,text){$(field).setAttribute('aria-invalid','true');put(id,text);$(field).focus()}
+function number(id,text){
+ put(id,text);
+ $(id).classList.toggle('long',text.length>18);
+}
+function updateSummary(){
+ const {k,c,n}=current,{j,r,low,high,x,d,edge,stop}=c;
+ const exact=low===high;
+ const label=exact?group(low)+' 格':high===n?'至少 '+group(low)+' 格':group(low)+' 或 '+group(high)+' 格';
+ number('answer',label);
+ $('answer').classList.toggle('near',!exact);
+ let note='所有最优向量都具有这个格数。';
+ if(!exact){
+   note=high===n?'目前只能给出非零格数的下界。':'两种格数尚未分清，不能断定并列。';
+ }else if(n===2n)note='两格纸带只有这一种最优格数。';
+ put('answerNote',note);
+ number('prefix',k===0n?'暂未达到':'前 '+group(k)+' 次');
+ put('minNote',k===0n?'不排除已有换位。':'从 2 格依次到 '+group(k+2n)+' 格。');
+ number('scaled',fraction(x,d));put('gross','按输入的精确权重判定。');
+ const info= edge?'已进入第 '+j+' 次换位后的确定区间。':
+   j<r?'第 '+(j+1)+' 次换位与当前权重很接近，现有界无法判断谁先谁后。':
+   !j?'当前权重在第一次换位之前。':
+   j===stop?'当前权重已经越过所检查的全部 '+j+' 次换位。':
+   '当前权重已越过第 '+j+' 次换位，还没有到第 '+(j+1)+' 次。';
+ put('explain',info);
+ $('explain').classList.toggle('attention',!exact);
+ $('viewer').hidden=stop===0;$('empty').hidden=stop!==0;
+ put('cap',k>BigInt(LIMIT)?'格数判定只检查前 4,096 次换位。次数保证按完整长度计算。':
+  '可定位第 1 至 '+group(stop)+' 次换位。图下两端和换位界都使用输入权重的单位。');
+}
+function card(id,r,p){
+ const box=$(id);box.replaceChildren();
+ const h=document.createElement('h3'),line=document.createElement('p'),sub=document.createElement('p');
+ const btn=document.createElement('button');
+ box.append(h,line,sub,btn);line.className='exact';
+ if(!p){
+  h.textContent='初始区间';line.textContent='从任意足够小的正权重开始';
+  sub.textContent='第一次换位之前，赢家恰有两格。';
+  btn.textContent='试较小权重';btn.onclick=()=>setGrid(view.first/2n);return;
+ }
+ h.textContent='第 '+r+' 次换位';
+ line.textContent=decimal(p.lo,p.base)+' < τ < '+decimal(p.hi,p.base);
+ sub.textContent='真正并列时，'+(r+1)+' 格和 '+(r+2)+' 格都能获胜。';
+ btn.textContent=id==='leftCard'?'试右端权重':'试左端权重';
+ btn.onclick=()=>setGrid(id==='leftCard'?p.hi:p.lo);
+}
+function focusAt(r){
+ const {n,c}=current;
+ if(!c.stop){view=null;return}
+ if(!Number.isInteger(r)||r<1||r>c.stop)throw Error('换位序号');
+ clear('rank');put('rankError','');
+ $('rank').value=String(r);$('back').disabled=r===1;$('forward').disabled=r===c.stop;
+ const left=r===1?null:bracket(n,r-1), right=bracket(n,r);
+ const pad=(right.lo-(left?left.hi:right.lo/2n))/4n;
+ const first=left?left.lo-pad:right.lo/2n;
+ const end=right.hi+pad, base=right.base, from=left?left.hi:first, to=right.lo;
+ if(!(0n<first&&first<=from&&from<to&&to<end))throw Error('区间次序');
+ view={n,r,left,right,base,first,end,from,to};
+ put('windowTitle',r===1?'第一次换位':('第 '+(r-1)+' 和第 '+r+' 次换位'));
+ put('leftEnd',decimal(first,base));put('rightEnd',decimal(end,base));
+ $('pre').hidden=!left;
+ function region(id,l,h){
+  const position=p=>Number((p-first)*1000000n/(end-first))/10000;
+  $(id).style.left=position(l)+'%';
+  $(id).style.width=(position(h)-position(l))+'%';
+ }
+ if(left)region('pre',left.lo,left.hi);
+ region('safe',from,to);region('post',right.lo,right.hi);
+ put('safe',(r+1)+' 格');
+ card('leftCard',r-1,left);card('rightCard',r,right);
+ marker();
+}
+function marker(){
+ const {a,b}=current;
+ if(!view)return;
+ const {base,first,end}=view;
+ const m=a*base-first*b,d=(end-first)*b;
+ const side=m<0n?'左':m>d?'右':'';
+ $('marker').hidden=!!side;
+ const pos=m<0n?0:m>d?1000000:Number(m*1000000n/d);
+ $('marker').style.left=(pos/10000)+'%';
+ $('slide').value=String(Math.round(pos/1000));
+ $('slide').setAttribute('aria-valuetext',side?'当前权重在图'+side+'侧':$('weight').value);
+ put('caption',(side?'当前权重在图外的'+side+'侧。':'')+
+   '横轴为权重 z，向右增大。拖动滑块可改变权重。橙色区间只圈出可能的换位位置。');
+}
+function locate(){
+ const c=current.c;
+ focusAt(Math.min(c.stop,c.j+1));
+ if(view&&$('marker').hidden)put('caption',$('caption').textContent+' 已显示最近的可查区间。')
+}
+function render(n,a,b,mode='auto'){
+ const k=prefix(n),c=classify(n,a,b,k);
+ current={n,a,b,k,c};
+ clear('length');clear('weight');put('error','');
+ updateSummary();
+ if(mode==='still'&&view&&view.n===n){$('rank').value=String(view.r);clear('rank');put('rankError','');marker()}
+ else if(typeof mode==='number')focusAt(mode);
+ else locate();
+}
+function read(){
+ clear('length');clear('weight');
+ let n,v;
+ try{n=natural($('length').value,MAX)}
+ catch{return reject('length','error','请输入 2 到 10^200 之间的整数，例如 10^12+1。下面保留上次结果。')}
+ try{v=positive($('weight').value)}
+ catch{return reject('weight','error','权重须为正整数、小数或分数，分子和分母各至多 220 位。下面保留上次结果。')}
+ render(n,...v);
+}
+function show(n,w,mode='auto'){
+ $('length').value=String(n);$('weight').value=w;
+ const v=positive(w);render(BigInt(n),...v,mode);
+}
+function setGrid(m){show(view.n,decimal(m,view.base),'still')}
+function setLength(n){
+ const k=prefix(n),r=Number(k>4096n?4096n:k);
+ if(!r){show(n,'0.001');return}
+ const p=bracket(n,r);
+ show(n,decimal(p.lo,p.base),r);
+}
+function goal(){
+ clear('goal');put('goalError','');
+ let k;
+ try{k=natural($('goal').value,10n**64n,true)}
+ catch{
+  $('atBound').disabled=$('oneLess').disabled=true;put('need','');put('needLabel','');
+  return reject('goal','goalError','换位次数须为 1 到 10^64 的整数。');
+ }
+ $('atBound').disabled=$('oneLess').disabled=false;
+ desired=size(k);
+ number('need',group(desired)+' 格');
+ put('needLabel','保证前 '+group(k)+' 次换位的充分长度。');
+}
+function topView(){$('length').scrollIntoView({block:'center'})}
+function jump(){
+ const stop=current.c.stop,q=$('rank').value.trim(),r=Number(q);
+ if(!/^[0-9]{1,6}$/.test(q)||r<1||r>stop)return reject('rank','rankError','请输入 1 至 '+stop+' 的整数序号。');
+ focusAt(r);
+}
+function button(id,cb){$(id).addEventListener('click',cb)}
+function onEnter(id,cb){$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)cb()})}
+button('apply',read);onEnter('length',read);onEnter('weight',read);
+button('back',()=>focusAt(view.r-1));button('forward',()=>focusAt(view.r+1));
+button('jump',jump);onEnter('rank',jump);button('locate',locate);
+button('middle',()=>setGrid((view.from+view.to)/2n));
+button('toBand',()=>setGrid((view.right.lo+view.right.hi)/2n));
+$('slide').oninput=()=>setGrid(view.first+(view.end-view.first)*BigInt($('slide').value)/1000n);
+button('closeCase',()=>show(EXAMPLE,'0.0000290135'));
+button('openCase',()=>show(EXAMPLE,'0.000029'));
+button('centerCase',()=>show(EXAMPLE,'0.00002903'));
+button('firstCase',()=>setLength(884737n));button('goFirst',()=>setLength(884737n));
+button('shortCase',()=>show(4n,'2/3'));
+button('inverse',goal);onEnter('goal',goal);
+$('goal').oninput=()=>{$('atBound').disabled=$('oneLess').disabled=true;put('need','');put('needLabel','')};
+button('atBound',()=>{setLength(desired);topView()});
+button('oneLess',()=>{setLength(desired-1n);topView()});
+const [lengths,intervals]=[[["2","1","0","","884737"],["3","1","0","","884737"],["8","1","0","","884737"],["884736","95","0","","884737"],["884737","96","1","884737","2097153"],["2097152","127","1","884737","2097153"],["2097153","128","2","2097153","4096001"],["4096001","160","3","4096001","7077889"],["10000000","215","4","7077889","11239425"],["100000000","464","12","89915393","110592001"],["1000000000","999","29","976191489","1073741825"],["10000000000","2154","65","9855401985","10303307777"],["100000000000","4641","143","99897344001","101978472449"],["995207675904","9983","309","985669009409","995207675905"],["995207675905","9984","310","995207675905","1004807684097"],["1000000000001","10000","310","995207675905","1004807684097"],["1004807684096","10015","310","995207675905","1004807684097"],["1004807684097","10016","311","1004807684097","1014469230593"],["1000000000000001","100000","3123","1000000000000001","1000960307232769"],["1000000000000000001","1000000","31248","1000000000000000001","1000096003072032769"],["1000000000000000000000001","100000000","3124998","1000000000000000000000001","1000000960000307200032769"],["1000000000000000000000000000000000001","1000000000000","31249999998","1000000000000000000000000000000000001","1000000000096000000003072000000032769"],["1000000000000000000000000000000000000000000000000000000000001","100000000000000000000","3124999999999999998","1000000000000000000000000000000000000000000000000000000000001","1000000000000000000960000000000000000307200000000000000032769"],["1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001","10000000000000000000000000000000000000000","312499999999999999999999999999999999998","1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001","1000000000000000000000000000000000000009600000000000000000000000000000000000030720000000000000000000000000000000000032769"]],[["1","23374652902","23376182903","10000000000000000","2","","","","",""],["2","25979742133","25981782134","10000000000000000","3","25979742133","10000000000000000","3","1.000001995890885","1.000004733273770"],["3","30790739383","30793289384","10000000000000000","4","30790739383","10000000000000000","7","1.000001948638640","1.000001948645438"],["4","34937032181","34940092182","10000000000000000","5","34937032181","10000000000000000","9","1.000002289837746","1.000002289852233"],["5","38637469692","38641039693","10000000000000000","6","9659367423","2500000000000000","15","1.000002588169599","1.000002588194695"],["8","48051649286","48056749287","10000000000000000","9","24025824643","5000000000000000","15","1.000003329781238","1.000003329855762"],["10","53411513998","53417633999","10000000000000000","11","26705756999","5000000000000000","15","1.000003744564065","1.000003744686236"],["16","66961658712","66970838713","10000000000000000","17","8370207339","1250000000000000","15","1.000004779009423","1.000004779345149"],["25","83246790650","83260560651","10000000000000000","26","1664935813","200000000000000","15","1.000006006645455","1.000006007500183"],["30","91043409298","91059729299","10000000000000000","31","45521704649","5000000000000000","15","1.000006590862637","1.000006592108729"],["31","92523894220","92540724221","10000000000000000","32","4626194711","500000000000000","15","1.000006701614290","1.000006702947487"],["32","93981050193","93998390194","10000000000000000","33","93981050193","10000000000000000","15","1.000006810570284","1.000006811993530"],["50","117149443639","117175963640","10000000000000000","51","117149443639","10000000000000000","15","1.000008537840644","1.000008541388200"],["64","132394432643","132428092644","10000000000000000","65","132394432643","10000000000000000","15","1.000009670960682","1.000009676819991"],["100","165257444567","165309464568","10000000000000000","101","165257444567","10000000000000000","15","1.000012109479511","1.000012123933394"],["125","184668312744","184733082745","10000000000000000","126","23083539093","1250000000000000","15","1.000013549023669","1.000013571691392"],["160","208832705820","208915325821","10000000000000000","161","10441635291","500000000000000","15","1.000015341777789","1.000015379037181"],["200","233404046421","233507066422","10000000000000000","201","233404046421","10000000000000000","15","1.000017166687753","1.000017225041270"],["256","263987024928","264118604929","10000000000000000","257","8249594529","312500000000000","15","1.000019442599446","1.000019538402442"],["300","285727708618","285881728619","10000000000000000","301","142863854309","5000000000000000","15","1.000021064639408","1.000021196347864"],["309","289973780287","290132390288","10000000000000000","310","289973780287","10000000000000000","15","1.000021381913636","1.000021521669022"],["310","290441731175","290600851176","10000000000000000","311","11617669247","400000000000000","15","1.000021416890401","1.000021557554621"]]];
+function record(box,title,detail,run){
+ const item=document.createElement('button'),head=document.createElement('b');
+ head.textContent=title;item.append(head,document.createTextNode(detail));item.onclick=()=>{run();topView()};
+ $(box).appendChild(item);
+}
+for(const [n,,k] of lengths){
+ const label=n.length>24&&/^10+1$/.test(n)?'10^'+(n.length-1)+' + 1':group(n);
+ record('lengthList','长度 '+label,'保证 '+group(k)+' 次',()=>setLength(BigInt(n)));
+}
+for(const [r,l,h,b] of intervals){
+ const left=decimal(BigInt(l),BigInt(b)),right=decimal(BigInt(h),BigInt(b));
+ record('switchList','第 '+r+' 次换位',left+' < τ < '+right,()=>show(EXAMPLE,left,Number(r)));
+}
+goal();read();
+</script>
+</body>
+</html>

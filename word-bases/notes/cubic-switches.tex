@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=32mm,outer=32mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A cubic length bound for support transitions in sums of spotted tilings},pdfauthor={},
+  pdfsubject={A uniform bound on successive support sizes for two weighted rows}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.61}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{11pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fref}[1]{\texttt{#1}}
+\newcommand{\leantag}[1]{\par{\small\raggedright\color{mute}Lean\quad\texttt{#1}}\par}
+\newcommand{\eps}{\varepsilon}
+\definecolor{cloud}{RGB}{232,242,239}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-20pt\relax}{\small\color{ink}\raggedright #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\icbrt}{\operatorname{icbrt}}
+\newcommand{\nn}{N}
+\newcommand{\Ml}{M_n}
+\newcommand{\ta}{\tau_{n,r}}
+\newcommand{\bt}{\widetilde F}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{5pt}
+{\LARGE\bfseries\color{ink}A cubic length bound for support\\[3pt]transitions in sums of spotted tilings\par}
+
+\head{Abstract.} Mark one site in each tile of a tiled row and write the tile length there. Add two such rows. Give each ordered pair weight $z$ per tile and sum over all pairs with a prescribed output. How does the number of occupied sites of a maximizing output change as $z$ grows?
+
+Short rows can skip support sizes. We prove that whenever
+\[
+                   n-1\ \ge\ [32(K+2)]^3 ,
+\]
+the first $K$ changes of support size each add exactly one site. Each transition is unique on the entire positive axis. The estimates locate all $K$ weights simultaneously, with absolute errors less than $51(r+2)/(n-1)$ at transition $r$.
+
+The proof retains a restriction on both row endpoints through every one-row move. This gives a relative estimate even when the leading score grows exponentially in the rank. An allowance proportional to the remaining scaled length pays for pairs of such moves.
+
+\boxnote{At $n=10^{12}+1$ the bound gives 310 successive transitions. At $z=0.0000290135$ every maximizing vector has exactly 311 occupied sites. Both statements are formal theorems.}
+
+\tagline{Lean 4 \quad / \quad weighted multiplicity \quad / \quad uniform estimates}
+\pp
+\sect{01 \quad MODEL}{The two rows}
+
+Number $n\ge2$ sites from $0$ to $n-1$. Partition each row into nonempty consecutive tiles and choose a spot in each tile, as in Hopkins [1]. Write the tile length there and zero elsewhere. For a sum vector $v$, let
+\[
+ F(v,z)=\sum_{P+Q=v}z^{h(P)+h(Q)},\qquad
+ M_n(z)=\max_v F(v,z),\qquad z>0 .
+\]
+Here $P,Q$ are ordered spotted tilings, $h$ counts tiles, and addition uses the two written rows. A winner attains $M_n(z)$. Write $s(v)$ for the size of its positive support and call $s(v)-1$ its rank.
+
+\head{Endpoints.} Put $N=n-1$ and $X=Nz^2$. The vector with value $n$ at both ends and zeros elsewhere scores $2z^2+Nz^4$. The two single tiles may be interchanged. For two tiles in each row, the lengths of the first tiles can be any positive pair adding to $n$.
+
+This is the largest score on at most two sites. One occupied site scores at most $z^2$. For two sites with digits $a,2n-a$, there are at most $N$ two-cut pairs. For $a=n$ no three-tile pair is possible. Otherwise there are at most two three-tile pairs, no two-tile pair and at most $N-1$ two-cut pairs. The last case loses by at least
+\[
+                   z^2\big((z-1)^2+1\big).
+\]
+Thus every winner has positive rank. A rank may have several winners.
+\pp
+\sect{02 \quad MAIN THEOREM}{A growing sequence of switches}
+
+Define the limiting junctions and the sufficient length by
+\[
+ \gamma_1=2+2\sqrt3,\quad
+ \gamma_r=\frac{(r+1)^{r+1}}{r^r}\ \ (r\ge2),\quad
+ L(K)=[32(K+2)]^3+1 .
+\]
+
+\head{Theorem 1.} Suppose $K\ge1$ and $n\ge L(K)$. There are weights
+\[
+              0=\tau_{n,0}<\tau_{n,1}<\cdots<\tau_{n,K}
+\]
+with the following properties for every $1\le r\le K$.
+
+\head{Before and at the switch.} On $\tau_{n,r-1}<z<\ta$ all winners have rank $r$. At $\ta$ the winning ranks are precisely $r$ and $r+1$, and both occur. At every $0<z<\ta$ all winning ranks are at most $r$.
+
+\head{After the switch.} At every $z>\ta$ all winning ranks are at least $r+1$. In particular no other positive weight gives a tie of these two ranks. On the entire scaled interval
+\[
+                    \gamma_r+\tfrac12\le Nz^2\le\gamma_r+\tfrac34
+\]
+all winners have rank $r+1$, including when $r=K$.
+
+\head{Location.} Writing $X_r=N\ta^2$ and $s_r=\sqrt{\gamma_r/N}$, we have
+\[
+ |X_r-\gamma_r|\le 51(r+2)\ta<\tfrac12,\qquad
+ N|\ta-s_r|<51(r+2).
+\]
+\leantag{FoldGrowingTheorem.growing\_prefix \quad (file and short name)}
+\pp
+\sect{03 \quad CONSEQUENCES}{What the bounds measure}
+
+The earlier existence theorem [2] takes $K$ fixed before choosing a sufficiently long row. Theorem 1 allows a prefix growing like a cube root. For any given $n\ge2$ its length certificate is
+\[
+ K_0(n)=\max\{0,\lfloor\sqrt[3]{n-1}/32\rfloor-2\}.
+\]
+This is the exact inverse of the stated sufficient condition. It can underestimate how long the consecutive sequence actually is.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Length $n$ & $K_0(n)$ & $L(K_0(n)+1)$\\
+\midrule
+$884\,736$ & 0 & $884\,737$\\
+$2\,097\,153$ & 2 & $4\,096\,001$\\
+$995\,207\,675\,904$ & 309 & $995\,207\,675\,905$\\
+$10^{12}+1$ & 310 & $1\,004\,807\,684\,097$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We will also show that
+\[
+              N|X_r-\gamma_r|^2 < 7803(r+2)^3.
+\]
+In particular the scaled error vanishes uniformly along any sequence with $K^3=o(N)$. Even at the edge of the cubic guarantee, consecutive scaled switch points are separated by more than one from the second switch onwards.
+
+A change of the maximizing vector at fixed support size does not contribute to $K_0$. Nothing here requires that the occupied sites of successive winners be nested.
+\pp
+\sect{04 \quad COMPARISON}{The limiting powers}
+
+For $x\ge0$ put $T_0(x)=1$, $T_r(x)=(x/r)^r$ for $r\ge1$. The competing branches are
+\[
+ B_1(x)=2+x,\qquad B_r(x)=T_r(x)\quad(r\ge2),\qquad
+ A(x)=\max_{r\ge1}B_r(x).
+\]
+The maximum exists since $T_r(x)\le1$ for $r\ge x$ and $r\ge1$. For $x>0$ the sign of $B_{r+1}(x)-B_r(x)$ is the sign of $x-\gamma_r$. Indeed the first difference is $(x+\gamma_1-4)(x-\gamma_1)/4$, and later $B_{r+1}/B_r=x/\gamma_r$.
+
+\head{Junction estimates.} Let $b_r=1+1/r$. The tangent inequality
+\[
+              ((r+1)v-ru)u^r\le v^{r+1}
+                \qquad(u>0,\ v\ge0)
+\]
+applied to $u=b_r,v=b_{r+1}$ shows that $b_r^r$ increases weakly from 2. Use the same inequality with index $r+1$ and $u=1/b_r,v=1/b_{r+1}$ to see that $b_r^{r+1}$ decreases weakly. At $r=5$ it is less than 3. Direct inspection of $1\le r<5$ gives $b_r^r\le3$ there too.
+
+Since $\gamma_r=(r+1)b_r^r$ for $r\ge2$, we have
+\[
+ 2(r+1)\le\gamma_r\le3(r+1),\qquad
+ \gamma_{r+1}-\gamma_r\ge2\quad(r\ge2).
+\]
+Also $5<\gamma_1<11/2$ and $\gamma_2=27/4$. In particular every gap exceeds $5/4$.
+\pp
+\sect{05 \quad ESTIMATE}{A product bound with room to spare}
+
+The homogeneous comparison function
+\[
+                         H(x)=\max_{m\ge0}T_m(x)
+\]
+satisfies $1\le H(x)\le A(x)$ and is nondecreasing. For $x,y\ge0$,
+\[
+ yT_m(x)\le T_{m+1}(x+y),\qquad yH(x)\le H(x+y).
+\]
+For $m>0$ the first inequality is the arithmetic--geometric mean inequality on $m$ copies of $x/m$ and one of $y$. For $m=0$ use $y\le x+y$. Taking the maximum proves the second.
+
+We need an extra unit for each pair of single moves. Multiplying the second inequality by $x$ and using $yH(x)\le yH(x+y)$ gives
+\[
+ y(x+1)H(x)+H(x+y)\le (x+y+1)H(x+y).                 \tag{1}
+\]
+This accounts for the use of a linear function of distance below.
+
+\head{Window.} Through the estimate on page 15 assume
+\[
+ z>0,\qquad 128z\le1,\qquad 32(X+1)z\le1,\qquad X=Nz^2. \tag{2}
+\]
+Our aim is a relative estimate on this entire window,
+\[
+             1\le\frac{M_n(z)}{z^2 A(X)}\le1+17z.
+\]
+The growth of $H$ with $X$ is allowed on both sides of our internal estimates. No constant exponential in the target rank enters the length condition.
+\pp
+\sect{06 \quad TRANSFER}{States at a cut}
+
+Read a prescribed sum vector from left to right. At position $i$ the state $p=(p_1,p_2)$ records the total length already written in each row. For a positive digit $w$ the next state $q$ has coordinate sum $p_1+p_2+w$. A row may write precisely when its old length is at most $i$ and its new length exceeds $i$. A row which writes nothing keeps its coordinate. A zero digit preserves both.
+
+This rule encodes the tiles exactly. A write changing $a$ to $a'$ places the tile on $[a,a')$ with spot at $i$. Start at $(0,0)$ and end at $(n,n)$. The increasing scan order forces the tile order in each row.
+
+Fix $1\le\alpha\le2$. Give a double move weight $z^2$ and a single move weight $\alpha z$. Thus a whole vector with $s$ positive sites scores
+\[
+           F_\alpha(v)=\alpha^{2s}F(v,z/\alpha).
+\]
+The two choices $\alpha=1,2$ will supply an upper bound and a comparison at half the weight.
+
+\head{A restriction that survives.} On a diagonal $p_1+p_2=S$ retain only states with both coordinates greater than an old cut $j<i$. A double move puts both coordinates above $i$. A single move keeps both above $j$. For fixed $q$ at most two single predecessors are possible, one per changed coordinate. The same bound holds for single successors of a fixed $p$.
+
+\leantag{FoldGrowingRestriction.keep\_cut, kept\_sum}
+\pp
+\sect{07 \quad LOCAL GEOMETRY}{Counting single-row moves}
+
+A state is ready at $i$ if both coordinates are at most $i$. Of the states past $j$, let $c$ be the number ready at $i$ on the prescribed diagonal. They have both coordinates in $(j,i]$. Put
+\[
+      d=i-j,\qquad \ell=d-c,\qquad
+      \lambda=cz^2,\quad \delta=\ell z^2,\quad y=dz^2 .
+\]
+In particular $\lambda+\delta=y$. Primes denote the link from $i$ to the next positive site $k$.
+
+\head{Lemma 2.} Suppose $c,c'>0$. At most $4(\ell+\ell')$ single moves at $i$ start past $j$ and end ready at $k$.
+
+\head{Proof.} On the first diagonal, at most $d$ states have their first coordinate in $(j,i]$, and at most $d$ have their second there. The intersection has size $c$. At most $2\ell$ states have just one coordinate there. Because $c>0$, the diagonal sum is at most $2i$. A state past $j$ which is not ready at $i$ must therefore belong to these exceptions.
+
+On the second diagonal, $c'>0$ makes the sum greater than $2i$. A state ready at $k$ but not past $i$ is one of at most $2\ell'$ exceptions by the same count. A single move from a ready state leaves one coordinate at most $i$. Every move in question thus meets an exception, and each exception accounts for at most two moves. \proofend
+
+\leantag{FoldShiftedLinks.exceptions, FoldShiftedEdges.edge\_cost}
+\pp
+\sect{08 \quad RECURSION}{Two steps at a time}
+
+For a fixed suffix, sum its continuation scores over states on a fixed diagonal past the cut $j$. Call this sum $U$. If no positive sites remain, $U\le1$ since only $(n,n)$ can finish. Zero digits may be skipped throughout. Write $i$ for the first positive site, $k$ for the next if present, and set
+\[
+        x=(N-i)z^2,\qquad Y=(N-j)z^2=x+y .
+\]
+Use $U'$ for the suffix after $i$ with cut $i$, and $U''$ for the suffix after $k$ with cut $k$. A subscript $j$ keeps the original cut instead. Each suffix has the uniquely prescribed diagonal sum.
+
+Every ready state can use every allowed double successor, with the given sum. The single predecessors are bounded by two per state. Hence
+\[
+                   U\le\lambda U'+4z U'_j .                 \tag{3}
+\]
+If $k$ exists and both links are nonempty, Lemma 2 gives the finer estimate
+\[
+ U\le\lambda U'+8z(\delta+\delta')U''+16z^2 U''_j .           \tag{4}
+\]
+Indeed a single move followed by a double contributes at most
+$4(\ell+\ell')\alpha z^3 U''$. Two successive single moves leave both coordinates past $j$ and have at most four predecessors per final state. Their contribution is at most $4\alpha^2 z^2 U''_j$.
+
+\boxnote{Keeping the original cut in (3) and (4) is essential. It preserves $Y$ as the available distance for the error term.}
+\pp
+\sect{09 \quad UNIFORM BOUND}{An induction with a reserve}
+
+Use the allowance and target
+\[
+ E(x)=4z+32z^2(x+1),\qquad
+ P_m(x)=\max\{T_m(x),H(x)/2\}+E(x)H(x).
+\]
+For $0\le x\le X$, (2) gives $4z\le E(x)\le5z$ and $P_m(x)\le(9/8)H(x)$. By (1) and the product bounds on page 6,
+\[
+              yP_m(x)+32z^2H(x+y)\le P_{m+1}(x+y).           \tag{5}
+\]
+The maximum of the two leading terms propagates because each term separately has the product bound.
+
+\head{Lemma 3.} For $m$ positive sites, $U\le P_m(Y)$. If at least one positive site remains, then in fact
+\[
+                         U+\tfrac14\delta U'\le P_m(Y).      \tag{6}
+\]
+The reserve in (6) allows a lost position at the next link to compensate a single move at the current link.
+
+\head{Initial cases.} For no sites, $T_0=1$ suffices. For one site, use $U',U'_j\le1$ in (3). Thus
+\[
+ U+\tfrac14\delta U'\le\lambda+\tfrac14\delta+4z
+                 \le y+4z\le T_1(Y)+E(Y)H(Y).
+\]
+We now prove the induction step, writing $m+1$ for the total number of sites and assuming $m\ge1$. The estimates at smaller ranks hold for all earlier cuts and all diagonals.
+\pp
+\sect{10 \quad UNIFORM BOUND}{When both links matter}
+
+Assume first that
+\[
+                  (\lambda+\delta/4)U'\le\tfrac38 H(Y).
+\]
+The induction hypothesis gives $U'_j\le2H(Y)$. By (3) the left side of (6) is at most $(3/8+8z)H(Y)\le H(Y)/2$, which suffices. This case includes many words with digits far from optimal.
+
+In the remaining case,
+\[
+ \tfrac38H(Y)<(\lambda+\delta/4)U'\le yU',
+ \qquad U'\le\tfrac98 H(x).                                   \tag{7}
+\]
+Four consequences justify using the more precise recursion.
+
+\head{First link.} If $\lambda=0$ then the middle expression in (7) is bounded by $9yH(x)/32\le9H(Y)/32$, a contradiction.
+
+\head{Width.} If $y<1/4$, then $yU'<9H(x)/32\le9H(Y)/32$, again impossible. Hence $y\ge1/4$.
+
+\head{Remaining score.} The inequality $yH(x)\le H(Y)$ yields $U'>3H(x)/8$ after division by $y$ in (7).
+
+\head{Second link.} If $\lambda'=0$, apply (3) at the next site keeping cut $i$. Its continuation is bounded by $2H(x)$ by induction. This would give $U'\le8zH(x)$, less than $3H(x)/8$.
+
+Both link counts are therefore positive. These lower bounds use only the size of the adjusted term, so no trial assumption about the digits is needed.
+\pp
+\sect{11 \quad UNIFORM BOUND}{Absorbing the error}
+
+Now $U''\le2H(x)$, since the available distance after the next cut is no larger than $x$. Also $U''_j\le2H(Y)$. By the bounds on page 11,
+\[
+                   8z U''\le\tfrac34 U',\qquad
+                   8z\le y/4 .
+\]
+The first follows from $16z\le1/8$ and $U'>3H(x)/8$. The second uses $y\ge1/4$. Apply (4) and split its middle term according to the two debts. This gives
+\begin{align*}
+ U+\tfrac14\delta U'
+ &\le (\lambda+\tfrac14\delta)U'
+       +8z\delta U''+8z\delta' U''+32z^2H(Y)\\
+ &\le y\big(U'+\tfrac14\delta' U''\big)+32z^2H(Y)\\
+ &\le yP_m(x)+32z^2H(Y)\\
+ &\le P_{m+1}(Y).
+\end{align*}
+Use (6) at the next site and then (5) to conclude Lemma~3. \proofend
+
+\head{Why the estimate stays uniform.} An isolated single move spends lost positions from one of the two adjacent links. A pair of consecutive single moves spends $32z^2H(Y)$ from (5). The endpoint allowance $4z$ entered only at the base case. Charging that much at every step would introduce an extra factor of the number of sites.
+
+\leantag{FoldGrowingReserve, FoldGrowingTail, FoldGrowingInduction}
+\pp
+\sect{12 \quad BOUNDARY}{The initial state}
+
+A continuation from a single state starts without the sum over a cut. With one positive digit its score is at most $z^2+2\alpha z$. With two or more we claim an upper bound
+\[
+              R_\alpha z^2 H(X),\qquad R_\alpha=2+4\alpha^2 .
+\]
+Indeed, the first double contributes at most $(9/8)z^2H(X)$ by Lemma 3. With two sites the single moves contribute at most
+$2\alpha z(z^2+2\alpha z)$. Since $H(X)\ge1$ and $2\alpha z\le1/32$, this proves the claim. For more sites use the claim inductively after a single move. The additional coefficient is at most $2\alpha z R_\alpha\le18/32$, and $R_\alpha\ge6$.
+
+Now suppose $v$ has $r+1$ sites with $r\ge2$. After the initial double at $i$, the remaining sum uses cut $i$ at distance at most $X$. Apply Lemma 3 there and the single-state bound after the initial single moves. We obtain
+\[
+ \frac{F_\alpha(v)}{z^2}
+ \le\max\{T_r(X),A(X)/2\}+(5+2\alpha R_\alpha)z A(X).         \tag{8}
+\]
+Here we used monotonicity of the powers and of $H$, together with $H(X)\le A(X)$. The factor in parentheses is 17 for $\alpha=1$ and 77 for $\alpha=2$. Neither depends on the rank.
+
+\leantag{FoldGrowingRow, FoldGrowingStart, FoldGrowingMass}
+\pp
+\sect{13 \quad LOWER BOUND}{Attaining the envelope}
+
+The branch $2+X$ is attained after normalization by $z^2$. If another branch realizes $A(X)$ at rank $r\ge2$, then $r<X$ since $T_r(X)\le1$ otherwise. Condition (2) implies $(r+1)z\le1$ and $N\ge r^2$.
+
+Take $q=\lfloor N/r\rfloor+1$ and $d=N-(r-1)q$. Then $d\ge1$ and $q\le d+r$. At the sites $0,d,d+q,\ldots,N$ put
+\[
+             d,\quad d+q+1,\quad
+             \underbrace{2q,\ldots,2q}_{r-2},\quad q+1 .
+\]
+The first mark can use either row alone or both rows, for weight $2z+(d-1)z^2$. All resulting states are ready at $d$. Require doubles thereafter. After a double at $i<N$ from the second site onwards, the prescribed sum is $2i+q+1$. Exactly $q$ pairs are past $i$ and ready at $i+q$. At $N$ the final double ends at $(n,n)$.
+
+Thus the normalized score is at least
+\[
+ \big(2z+(d-1)z^2\big)(qz^2)^{r-1}
+ \ \ge\ (qz^2+z)(qz^2)^{r-1}\ \ge\ T_r(X)+z.
+\]
+The first inequality uses $(q-d+1)z\le1$ and the second uses $qz^2\ge X/r\ge1$. This proves the lower estimate. Equation (8) and the endpoint bound complete the relative estimate on page 6.
+
+\leantag{FoldGrowingLower, FoldGrowingEnvelope.relative\_envelope}
+\pp
+\sect{14 \quad MONOTONICITY}{Why support cannot decrease}
+
+Suppose $v$ is a winner at a weight $z$ satisfying (2). If $s=s(v)\ge3$, then by (8) at $\alpha=2$ and the lower bound,
+\[
+            2^{2s} F(v,z/2)\le(1+77z)z^2 A(X)<2F(v,z).         \tag{9}
+\]
+This estimate has a consequence for \emph{every} larger weight $w$. Put $a=z/w\in(0,1)$. Each power $z^h$ in $F(v,z)$ has $h\le2s$. With $d=2s-h$ use the elementary inequality
+\[
+       2-a\le a^d+(1-a)2^d ,
+\]
+which follows by adding $a^d\ge1-d(1-a)$ and $(1-a)2^d\ge(1-a)(1+d)$. Multiply by $z^h$ and sum. By (9),
+\[
+ (2-a)F(v,z)\le a^{2s}F(v,w)+(1-a)2^{2s}F(v,z/2),
+ \qquad aF(v,z)<a^{2s}F(v,w).
+\]
+For an output $u$ with fewer sites, the degree is at most $2s-2$. Hence $a^{2s-1}F(u,w)\le F(u,z)\le F(v,z)$, proving $F(u,w)<F(v,w)$. If $s=2$ the endpoint argument already excludes all smaller supports.
+
+The conclusion compares any two winners at strictly increasing weights. It applies whenever the lower weight satisfies (2). For fixed $n$, every smaller positive weight also satisfies (2).
+
+\leantag{FoldGrowingWinners.Light.half\_defect, FoldGrowingSwitch}
+\pp
+\sect{15 \quad LOCALIZATION}{Comparing ranks}
+
+For a winning rank $k$, (8) and the lower bound show that
+\[
+                         B_k(X)\ge(1-17z) A(X).              \tag{10}
+\]
+Indeed $1-17z>1/2$, so the term $A(X)/2$ cannot account for a winning score. For rank one use the exact endpoint score.
+
+Fix $r\ge1$. Suppose $C\ge8$ and $X,\gamma_r\le C$. Then there is a common positive factor $D$ with
+\[
+ B_{r+1}(X)-B_r(X)=D(X-\gamma_r),\qquad
+               B_r(X),B_{r+1}(X)\le CD.
+\]
+For $r\ge2$ take $D=X^r/(r+1)^{r+1}$. The two branches equal $\gamma_rD$ and $XD$. For $r=1$ take $D=(X+\gamma_1-4)/4$. Then $B_2(X)\le XD$ and $B_1(X)\le8D$, using $\gamma_1>5$.
+
+When $k\le r$ and $X>\gamma_r$, the earlier branches increase up to rank $r+1$. Hence
+\[
+ D(X-\gamma_r)\le B_{r+1}(X)-B_k(X)
+                    \le17z B_{r+1}(X)\le17zCD .
+\]
+When $k>r$ and $X<\gamma_r$, the later branches decrease, so the reversed difference is bounded in the same way using $B_r(X)$. Thus
+\[
+ k\le r\ \Longrightarrow\ X-\gamma_r\le17zC,\qquad
+ k>r\ \Longrightarrow\ \gamma_r-X\le17zC.                    \tag{11}
+\]
+\pp
+\sect{16 \quad EXISTENCE}{Finding a switch}
+
+Suppose $C\ge8$, $\gamma_{r+1}\le C$, $\gamma_r+3/2\le C$ and $N\ge1156C^3$. Whenever $X+1\le C$,
+\[
+                         34zC<1.
+\]
+Indeed $(34zC)^2\le Nz^2/C<1$. It follows that (2) holds and $17zC<1/2$.
+
+Use the two weights $z_\pm=\sqrt{(\gamma_r\pm1/2)/N}$. At $z_-$ all winners have rank $r$. By (11) at $r$, any higher rank would require $1/2\le17z_-C$. For $r>1$, (11) at $r-1$ and the gap on page 5 exclude lower ranks. At $z_+$ the same argument at $r,r+1$ isolates rank $r+1$.
+
+Monotonicity confines every intermediate winner to these two ranks. The best scores at those ranks are continuous, being maxima of finite nonempty families of polynomials. Their difference changes sign, so there is a point $\ta$ strictly between the samples where both ranks win.
+
+Apply page 15 first to the rank-$r$ winner at $\ta$ compared with a smaller weight, then to the rank-$(r+1)$ winner compared with any larger weight. This gives the two global restrictions of Theorem 1 and proves uniqueness. At the tie both implications of (11) hold, so
+\[
+                     |N\ta^2-\gamma_r|\le17\ta C<1/2.
+\]
+\leantag{FoldGrowingBracket, FoldGrowingLength.single\_switch}
+\pp
+\sect{17 \quad UNIFORMITY}{The cubic condition}
+
+Assume $n\ge L(K)$. For each $1\le r\le K$ take $C=3(r+2)$. The estimates on page 5 give $\gamma_{r+1}\le C$ and $\gamma_r+3/2\le C$. Furthermore
+\[
+          1156C^3=31\,212(r+2)^3\le 32^3(K+2)^3\le N.
+\]
+Page 17 gives all the switches with their scaled bounds. They are ordered since the open half-unit windows are disjoint. Their global restrictions now prove the interval assertion. For $\gamma_r+1/2\le X\le\gamma_r+3/4$, we still have $X+1\le C$ and $\gamma_{r+1}-X>1/2$. Apply (11) at $r,r+1$ to get only rank $r+1$.
+
+Since $\ta+s_r>\ta$, factoring the difference of squares yields $N|\ta-s_r|<51(r+2)$. This proves Theorem 1. \proofend
+
+\head{Uniformity.} Squaring the scaled estimate and using $X_r<3(r+2)$ gives
+\[
+ N|X_r-\gamma_r|^2\le51^2(r+2)^2X_r<7803(r+2)^3.
+\]
+Thus the additional condition $7803(K+2)^3\le N\varepsilon^2$ ensures error less than any prescribed $\varepsilon>0$ throughout the prefix. The gap estimates give $X_{r+1}-X_r>1$ for $2\le r<K$ and $X_2-X_1>1/4$ if $K\ge2$.
+
+\leantag{FoldGrowingCubic, FoldGrowingRate, FoldGrowingUniform}
+\pp
+\sect{18 \quad FINITE TESTS}{A query at a specified weight}
+
+First invert $L$. The integer cube root of $m$ is the unique $u$ with $u^3\le m<(u+1)^3$. For $m>0$ compute $a=2\icbrt(\lfloor m/8\rfloor)$. The two possible answers are $a$ and $a+1$, since $a^3\le m<(a+2)^3$. Testing the latter candidate gives a recursion from $\icbrt(0)=0$. For positive $r$,
+\[
+ r\le K_0(n)\quad\Longleftrightarrow\quad
+ 32(r+2)\le\icbrt(N)\quad\Longleftrightarrow\quad L(r)\le n .
+\]
+
+\head{Direction of the test.} For $r\le K_0(n)$ set $c=51(r+2)$. At $z>0$ use these strict conclusions
+\begin{align*}
+ X+\tfrac12\le\gamma_r\quad\mathrm{or}\quad X+cz<\gamma_r
+       &\ \Longrightarrow\ z<\ta,\\
+ X-\tfrac12\ge\gamma_r\quad\mathrm{or}\quad X-cz>\gamma_r
+       &\ \Longrightarrow\ z>\ta.
+\end{align*}
+The half-unit tests follow directly. The first refined test uses monotonicity of $Nz^2+cz$. For the second, $Nz^2-cz>\gamma_r>0$ forces $Nz>c$, so $Nt^2-ct$ increases for $t\ge z$. A later tie would contradict the scaled estimate.
+
+The grid computation uses rational $z$. At rank one, compare a rational $x$ with $\gamma_1$ by checking $x>2$ before comparing $(x-2)^2$ with 12. All later junctions are rational. An inconclusive test does not imply equality.
+\pp
+\sect{19 \quad EXAMPLE}{The trillion-site example}
+
+Put $N=10^{12}$, so $n=N+1$. Then $\icbrt(N)=10\,000$ and $K_0(n)=310$. The last two certified ranks have
+\[
+ 841.307<\gamma_{309}<841.308,\qquad
+ 844.026<\gamma_{310}<844.027.
+\]
+These are integer power comparisons after clearing denominators.
+
+At $z=58027/(2\cdot10^9)$ we have $X=841.78318225$. Thus $X<\gamma_{309}+1/2$, and the coarse bound alone does not locate $z$ relative to switch 309. However
+\[
+          51\cdot311z=0.4601831235,\qquad
+          \gamma_{309}+51\cdot311z<X.
+\]
+The refined test puts $z$ above switch 309. Since $X+1/2<\gamma_{310}$, it is below switch 310. Every winner has rank 310, hence exactly 311 sites.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$10^6z$ & $X$ & Certified support size\\
+\midrule
+29 & 841 & 310 or 311\\
+29.0135 & 841.78318225 & 311\\
+29.03 & 842.7409 & 311\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row records the information supplied by the tests. It makes no assertion that both sizes attain the maximum there. In the last row the two half-unit comparisons already suffice.
+
+\leantag{FoldGrowingTrillion.trillion\_close, trillion\_only}
+\pp
+\sect{20 \quad COMPUTATION}{Computing a sparse fiber}
+
+An independent forward calculation evaluates a single proposed output, even for very large lengths. Store the intermediate mass after a prefix of sum $S$ as a function of the first endpoint $p$. The second endpoint is $S-p$. Initially the function is 1 at zero and 0 elsewhere. Represent it by constant integer values on disjoint integer intervals.
+
+For $z=a/b$ multiply the mass by $b^2$ at every positive site to keep integer arithmetic. At position $i$ with digit $w$, set $S'=S+w$. In each old interval of constant value $m$ make three contributions.
+
+\head{Double.} Multiply $a^2m$ by the number of old points in $[S-i,i]$. Add this constant to every point of $[i+1,S'-i-1]$.
+
+\head{First row.} Intersect the old interval with $[i+1-w,i]$ and translate the intersection by $w$. Add $\alpha abm$ there.
+
+\head{Second row.} Intersect the old interval with $[S-i,S-i+w-1]$ and add $\alpha abm$ without translating.
+
+Clip each output to $[0,n]\cap[S'-n,S']$. Each addition uses an increment at its left edge and a decrement just past its right edge. Scan the sorted edges to recover constant intervals. At total sum $2n$ only $p=n$ is possible. Divide by $b^{2s}$ to get $F_\alpha$.
+
+The rules follow directly from the transitions on page 7. They avoid allocating an array of length $n$. We do not bound the worst-case number of intervals.
+\pp
+\sect{21 \quad COMPUTATION}{Independent finite checks}
+
+Enumerating the ordered pairs of rows at every length from 1 to 8 gives $1\,140\,574$ pairs and $145\,078$ different sum vectors across the lengths. For each sum compare the interval calculation with its polynomial at $(z,\alpha)=(2/3,1),(1/128,1),(1/128,2)$. All $435\,234$ comparisons agree. This transfer identity does not require (2).
+
+At $n=10^{12}+1$ the grid tests on page 19 give strict brackets for 22 listed switches. Sample numerators, each divided by $10^{16}$, are
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$r$ & Left & Right\\
+\midrule
+1   & $23\,374\,652\,902$ & $23\,376\,182\,903$\\
+2   & $25\,979\,742\,133$ & $25\,981\,782\,134$\\
+309 & $289\,973\,780\,287$ & $290\,132\,390\,288$\\
+310 & $290\,441\,731\,175$ & $290\,600\,851\,176$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each listed left endpoint of rank at least two, the program scores the pattern on page 14, checks its reversal and the half-weight identity, and verifies the score bounds. In the final row, $F/(z^2T_{310}(X))$ lies between $1.000021416890401$ and $1.000021416890402$. At most 15 intervals are stored at a time for that pattern. No claim of vector optimality follows from this computation.
+
+The length checks include 4096 inverse queries and a bracket at each of the first 512 sufficient lengths. The evidence files retain integer endpoints and denominators.
+\pp
+\sect{22 \quad REPRODUCTION}{Guide to the formal proof}
+
+The new modules have the prefix \texttt{FoldGrowing} in the standalone Lean project. The following names omit that prefix. The final theorems are in the \texttt{Growth} namespace inside \texttt{Dilute.Correction}.
+
+\head{Transfer and induction.} \texttt{Restriction} keeps the old cut. \texttt{Lift} and \texttt{Pair} rescale the two types of move. \texttt{Roof} and \texttt{Allowance} prove the product estimates. \texttt{Reserve}, \texttt{Tail} and \texttt{Induction} prove Lemma 3 for every suffix.
+
+\head{Finite-length control.} \texttt{Row}, \texttt{Start} and \texttt{Mass} treat the first site. \texttt{Lower} and \texttt{Envelope} give the relative bounds. \texttt{Winners} and \texttt{Switch} establish comparison beyond the window. \texttt{Ratios}, \texttt{Spacing}, \texttt{Slope} and \texttt{Bracket} give the numerical separation.
+
+\head{Conclusions.} \texttt{Length}, \texttt{Cubic}, \texttt{Plateau}, \texttt{Rate} and \texttt{Uniform} supply the length and location estimates. \texttt{Root} proves the integer inversion. \texttt{Tests} and \texttt{Trillion} cover the query and examples. The statements \texttt{growing\_prefix} and \texttt{from\_length} in \texttt{Theorem} collect the main results.
+
+\boxnote{Run \texttt{lake build} and \texttt{python replay.py --all} in the Lean project with the pinned dependencies. From the surrounding directory run \texttt{python -B checks/cubic\_switches.py}. The offline reader is \texttt{cubic.html}.}
+\pp
+\sect{23 \quad CONTEXT}{Scope and references}
+
+Hopkins [1] gives the spotted-tiling model of colored compositions. Our statistic groups pairs of tilings by the vector obtained by adding their written rows. It asks for the support of an output of largest weighted multiplicity.
+
+The companion proofs [2,3] address a fixed number of transitions and the first correction at fixed rank. We use their state representation, the loss count for one-row moves and the comparison at half weight. Keeping the old cut through consecutive single moves gives a relative estimate suitable for a growing number of transitions.
+
+\head{Limits of the result.} The constant 32 and the cubic length exponent are sufficient. We do not show that either is optimal. Determining the length of the longest consecutive prefix, or even its order of growth, remains a separate question. The uniform error here does not give the finer signed correction from [3] for growing ranks.
+
+The asymptotic reading on page 4 follows from the finite estimates. The interval implementation and grid searches on pages 21--22 are supplementary calculations. The Lean theorems include the finite bounds and both single-size conclusions of page 20.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] \emph{Successive support sizes in sums of spotted tilings}. Companion draft with the formal project.\par
+[3] \emph{A common shift in the support transitions of spotted tilings}. Companion draft with the formal project.\par}
+
+\raggedright\head{AI assistance.} AI assisted with the mathematics, Lean proofs, numerical checks, programs and text. This anonymous review draft makes no priority claim and has not undergone independent peer review.
+\end{document}

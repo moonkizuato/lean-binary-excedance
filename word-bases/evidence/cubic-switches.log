@@ -1,0 +1,11 @@
+Inverse probes 4096
+Minimal-length brackets and left witnesses 512
+Direct pairs, fibers and transfer tests through eight 1140574 145078 435234
+Checked cubic-lengths.csv 24 rows
+Checked cubic-switches.csv 22 rows
+Length, guaranteed switches, next sufficient length 1000000000001 310 1004807684097
+Switch grid at rank 310 290441731175 290600851176 10000000000000000
+Isolated rank, sites, weight, bands, ratio, normalized half 310 311 2903 100000000 15 1.000021427381164 1.000021568182468
+Isolated rank, sites, weight, bands, ratio, normalized half 310 311 58027 2000000000 15 1.000021439607211 1.000021580568357
+Site bounds at weight 29/1000000 310 311
+All cubic-switch checks passed

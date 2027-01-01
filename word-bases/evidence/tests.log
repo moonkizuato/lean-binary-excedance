@@ -79,6 +79,26 @@ test_transfer_and_probability_negative_controls (__main__.CrossChecks.test_trans
 test_two_zero_controls (__main__.CrossChecks.test_two_zero_controls) ... ok
 test_two_zero_proofs (__main__.CrossChecks.test_two_zero_proofs) ... ok
 test_witness_evaluation_from_source (__main__.CrossChecks.test_witness_evaluation_from_source) ... ok
+test_brackets (__main__.CubicSwitches.test_brackets) ... ok
+test_cube_boundaries (__main__.CubicSwitches.test_cube_boundaries) ... ok
+test_cubic_documentation (__main__.CubicSwitches.test_cubic_documentation) ... ok
+test_cubic_reader (__main__.CubicSwitches.test_cubic_reader) ... ok
+test_exact_small (__main__.CubicSwitches.test_exact_small) ... ok
+test_floors (__main__.CubicSwitches.test_floors) ... ok
+test_growing_declarations (__main__.CubicSwitches.test_growing_declarations) ... ok
+test_inputs (__main__.CubicSwitches.test_inputs) ... ok
+test_inverse (__main__.CubicSwitches.test_inverse) ... ok
+test_junctions (__main__.CubicSwitches.test_junctions) ... ok
+test_lengths_table (__main__.CubicSwitches.test_lengths_table) ... ok
+test_near (__main__.CubicSwitches.test_near) ... ok
+test_plateau (__main__.CubicSwitches.test_plateau) ... ok
+test_reversal (__main__.CubicSwitches.test_reversal) ... ok
+test_reweight (__main__.CubicSwitches.test_reweight) ... ok
+test_side (__main__.CubicSwitches.test_side) ... ok
+test_switch_table (__main__.CubicSwitches.test_switch_table) ... ok
+test_transfer_closed (__main__.CubicSwitches.test_transfer_closed) ... ok
+test_transfer_invalid (__main__.CubicSwitches.test_transfer_invalid) ... ok
+test_witness (__main__.CubicSwitches.test_witness) ... ok
 test_cdf_bisection (__main__.EarlyFrequency.test_cdf_bisection) ... ok
 test_complete_sum (__main__.EarlyFrequency.test_complete_sum) ... ok
 test_distribution_edges (__main__.EarlyFrequency.test_distribution_edges) ... ok
@@ -260,7 +280,7 @@ test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
 test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
 
 ----------------------------------------------------------------------
-Ran 260 tests in 24.765s
+Ran 280 tests in 25.997s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

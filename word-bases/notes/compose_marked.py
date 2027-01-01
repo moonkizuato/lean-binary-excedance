@@ -6,6 +6,36 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "cubic-switches": [
+        "A cubic length bound for support transitions in sums of spotted tilings",
+        "CUBIC SUPPORT BOUND",
+        [
+            "A cubic length bound",
+            "The two rows",
+            "A growing sequence of switches",
+            "What the bounds measure",
+            "The limiting powers",
+            "A product bound with room to spare",
+            "States at a cut",
+            "Counting single-row moves",
+            "Two steps at a time",
+            "An induction with a reserve",
+            "When both links matter",
+            "Absorbing the error",
+            "The initial state",
+            "Attaining the envelope",
+            "Why support cannot decrease",
+            "Comparing ranks",
+            "Finding a switch",
+            "The cubic condition",
+            "A query at a specified weight",
+            "The trillion-site example",
+            "Computing a sparse fiber",
+            "Independent finite checks",
+            "Guide to the formal proof",
+            "Scope and references"
+        ]
+    ],
     "early-frequency": [
         "Frequency and fluctuations of early gap switches",
         "EARLY GAP SWITCHES",
@@ -239,7 +269,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency', 'cubic-switches')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')
