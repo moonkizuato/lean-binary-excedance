@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),3230)
+        self.assertEqual(len(checks),3432)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  798 modules','OK  4821 named theorems','WordBases: 3986 theorem roots',
-                     'Export verified: 4821 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  849 modules','OK  5023 named theorems','WordBases: 4188 theorem roots',
+                     'Export verified: 5023 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,7 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),2035)
+        self.assertEqual(len(names),2237)
         prior=[n for n in names if not n.startswith(p+'Collision.Spacing.Dilute.')]
         self.assertEqual(len(prior),1114)
         self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in prior),886)
@@ -1830,7 +1830,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  4821 named theorems: 4207 public, 614 private.',log)
+        self.assertIn('OK  5023 named theorems: 4409 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2028,7 +2028,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',1671,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',1873,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2037,8 +2037,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  4821 named theorems: 4207 public, 614 private.',log)
-        self.assertIn('WordBases: 3986 theorem roots',log)
+        self.assertIn('OK  5023 named theorems: 4409 public, 614 private.',log)
+        self.assertIn('WordBases: 4188 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2434,7 +2434,7 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(1486,1486))
+        self.assertEqual((len(checks),len(set(checks))),(1688,1688))
         checks=[n for n in checks if not n.startswith(ns+'Dilute.')]
         self.assertEqual(len(checks),565)
         tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
@@ -4039,7 +4039,7 @@ class CubicSwitches(unittest.TestCase):
             names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
         self.assertEqual((len(names),len(set(names))),(135,135))
         for tag in ['#check ','#print axioms ']:
-            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns) and not s.startswith(tag+ns+'Advance.')]
             self.assertEqual(sorted(found),sorted(names))
         for name in ['cubic_segment','cubic_rate','cubic_location','growing_prefix','from_length',
                      'guaranteed_iff','trillion_segment','trillion_only','uniform_scaled','count_at']:
@@ -4063,6 +4063,254 @@ class CubicSwitches(unittest.TestCase):
         self.assertTrue((v.ROOT/'output/pdf/cubic-switches.pdf').read_bytes().startswith(b'%PDF-'))
         for f in ['README.md','notes/REPLICATION.md','notes/cubic-switches.md']:
             for label in ['cubic-switches.pdf','cubic.html','cubic_switches.py','310']:
+                self.assertIn(label,self.read(f))
+
+
+class TwoGridPoints(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    @classmethod
+    def setUpClass(cls):
+        import two_grid_points as t
+        cls.t=t
+
+    def test_grid_domains(self):
+        t=self.t
+        for f,a in [(t.fifth,(-1,)),(t.prefix,(1,)),(t.prefix,(10,0)),(t.prefix,(10,1.0)),
+                    (t.count,(-1,)),(t.nth,(0,)),(t.nth,(True,)),(t.blocks,(67499,)),
+                    (t.sign,(t.START,2,-1,2)),(t.bracket,(t.START,2,0)),
+                    (t.validate,(t.DEFAULT,1)),(t.validate,(t.MAX_N,4097)),
+                    (t.validate,(t.old.size(5)-1,5)),(t.local_sites,(t.DEFAULT,2,0)),
+                    (t.discrepancy,(t.START-1,)),(t.discrepancy,(t.START,241)),
+                    (t.witness,(-27,1)),(t.witness,(81,0))]:
+            with self.assertRaises(ValueError):
+                f(*a)
+
+    def test_grid_fifths(self):
+        t=self.t
+        self.assertEqual(t.fifth(0),0)
+        for r in (1,3,15,4097,10**80+31):
+            self.assertEqual([t.fifth(r**5+i) for i in (-1,0,1)],[r-1,r,r])
+
+    def test_grid_precisions(self):
+        t=self.t
+        for k in (2,3,50,512,10**24):
+            for a,b in [(2,1),(1,10),(7,4)]:
+                n=max(t.old.size(k),1+(192*(k+2)**5*b*b+a*a-1)//(a*a))
+                self.assertEqual(t.prefix(n,t.Q(a,b)),k)
+                self.assertLess(t.prefix(n-1,t.Q(a,b)),k)
+
+    def test_grid_bracket_equality(self):
+        t=self.t
+        # Choose an exact endpoint at 1/b for each of the two equations.
+        b=20000
+        for s in (1,-1):
+            n=27*b*b//4-4*b-s*t.width(2)+1
+            self.assertEqual(t.sign(n,2,1,b),0)
+            l,h,d=t.bracket(n,2,b)
+            self.assertEqual((l,h,d),(0,2,b))
+
+    def test_grid_advance_boundary(self):
+        t=self.t
+        self.assertEqual((t.old.guaranteed(t.DEFAULT),t.prefix(t.DEFAULT)),(310,113))
+        for r in (113,114):
+            self.assertEqual(48*(r+2)**5<t.DEFAULT,r==113)
+
+    def test_grid_resolution(self):
+        t=self.t
+        z=t.Q(29,10**6)
+        self.assertEqual(t.old.count_range(t.DEFAULT,z),(310,311))
+        self.assertEqual(t.local_sites(t.DEFAULT,309,z),(310,310))
+        self.assertEqual(t.bracket(t.DEFAULT,309),(290052844039,290053264854,10**16))
+        self.assertEqual(t.bracket(t.DEFAULT,310),(290521048178,290521472386,10**16))
+
+    def test_grid_large_rank(self):
+        t=self.t
+        r=t.MAX_RANK
+        n=t.old.size(r)
+        a,b,d=t.bracket(n,r)
+        self.assertEqual([t.local_sites(n,r,t.Q(j,d)) for j in (a,b)],
+                         [(r+1,r+1),(r+2,r+2)])
+
+    def test_grid_four_queries(self):
+        t=self.t
+        self.assertEqual(t.mesh(t.DEFAULT,50),(11716270,True,11716269,11716269,11716270))
+        actual=[t.local_sites(t.DEFAULT,50,t.Q(j,t.DEFAULT-1))
+                for j in range(11716268,11716272)]
+        self.assertEqual(actual,[(51,51),(52,52),(52,52),(52,52)])
+
+    def test_grid_unresolved(self):
+        t=self.t
+        r,lo,hi,d,m,sep,a,b,end,low,high=t.grid(t.DEFAULT,32)
+        self.assertEqual((sep,low,high),(0,1,2))
+        self.assertEqual(t.local_sites(t.DEFAULT,r,t.Q(a,t.DEFAULT-1)),(33,34))
+        self.assertEqual(t.local_sites(t.DEFAULT,r,t.Q(b,t.DEFAULT-1)),(34,34))
+
+    def test_grid_below_start(self):
+        t=self.t
+        self.assertEqual([t.count(n) for n in (0,1,t.START-1,t.START)],[0]*4)
+        self.assertEqual(t.nth(1),t.START+1)
+
+    def test_grid_open_square(self):
+        t=self.t
+        for k in (2500,2501,10**40):
+            n=108*k*k+1
+            self.assertEqual(t.mesh(n,2),(27*k,False,27*k-2,27*k-2,27*k-1))
+            self.assertEqual(t.count(n),62*(k-2500))
+            self.assertEqual(t.discrepancy(n),0)
+
+    def test_grid_cut_at_65(self):
+        t=self.t
+        n=675040004
+        self.assertEqual(t.length(n)[1:7],(67502,65,67500,67502,3,7))
+        self.assertGreater(t.four.sign_at(n,67500,n-1),0)
+        self.assertLess(t.four.sign_at(n+1,67500,n),0)
+
+    def test_grid_early_rows(self):
+        t=self.t
+        self.assertEqual([t.nth(i) for i in range(1,8)],
+            [675000002,675000003,675020002,675020003,675040002,675040003,675040004])
+        self.assertEqual([t.nth(i) for i in (62,63)],[675520103,675540110])
+
+    def test_grid_period(self):
+        t=self.t
+        for i in range(108):
+            a,b=t.blocks(t.FIRST+i)
+            self.assertEqual(b-a,t.PREFIX[i%27+1]-t.PREFIX[i%27])
+            self.assertTrue(2<=b-a<=3)
+            self.assertLess(b,t.blocks(t.FIRST+i+1)[0])
+        self.assertEqual(t.PREFIX[-1],62)
+
+    def test_grid_step(self):
+        t=self.t
+        for m in (t.FIRST,67502,90000,10**52):
+            a,b=t.blocks(m)
+            self.assertEqual([t.count(n)-t.count(n-1) for n in range(a,b+2)],
+                             [0]+[1]*(b-a)+[0])
+
+    def test_grid_constant_interval(self):
+        t=self.t
+        for m in range(t.FIRST,t.FIRST+54):
+            a,b=t.blocks(m)[1],t.blocks(m+1)[0]
+            self.assertEqual(t.count(a),t.count(b))
+            self.assertEqual(t.count(a),t.count((a+b)//2))
+
+    def test_grid_trillion(self):
+        t=self.t
+        self.assertEqual(t.count(10**12),5810954)
+        self.assertEqual(t.nth(10**12),28095742320404421082979)
+        self.assertEqual(t.length(10**12)[7:9],(999999837303,1000000607102))
+
+    def test_grid_inverse_all_offsets(self):
+        t=self.t
+        for cycle in (0,1,41,10**45):
+            for k in range(62*cycle+1,62*cycle+63):
+                n=t.nth(k)
+                self.assertEqual([t.count(n-1),t.count(n)],[k-1,k])
+                self.assertEqual(t.mesh(n,2)[4]-t.mesh(n,2)[2],2)
+
+    def test_grid_coverage(self):
+        t=self.t
+        for n in t.LENGTHS:
+            c=t.count(n)
+            self.assertTrue(c==0 or t.nth(c)<=n)
+            self.assertLess(n,t.nth(c+1))
+            self.assertEqual(t.count(t.nth(c+1)-1),c)
+
+    def test_grid_remainders(self):
+        t=self.t
+        values=[27*c-62*i for i,c in enumerate(t.PREFIX[:-1])]
+        self.assertEqual((min(values),max(values)),(-26,18))
+        self.assertEqual((values[10],values[18]),(-26,18))
+        self.assertEqual(len(set(values)),27)
+
+    def test_grid_return_targets(self):
+        t=self.t
+        for x in (-26,-9,t.Q(123,10),18,36,t.Q(3601,100),80):
+            n,m=t.witness(x,10**18)
+            self.assertGreaterEqual(n,10**18)
+            self.assertEqual(m%27,9 if x<=36 else 17)
+            self.assertLess(abs(t.Q(t.discrepancy(n,24),10**24)-x),t.Q(1,10**14))
+
+    def test_grid_discrepancy_floor(self):
+        t=self.t
+        for n in (t.START,675020001,10**12,10**200):
+            for digits in (0,6,30):
+                scale=10**digits
+                k=t.discrepancy(n,digits)
+                p=27*(t.count(n)+155000)*scale-k
+                self.assertTrue((p-1)**2<27*(n-1)*(31*scale)**2<=p*p)
+        self.assertEqual(t.discrepancy(675020001,0),-8)
+
+    def test_grid_order(self):
+        t=self.t
+        for n in (10**10,10**18+1,10**100):
+            self.assertLessEqual(n,t.count(n)**2)
+            self.assertLessEqual(t.count(n)**2,36*n)
+
+    def test_grid_score_audit(self):
+        t=self.t
+        for n in (t.START,t.START+1,675040004,10**12):
+            m,_,i,_,end=t.mesh(n,2)
+            for j in range(m-3,m+1):
+                words=t.four.independent(n,j,n-1)
+                self.assertEqual({len(w) for w in words},{3+(j>=i)})
+
+    def test_grid_switch_csv(self):
+        t=self.t
+        lines=self.read('evidence/grid-switches.csv').splitlines()
+        self.assertEqual(len(lines),25)
+        self.assertEqual(lines[1:],[','.join(map(str,t.grid(t.DEFAULT,r))) for r in t.RANKS])
+
+    def test_grid_length_csv(self):
+        t=self.t
+        lines=self.read('evidence/grid-lengths.csv').splitlines()
+        self.assertEqual(len(lines),25)
+        self.assertEqual(lines[1:],[','.join(map(str,t.length(n))) for n in t.LENGTHS])
+
+    def test_grid_ordinal_csv(self):
+        t=self.t
+        lines=self.read('evidence/grid-ordinals.csv').splitlines()
+        self.assertEqual(len(lines),24)
+        self.assertEqual(lines[1:],[','.join(map(str,t.ordinal(k))) for k in t.ORDINALS])
+
+    def test_grid_declarations(self):
+        files=sorted((v.ROOT/'lean/WordBases').glob('FoldAdvance*.lean'))
+        self.assertEqual(len(files),51)
+        ns='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.Dilute.Correction.Growth.Advance.'
+        names=[]
+        for file in files:
+            source=file.read_text('utf8')
+            self.assertIn('namespace '+ns[:-1],source)
+            names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
+        self.assertEqual((len(names),len(set(names))),(202,202))
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['relative','growing_advance','uniform_limit','early_prefix','simultaneous_mesh',
+                     'fixed_order','second_grid','inverse3','limit_set','trillion_310','fifty_gap']:
+            self.assertIn(ns+name,names)
+        self.assertIn('public import WordBases.FoldAdvanceTheorem',self.read('lean/WordBases.lean'))
+
+    def test_grid_reader(self):
+        d=json.loads(self.read('evidence/grid-browser.json'))
+        self.assertEqual((d['protocol'],d['offline'],d['requests'],d['errors']),('file:',True,[],[]))
+        self.assertEqual([d[k] for k in ('links','lengths','intervals','ordinals','probes','brackets',
+                         'cells','trials','triples','rejected','layoutsPerSize')],
+                         [12,24,24,23,4096,261,27,32768,2,32,8])
+        self.assertEqual(len(set(d['sizes'])),32)
+        self.assertEqual([a[0] for a in d['tiles']],[str(j)+'/1000000000000' for j in range(11716268,11716272)])
+
+    def test_grid_docs(self):
+        log=self.read('evidence/two-grid-points.log')
+        for item in ['65536 262144 9','5810954 28095742320404421082979','4096 3183',
+                     '29/1000000 310 310','All two-grid-point checks passed']:
+            self.assertIn(item,log)
+        self.assertTrue((v.ROOT/'output/pdf/two-grid-points.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/two-grid-points.md']:
+            for label in ['two-grid-points.pdf','grid.html','two_grid_points.py','310']:
                 self.assertIn(label,self.read(f))
 
 

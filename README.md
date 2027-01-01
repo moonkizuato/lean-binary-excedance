@@ -10,11 +10,13 @@
 
 ## 二进制词幺模基与首次新增
 
-[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 20 篇匿名审阅稿、15 个离线读本和 4,821 条具名 Lean 定理，其中 3,986 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
+[读本、论文和证明](word-bases/README.md)现已整理成独立目录，含 21 篇匿名审阅稿、16 个离线读本和 5,023 条具名 Lean 定理，其中 4,188 条属于 WordBases。研究两种相邻权重且每个词至多有一个零的模型时，固定重行数的首次新增数无界当且仅当重行数至少为四。另有黄金比例增长下界和区间划分重数的精确公式。全局上界仍是纸面推导。
 
 [![Verify word bases](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml/badge.svg?branch=main)](https://github.com/moonkizuato/lean-binary-excedance/actions/workflows/word-bases.yml)　[构造证明](word-bases/output/pdf/displaced-reflection.pdf) · [中文推导](word-bases/notes/golden.md) · [本地六路重放](word-bases/evidence/replay.log) · [下载项目并解压](https://github.com/moonkizuato/lean-binary-excedance/archive/refs/heads/main.zip)
 
 [带权向量](word-bases/notes/marked.md)有两个临界点。全 2 向量从约 0.697814 起具有最快的长期增长率，从约 0.855600 起对所有长度都取到最大值。解压后可用 `word-bases/marked.html` 逐对查看拆法。
+
+[两个网格点](word-bases/output/pdf/two-grid-points.pdf)研究赢家的非零格数何时比极限预测提前增加。每次把权重增加 $1/(n-1)$，对任意固定 $K\ge2$，几乎所有长度的第 2 到第 $K$ 次换位都各有两个连续网格点严格落在实际与预测分界之间。从长度 675,000,001 到 $10^{12}$，第二次换位恰有 5,810,954 个长度出现三个点。见[主定理](word-bases/lean/WordBases/FoldAdvanceTheorem.lean)、[计数与反查](word-bases/lean/WordBases/FoldAdvanceInverse.lean)、[中文说明](word-bases/notes/two-grid-points.md)和[离线查询](word-bases/grid.html)。
 
 [逐级换位稿](word-bases/output/pdf/cubic-switches.pdf)给出一个直接从纸带长度计算的保证。只要 $n-1\ge [32(K+2)]^3$，前 $K$ 次换位就会逐级发生，非零格数从两格依次增加到 $K+2$ 格，之后不会回落到更少的格数。例如长度 $10^{12}+1$ 至少保证 310 次。见[主定理](word-bases/lean/WordBases/FoldGrowingTheorem.lean)、[中文说明](word-bases/notes/cubic-switches.md)和[离线查询](word-bases/cubic.html)。
 

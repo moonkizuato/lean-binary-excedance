@@ -6,6 +6,44 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "two-grid-points": [
+        "Two grid points between support transitions in sums of spotted tilings",
+        "TWO GRID POINTS",
+        [
+            "Abstract and grid",
+            "Spotted rows and support size",
+            "A common advance",
+            "Where the predictions disagree",
+            "The limiting envelope",
+            "Inputs from the cubic bound",
+            "Two updates at a cut",
+            "The cost of single moves",
+            "A shifted estimate for a suffix",
+            "Separating small contributions",
+            "Paying for the loss",
+            "Entering the row",
+            "An almost balanced witness",
+            "Winning ranks and scores",
+            "At a transition",
+            "A shift in grid coordinates",
+            "A probe near the switch",
+            "Two consecutive points",
+            "A simultaneous bound",
+            "The order of the exceptions",
+            "An integer cutoff at rank two",
+            "The strict endpoints",
+            "A short block in each cell",
+            "Counting and selecting",
+            "A bounded discrepancy",
+            "All limiting values",
+            "Computing a strict bracket",
+            "A trillion gaps",
+            "Independent finite checks",
+            "What remains open",
+            "Guide to the formal proofs",
+            "Context and references"
+        ]
+    ],
     "cubic-switches": [
         "A cubic length bound for support transitions in sums of spotted tilings",
         "CUBIC SUPPORT BOUND",
@@ -269,7 +307,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency', 'cubic-switches')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency', 'cubic-switches', 'two-grid-points')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

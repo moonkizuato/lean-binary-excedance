@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=32mm,outer=32mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Two grid points between support transitions in sums of spotted tilings},pdfauthor={},
+  pdfsubject={Uniform switch location, integer sampling and exact enumeration of exceptions}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.61}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{11pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\leantag}[1]{\par{\small\raggedright\color{mute}Lean\quad\texttt{#1}}\par}
+\definecolor{cloud}{RGB}{232,242,239}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-20pt\relax}{\small\color{ink}\raggedright #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ta}{\tau_{n,r}}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newcommand{\D}{\Delta_{n,r}}
+\newcommand{\G}{\mathcal G}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Two grid points between support\\[3pt]transitions in sums of spotted tilings\par}
+
+\head{Abstract.} Mark one site per tile in each of two tiled rows. At each site add the lengths marked there. Give every pair weight $z$ per tile. We study the number of nonzero sites in a most frequent weighted sum.
+
+The limiting formula puts the change from $r+1$ to $r+2$ sites at $s_r$. With $N$ one less than the row length, we locate the actual transition at
+\[
+           \tau_{n,r}=s_r-\frac{2+o(1)}{N}
+           \qquad (2\le r\le K,\quad K^5=o(N)).
+\]
+The error is uniform. A transfer estimate keeps both endpoint contributions while controlling the loss on the interior links.
+
+At the sampling weights $j/N$, how often does the forecast miss a site? At each fixed rank from two onwards, exactly two consecutive grid points lie strictly between the two transitions for almost all lengths. For any fixed prefix including rank two, the exceptional lengths up to $M$ have order $\sqrt M$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(356,57)
+\put(7,24){\color{mute}\rule{342pt}{0.5pt}}
+\put(73,23){\color{ink}\rule{184pt}{2.5pt}}
+\multiput(40,19)(92,0){4}{\color{mute}\rule{0.8pt}{10pt}}
+\multiput(130,18)(92,0){2}{\color{ink}\rule{5pt}{12pt}}
+\put(73,24){\color{ink}\rule{1pt}{11pt}}
+\put(257,24){\color{ink}\rule{1pt}{11pt}}
+\put(73,45){\makebox(0,0){\small actual $N\ta$}}
+\put(257,45){\makebox(0,0){\small forecast $Ns_r$}}
+\put(40,8){\makebox(0,0){\small $m-2$}}
+\put(132,8){\makebox(0,0){\small\color{ink} $m-1$}}
+\put(224,8){\makebox(0,0){\small\color{ink} $m$}}
+\put(316,8){\makebox(0,0){\small $m+1$}}
+\end{picture}
+\end{center}
+
+\boxnote{At rank two the exceptional lengths form explicit blocks of two or three integers. Up to $10^{12}$, beginning with length $675\,000\,001$, there are exactly $5\,810\,954$ such lengths. We give a direct inverse and the full interval of limiting count errors.}
+
+\tagline{Lean 4 \quad / \quad uniform estimates \quad / \quad strict inequalities}
+\pp
+\sect{01 \quad MODEL}{Spotted rows and support size}
+
+Tile the sites $0,\ldots,n-1$ by consecutive nonempty intervals. Choose a spot in each tile and write its length there. Other sites carry zero. This is the spotted-tiling model of [1]. For an ordered pair of rows $A,B$, add these vectors coordinatewise. Write $h(A)$ for the number of tiles. For $z>0$ define
+\[
+ F(v,z)=\sum_{A+B=v}z^{h(A)+h(B)},\qquad M_n(z)=\max_v F(v,z).
+\]
+Call a maximizing vector a winner. Its rank is the number of positive coordinates minus one. Several vectors may win at the same rank.
+
+\head{Example.} For $n=3$, the one-tile rows $(3,0,0)$ and $(0,0,3)$ give $(3,0,3)$ in either order. The rows $(1,0,2)$ and $(2,0,1)$ do so too. The score is $2z^2+2z^4$. More generally the vector supported at the two ends with value $n$ at each scores $z^2(2+Nz^2)$, where $N=n-1$.
+
+\head{Switch.} At a switch $\ta$ the winning ranks are exactly $r$ and $r+1$. At smaller positive weights every winner has rank at most $r$. At larger weights every winner has rank at least $r+1$. Thus this switch, when it exists, is unique. The companion cubic bound [4] supplies switches over an explicit length range. We work throughout with $n\ge2$.
+
+\boxnote{A change of rank changes the support size. The question here allows different positions or digits at a fixed rank.}
+\pp
+\sect{02 \quad THEOREM A}{A common advance}
+
+Define the junctions, forecasts and sufficient lengths by
+\[
+ \gamma_1=2+2\sqrt3,\quad \gamma_r=\frac{(r+1)^{r+1}}{r^r}\ (r\ge2),
+ \qquad s_r=\sqrt{\gamma_r/N},\quad L(r)=1+[32(r+2)]^3 .
+\]
+Set $R=r+2$ and $\D=N(s_r-\ta)$. This signed distance measures how many grid spacings the finite transition precedes the forecast.
+
+\head{Theorem A.} Let $r\ge2$ and $n\ge L(r)$. The switch satisfies
+\begin{align*}
+  |N\ta^2+4\ta-\gamma_r| &\le 15R^2\ta^2,\\
+  |\D-2| &< 8R^2\ta,\qquad N(\D-2)^2<192R^5 .
+\end{align*}
+Consequently $\D\to2$ uniformly for $2\le r\le K(n)$ whenever $(K(n)+2)^5=o(n)$.
+
+If $K\ge2$, $n\ge L(K)$ and $N\ge48(K+2)^5$, every one of the first $K$ transitions occurs strictly before its forecast. At $s_r$ the only winning rank is $r+1$ for all $1\le r\le K$.
+
+\head{The first switch.} The advance there tends to $2+2/\sqrt3$ by the fixed-rank calculation [5]. The common value 2 starts at the second switch. Our aim is to keep this correction as the number of simultaneous comparisons increases.
+\leantag{growing\_advance, uniform\_limit, early\_prefix}
+\pp
+\sect{03 \quad THEOREMS B AND C}{Where the predictions disagree}
+
+For an eligible pair $r\ge2$, $n\ge L(r)$ set
+\[
+ P=Ns_r=\sqrt{N\gamma_r},\qquad Q=N\ta,\qquad
+ \G_{n,r}=\{j\in\N:Q<j<P\}.
+\]
+Here $\N$ contains zero. At every such $j$ the unique limiting rank at $j/N$ is $r$ and the only winning rank is $r+1$. Both inequalities are strict.
+
+\head{Theorem B.} Let $K\ge2$ and $M\ge1$. Except for at most $192(K+2)^{7/2}\sqrt M$ lengths $1\le n\le M$, all ranks $2\le r\le K$ are eligible and simultaneously
+\[
+                      \G_{n,r}=\{\floor P-1,\floor P\}.
+\]
+For fixed $K$ the number of lengths with a genuine count failure at some eligible rank in this range is of order $\sqrt M$.
+
+\head{Theorem C.} At rank two and $n\ge675\,000\,001$, write $m=\floor P$ and $a=27N-4m^2$. There are three points precisely when $1\le a\le65$, and two otherwise. Let $C(n)$ count the three-point lengths from this starting length through $n$. Then
+\[
+          -26\le 27(C(n)+155000)-62\sqrt{27N/4}\le80.
+\]
+Every value in this interval is a subsequential limit. We give exact formulas for $C(n)$ and the length of the $k$th exception on page 24.
+\leantag{simultaneous\_mesh, fixed\_order, second\_grid, limit\_set}
+\pp
+\sect{04 \quad BACKGROUND}{The limiting envelope}
+
+Put $X=Nz^2$. The branches used by the limiting forecast are
+\[
+ T_0(x)=1,\quad T_k(x)=(x/k)^k\ (k\ge1),\qquad
+ B_1(x)=2+x,\quad B_k(x)=T_k(x)\ (k\ge2).
+\]
+Write $H(x)=\max_{k\ge0}T_k(x)$, $A(x)=\max_{k\ge1}B_k(x)$. These maxima exist for $x\ge0$, since $T_k(x)\le1$ for $k\ge\max(1,x)$. We have $H(x)=A(x)$ when $x\ge6$, because then $T_2(x)>2+x$.
+
+For $x>0$ the first difference $B_2-B_1$ has the sign of $x-\gamma_1$. Later $B_{k+1}/B_k=x/\gamma_k$. We use the inequalities of [4]
+\[
+ \gamma_2=27/4,\quad \gamma_2-\gamma_1>5/4,\quad
+ \gamma_{k+1}-\gamma_k\ge2,\quad \gamma_k\le3(k+1)
+ \quad(k\ge2).
+\]
+In particular $\gamma_k\ge2(k+1)+3/4$ for $k\ge2$. This also proves that ranks maximizing $B_k$ are consecutive at ties and unique between junctions.
+
+\head{Multiplication.} For $x,y\ge0$,
+\[
+ yT_k(x)\le T_{k+1}(x+y),\qquad yH(x)\le H(x+y).       \tag{1}
+\]
+For $k>0$ use the arithmetic--geometric mean inequality with $k$ copies of $x/k$ and one of $y$. The case $k=0$ is immediate. Taking a maximum gives the second bound. Both functions are nondecreasing in $x$.
+\pp
+\sect{05 \quad BACKGROUND}{Inputs from the cubic bound}
+
+We record precisely what we need from the companion proofs. First, [4] gives the ordered switches through rank $r$ when $n\ge L(r)$. At each one $|N\ta^2-\gamma_r|<1/2$. Throughout $|X-\gamma_r|\le1/2$ only ranks $r,r+1$ can win, and if
+\[
+             \gamma_r+1/2\le X\le\gamma_r+3/4
+\]
+only rank $r+1$ wins. In these windows $z>0$ satisfies
+\[
+                    128z\le1,\qquad 32(X+1)z\le1.             \tag{2}
+\]
+Indeed $X+1<3R$ and $z\le\sqrt{3R/N}$ give the bounds directly.
+
+More generally under (2), at any winning rank $k\ge2$ the same work gives
+\[
+                         (1-17z)A(X)\le T_k(X).                \tag{3}
+\]
+The normalized score $M_n(z)/z^2$ is at least $A(X)$. The two-site bound is $2+X$. For a winning vector with three sites the normalized score is at most $(X+4z)^2/4$ by the centered estimate in [5].
+
+\head{The goal.} Set $Y=X+4z$. For $X\ge6$ we will show
+\[
+ 1-5z^2\le\frac{M_n(z)}{z^2H(Y)}\le1+(5X+3)z^2 .             \tag{4}
+\]
+Moving the argument of $H$ accounts for the contributions of both endpoints. We need the residual error relative to $H(Y)$ even for large $X$.
+\pp
+\sect{06 \quad REPRESENTATIONS}{Two updates at a cut}
+
+Read the vector in increasing site order. A state $(p_1,p_2)$ records the total tile length written so far in each row. It starts at $(0,0)$ and finishes at $(n,n)$. At site $i$, a writing row changes $p$ to $q$ with $p\le i<q$ and contributes the factor $z$. Its tile is $[p,q)$. A silent row stays put. Each digit equals the increase in the coordinate sum. This gives a bijection of pairs with paths.
+
+Consider a fixed suffix in which $i$ is the first positive site. Fix an earlier cut $j<i$ and the incoming diagonal $p_1+p_2=S$. Let $U$ be the sum of continuation scores from all states on it with both coordinates greater than $j$. Use $U'$ for the suffix after $i$ with cut $i$, on the next prescribed diagonal. A subscript $j$ retains the old cut. With no positive digit left the sum is at most one.
+
+\head{The two possibilities.} Put
+\[
+ \begin{gathered}
+ d=i-j,\quad c=\#\{p:p_1+p_2=S,\ j<p_1,p_2\le i\},\\
+ \lambda=cz^2,\qquad\delta=(d-c)z^2,\qquad y=dz^2=\lambda+\delta .
+ \end{gathered}
+\]
+Every one of the $c$ states can reach every double successor counted in $U'$. For a single move there are at most two predecessors of a given next state, and it stays past $j$. Hence
+\[
+                         U\le\lambda U'+2zU'_j .               \tag{5}
+\]
+\pp
+\sect{07 \quad REPRESENTATIONS}{The cost of single moves}
+
+Suppose the next positive site $k>i$ exists. Use primes for the link $(i,k)$ and $U''$ for the sum after $k$ with cut $k$.
+
+\head{Counting lemma [5].} When $c,c'>0$, the number of single moves at $i$ from states past $j$ to states ready for a double at $k$ is at most
+\[
+                          4((d-c)+(d'-c')) .
+\]
+Indeed at most $d$ states have their first coordinate in $(j,i]$, and at most $d$ have their second there. The intersection has size $c$. Since $c>0$ forces $S\le2i$, at most $2(d-c)$ states past $j$ fail readiness at $i$. Similarly $c'>0$ implies that on the next diagonal at most $2(d'-c')$ states ready at $k$ fail to be past $i$.
+
+A single move from a ready state leaves one coordinate at most $i$. Thus it meets an exception on at least one side. Each state has at most two single neighbors on the other diagonal. This proves the count.
+
+\head{Two successive updates.} A single followed by a double contributes at most the count times $z^3U''$. Two singles have at most four paths back from any resulting state, still past $j$. Including the initial double,
+\[
+            U\le\lambda U'+4z(\delta+\delta')U''+4z^2 U''_j.  \tag{6}
+\]
+The last term in (6) can be estimated using the entire distance left from $j$. Its coefficient is already quadratic in $z$.
+\leantag{FoldShiftedEdges.edge\_cost, FoldGrowingRestriction}
+\pp
+\sect{08 \quad RELATIVE ERROR}{A shifted estimate for a suffix}
+
+Assume (2). Write $x=(N-i)z^2$ and $W=(N-j)z^2=x+y$. From the unshifted suffix estimate of [4] we have
+\[
+                        U\le(9/8)H(W).                         \tag{7}
+\]
+It holds on any diagonal at any cut, including when the next digit is zero. For $m\ge0$ and $t\ge0$ put
+\[
+             D_m(t)=\max\{T_{m+1}(t),H(t)/2\}+5mz^2H(t).
+\]
+
+\head{Lemma.} Suppose the suffix has $m+1$ positive sites including $i$. For every $0\le b\le2z$ we have
+\[
+           U+(\delta/4+b)U'\le D_m(W+b+2z).                    \tag{8}
+\]
+We will use $b=0$ at interior sites and $b=2z$ at the entrance. Allowing the parameter shows exactly how the endpoint term enters the estimate.
+
+\head{Base case.} With one site left $U',U'_j\le1$. The left side of (8) is at most $\lambda+2z+\delta/4+b\le W+b+2z$ by (5). This is covered by $T_1$ in $D_0$.
+
+\head{Propagation.} By (1), for any $t,a\ge0$ we have
+\[
+                 aD_m(t)+5z^2H(t+a)\le D_{m+1}(t+a).           \tag{9}
+\]
+Apply the product inequality to each term in the maximum and to $H(t)$ in the last term of $D_m$.
+\leantag{FoldAdvanceMajorant.append\_link, FoldAdvanceCredit.last\_credit}
+\pp
+\sect{09 \quad RELATIVE ERROR}{Separating small contributions}
+
+Suppose $m+2$ positive sites remain and (8) holds for $m+1$. If
+\[
+                 (\lambda+\delta/4)U'\le(3/8)H(W),              \tag{10}
+\]
+then (5), (7) and $0\le b\le2z$ imply
+\[
+ U+(\delta/4+b)U'\le(3/8+8z)H(W)\le H(W)/2 .
+\]
+Here we used $U',U'_j\le2H(W)$. The second term in the maximum defining $D_{m+1}$ suffices.
+
+Otherwise,
+\[
+         (3/8)H(W)<(\lambda+\delta/4)U'\le yU',
+          \qquad U'\le(9/8)H(x).                              \tag{11}
+\]
+If $\lambda=0$ the middle term is at most $(9/32)yH(x)\le(9/32)H(W)$. This contradicts (11), so $c>0$. Also $y\ge1/4$ since a smaller $y$ violates (11) by monotonicity of $H$.
+
+Next, $yH(x)\le H(W)$ implies $U'>(3/8)H(x)$. If $c'=0$, apply (5) at $k$ with cut $i$ and then (7). We obtain
+\[
+                    U'\le 4zH(x)<(3/8)H(x).
+\]
+Thus $c'>0$ as well. We may use (6) in the entire remaining case.
+
+\boxnote{The test (10) omits $b$. This lets the same lower bounds on both links apply to all allowed entrance terms.}
+\pp
+\sect{10 \quad RELATIVE ERROR}{Paying for the loss}
+
+Continue in case (11). We have $U''\le2H(x)$ and $U''_j\le(9/8)H(W)$ by (7). Since $128z\le1$, the estimates on page 10 imply
+\[
+                   4zU''\le\tfrac34 U',\qquad 4z\le y/4 .
+\]
+In (6) bound the part involving $\delta$ by the first inequality and the part involving $\delta'$ by the second. The paths with two successive single moves cost at most $(9/2)z^2H(W)$. We get
+\begin{align*}
+ U+(\delta/4+b)U'
+ &\le(y+b)U'+(y/4)\delta'U''+5z^2H(W)\\
+ &\le(y+b)(U'+(\delta'/4)U'')+5z^2H(W)\\
+ &\le(y+b)D_m(x+2z)+5z^2H(W)\\
+ &\le D_{m+1}(W+b+2z).
+\end{align*}
+For the third line use the induction hypothesis with $b=0$ on the suffix after $i$. For the last use (9) with $a=y+b$ and $t=x+2z$, along with $H(W)\le H(t+a)$. This completes the proof of (8). \proofend
+
+The final $2z$ in the argument of $D_m$ comes from the last positive site. The first site will supply a second $2z$ through $b$. The interior contributes a relative allowance of $5z^2$ per link.
+
+\leantag{FoldAdvanceResidual.paired, FoldAdvanceBand.credit\_bound}
+\pp
+\sect{11 \quad RELATIVE ERROR}{Entering the row}
+
+Assume $X\ge6$. From a single state with at least two positive digits left, the continuation score is at most $2z^2H(X)$. Indeed a double contributes at most $(9/8)z^2H(X)$ by (7). With two digits, the single moves contribute at most $2z(z^2+2z)$, covered since $H(X)\ge9$. With more digits they contribute at most $2z\cdot2z^2H(X)$ by induction.
+
+Now let a vector have rank $r\ge3$. Use $U$ for the suffix after the first positive site with that site as cut, and $U'$ after the second with the second as cut. Split the paths according to their first two updates.
+\[
+              F(v,z)\le z^2U+2z\cdot z^2 U'
+                      +(2z)^2\cdot 2z^2H(X).
+\]
+A first double accounts for the first term. After a single, the second double uses the prescribed diagonal regardless of which row wrote first. Two singles leave at least two sites, giving the last term by the single-state estimate.
+
+Apply (8) with $m=r-1$, $b=2z$, and $W\le X$. Divide by $z^2$. Since $Y=X+4z$,
+\[
+ \frac{F(v,z)}{z^2}
+ \le \max\{T_r(Y),H(Y)/2\}+(5r+3)z^2H(Y).                     \tag{12}
+\]
+For a winner of rank two the same conclusion follows from the three-site bound on page 6. The coefficient is $5(r-1)+8$.
+\leantag{FoldAdvanceEntry.entry, FoldAdvanceUpper.cap\_winner}
+\pp
+\sect{12 \quad RELATIVE ERROR}{An almost balanced witness}
+
+Take $2\le r$ with $2r\le X$. Put $k=\floor{N/r}+1$ and $d=N-(r-1)k$. By (2), $(r+1)z\le1$ and $N\ge r^2$. Thus $d>0$ and $0<k-d\le r$. Use the witness in [5] with gaps $g_1=d$, $g_2=\cdots=g_r=k$, starting at zero. Its end digits are $d,k$. Interior digit $a$ is
+\[
+                 g_a+g_{a+1}+[a=1]+[a=r-1].
+\]
+Require both rows to write at every interior site. Between two interior sites $i,i+k$ the row endpoints after $i$ sum to $2i+k+1$, giving $k$ choices in $(i,i+k]$ for the first coordinate. At either end one row may write alone or the digit may split into two positive parts. Hence
+\[
+ M_n(z)/z^2\ge uv y^{r-2},\qquad
+ u=2z+(d-1)z^2,\quad v=2z+(k-1)z^2,\quad y=kz^2 .
+\]
+With $x=Y/r\ge2$ we have $u,v\ge y$ and
+\[
+           D=r(x-y)=u+v-2y+2z^2\in[0,4z].
+\]
+Apply $x^l-y^l\le l(x-y)x^{l-1}$ twice, at $l=r,r-1$. Then
+\[
+ x^r\le y^r+Dy^{r-1}+16z^2x^{r-2}
+ \le uv y^{r-2}+z^2(2y^{r-1}+16x^{r-2}).
+\]
+Here $(u-y)(v-y)\ge0$. The parenthesis is at most $5x^r$ because $2\le x$ and $y\le x$. Thus $M_n(z)/z^2\ge(1-5z^2)T_r(Y)$.
+\pp
+\sect{13 \quad RELATIVE ERROR}{Winning ranks and scores}
+
+We prove (4) for $X\ge6$ under (2). Let $T_k(Y)=H(Y)$. We may take $k\ge2$. If $k>2$, comparison with $T_{k-1}$ yields
+\[
+                  X+4z\ge\gamma_{k-1}\ge2k+3/4 .
+\]
+Hence $2k\le X$, also true for $k=2$. The previous page gives the lower bound in (4).
+
+For any winning rank $r$, the two-site estimate and $A(X)\ge X^2/4>2+X$ exclude ranks below two. If $r\ge X$, (3) would give $1\ge(1-17z)A(X)$, impossible. Thus $2\le r<X$. The upper bound in (4) follows from (12).
+
+\head{A rank-specific consequence.} Put $e_r=(5r+8)z^2$. Comparing the lower bound with (12) gives
+\[
+                (1-e_r)H(Y)\le\max\{T_r(Y),H(Y)/2\}.
+\]
+Since $r<X$ and (2) imply $e_r<1/2$, we conclude
+\[
+                    (1-e_r)H(Y)\le T_r(Y).                    \tag{13}
+\]
+This is the estimate we need when two ranks win at once. It compares both powers to exactly the same envelope, evaluated at exactly the same translated argument.
+
+\leantag{FoldAdvanceWinner.near\_power, FoldAdvanceRelative.relative}
+\pp
+\sect{14 \quad THEOREM A}{At a transition}
+
+Let $z=\ta$, $r\ge2$, $n\ge L(r)$. From $|X-\gamma_r|<1/2$ and the junction estimates,
+\[
+       X\ge6,\qquad \max\{Y,\gamma_r\}\le3r+4 .
+\]
+Both $r$ and $r+1$ win. Apply (13) twice and use $H(Y)\ge T_k(Y)$ to obtain
+\[
+   (1-e_r)T_{r+1}(Y)\le T_r(Y),\qquad
+   (1-e_{r+1})T_r(Y)\le T_{r+1}(Y).
+\]
+The quotient $T_{r+1}(Y)/T_r(Y)=Y/\gamma_r$ gives
+\[
+                -e_{r+1}\gamma_r\le Y-\gamma_r\le e_rY .
+\]
+Taking absolute values,
+\[
+ |Y-\gamma_r|\le(5r+13)(3r+4)z^2\le15(r+2)^2z^2.             \tag{14}
+\]
+The last comparison has slack $r+8$. This proves the first inequality in Theorem A.
+
+\head{Why the translation matters.} An unshifted power comparison only bounds the distance from $X$ to a junction. Equation (14) takes out the linear term $4z$. As a result, the remaining uncertainty in the weight is smaller than $1/N$ whenever $(r+2)^5/N$ tends to zero. The next page makes the conversion explicit.
+
+\leantag{FoldAdvanceLocation.at\_tie, location}
+\pp
+\sect{15 \quad THEOREM A}{A shift in grid coordinates}
+
+Write $s=s_r$ and keep $z=\ta$. The exact identity
+\[
+       \big(N(s+z)+2\big)(\D-2)=N(\gamma_r-Y)-4               \tag{15}
+\]
+follows by expanding with $Ns^2=\gamma_r$. We have $s>9z/10$ since $X\ge6$ and $X-\gamma_r<1/2$. Therefore (14) gives
+\[
+ |\D-2|<\frac{15R^2 X+4}{(19/10)Nz}
+        <8R^2z .
+\]
+For the last inequality use $R\ge4$ and $X\ge6$, so $4<R^2X/5$. Squaring and using $X<3R$ proves
+\[
+                       N(\D-2)^2<192R^5.                       \tag{16}
+\]
+In particular the uniform conclusion follows since $(K+2)^5=o(n)$ eventually implies both $n\ge L(K)$ and $192(K+2)^5<N u^2$ for every fixed $u>0$.
+
+\head{Sign.} At $N\ge48R^5$, (16) implies $\D>0$. The localization on page 6 then leaves only rank $r+1$ at $s_r$. For $r=1$ the bound in [5] gives $X+(4+4/\sqrt3)z-\gamma_1<4z^2$ at the first switch. In the range $n\ge L(K)$, $K\ge2$, this too implies $X<\gamma_1$. Applying the same localization completes Theorem A. \proofend
+
+\boxnote{Given a tolerance $u>0$ for the advance, take $N\ge192(K+2)^5/u^2$ in addition to the cubic condition. All advances from 2 through $K$ then lie in the open interval $(2-u,2+u)$.}
+
+\leantag{FoldAdvanceRate.squared, FoldAdvanceSelection.early\_prefix}
+\pp
+\sect{16 \quad SAMPLING}{A probe near the switch}
+
+Keep $r\ge2$, $n\ge L(r)$. For a real number $x$ with $|x|\le17R$ set
+\[
+                        z=s_r-x/N .
+\]
+Then $z>0$ since $Ns_r=\sqrt{N\gamma_r}>17R$. In this range
+\[
+ |Nz^2-\gamma_r|\le 34R\sqrt{3R/N}+289R^2/N<1/2
+\]
+by the cubic length bound. Thus only ranks $r$ and $r+1$ can win. If $u>0$ and $192R^5\le Nu^2$, (16) implies
+\[
+ \begin{array}{c|c|c}
+ \mbox{condition}&\mbox{side of the switch}&\mbox{only winning rank}\\ \hline
+ x\ge2+u & z<\ta &r\\
+ x\le2-u & z>\ta &r+1
+ \end{array}
+\]
+Indeed $N(z-\ta)=\D-x$. The inequalities in (16) give strict decisions even at $x=2\pm u$.
+
+\head{A disagreement throughout the open gap.} Whenever $\ta<z<s_r$, we have $\gamma_r-1/2<Nz^2<\gamma_r$. Hence $r$ uniquely maximizes the limiting branches by the spacing on page 5. Localization and the defining switch property force rank $r+1$ for all actual winners. This holds for every point of the interval, even when the sufficient sign test on page 16 is inconclusive.
+
+\leantag{FoldAdvanceSelection.choose\_sides, FoldAdvanceGap.gap\_support}
+\pp
+\sect{17 \quad THEOREM B}{Two consecutive points}
+
+Use $P=\sqrt{N\gamma_r}$, $Q=N\ta$, $m=\floor P$. With $X=N\ta^2$ and $Y=X+4\ta$, identity (14) gives
+\[
+  |(Q+2)^2-P^2|=|N(Y-\gamma_r)+4|
+       \le15R^2X+4<45R^3 ,
+\]
+because $X<3(r+1)+1/2$. Call the length separated at rank $r$ if
+\[
+             \min(P^2-m^2,(m+1)^2-P^2)>45R^3.                \tag{17}
+\]
+Then $m<Q+2<m+1$ and $m<P<m+1$. Consequently
+\[
+                          \G_{n,r}=\{m-1,m\}.
+\]
+All four points below have $|P-j|<3$ and are covered by page 17. The inequalities $m-2<Q<m-1$ decide their actual ranks. Comparison with $P$ and the junction spacing decide their limiting ranks.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Numerator $j$& $m-2$ & $m-1$ & $m$ & $m+1$\\
+\midrule
+Forecast support size & $r+1$ & $r+1$ & $r+1$ & $r+2$\\
+Winning support size & $r+1$ & $r+2$ & $r+2$ & $r+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Failure of (17) only removes a sufficient test. Even at a perfect square the number of strict points can still be two.
+\leantag{FoldAdvanceReadout.readout, FoldAdvancePrediction.two\_disagreements}
+\pp
+\sect{18 \quad THEOREM B}{A simultaneous bound}
+
+If an eligible length $n\le M$ fails (17), some nonnegative integer $j$ satisfies
+\[
+                          |(n-1)\gamma_r-j^2|\le45R^3.
+\]
+For fixed $j$ the interval of possible lengths has diameter at most $90R^3/\gamma_r<60R^2$, since $\gamma_r>3R/2$. It contains at most $60R^2$ integers. Moreover $j^2\le4RM$, as $\gamma_r<3R$ and $M\ge[32R]^3$. Thus the number of such lengths is at most
+\[
+                60R^2(1+\floor{\sqrt{4RM}})\le180R^{5/2}\sqrt M .
+\]
+If $M<L(r)$ there are no eligible lengths and this estimate holds as well.
+
+Let $S=K+2$. Summing over $2\le r\le K$ gives at most $180S^{7/2}\sqrt M$ exclusions. To ensure that all ranks are eligible simultaneously, discard also the initial lengths $n<L(K)$. Their number is at most
+\[
+          \min(M,32768S^3)\le\sqrt{32768S^3 M}\le12S^{7/2}\sqrt M
+\]
+since $S\ge4$. Adding the bounds proves the first assertion of Theorem B.
+
+In particular, for any $K=K(M)\ge2$ with $(K+2)^7=o(M)$, the proportion of lengths satisfying the simultaneous conclusion tends to one. This proportion is taken over the whole interval $1\le n\le M$, with the same $K(M)$ throughout.
+\leantag{FoldAdvanceWindow.band\_card, FoldAdvanceDensity.density\_one}
+\pp
+\sect{19 \quad THEOREM B}{The order of the exceptions}
+
+Let $F_K(M)$ count the lengths $1\le n\le M$ for which there exists $2\le r\le K$ with $n\ge L(r)$ and $\#\G_{n,r}\ne2$. Each length is counted once, however many ranks fail. Since only eligible pairs enter, the first bound on page 19 suffices after summation.
+\[
+                    F_K(M)\le180(K+2)^{7/2}\sqrt M .
+\]
+For $K\ge2$ the three-point lengths of Theorem C give $F_K(M)\ge C(M)$. The discrepancy bound proved on page 25 implies
+\[
+       C(M)>\frac{62}{27}\sqrt{27(M-1)/4}-155003 .
+\]
+For $M\ge10^{10}$ the leading term exceeds $5\sqrt M$ and $155003<2\sqrt M$. In particular the following weaker integral bounds hold throughout this range.
+\[
+              M\le F_K(M)^2\le32400(K+2)^7M .
+\]
+This proves the sharp order for every fixed $K\ge2$, subject only to the rank-two calculation below. \proofend
+
+\head{Three distinct sets.} Initial lengths may be too short to use the switch theorem. At eligible lengths a nearby square can prevent separation. Only a change in the actual number of strict grid points enters $F_K$. The first two sets may overestimate the lengths lost from the conclusion.
+
+\leantag{FoldAdvanceSharp.failures\_mem, fixed\_order}
+\pp
+\sect{20 \quad THEOREM C}{An integer cutoff at rank two}
+
+For the next six pages $r=2$, $n\ge n_0=675\,000\,001$, $s=s_2$, $P=Ns$ and $Q=N\tau_{n,2}$. We have $0<s\le10^{-4}$, $Ps=27/4$ and $P^2=27N/4$. The rank-two expansion in [6] gives, for $c=P-Q-2$,
+\[
+       \left|c-\frac{11}9s+\frac{1520}{729}s^2\right|\le20s^3.
+\]
+It follows that $1.21s<c\le11s/9$ and $c<1/100$. Therefore
+\[
+      65<27N-4(Q+2)^2=8Pc-4c^2<66.                            \tag{18}
+\]
+Indeed $8\cdot(27/4)\cdot1.21-4/10000>65$, and the upper linear bound gives 66 before subtraction of $4c^2$.
+
+\head{An exact decision.} For every nonnegative integer $j$, the number $27N-4(j+2)^2$ is an integer. Consequently
+\[
+ \begin{aligned}
+              Q<j &\iff 27N\le4(j+2)^2+65,\\
+              j<Q &\iff 27N>4(j+2)^2+65 .
+ \end{aligned}
+\]
+In particular $\tau_{n,2}$ is never a grid weight $j/N$ in this length range. For membership in the open gap the second comparison is $j<P$, or $4j^2<27N$. Equality in this last test is possible and matters.
+
+\leantag{FoldAdvanceSecond.mesh\_second, FoldAdvanceInteger.cut\_iff}
+\pp
+\sect{21 \quad THEOREM C}{The strict endpoints}
+
+Set $m=\floor P\ge67500$ and $a=27N-4m^2$. Then $0\le a<8m+4$. The inequalities $4(m-1)^2+65<4m^2$ and $4m^2+65<4(m+1)^2$ show that the first integer above $Q$ is $m-2$ for $a\le65$ and $m-1$ otherwise. The last integer below $P$ is $m$ except at $a=0$. Thus
+\[
+ \G_{n,2}=
+ \begin{cases}
+ \{m-2,m-1\} & a=0,\\
+ \{m-2,m-1,m\} & 1\le a\le65,\\
+ \{m-1,m\} & a\ge66 .
+ \end{cases}                                                    \tag{19}
+\]
+The first cell provides examples of both two-point cases. A later cell reaches the upper equality $a=65$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $m$ & $a$ & strict numerators\\
+\midrule
+$675\,000\,001$&67500&0&67498, 67499\\
+$675\,000\,002$&67500&27&67498, 67499, 67500\\
+$675\,000\,003$&67500&54&67498, 67499, 67500\\
+$675\,000\,004$&67500&81&67499, 67500\\
+$675\,040\,004$&67502&65&67500, 67501, 67502\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each listed numerator the limiting prediction is three occupied sites and the actual number is four. At $a=0$ and $j=m$ the limiting ranks tie, so this point must be excluded.
+\leantag{FoldAdvanceThird.second\_interval, second\_count}
+\pp
+\sect{22 \quad ENUMERATION}{A short block in each cell}
+
+Call the lengths with $\floor P=m$ the cell of $m$. For $m\ge m_0=67500$ define
+\[
+      L_m=1+\floor{4m^2/27},\qquad
+      U_m=1+\floor{(4m^2+65)/27}.
+\]
+By (19), the three-point lengths with label $m$ are exactly $L_m<n\le U_m$. Conversely these inequalities give $4m^2<27N\le4m^2+65<4(m+1)^2$, so the label is unique. For a nonsquare forecast the integer $L_m$ can lie in the preceding cell. The open lower endpoint works in both cases.
+
+The number $b_m=U_m-L_m$ is two or three. It depends only on $4m^2$ modulo 27. For $0\le i\le27$ let $p_i$ be the sum of the first $i$ block sizes starting at $m_0$, which is divisible by 27. Direct integer division gives
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+\toprule
+$i$ & \multicolumn{7}{c}{$p_i$ in increasing index order}\\
+\midrule
+$0$--$6$   & 0 & 2 & 4 & 7 & 9 & 11 & 14\\
+$7$--$13$  & 16 & 18 & 20 & 22 & 25 & 28 & 30\\
+$14$--$20$ & 32 & 34 & 36 & 39 & 42 & 44 & 46\\
+$21$--$27$ & 48 & 50 & 53 & 55 & 57 & 60 & 62\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every 27 consecutive blocks therefore contain 62 exceptional lengths. The period refers to the sizes indexed by $m$. The gaps between the blocks of lengths grow with $m$.
+\leantag{FoldAdvanceBlocks, FoldAdvancePeriod.full\_formula}
+\pp
+\sect{23 \quad ENUMERATION}{Counting and selecting}
+
+Let $F_m$ count all three-point lengths with label strictly less than $m$, starting at $m_0$. The table gives
+\[
+             F_m=62(\floor{m/27}-2500)+p_{m\bmod27}.
+\]
+For $n\ge n_0$ and $m=\floor{\sqrt{27(n-1)/4}}$, all earlier blocks have finished and later blocks have yet to start. Since $n\ge L_m$, we have
+\[
+                     C(n)=F_m+\min(n,U_m)-L_m.                 \tag{20}
+\]
+Define $C(n)=0$ below $n_0$. The square root only needs an integer floor. It can be taken after integer division of $27(n-1)$ by four.
+
+\head{One-based inverse.} For $k\ge1$ divide $k-1=62t+u$ with $0\le u<62$. Take the unique $0\le i<27$ for which $p_i\le u<p_{i+1}$. Then the $k$th three-point length is
+\[
+      n_k=L_m+u+1-p_i,\qquad m=m_0+27t+i .                     \tag{21}
+\]
+Indeed $1\le u+1-p_i\le b_m$ places $n_k$ in that block and (20) gives $C(n_k)=k$. Each such length increases the count by one. Hence $C(n_k-1)=k-1$, and $n_{C(n)}=n$ for every three-point length $n$.
+
+\boxnote{The count at $10^{12}$ is $5\,810\,954$. In the other direction the $10^{12}$th three-point length is $28\,095\,742\,320\,404\,421\,082\,979$.}
+\leantag{FoldAdvanceExact.exact\_count, FoldAdvanceInverse.inverse3}
+\pp
+\sect{24 \quad COUNT ERROR}{A bounded discrepancy}
+
+Set $D(n)=27(C(n)+155000)-62P$ with $P=\sqrt{27N/4}$. The additive constant $155000=62\cdot2500$ cancels the starting block. The endpoint residues
+\[
+              E_m=27(F_m+155000)-62m=27p_i-62i,\qquad i=m\bmod27,
+\]
+range from $-26$ to $18$ by the table. The extreme residues are $i=10$ and $i=18$ respectively.
+
+Take $m=\floor P$. For the upper bound $C(n)\le F_{m+1}$ and $P\ge m$ give $D(n)\le E_{m+1}+62\le80$. For the lower bound separate three ranges.
+
+\head{After the block.} If $n\ge U_m$ then $C(n)=F_{m+1}$, so $D(n)>E_{m+1}\ge-26$ since $P<m+1$.
+
+\head{At the left endpoint.} If $n\le L_m$ then $P=m$. Thus $D(n)=E_m\ge-26$.
+
+\head{Inside the block.} If $L_m<n<U_m$ then $C(n)\ge F_m+1$ and $4P^2\le4m^2+65$. Hence $P<m+1/4$ and $D(n)> E_m+27-62/4>-26$. These cases prove
+\[
+           -26\le D(n)\le80,\qquad
+           \left|C(n)+155000-\frac{62}{27}P\right|<3 .
+\]
+This supplies the lower bound used in Theorem B.
+\leantag{FoldAdvanceFluctuation.residual\_bounds, FoldAdvanceError.count\_error}
+\pp
+\sect{25 \quad COUNT ERROR}{All limiting values}
+
+The count is constant on $U_m\le n\le L_{m+1}$, including both endpoints. Its value there is $F_{m+1}$. We exploit the full length of this interval.
+
+Take $x\in[E_{m+1},E_{m+1}+62]$. Put
+\[
+       y=m+1+\frac{E_{m+1}-x}{62},\qquad
+       n=\max\left\{U_m,1+\floor{4y^2/27}\right\}.
+\]
+We have $m\le y\le m+1$ and $U_m\le n\le L_{m+1}$. By the floor inequalities,
+\[
+               -27\le 27(n-1)-4y^2\le65 .
+\]
+Thus $|P^2-y^2|\le65/4$ and $P+y\ge m$. Consequently
+\[
+                |D(n)-x|=62|P-y|\le1054/m .                   \tag{22}
+\]
+For $m\equiv9\pmod{27}$ the target interval is $[-26,36]$. For $m\equiv17\pmod{27}$ it is $[18,80]$. Together these cover $[-26,80]$. Either residue allows $m$ to grow without bound, so every target is recurrent. The bound on page 25 excludes all other limits. This finishes Theorem C. \proofend
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(350,62)
+\put(0,48){\small $m\equiv9$}
+\put(0,19){\small $m\equiv17$}
+\put(57,50){\color{ink}\rule{161pt}{3pt}}
+\put(171,21){\color{mute}\rule{161pt}{3pt}}
+\put(57,36){\makebox(0,0){\small $-26$}}
+\put(218,36){\makebox(0,0){\small $36$}}
+\put(171,7){\makebox(0,0){\small $18$}}
+\put(332,7){\makebox(0,0){\small $80$}}
+\end{picture}
+\end{center}
+
+\boxnote{The construction works for both endpoints as well as for interior targets. Recurrence means arbitrarily close returns at arbitrarily large lengths. It does not assign a frequency to those returns.}
+\leantag{FoldAdvanceApproximation.within\_cell, FoldAdvanceLimits.limit\_set}
+\pp
+\sect{26 \quad COMPUTATION}{Computing a strict bracket}
+
+For an eligible rank $r\ge2$, put $p=(r+1)^{r+1}$, $q=r^r$, $w=15(r+2)^2$. Both $N+w$ and $N-w$ are positive. By (14) and monotonicity on the nonnegative axis,
+\[
+\begin{aligned}
+ (N+w)z^2+4z<p/q &\quad\Longrightarrow\quad z<\ta,\\
+ (N-w)z^2+4z>p/q &\quad\Longrightarrow\quad z>\ta .
+\end{aligned}
+\]
+An inconclusive pair of tests leaves the side open. In particular it does not establish a tie.
+
+Choose an integer denominator $b>0$. For $t=N+w$ or $N-w$ the nonnegative root of $q(ta^2+4ba)=pb^2$ has floor
+\[
+       f(t)=\floor{\frac{\floor{\sqrt{(4q^2+tpq)b^2}}-2qb}{tq}}.
+\]
+All floors are exact. The numerator before division has been reduced by less than one and the divisor is an integer.
+
+For the left numerator $\ell$ take $f(N+w)$, subtracting one if it is an exact root. For the right numerator $h$ take $f(N-w)+1$. This gives $\ell/b<\ta<h/b$. With $b=N$, possible integers in $\G_{n,r}$ start at $\ell+1$ and guaranteed integers start at $h$. Both ranges end at the largest integer strictly below $P$. They can be empty.
+
+\leantag{FoldAdvanceTests.before, after \quad (the two sign implications)}
+\pp
+\sect{27 \quad COMPUTATION}{A trillion gaps}
+
+Take $n=10^{12}+1$, so $N=10^{12}$. The cubic condition proves that the first 310 switches occur in order. Theorem A puts the first 113 strictly before their respective forecasts. At rank 50,
+\[
+       m=11\,716\,270,\qquad 45R^3=6\,327\,360 .
+\]
+Comparing $10^{12}\cdot51^{51}$ with the two square bounds in (17) multiplied by $50^{50}$ verifies separation. At numerators $11\,716\,268$ through $11\,716\,271$ the four winning support sizes are $51,52,52,52$. The forecast gives $51,51,51,52$.
+
+\head{A specified weight.} For $b=10^{16}$ the new strict brackets have the following integer numerators.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rank & left & right & width in ticks\\
+\midrule
+309 & $290\,052\,844\,039$ & $290\,053\,264\,854$ & $420\,815$\\
+310 & $290\,521\,048\,178$ & $290\,521\,472\,386$ & $424\,208$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $z=29/10^6$ we have $X=841$ and $|X-\gamma_{309}|<1/2$. The weight lies below the left endpoint at rank 309. Localization forces rank 309, hence exactly 310 occupied sites. The earlier bound in [4] gave a width of $158\,610\,001$ at this rank and left two possible sizes.
+
+\leantag{FoldAdvanceExamples.fifty\_answers, trillion\_early, FoldAdvanceTrillion}
+\pp
+\sect{28 \quad COMPUTATION}{Independent finite checks}
+
+The accompanying Python program uses integer arithmetic and exact fractions. Its score comparisons at rank two use the formulas of [6] independently of the cutoff (18). For $z=p/q$ it compares the best three-site score with two four-site scores. Put $i=\floor{N/2}$, $j=N-i$, $a=\floor{(np-2q)/(3p)}$ and $R(k)=2q+(k-1)p$. On a common scale these scores are
+\[
+ \begin{aligned}
+  T &= q^2 R(i)R(j),\\
+  V(k)&=(N-2k)p^2R(k)^2+2q^2(2q^2+(k-1)p^2),\quad k=a,a+1 .
+ \end{aligned}
+\]
+The program checks the domain of [6] before taking the sign of $\max V-T$. Four numerators from $m-3$ to $m$ at each of $65\,536$ consecutive lengths starting at $n_0$ give $262\,144$ comparisons. Nine lengths in that sample have three strict points. A separate evaluation by tile-count coefficients checks 130 boundary and sample lengths.
+
+Summing the block sizes with the last block truncated at $10^{12}$ verifies (20) directly at that length. The program checks 4,096 pairs of inverse and count queries, 3,183 returns from (22), and strict brackets at 259 minimal eligible lengths using separate bisections.
+
+\boxnote{Run \texttt{python -B checks/two\_grid\_points.py}. Three CSV tables store 24 lengths, 24 switch brackets and 23 inverse queries. These serve as regression examples. The proofs use no fitted values from them.}
+\pp
+\sect{29 \quad SCOPE}{What remains open}
+
+The conditions for an ordered prefix, for a small signed error and for simultaneous grid separation concern different quantities. It is helpful to keep their powers of the prefix length distinct.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Sufficient condition & Conclusion\\
+\midrule
+$N\ge[32(K+2)]^3$ & ordered switches through $K$\\
+$(K+2)^5=o(n)$ & uniform advance from rank two\\
+$(K+2)^7=o(M)$ & simultaneous grid law at density one\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exponent $1/2$ in the count of failures for fixed $K$ is sharp. We do not know the best dependence on $K$. Counting a length once for every nearby square and rank loses information when those sets overlap. The estimate (14) may also be improved. A smaller error could reduce the number of lengths that require a direct comparison.
+
+\head{Questions suggested by the proof.} Can one describe the genuine count failures at rank three by another short list of integer tests? Does the uniform advance extend to longer prefixes? What is the distribution of $D(n)$ when the length is chosen uniformly at random up to $M$?
+
+For the last question, (22) supplies examples near each target. A frequency estimate would have to count all lengths meeting a given inequality, including how the sizes of the cells vary with their labels.
+
+\boxnote{The number of points between two transitions concerns a local change in support size. It makes no assertion about the total number of grid weights at which any aspect of a maximizing vector differs from a prediction.}
+\pp
+\sect{30 \quad REPRODUCTION}{Guide to the formal proofs}
+
+The files in this part of the project have prefix \texttt{FoldAdvance}. The proof names below omit that prefix when referring to a file. File names and declaration names are distinct. The aggregate import is \texttt{WordBases.FoldAdvanceTheorem}.
+
+\head{Relative estimates and advance.} Start with \texttt{Majorant}, \texttt{Credit}, \texttt{Residual} and \texttt{Band} for (8), and \texttt{Entry} for the first two updates. The lower witness calculation is in \texttt{Power} and \texttt{Lower}. The files \texttt{Relative}, \texttt{Location}, \texttt{Rate}, \texttt{Selection} and \texttt{Uniform} lead to Theorem A.
+
+\head{The grid.} The files \texttt{Tick}, \texttt{Mesh}, \texttt{Readout}, \texttt{Prediction} and \texttt{Gap} compare both ranks. The chain from \texttt{Window} to \texttt{Density} counts exclusions. The file \texttt{Sharp} uses the lower bound coming from rank two.
+
+\head{Enumeration.} Read \texttt{Second}, \texttt{Integer} and \texttt{Third} for (18)--(19), then \texttt{Period}, \texttt{Exact} and \texttt{Inverse} for (20)--(21). The files \texttt{Error}, \texttt{Approximation} and \texttt{Limits} prove the full discrepancy interval.
+
+\head{Examples.} The statements in \texttt{Trillion} and \texttt{Examples} cover the strict brackets, support decisions and both trillion queries. The general Python and browser implementations are independent programs outside the kernel proof.
+
+\boxnote{In the pinned Lean project run \texttt{lake build} and \texttt{python replay.py --all}. The offline reader \texttt{grid.html} also accepts arbitrary supported input lengths and positive ordinals.}
+\pp
+\sect{31 \quad CONTEXT}{Context and references}
+
+Hopkins [1] represents colored compositions by spotted tilings. Color restrictions are studied in [2]. Here the two rows are unrestricted and we group their ordered pairs by a prescribed sum vector. The square-root phase in our count is related to the type of sequence in [3]. Our count error is the residual of a specific block sum. We use no general discrepancy theorem.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] B. Hopkins and H. Wang. \href{https://arxiv.org/abs/2003.05291}{Restricted Color $n$-color Compositions}. arXiv 2003.05291 (2020).\par
+[3] C. Baxa. \href{https://dml.cz/bitstream/handle/10338.dmlcz/120536/ActaOstrav_06-1998-1_4.pdf}{Some remarks on the discrepancy of the sequence $(\alpha\sqrt n)$}. Acta Math. Inform. Univ. Ostraviensis 6 (1998), 27--30.\par
+[4] \emph{A cubic length bound for support transitions in sums of spotted tilings}. Companion draft.\par
+[5] \emph{A common shift in the support transitions of spotted tilings}. Companion draft.\par
+[6] \emph{Four-site maximizers in sums of spotted tilings}. Companion draft.\par}
+
+The three companion drafts and their formal proofs are distributed with this one. The constants here are sufficient for the stated tests. We make no claim of historical priority.
+
+\raggedright\head{AI assistance.} AI assisted with the mathematical derivations, Lean formalization, software, numerical checks and writing. This anonymous draft has not undergone independent peer review.
+\end{document}

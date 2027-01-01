@@ -1,0 +1,15 @@
+Consecutive lengths, direct score differences, triples 65536 262144 9
+Boundary lengths checked by the height polynomial 130
+Direct sum through 10^12, length at ordinal 10^12 5810954 28095742320404421082979
+Inverse/count pairs, recurrence probes 4096 3183
+Minimal lengths checked by bisection 259
+Square-band endpoints and neighbors 40
+Checked grid-lengths.csv 24 rows
+Checked grid-switches.csv 24 rows
+Checked grid-ordinals.csv 23 rows
+Length, cubic prefix, early prefix 1000000000001 310 113
+Mesh at rank 50 11716270 True 11716269 11716269 11716270
+Strict bracket at rank 309 290052844039 290053264854 10000000000000000
+Strict bracket at rank 310 290521048178 290521472386 10000000000000000
+Support bounds at 29/1000000 310 310
+All two-grid-point checks passed

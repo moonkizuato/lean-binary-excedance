@@ -278,9 +278,39 @@ test_shift_evidence (__main__.TransitionShift.test_shift_evidence) ... ok
 test_shift_reader (__main__.TransitionShift.test_shift_reader) ... ok
 test_smallest_length (__main__.TransitionShift.test_smallest_length) ... ok
 test_square_intervals (__main__.TransitionShift.test_square_intervals) ... ok
+test_grid_advance_boundary (__main__.TwoGridPoints.test_grid_advance_boundary) ... ok
+test_grid_below_start (__main__.TwoGridPoints.test_grid_below_start) ... ok
+test_grid_bracket_equality (__main__.TwoGridPoints.test_grid_bracket_equality) ... ok
+test_grid_constant_interval (__main__.TwoGridPoints.test_grid_constant_interval) ... ok
+test_grid_coverage (__main__.TwoGridPoints.test_grid_coverage) ... ok
+test_grid_cut_at_65 (__main__.TwoGridPoints.test_grid_cut_at_65) ... ok
+test_grid_declarations (__main__.TwoGridPoints.test_grid_declarations) ... ok
+test_grid_discrepancy_floor (__main__.TwoGridPoints.test_grid_discrepancy_floor) ... ok
+test_grid_docs (__main__.TwoGridPoints.test_grid_docs) ... ok
+test_grid_domains (__main__.TwoGridPoints.test_grid_domains) ... ok
+test_grid_early_rows (__main__.TwoGridPoints.test_grid_early_rows) ... ok
+test_grid_fifths (__main__.TwoGridPoints.test_grid_fifths) ... ok
+test_grid_four_queries (__main__.TwoGridPoints.test_grid_four_queries) ... ok
+test_grid_inverse_all_offsets (__main__.TwoGridPoints.test_grid_inverse_all_offsets) ... ok
+test_grid_large_rank (__main__.TwoGridPoints.test_grid_large_rank) ... ok
+test_grid_length_csv (__main__.TwoGridPoints.test_grid_length_csv) ... ok
+test_grid_open_square (__main__.TwoGridPoints.test_grid_open_square) ... ok
+test_grid_order (__main__.TwoGridPoints.test_grid_order) ... ok
+test_grid_ordinal_csv (__main__.TwoGridPoints.test_grid_ordinal_csv) ... ok
+test_grid_period (__main__.TwoGridPoints.test_grid_period) ... ok
+test_grid_precisions (__main__.TwoGridPoints.test_grid_precisions) ... ok
+test_grid_reader (__main__.TwoGridPoints.test_grid_reader) ... ok
+test_grid_remainders (__main__.TwoGridPoints.test_grid_remainders) ... ok
+test_grid_resolution (__main__.TwoGridPoints.test_grid_resolution) ... ok
+test_grid_return_targets (__main__.TwoGridPoints.test_grid_return_targets) ... ok
+test_grid_score_audit (__main__.TwoGridPoints.test_grid_score_audit) ... ok
+test_grid_step (__main__.TwoGridPoints.test_grid_step) ... ok
+test_grid_switch_csv (__main__.TwoGridPoints.test_grid_switch_csv) ... ok
+test_grid_trillion (__main__.TwoGridPoints.test_grid_trillion) ... ok
+test_grid_unresolved (__main__.TwoGridPoints.test_grid_unresolved) ... ok
 
 ----------------------------------------------------------------------
-Ran 280 tests in 25.997s
+Ran 310 tests in 25.009s
 
 OK
 Lean run: all 37 signed uniform classes match the four-word sieve.

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>两个网格点 · 斑点铺砌的换位提前量</title>
+<style>
+:root{--base:#f5f3eb;--ink:#112f39;--sea:#006860;--rust:#9e3d1e;--muted:#4e6569;--paper:#fffef9;--line:#cbd6d0;--pale:#e1f2ea;--apricot:#fbe6d4;--serif:Georgia,"Noto Serif SC",SimSun,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1100px,92%);margin:auto}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,.stat{font-family:var(--serif);line-height:1.32}
+h1{font-size:clamp(30px,4vw,50px);letter-spacing:.02em;margin-top:22px}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:20px}
+small,.small,dt{font-size:14px;color:var(--muted)}
+i{font-family:Georgia,serif}
+a{color:var(--sea);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+button,input{font:inherit;line-height:1.4;color:inherit;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+input{width:100%;padding:10px 11px;background:#fff;min-height:46px}
+button{min-height:41px;padding:8px 13px}
+button,summary{cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--sea);background:var(--pale);color:var(--sea)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--sea);border-color:var(--sea);color:white;font-weight:700;min-height:46px;min-width:96px}
+:focus-visible{outline:3px solid #cb6931;outline-offset:3px}
+[aria-invalid=true]{border-color:var(--rust)}
+[hidden]{display:none!important}
+header{padding:23px 0}
+.topline,.actions,nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+.topline{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+.kicker{font:700 12px/1.6 system-ui,sans-serif;letter-spacing:.12em;color:var(--sea)}
+.kicker::before{content:"";display:inline-block;width:22px;height:3px;background:var(--rust);vertical-align:middle;margin-right:10px}
+.lead{max-width:53em;margin-top:10px;color:var(--muted)}
+main{display:grid;gap:21px}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,29px);display:grid;align-content:start;gap:16px}
+.fields{display:grid;grid-template-columns:1.18fr .65fr 1fr auto;gap:12px;align-items:end}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font-weight:400;font-size:16px}
+.actions{gap:8px}
+.actions button{font-size:14px}
+.warning{color:var(--rust);font-weight:600}
+.warning:empty{display:none}
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:6px;padding-top:20px;border-top:1px solid var(--line)}
+.stat{font-size:clamp(28px,3.4vw,40px);font-weight:700;color:var(--sea)}
+.stat.long{font-size:21px}
+.mark{font:600 14px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--sea);border-radius:20px;background:var(--pale);padding:6px 14px}
+.warm{color:var(--rust);background:var(--apricot)}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scale{height:56px;position:relative;background:linear-gradient(90deg,transparent 49.8%,var(--line) 49.8% 50.2%,transparent 50.2%) 0/25% 100%,#f2f4ef}
+.scale::before{content:"";position:absolute;top:27px;left:0;right:0;height:1px;background:#688686}
+#forecast,#actual{position:absolute;left:0;min-width:3px;top:12px;height:32px;background:var(--sea);border-radius:2px;transform:translateX(-1px)}
+#actual{background:repeating-linear-gradient(60deg,#b94d27 0 4px,#853515 4px 6px);opacity:.96;bottom:6px;top:16px}
+#gap{position:absolute;top:23px;height:9px;background:#8acbb7}
+.legend{font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin:0 7px -1px 0;background:var(--sea)}
+.legend span:first-child::before{background:var(--rust)}
+.legend span:last-child::before{background:#8acbb7}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr)}
+.tiles button{display:grid;gap:8px;justify-items:center;align-content:start;padding:14px 7px;background:transparent;border:none;border-left:1px solid var(--line);border-radius:0}
+.tiles button:first-child{border-left:0}
+.tiles button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--sea)}
+.tiles button:focus-visible{outline-offset:-4px}
+.tiles .hit{background:var(--pale)}
+.tiles .maybe{background:var(--apricot)}
+.tiles b{font:700 21px/1.3 Georgia,serif}
+.tiles strong{font-size:15px;color:var(--sea)}
+.tiles .maybe strong{color:var(--rust)}
+.tiles small{font-size:13px}
+figcaption{padding:12px 14px;font-size:14px;background:#f3f5f0;color:var(--muted)}
+.note{padding:15px;border-left:4px solid var(--sea);background:var(--pale)}
+.note.warm{border-color:var(--rust);background:var(--apricot)}
+.note b{font-size:19px}
+.pair{display:grid;gap:21px;grid-template-columns:1fr 1fr}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+dd{font-weight:700;font-size:17px}
+.big{font-size:clamp(16px,4.4vw,23px);line-height:1.5;color:var(--sea)}
+.line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+#meter{background:#dce7e0;height:11px;border-radius:6px;position:relative;margin:8px 7px}
+#dot{width:16px;height:16px;position:absolute;top:-3px;background:var(--rust);border-radius:50%;transform:translateX(-50%)}
+.ends{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#countCard .actions{margin-top:12px}#countCard #remainder{margin-top:6px}#counter{font-size:clamp(25px,3vw,33px)}#counter.long{font-size:20px}.legend{margin-bottom:8px}.period{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.period button{padding:4px 0;display:grid;justify-items:center;gap:2px;border-radius:5px;font-size:14px}
+.period small{font-size:12px}
+.period b{font-size:15px}
+.period button[aria-pressed=true]{background:var(--sea);color:#fff}
+.period button[aria-pressed=true] small{color:inherit}
+summary{font-weight:700;padding:13px 0;border-top:1px solid var(--line)}
+details p{margin:5px 0 10px}
+.records{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.records button{font-size:14px;text-align:left}
+footer{padding:25px 0 40px}footer p{margin-top:12px}
+@media(max-width:860px){.pair{grid-template-columns:1fr}.fields{grid-template-columns:1.5fr 1fr}.records{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:570px){.fields,.hero,.line,.stats,.records{grid-template-columns:1fr}.hero{justify-items:start;gap:9px}section,article{gap:13px}.legend{gap:8px 12px;font-size:13px}.tiles button{padding:12px 3px;gap:6px}.tiles b{font-size:16px}.tiles small{font-size:12px}.tiles strong{font-size:13px}.kicker{letter-spacing:.08em}.period{grid-template-columns:repeat(7,1fr)}.primary{width:100%}}
+@media(max-width:379px){main,header,footer{width:94%}section,article{padding:13px}.tiles button{font-size:13px}.period{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="kicker">SPOTTED TILINGS &nbsp;/&nbsp; GRID</div><nav><a href="output/pdf/two-grid-points.pdf">英文论文</a><a href="notes/two-grid-points.md">中文说明</a><a href="cubic.html">三次方界</a></nav></div>
+ <h1>提前换位的两个网格点</h1>
+ <p class="lead">把权重每次增加 1 / (<i>n</i> − 1)，最优向量的非零格数有时会比极限公式早一步增加。选一个长度和换位次数，看看预测在哪些采样点少算了一格。</p>
+</header>
+<main>
+ <section>
+  <h2>实际换位与预测之间</h2>
+  <div class="fields">
+   <label><span>纸带长度 <i>n</i></span><input id="length" value="10^12+1" maxlength="202" autocomplete="off" spellcheck="false"></label>
+   <label><span>第几次换位 <i>r</i></span><input id="rank" value="50" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+   <label><span>另查权重 <i>z</i>（选填）</span><input id="weight" placeholder="整数、小数或分数" maxlength="441" autocomplete="off" spellcheck="false"></label>
+   <button class="primary" id="apply">计算</button>
+  </div>
+  <p class="warning" id="error" role="alert"></p>
+  <div class="actions" aria-label="预设例子">
+   <button id="regular">典型两点</button><button id="square">恰好落在端点</button><button id="triple">三点例外</button><button id="border">尚未确定</button><button id="resolved">解开旧例 · 310 格</button>
+  </div>
+  <div class="hero" role="status"><div><div id="caption" class="small"></div><div id="answer" class="stat"></div></div><span class="mark" id="verdict"></span></div>
+  <p id="explain"></p>
+  <div id="visual">
+   <div class="legend"><span>实际分界范围</span><span>预测分界</span><span>已确定的间隔</span></div>
+   <figure class="frame">
+    <div class="scale" aria-hidden="true"><div id="gap"></div><div id="forecast"></div><div id="actual"></div></div>
+    <div id="tiles" class="tiles" aria-label="点击任一列检查网格权重"></div>
+    <figcaption id="axis"></figcaption>
+   </figure>
+  </div>
+  <div id="inspect" class="note" role="status"><b id="decision"></b><p id="reason"></p></div>
+  <details id="details"><summary>查看精确分界与次数保证</summary>
+   <dl class="stats">
+    <div><dt>实际换位严格大于</dt><dd id="lo"></dd></div>
+    <div><dt>实际换位严格小于</dt><dd id="hi"></dd></div>
+    <div><dt>保证连续换位至少</dt><dd id="cubic"></dd></div>
+    <div><dt>保证提前的连续次数</dt><dd id="early"></dd></div>
+   </dl>
+   <p class="small" id="detailNote"></p>
+  </details>
+ </section>
+ <div class="pair">
+  <article>
+   <div class="kicker">01 &nbsp; / &nbsp; COUNT</div><h2>第二次换位的例外</h2>
+   <p>从长度 675,000,001 开始，只数第二次换位。实际与预测之间恰有三个网格点的长度，记作一次例外。</p>
+   <div id="tooShort" class="small" hidden>当前长度还没到起算点。</div>
+   <div id="countCard">
+    <small id="countNote"></small><div id="counter" class="stat"></div>
+    <p id="remainder"></p>
+    <div class="actions"><button id="previous">最近一次</button><button id="next">下一次</button></div>
+   </div>
+   <div id="discrepancy">
+    <div class="ends small"><span>−26</span><span id="delta"></span><span>80</span></div>
+    <div id="meter" aria-hidden="true"><div id="dot"></div></div>
+    <small>精确计数减去主项，再乘 27。图中数值向下取到小数点后六位。区间内每个数都可以无限次逼近。</small>
+   </div>
+   <div class="line"><label for="ordinal">反查第几次例外<input id="ordinal" maxlength="101" value="10^12" spellcheck="false" autocomplete="off"></label><button class="primary" id="find">反查</button></div>
+   <p class="warning" id="ordinalError" role="alert"></p>
+   <div role="status"><small id="which"></small><div class="big" id="found"></div></div>
+   <button id="go">在上方查看这个长度</button>
+  </article>
+  <article>
+   <div class="kicker">02 &nbsp; / &nbsp; PERIOD</div><h2>每 27 组，正好 62 次</h2>
+   <p>记 <i>m</i> 为预测分界乘以 <i>n</i> − 1 后的整数部分。按 <i>m</i> 分组，每组开头有 2 或 3 个连续的例外长度。下表上排为 <i>m</i> 除以 27 的余数，下排为这一组的例外次数。</p>
+   <div class="period" id="period" aria-label="选择余数查看整组"></div>
+   <div class="note" role="status"><small id="cell"></small><p id="block"></p></div>
+   <div class="actions"><button id="first">查看第一个</button><button id="last">最后一个</button><button id="beyond">再加一格</button></div>
+   <small id="periodNote"></small>
+  </article>
+ </div>
+ <section>
+  <div class="kicker">03 &nbsp; / &nbsp; EVIDENCE</div><h2>判定方法与复算</h2>
+  <details id="method"><summary>要比较的是哪两个分界？</summary>
+   <p>将两条等长纸带分别切成若干连续段，每段在一格写入段长，其余写零。两条逐格相加，得到一个向量。总段数为 <i>h</i> 的每对有序排法贡献 <i>z</i><sup>h</sup>。合计得分最高的向量获胜。</p>
+   <p>令 <i>N</i> = <i>n</i> − 1，第 <i>r</i> 次换位是赢家从 <i>r</i> + 1 个非零格变到 <i>r</i> + 2 个非零格。这里 <i>r</i> ≥ 2 且 <i>N</i> ≥ [32(<i>r</i> + 2)]³。记 γ = (<i>r</i> + 1)<sup>r + 1</sup> / <i>r</i><sup>r</sup>。在网格坐标下，预测分界为 <i>P</i> = √(<i>N</i>γ)，实际分界为 <i>Q</i> = <i>N</i>τ。只计 <i>Q</i> &lt; <i>j</i> &lt; <i>P</i> 的整数。</p>
+   <p>若 <i>N</i>γ 到最近整数平方的距离超过 45(<i>r</i> + 2)³，恰有两个点。其余情况用 |<i>N</i>τ² + 4τ − γ| ≤ 15(<i>r</i> + 2)²τ² 求严格上下界。若只能确定范围，橙色表示待定，不能据此断定并列。</p>
+   <p>第二次换位从起算长度开始，精确判据是 4<i>j</i>² &lt; 27<i>N</i> ≤ 4(<i>j</i> + 2)² + 65。计数的主项为 62√(27<i>N</i>/4) / 27 − 155000。</p>
+   <p>长度接受 2 到 10^200，次数接受 2 到 4096，例外序号接受 1 到 10^99。整数可写作 10^12+1。权重接受正整数、小数和分数，分子和分母各至多 220 位。所有判定使用大整数，图示位置经过取整。</p>
+  </details>
+  <details id="switchRows"><summary>24 组换位判定 · 长度 10¹² + 1</summary><div id="switchList" class="records"></div></details>
+  <details id="lengthRows"><summary>24 个长度 · 第二次换位</summary><div id="lengthList" class="records"></div></details>
+  <details id="ordinalRows"><summary>23 项序号反查</summary><div id="ordinalList" class="records"></div></details>
+ </section>
+</main>
+<footer>
+ <nav><a href="lean/WordBases/FoldAdvanceTheorem.lean">核心定理</a><a href="lean/WordBases/FoldAdvanceLimits.lean">误差极限</a><a href="lean/WordBases/FoldAdvanceExamples.lean">形式化算例</a><a href="checks/two_grid_points.py">整数程序</a><a href="evidence/grid-switches.csv">换位表</a><a href="evidence/grid-lengths.csv">长度表</a><a href="evidence/grid-ordinals.csv">反查表</a><a href="notes/REPLICATION.md">复现步骤</a><a href="index.html">项目读本</a></nav>
+ <p class="small">离线读本 · 输入留在本页。配套论文为匿名审阅稿，尚未经同行评审。</p>
+</footer>
+<script>
+'use strict';
+const {lengths,switches,ordinals}={"lengths":[["675000001","67500","0","67498","67499","2","0","","675000002","0"],["675000002","67500","27","67498","67500","3","1","675000002","675000003","26996900000001"],["675000003","67500","54","67498","67500","3","2","675000003","675020002","53993800000004"],["675000004","67500","81","67499","67500","2","2","675000003","675020002","53990700000010"],["675020001","67500","540000","67499","67500","2","2","675000003","675020002","-7999540747545"],["675020002","67501","23","67499","67501","3","3","675020002","675020003","18997359298381"],["675040002","67502","11","67500","67502","3","5","675040002","675040003","10998737074457"],["675040004","67502","65","67500","67502","3","7","675040004","675060003","64992537258161"],["675040005","67502","92","67501","67502","2","7","675040004","675060003","64989437350017"],["675054001","67502","377984","67501","67502","2","7","675040004","675060003","21603347866086"],["675520103","67526","50","67524","67526","3","62","675520103","675540110","61994261469660"],["675540110","67527","27","67525","67527","3","63","675540110","675540111","26996901239505"],["1000000000","82158","252117","82157","82158","2","33661","999990664","1000015006","27217748865037"],["10000000000","259807","1290977","259806","259807","2","441596","9999952188","10000029167","19490414844795"],["100000000000","821583","5496417","821582","821583","2","1731600","99999796431","100000039862","2152274242437"],["1000000000000","2598076","4392869","2598075","2598076","2","5810954","999999837303","1000000607102","32896174952064"],["1000000000001","2598076","4392896","2598075","2598076","2","5810954","999999837303","1000000607102","32896094411701"],["1000000000000000","82158383","411301217","82158382","82158383","2","188504993","999999984766624","1000000009109847","26201957691760"],["1000000000000000001","2598076211","7343533916","2598076210","2598076211","2","5965797783","999999999728017265","1000000000497817623","37094411701947"],["1000000000000000000000001","2598076211353","6566695637564","2598076211352","2598076211353","2","5965952626628","999999999999756789050464","1000000000000526589409382","50411701947490"],["1000000000000000000000000000000","2598076211353315","19543584954043073","2598076211353314","2598076211353315","2","5965952781471133","999999999999999276163520220629","1000000000000000045963879140128","2701947490240"],["1000000000000000000000000000000000000000000000000000000000001","2598076211353315940291169512258","16805404774666920365753550965744","2598076211353315940291169512257","2598076211353315940291169512258","2","5965952781626132899927870576854","999999999999999999999999999999377577600938262208675794408679","1000000000000000000000000000000147377959857763228021326116014","11869874319111"],["1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001","2598076211353315940291169512258808550414207880715570942083710","9751679517196498815471873749704907062494303326995533410543600","2598076211353315940291169512258808550414207880715570942083709","2598076211353315940291169512258808550414207880715570942083710","2","5965952781626132899927870731853560375025218096457977718703892","999999999999999999999999999999999999999999999999999999999999638826684548277821649189861122040479166877654555720984794684","1000000000000000000000000000000000000000000000000000000000000408627043467778840994721568457983753363679989582556819486153","34910970229427"],["100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","25980762113533159402911695122588085504142078807155709420837104691778995253632000556217192801358728635","27932877853106659132967132062776008603680839684413361640574648951826639485966822899208801985724147073","25980762113533159402911695122588085504142078807155709420837104691778995253632000556217192801358728634","25980762113533159402911695122588085504142078807155709420837104691778995253632000556217192801358728635","2","59659527816261328999278707318535603750252180964579777188588907070011026137969779055017257543860629275","99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998965448968403457069149365479156444125789598530206912531830568557339754093112339892621896222750957518","100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006663452557598467262604682552515876867757621880475270878745266243792789723818117835204768163894284519","46667688483671"]],"switches":[["2","25980742110","25980742117","10000000000000000","2598076","1","2598075","2598075","2598076","2","2"],["3","30791994351","30791994363","10000000000000000","3079201","1","3079200","3079200","3079201","2","2"],["4","34938542139","34938542158","10000000000000000","3493856","1","3493855","3493855","3493856","2","2"],["5","38639234637","38639234666","10000000000000000","3863925","1","3863924","3863924","3863925","2","2"],["8","48054179182","48054179255","10000000000000000","4805419","1","4805418","4805418","4805419","2","2"],["10","53414553853","53414553969","10000000000000000","5341457","1","5341456","5341456","5341457","2","2"],["14","62775192618","62775192860","10000000000000000","6277521","1","6277520","6277520","6277521","2","2"],["16","66966228392","66966228718","10000000000000000","6696624","1","6696623","6696623","6696624","2","2"],["20","74645308992","74645309535","10000000000000000","7464532","1","7464531","7464531","7464532","2","2"],["24","81604686222","81604687050","10000000000000000","8160470","1","8160469","8160469","8160470","2","2"],["30","91051548233","91051549633","10000000000000000","9105156","1","9105155","9105155","9105156","2","2"],["32","93989698979","93989700609","10000000000000000","9398971","0","9398970","9398971","9398971","1","2"],["40","104922625058","104922627835","10000000000000000","10492264","1","10492263","10492263","10492264","2","2"],["50","117162680513","117162685266","10000000000000000","11716270","1","11716269","11716269","11716270","2","2"],["54","121714512594","121714518321","10000000000000000","12171453","1","12171452","12171452","12171453","2","2"],["64","132411237248","132411245901","10000000000000000","13241126","0","13241124","13241125","13241126","2","3"],["85","152450544196","152450561505","10000000000000000","15245057","0","15245055","15245057","15245057","1","3"],["100","165283419623","165283445418","10000000000000000","16528345","0","16528342","16528345","16528345","1","4"],["113","175648472285","175648507130","10000000000000000","17564850","0","17564848","17564851","17564850","0","3"],["150","202262314811","202262384908","10000000000000000","20226236","0","20226232","20226239","20226236","0","5"],["200","233455459294","233455602184","10000000000000000","23345555","0","23345546","23345561","23345555","0","10"],["256","264052654909","264052918556","10000000000000000","26405280","0","26405266","26405292","26405280","0","15"],["309","290052844039","290053264854","10000000000000000","29005307","0","29005285","29005327","29005307","0","23"],["310","290521048178","290521472386","10000000000000000","29052128","0","29052105","29052148","29052128","0","24"]],"ordinals":[["1","675000002","0","1","67500"],["2","675000003","1","2","67500"],["3","675020002","2","3","67501"],["4","675020003","3","4","67501"],["5","675040002","4","5","67502"],["6","675040003","5","6","67502"],["7","675040004","6","7","67502"],["8","675060003","7","8","67503"],["60","675500096","59","60","67525"],["61","675520102","60","61","67526"],["62","675520103","61","62","67526"],["63","675540110","62","63","67527"],["64","675540111","63","64","67527"],["124","676060419","123","124","67553"],["125","676080434","124","125","67554"],["1000","683728035","999","1000","67935"],["1000000","37480281231","999999","1000000","502983"],["1000000000","28104443838352136","999999999","1000000000","435551370"],["1000000000000","28095742320404421082979","999999999999","1000000000000","435483938467"],["1000000000000000000","28095733610830769968782518885188035","999999999999999999","1000000000000000000","435483870967809435"],["1000000000000000000000000000000","28095733610822060353798135660649323621227887617066231693052","999999999999999999999999999999","1000000000000000000000000000000","435483870967741935483871035241"],["1000000000000000000000000000000000000000000000000000000000000","28095733610822060353798126951092611862643080124869927167918713839750260145681581685744016649323621227887617066231693052","999999999999999999999999999999999999999999999999999999999999","1000000000000000000000000000000000000000000000000000000000000","435483870967741935483870967741935483870967741935483871035241"],["1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","28095733610822060353798126951092611862643080124869927159209157127991675338189386056191467221652830260145681581685744016649323621227887617065556711758584807492195629552549427679500520291363838352136","999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999","1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","435483870967741935483870967741935483870967741935483870967741935483870967741935483870967741935551370"]]};
+const $=id=>document.getElementById(id),put=(id,v)=>{$(id).textContent=String(v)};
+const max=(a,b)=>a<b?b:a,min=(a,b)=>a>b?b:a,abs=a=>a<0n?-a:a;
+const MAX=10n**200n,START=675000001n,EX=10n**12n+1n,END=10n**99n;
+const size=r=>(32n*(r+2n))**3n+1n;
+const pref=[0n,2n,4n,7n,9n,11n,14n,16n,18n,20n,22n,25n,28n,30n,32n,34n,36n,39n,42n,44n,46n,48n,50n,53n,55n,57n,60n,62n];
+const root=x=>{
+ if(x<2n)return x;
+ let y=1n<<BigInt((x.toString(2).length+1)>>1);
+ for(;;){
+   const a=(y+x/y)/2n;
+   if(a>=y)return y;
+   y=a;
+ }
+};
+function limit(n,isEarly){
+ let a=0n,b=1n;
+ function fits(r){return size(r)<=n&&(!isEarly||48n*(r+2n)**5n<n)}
+ while(fits(b)){a=b;b*=2n}
+ while(b-a>1n){const j=(a+b)>>1n;if(fits(j))a=j;else b=j}
+ return isEarly&&a<2n?0n:a;
+}
+function natural(t,top,allowOne=false){
+ t=t.trim();const pow=/^10\^([0-9]{1,3})([+-]1)?$/.exec(t);
+ let n;
+ if(pow&&Number(pow[1])<=200)n=10n**BigInt(pow[1])+(pow[2]?BigInt(pow[2]):0n);
+ else if(/^[0-9]{1,201}$/.test(t))n=BigInt(t);
+ else throw Error('整数格式');
+ if(n<(allowOne?1n:2n)||n>top)throw Error('整数范围');
+ return n;
+}
+function positive(t){
+ t=t.trim();
+ let a,b,j=/^([0-9]{1,220})\/([0-9]{1,220})$/.exec(t);
+ if(j){a=BigInt(j[1]);b=BigInt(j[2])}
+ else {
+   j=/^([0-9]{1,220})(?:\.([0-9]{1,219}))?$/.exec(t);
+   if(!j||(j[1]+(j[2]||'')).replace(/^0+/,'').length>220)throw Error('权重格式');
+   a=BigInt(j[1]+(j[2]||''));b=10n**BigInt((j[2]||'').length);
+ }
+ if(a<=0n||b<=0n)throw Error('权重范围');
+ return [a,b];
+}
+
+function decimal(n,d){
+ const p=String(d).length-1;
+ const s=String(n%d).padStart(p,'0').replace(/0+$/,'');
+ return String(n/d)+(s?'.'+s:'');
+}
+
+function group(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function model(n,r){
+ const N=n-1n,w=15n*(r+2n)**2n,p=(r+1n)**(r+1n),q=r**r;
+ const m=root(N*p/q),left=N*p-m*m*q,right=(m+1n)**2n*q-N*p;
+ const separated=min(left,right)>45n*(r+2n)**3n*q;
+ const second=r===2n&&n>=START,exact=second||separated;
+ function bracket(b){
+   function edge(t,low){
+     const a=(root(((4n*q+t*p)*b*b)/q)-2n*b)/t;
+     if(!low)return a+1n;
+     return a-BigInt((t*a*a+4n*a*b)*q===p*b*b);
+   }
+   return [edge(N+w,true),edge(N-w,false)];
+ }
+ const base=10n**BigInt(String(n).length+3),[lo,hi]=bracket(base);
+ const [l,h]=bracket(N),last=m-BigInt(left===0n);
+ const start=m-(second&&left<=65n?2n:1n);
+ const may=exact?start:l+1n,sure=exact?start:h;
+ const low=max(0n,last-sure+1n),high=max(0n,last-may+1n);
+ function test(a,b){
+   const d=N*q*a*a-p*b*b,c=d+4n*q*a*b,t=w*q*a*a;
+   let side=c< -t?-1:c>t?1:0;
+   if(second&&N*a%b===0n)side=27n*N<=4n*(N*a/b+2n)**2n+65n?1:-1;
+   const adjacent=2n*abs(d)<=q*b*b;
+   const small=r+1n,big=r+2n;
+   const lower=side>0?big:adjacent?small:2n;
+   const upper=side<0?small:(adjacent||(side>0&&4n*d<=3n*q*b*b))?big:n;
+   return {lower,upper,side,adjacent,d};
+ }
+ return {n,N,r,p,q,w,m,left,right,base,lo,hi,separated,second,may,sure,last,low,high,test};
+}
+function block(m){return [4n*m*m/27n+1n,(4n*m*m+65n)/27n+1n]}
+function nth(k){
+ const u=(k-1n)%62n;
+ let i=0;while(pref[i+1]<=u)i++;
+ return block(67500n+(k-1n)/62n*27n+BigInt(i))[0]+1n+u-pref[i];
+}
+function count(n){
+ if(n<START)return 0n;
+ const m=root(27n*(n-1n)/4n),[a,b]=block(m);
+ return (m/27n-2500n)*62n+pref[m%27n]+min(n,b)-a;
+}
+function residual(n,k=12n){
+ const b=10n**k,u=27n*(count(n)+155000n)*b,d=27n*(n-1n)*(31n*b)**2n,h=root(d);
+ return u-h-BigInt(h*h<d);
+}
+let current,chosen,slot;
+const clear=id=>$(id).removeAttribute('aria-invalid');
+function reject(field,id,t){
+ $(field).setAttribute('aria-invalid','true');put(id,t+'。保留上一次计算结果。');$(field).focus();
+}
+function showNumber(id,t){
+ put(id,t);$(id).classList.toggle('long',String(t).length>17);
+}
+function answerText(l,h){
+ return l===h?group(l)+' 个网格点':group(l)+' 至 '+group(h)+' 个网格点';
+}
+function siteText(a,b){
+ return a===b?group(a)+' 格':b===a+1n?group(a)+' 或 '+group(b)+' 格':group(a)+' 至 '+group(b)+' 格';
+}
+function inspect(a,b,fromTile=false){
+ const {lower,upper,side}=current.test(a,b);
+ if(fromTile){$('weight').value=a+'/'+b;clear('weight');put('error','')}
+ for(const btn of $('tiles').children)btn.setAttribute('aria-pressed',String(BigInt(btn.dataset.j)*b===a*current.N));
+ put('decision','非零格数 · '+siteText(lower,upper));
+ const small=side<0?'在第 '+current.r+' 次换位之前':side>0?'已经过第 '+current.r+' 次换位':'与分界太近，尚不能判定先后';
+ put('reason','权重 '+a+' / '+b+'，'+small+'。'+(lower===upper?'所有赢家的非零格数相同。':'当前结论只给范围，不能断定并列。'));
+ $('inspect').classList.toggle('warm',lower!==upper);
+}
+function draw(){
+ const {N,n,r,p,q,m,lo,hi,base,may,sure,last}=current;
+ const b=10n**8n;
+ const percent=x=>Number(min(8n*b,max(0n,2n*x-2n*m*b+5n*b)))/8e6;
+ const P=percent(root(N*p*b*b/q));
+ const from=percent(max(lo*N*b/base,(may-1n)*b)),to=percent(min(hi*N*b/base,sure*b));
+ $('forecast').style.left=P+'%';
+ $('actual').style.left=from+'%';$('actual').style.width=(to-from)+'%';
+ $('actual').hidden=from===100||to===0;
+ $('gap').style.left=Math.min(P,to)+'%';$('gap').style.width=Math.max(0,P-to)+'%';
+ $('tiles').replaceChildren();
+ for(let i=-2n;i<=1n;i++){
+   const j=m+i,{lower,upper,d,adjacent}=current.test(j,N);
+   const btn=document.createElement('button');btn.dataset.j=j;
+   const gap=j>=sure&&j<=last,maybe=!gap&&j>=may&&j<=last;
+   const offset=i<0n?'m − '+(-i):i>0n?'m + 1':'m';
+   const predicted=d===0n?'并列':group(r+(d<0n?1n:2n))+' 格';
+   const items=[['b',offset],['small','预测'],['span',adjacent?predicted:'超出局部范围'],
+       ['small','实际'],['span',siteText(lower,upper)],['strong',gap?'少算一格':maybe?'待定':d===0n?'端点':lower===upper&&adjacent?'相同':'范围']];
+   for(const [tag,t] of items){const el=document.createElement(tag);el.textContent=t;btn.append(el)}
+   btn.className=gap?'hit':maybe?'maybe':'';
+   btn.title='j = '+group(j);
+   btn.onclick=()=>{if($('length').value===current.labelN&&$('rank').value===current.labelR){inspect(j,N,true);return}
+     if(apply(false)&&current.n===n&&current.r===r)inspect(j,N,true)};
+   $('tiles').append(btn);
+ }
+ put('axis','m = '+group(m)+'。点选一列，检查 j / (n − 1) 对应的非零格数。横轴只显示 m 左右四个采样点，分界带按此范围裁切，过窄时画成细线。');
+}
+function selectCell(m){
+ slot=m;
+ const [a,b]=block(m);
+ put('cell','m = '+group(m)+'　·　余数 '+(m%27n));
+ put('block',group(a+1n)+' 至 '+group(b)+'，连续 '+(b-a)+' 个长度。');
+ for(const el of $('period').children)el.setAttribute('aria-pressed',String(BigInt(el.dataset.i)===m%27n));
+ for(const [id,value] of [['first',a+1n],['last',b],['beyond',b+1n]]){
+   $(id).disabled=value>MAX;
+   $(id).onclick=()=>show(value,2n);
+ }
+ put('periodNote',b+1n>MAX?'本组有长度超出输入上限，相应跳转已停用。':'选择上方余数切换组别，或跳到这组最后一个长度的下一格，检查是否恢复为两点。');
+}
+function countInfo(n){
+ const ok=n>=START;
+ $('tooShort').hidden=ok;
+ $('countCard').hidden=$('discrepancy').hidden=!ok;
+ const m=root(27n*(max(n,START)-1n)/4n);
+ selectCell(m);
+ if(!ok)return;
+ const c=count(n),d=residual(n,6n),a=27n*(n-1n)-4n*m*m;
+ put('countNote','到长度 '+group(n)+' 为止，共有');
+ showNumber('counter',group(c)+' 次例外');
+ put('remainder','27(n − 1) − 4m² = '+group(a)+'。'+(a===0n?'预测分界恰好为整数，端点不计。':a<=65n?'落在 1 到 65 之间，这次有三个点。':'超过 65，这次有两个点。'));
+ $('previous').disabled=c===0n;$('previous').onclick=()=>show(nth(c),2n);
+ $('next').disabled=nth(c+1n)>MAX;$('next').onclick=()=>show(nth(c+1n),2n);
+ put('previous',c&&nth(c)===n?'上一个例外':'最近的例外');
+ if(c&&nth(c)===n){
+   $('previous').disabled=c===1n;$('previous').onclick=()=>show(nth(c-1n),2n);
+ }
+ put('delta','误差 '+(d<0n?'−':'')+decimal(abs(d),1000000n));
+ $('dot').style.left=Number(d+26000000n)/1060000+'%';
+}
+function apply(checkWeight=true){
+ let n,r,z;
+ for(const f of ['length','rank','weight'])clear(f);
+ put('error','');
+ try{n=natural($('length').value,MAX)}
+ catch{reject('length','error','请输入 2 到 10^200 之间的整数长度');return false}
+ try{r=natural($('rank').value,4096n)}
+ catch{reject('rank','error','换位次数限 2 到 4096 的整数');return false}
+ if(checkWeight&&$('weight').value.trim()){
+   try{z=positive($('weight').value)}
+   catch{reject('weight','error','权重需为正整数、小数或正分数，每部分不超过 220 位');return false}
+ }
+ if(!checkWeight)$('weight').value='';
+ countInfo(n);
+ put('caption','长度 '+group(n)+'　/　第 '+r+' 次换位');
+ const k=limit(n,false),early=limit(n,true),eligible=n>=size(r);
+ $('visual').hidden=$('inspect').hidden=$('details').hidden=!eligible;
+ if(!eligible){
+   current={n,r};
+   showNumber('answer','长度尚未达到充分界');
+   put('verdict','未作判定');$('verdict').className='mark warm';
+   put('explain','这一判据需要长度至少 '+group(size(r))+'。当前三次方界能保证连续换位 '+group(k)+' 次，实际次数可能更多。');
+   return true;
+ }
+ current=model(n,r);
+ current.labelN=$('length').value;current.labelR=$('rank').value;
+ const {N,m,base,lo,hi,low,high,separated,second,sure,may,last}=current;
+ showNumber('answer',answerText(low,high));
+ put('verdict',second?'第二次换位精确判据':separated?'通过平方间距检验':low===high?'分界区间已足够窄':'尚有待定采样点');
+ $('verdict').className=low===high?'mark':'mark warm';
+ const use=high>0n?'网格分子 j 从 '+group(may)+(may===last?'':' 到 '+group(last))+'。':'两处分界间没有严格满足条件的网格点。';
+ const note=low===high?use+(low?'这些点的预测是 '+(r+1n)+' 格，实际为 '+(r+2n)+' 格。':''):
+   '可能的分子 j 从 '+group(may)+' 到 '+group(last)+'。'+(low?'其中从 '+group(sure)+' 到 '+group(last)+' 已确定。':'没有单个分子得到确认。')+'待定点不能当作例外。';
+ put('explain',note);
+ put('lo',decimal(lo,base));put('hi',decimal(hi,base));
+ put('cubic',group(k)+' 次');put('early',early?'前 '+group(early)+' 次':'前缀判据未覆盖');
+ put('detailNote','两端由二次不等式向外取整。保证提前的前缀还要求 n − 1 ≥ 48(K + 2)⁵ 且 K ≥ 2。这里的两个次数都是下界。');
+ draw();
+ if(z)inspect(z[0],z[1]);else inspect(m-1n,N);
+ return true;
+}
+function show(n,r,z='',jump=true){
+ $('length').value=String(n);$('rank').value=String(r);$('weight').value=z;
+ apply();
+ if(jump)$('apply').scrollIntoView({block:'center'});
+}
+function find(){
+ clear('ordinal');put('ordinalError','');
+ let k;
+ try{k=natural($('ordinal').value,END,true)}
+ catch{reject('ordinal','ordinalError','请使用 1 到 10^99 之间的整数序号');return}
+ chosen=nth(k);
+ put('which','第 '+group(k)+' 次例外的长度');put('found',group(chosen));
+}
+$('apply').onclick=()=>apply();
+for(const id of ['length','rank','weight'])$(id).onkeydown=e=>{if(e.key==='Enter')apply()};
+$('find').onclick=find;
+$('ordinal').onkeydown=e=>{if(e.key==='Enter')find()};
+$('go').onclick=()=>{find();if(!$('ordinalError').textContent)show(chosen,2n)};
+for(const [id,n,r,z] of [['regular',EX,50n],['square',START,2n],['triple',675040004n,2n],['border',EX,32n],['resolved',EX,309n,'0.000029']]){
+ $(id).onclick=()=>show(n,r,z,false);
+}
+function record(list,label,fn){
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=fn;$(list).append(btn);
+ return btn;
+}
+for(let i=0;i<27;i++){
+ const btn=record('period','',()=>selectCell(slot-slot%27n+BigInt(i)));
+ btn.dataset.i=i;
+ const top=document.createElement('small'),bottom=document.createElement('b');
+ top.textContent=i;bottom.textContent=pref[i+1]-pref[i];btn.append(top,bottom);
+ btn.setAttribute('aria-label','余数 '+i+'，组内 '+bottom.textContent+' 个例外');
+}
+for(const [r,,,,,,,,,l,h] of switches)record('switchList','第 '+r+' 次 · '+answerText(BigInt(l),BigInt(h)),()=>show(EX,BigInt(r)));
+for(const [n,,,,,c] of lengths)record('lengthList',group(n)+' · '+c+' 点',()=>show(BigInt(n),2n));
+for(const [k,n] of ordinals)record('ordinalList','第 '+group(k)+' 次例外',()=>{$('ordinal').value=k;find();show(BigInt(n),2n)});
+apply();find();
+</script>
+</body>
+</html>
