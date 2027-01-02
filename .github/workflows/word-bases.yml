@@ -56,6 +56,7 @@ jobs:
           python3 checks/early_frequency.py
           python3 checks/cubic_switches.py
           python3 checks/two_grid_points.py
+          python3 checks/count_prediction.py
           python3 checks/spacing.py
           python3 checks/spacing_certificates.py
           python3 checks/shift_raw.py --quick

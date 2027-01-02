@@ -1068,7 +1068,7 @@ class CrossChecks(unittest.TestCase):
         checks=re.findall(r'^#check (.+)$',audit,re.M)
         axioms=re.findall(r'^#print axioms (.+)$',audit,re.M)
         self.assertEqual(checks,axioms)
-        self.assertEqual(len(checks),3432)
+        self.assertEqual(len(checks),3741)
         for target in ['single_unique_iff','single_two_iff','twin_list','twin_three','twin_count',
                        'few_stable','few_count','two_count','unique_count','single_product',
                        'pascal_gap','skip_minor','light_abs','late_needs_three']:
@@ -1747,8 +1747,8 @@ class CrossChecks(unittest.TestCase):
     def test_replay_summary_and_main_results(self):
         log=(v.ROOT/'evidence'/'replay.log').read_text(encoding='utf-8-sig')
         fresh=(v.ROOT/'evidence'/'fresh.log').read_text(encoding='utf-8-sig')
-        for item in ['OK  849 modules','OK  5023 named theorems','WordBases: 4188 theorem roots',
-                     'Export verified: 5023 theorem roots','OK  6 checkers accepted the export.']:
+        for item in ['OK  913 modules','OK  5332 named theorems','WordBases: 4497 theorem roots',
+                     'Export verified: 5332 theorem roots','OK  6 checkers accepted the export.']:
             self.assertIn(item,log)
         self.assertIn('fresh exited 0',fresh)
         for name in ['Window.no_slide_all','Window.first_gap_count','Window.two_gaps',
@@ -1815,7 +1815,7 @@ class ShiftChecks(unittest.TestCase):
         log=self.text('evidence/replay.log')
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         names=[s[7:] for s in src if s.startswith('#check '+p)]
-        self.assertEqual(len(names),2237)
+        self.assertEqual(len(names),2546)
         prior=[n for n in names if not n.startswith(p+'Collision.Spacing.Dilute.')]
         self.assertEqual(len(prior),1114)
         self.assertEqual(sum(not n.startswith(p+'Collision.Spacing.SparseEnds.') for n in prior),886)
@@ -1830,7 +1830,7 @@ class ShiftChecks(unittest.TestCase):
             self.assertIn(name,names)
             self.assertEqual(src.count('#print axioms '+name),1)
             self.assertIn("'"+name+"' depends on axioms:",log)
-        self.assertIn('OK  5023 named theorems: 4409 public, 614 private.',log)
+        self.assertIn('OK  5332 named theorems: 4718 public, 614 private.',log)
 
     def test_shift_paper_matrices(self):
         import shift_raw as r
@@ -2028,7 +2028,7 @@ class RateChecks(unittest.TestCase):
         p='WordBases.Pieces.WindowPoly.Path.Shift.'
         goals=[('Golden',58,'fibonacci diagonal large_height golden at_305 height_91'),
                ('Sparse',70,'no_arrivals inherited_only exact_count necessary_dyadic'),
-               ('Collision',1873,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
+               ('Collision',2182,'maximum maximum_value atom_le rational_mass difference_peak catalogue_count')]
         for ns,k,targets in goals:
             root=p+ns+'.'
             names=[s[7:] for s in src if s.startswith('#check '+root)]
@@ -2037,8 +2037,8 @@ class RateChecks(unittest.TestCase):
             for x in targets.split():
                 self.assertIn(root+x,names)
                 self.assertRegex(log,"'"+re.escape(root+x)+r"' (depends on axioms|does not depend)")
-        self.assertIn('OK  5023 named theorems: 4409 public, 614 private.',log)
-        self.assertIn('WordBases: 4188 theorem roots',log)
+        self.assertIn('OK  5332 named theorems: 4718 public, 614 private.',log)
+        self.assertIn('WordBases: 4497 theorem roots',log)
 
     def test_golden_heights_independent(self):
         # Count arbitrary end cells, keeping the cost of their marks.
@@ -2434,7 +2434,7 @@ class SpacingProofs(unittest.TestCase):
         checks=[s[7:] for s in src if s.startswith('#check '+ns)]
         reports=[s[14:] for s in src if s.startswith('#print axioms '+ns)]
         self.assertEqual(checks,reports)
-        self.assertEqual((len(checks),len(set(checks))),(1688,1688))
+        self.assertEqual((len(checks),len(set(checks))),(1997,1997))
         checks=[n for n in checks if not n.startswith(ns+'Dilute.')]
         self.assertEqual(len(checks),565)
         tilt=[n for n in checks if not n.startswith(ns+'SparseEnds.')]
@@ -4287,7 +4287,7 @@ class TwoGridPoints(unittest.TestCase):
             names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
         self.assertEqual((len(names),len(set(names))),(202,202))
         for tag in ['#check ','#print axioms ']:
-            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns) and not s.startswith(tag+ns+'Mixture.')]
             self.assertEqual(sorted(found),sorted(names))
         for name in ['relative','growing_advance','uniform_limit','early_prefix','simultaneous_mesh',
                      'fixed_order','second_grid','inverse3','limit_set','trillion_310','fifty_gap']:
@@ -4311,6 +4311,312 @@ class TwoGridPoints(unittest.TestCase):
         self.assertTrue((v.ROOT/'output/pdf/two-grid-points.pdf').read_bytes().startswith(b'%PDF-'))
         for f in ['README.md','notes/REPLICATION.md','notes/two-grid-points.md']:
             for label in ['two-grid-points.pdf','grid.html','two_grid_points.py','310']:
+                self.assertIn(label,self.read(f))
+
+
+class CountPrediction(unittest.TestCase):
+    @staticmethod
+    def read(path):
+        return (v.ROOT/path).read_text(encoding='utf-8-sig')
+
+    @classmethod
+    def setUpClass(cls):
+        import count_prediction as t
+        cls.t=t
+
+    def test_predict_domains(self):
+        t=self.t
+        for fn,args in [(t.nearest,(True,)),(t.nearest,(t.START-1,)),(t.histogram,(t.LIMIT+1,)),
+                (t.success,(0.5,)),(t.below,(t.START,False)),(t.clash,(0,)),(t.clash,(63,)),
+                (t.clash,(True,)),(t.log_unit,(3,1)),(t.log_unit,(0,0)),(t.log_unit,(1,2)),
+                (t.floor_sum,(2,0,1,4)),(t.floor_sum,(-1,1,3,4)),(t.harmonic_range,(t.FIRST-1,))]:
+            with self.assertRaises(ValueError):
+                fn(*args)
+
+    def test_predict_labels(self):
+        t=self.t
+        self.assertEqual(sorted(t.E),sorted(-8-x for x in t.E))
+        self.assertEqual((sum(t.E),len(set(t.E)),min(t.E),max(t.E)),(-108,27,-26,18))
+        for i,d in enumerate(t.JUMPS):
+            self.assertEqual(t.E[(i+1)%27]-t.E[i],27*d-62)
+
+    def test_predict_law_edges(self):
+        t=self.t
+        self.assertEqual([t.law(x) for x in [-26,-25,18,27,36,79,80]],
+                         [0,t.Q(1,1674),t.Q(11,31),t.Q(1,2),t.Q(20,31),t.Q(1673,1674),1])
+        for x in t.CUTS:
+            self.assertEqual(t.law(x)+t.law(54-x),1)
+
+    def test_predict_law_segments(self):
+        t=self.t
+        for x in range(-28,82):
+            d=sum(1 for e in t.E if e<=x<e+62)
+            self.assertEqual(t.law(x+1)-t.law(x),t.Q(d,1674))
+            self.assertEqual(2*t.law(x+t.Q(1,2)),t.law(x)+t.law(x+1))
+
+    def test_predict_peak(self):
+        t=self.t
+        for x in (t.Q(17,18),1,t.Q(19,18)):
+            self.assertEqual(t.success(x),t.Q(40,93))
+        for eps in (t.Q(1,10**100),t.Q(1,180),1):
+            self.assertLess(t.success(t.Q(17,18)-eps),t.BEST)
+            self.assertLess(t.success(t.Q(19,18)+eps),t.BEST)
+
+    def test_predict_signed_limits(self):
+        t=self.t
+        self.assertEqual([t.success(x)*3348 for x in range(-2,5)],[0,53,901,1440,901,53,0])
+        for z in t.SHIFTS:
+            self.assertEqual(t.success(z),t.success(2-z))
+            self.assertEqual(sum(t.success(z+i) for i in range(-6,7)),1)
+
+    def test_predict_first_lengths(self):
+        t=self.t
+        self.assertEqual(t.hits(t.START),(t.START,0,1,1,0,1,0,0,0,0,0))
+        self.assertEqual(t.hits(t.START+2),(t.START+2,2,1,3,0,1,1,1,0,999770,999771))
+        self.assertEqual([t.compare(t.START,x) for x in (-1,0,1,10**90)],[1,0,-1,-1])
+
+    def test_predict_half_integer(self):
+        t=self.t
+        for u in [*range(15000,15018),10**80-1]:
+            n=1+3*u*u
+            val=t.Q(31*u,3)-155000
+            for w in (-5,0,6):
+                z=w+t.Q(1,2)-val
+                self.assertEqual([t.nearest(n,z,d) for d in (False,True)],[w+1,w])
+                for sign in (-1,1):
+                    x=z+t.Q(sign,10**120)
+                    self.assertEqual([t.nearest(n,x,d) for d in (False,True)],[w+int(sign>0)]*2)
+
+    def test_predict_rational_atoms(self):
+        t=self.t
+        for u in [*range(15000,15024),10**90+1]:
+            n=1+3*u*u
+            x=t.ATOM[u%6]
+            self.assertEqual(27*(t.grid.count(n)+155000)-279*u,x)
+            self.assertEqual(t.compare(n,x),0)
+            self.assertLess(t.compare(n,x+t.Q(1,10**120)),0)
+            self.assertGreater(t.compare(n,x-t.Q(1,10**120)),0)
+
+    def test_predict_atom_totals(self):
+        t=self.t
+        for n in t.LENGTHS:
+            self.assertEqual(sum(t.equal(n,x) for x in set(t.ATOM)),t.isqrt((n-1)//3)-14999)
+            self.assertEqual(t.equal(n,t.Q(27,2)),0)
+        self.assertEqual(t.rational_row(18),(18,t.Q(11,31),354600032037,187450))
+
+    def test_predict_strict_support(self):
+        t=self.t
+        for n in t.LENGTHS:
+            for x in (-100,-26,80,81):
+                self.assertEqual(t.below(n,x),(n-t.START+1)*int(x>=80))
+                self.assertEqual(t.equal(n,x),0)
+
+    def test_predict_floors(self):
+        t=self.t
+        for m in (1,2,13,4087,10**100+3):
+            for a in (-3*m-1,-m,0,m-1,m,11*m+4):
+                for b in (-2*m-1,0,m,21*m+3):
+                    self.assertEqual(t.floor_sum(141,m,a,b),sum((a*i+b)//m for i in range(141)))
+
+    def test_predict_early_corrections(self):
+        t=self.t
+        for i in range(27):
+            j=2500+i
+            for a in range(1,t.JUMPS[i]):
+                for b in (a,t.JUMPS[i]):
+                    ref=t.E[i]+27*b
+                    for x in (ref,ref-t.Q(1,2000),ref-t.Q(1,10**60)):
+                        actual=0
+                        for k in range(7):
+                            n=t.grid.blocks(27*(j+k)+i)[0]+a
+                            actual+=t.compare(n,x-27*(b-a))<0
+                        self.assertEqual(t.early(i,a,j,7,x,b),actual)
+
+    def test_predict_column_identity(self):
+        t=self.t
+        for i in range(27):
+            for j in (2500,10**65):
+                x=t.Q(62*i-204,19)
+                ns=[27*(j+k)+i for k in range(8)]
+                self.assertEqual(t.column(i,j,8,x),
+                    sum(t.tail(m,t.grid.blocks(m+1)[0],x) for m in ns))
+
+    def test_predict_incomplete_tails(self):
+        t=self.t
+        for m in (t.FIRST,t.FIRST+2,10**71+96):
+            a,b=t.grid.blocks(m)
+            for x in (-26,0,18,t.Q(81,2),80):
+                for n in (a,a+1,b-1,b,b+1,b+31):
+                    self.assertEqual(t.tail(m,n,x),sum(t.compare(k,x)<0 for k in range(a+1,n+1)))
+
+    def test_predict_differences(self):
+        t=self.t
+        for n in t.LENGTHS[1:]:
+            for x in (0,18,t.Q(-27,2),t.Q(627,11)):
+                self.assertEqual(t.below(n,x)-t.below(n-1,x),int(t.compare(n,x)<0))
+
+    def test_predict_direct_bins(self):
+        t=self.t
+        for n in (t.START,t.START+3,675580128,10**9):
+            self.assertEqual(t.direct_counts(n),list(t.hits(n)[4:9]))
+
+    def test_predict_rounding_conventions(self):
+        t=self.t
+        for n in (t.START,675580127,10**13+197):
+            for z in (-7,t.Q(1,6),t.Q(1,2),t.Q(19,18),t.Q(3,2),123):
+                up,down=[t.histogram(n,z,d) for d in (False,True)]
+                self.assertEqual(sum(up.values()),n-t.START+1)
+                for w in up:
+                    x=27*(z+w)+t.Q(27,2)
+                    self.assertEqual(up[w]-down[w],t.equal(n,x)-t.equal(n,x-27))
+
+    def test_predict_finite_gain(self):
+        t=self.t
+        self.assertEqual(t.shift_row(t.Q(35,36))[3]-t.shift_row(1)[3],48142)
+        self.assertEqual(t.shift_row(t.Q(1,6))[3:],(319379235223,319379047773))
+
+    def test_predict_one_trillion(self):
+        t=self.t
+        self.assertEqual(t.hits(10**12),(10**12,5810954,5810954,999325000000,
+            15819561576,268934875675,429819482263,268932193126,15818887360,
+            6560623368374,6560623369375))
+
+    def test_predict_log(self):
+        t=self.t
+        self.assertEqual(t.log_unit(1,1),(0,0))
+        # A slower series on a different scale bounds the same logarithm.
+        for a,b in [(2,1),(17,10),(32,31),(10**50+1,10**50)]:
+            x=t.Q(a-b,a+b)
+            lo=sum(2*x**k/k for k in range(1,81,2))
+            hi=lo+2*x**81/(81*(1-x*x))
+            l,h=t.log_unit(a,b)
+            self.assertTrue(l<=lo<=hi<=h)
+
+    def test_predict_harmonic(self):
+        t=self.t
+        for m in (t.FIRST,t.FIRST+1,t.FIRST+2,t.FIRST+390):
+            l,h=t.harmonic_range(m)
+            self.assertTrue(l<=sum(t.Q(1,i) for i in range(t.FIRST,m))<=h)
+        for r in (1,11,173):
+            m=t.FIRST<<r
+            a,b=t.harmonic_range(m)
+            l,h=t.harmonic_range(m+1)
+            self.assertTrue(a+t.Q(1,m)<=h and l<=b+t.Q(1,m))
+
+    def test_predict_ticks(self):
+        t=self.t
+        for n in t.LENGTHS:
+            u=t.tick(n)+155000*t.SCALE
+            a=27*(n-1)*(31*t.SCALE)**2
+            self.assertTrue((27*u)**2<=a<(27*(u+1))**2)
+
+    def test_predict_cost_enclosures(self):
+        t=self.t
+        for m in (t.FIRST,t.FIRST+1,t.FIRST+2,t.FIRST+165):
+            a,b=t.grid.blocks(m)
+            for n in (a,a+1,b-1,b,b+1,t.grid.blocks(m+1)[0]-1):
+                l,h=t.variation_range(n)
+                x,y=t.direct_variation(n)
+                self.assertTrue(l<=x<=y<=h)
+
+    def test_predict_cost_width(self):
+        t=self.t
+        for n in t.LENGTHS:
+            l,h=t.variation_range(n)
+            a,b=t.scaled_cost(n)
+            self.assertTrue(0<=a<=l*10**6<=h*10**6<=b<=a+1002)
+
+    def test_predict_period_witnesses(self):
+        t=self.t
+        for p in range(1,62):
+            _,i,j,a,b,r,n=t.clash(p)
+            self.assertEqual((a%p,b%p),(r,r))
+            self.assertIn(a%62,t.BITS)
+            self.assertNotIn(b%62,t.BITS)
+            self.assertEqual(n,t.grid.blocks(t.FIRST+max(i,j))[1])
+        self.assertIsNone(t.clash(62))
+
+    def test_predict_last_conflict(self):
+        t=self.t
+        self.assertEqual(max(t.clash(p)[6] for p in range(1,62)),675580128)
+        self.assertEqual(t.clash(46)[3:],(22,68,22,675580128))
+        self.assertEqual(next(k for k in range(69) if (k%62 in t.BITS)!=(k%46 in t.BITS)),68)
+        self.assertEqual([t.grid.count(n) for n in (675580127,675580128)],[68,69])
+
+    def test_predict_period_multiples(self):
+        t=self.t
+        for p in [*range(1,125),62*10**100,62*10**100+59]:
+            self.assertEqual(any(p*i%62 in (6,31) for i in range(1,32)),p%62!=0)
+            self.assertEqual(all((i%62 in t.BITS)==((i+p)%62 in t.BITS) for i in range(62)),p%62==0)
+
+    def test_predict_rises(self):
+        t=self.t
+        for i in range(108):
+            a,b=t.grid.blocks(t.FIRST+i)
+            k=t.grid.count(a)
+            self.assertIn(k%62,t.BITS)
+            for c in range(k+1,t.grid.count(b)):
+                self.assertNotIn(c%62,t.BITS)
+
+    def test_predict_length_csv(self):
+        t=self.t
+        lines=self.read('evidence/predict-lengths.csv').splitlines()
+        self.assertEqual(len(lines),26)
+        self.assertEqual(lines[1:],[','.join(map(str,t.hits(n))) for n in t.LENGTHS])
+
+    def test_predict_cut_csv(self):
+        t=self.t
+        lines=self.read('evidence/predict-cuts.csv').splitlines()
+        self.assertEqual(len(lines),61)
+        self.assertEqual(lines[1:],[','.join(map(str,t.rational_row(x))) for x in t.CUTS])
+
+    def test_predict_shift_csv(self):
+        t=self.t
+        lines=self.read('evidence/predict-shifts.csv').splitlines()
+        self.assertEqual(len(lines),23)
+        self.assertEqual(lines[1:],[','.join(map(str,t.shift_row(x))) for x in t.SHIFTS])
+
+    def test_predict_period_csv(self):
+        t=self.t
+        lines=self.read('evidence/predict-periods.csv').splitlines()
+        self.assertEqual(len(lines),62)
+        self.assertEqual(lines[1:],[','.join(map(str,t.clash(p))) for p in range(1,62)])
+
+    def test_predict_declarations(self):
+        files=sorted((v.ROOT/'lean/WordBases').glob('FoldMixture*.lean'))
+        self.assertEqual(len(files),64)
+        ns='WordBases.Pieces.WindowPoly.Path.Shift.Collision.Spacing.Dilute.Correction.Growth.Advance.Mixture.'
+        names=[]
+        for file in files:
+            source=file.read_text('utf8')
+            self.assertIn('namespace '+ns[:-1],source)
+            names.extend(ns+n for n in re.findall(r'^theorem +(\S+)',source,re.M))
+            self.assertNotRegex(source,r'\b(?:sorry|admit|axiom|native_decide|unsafe)\b')
+        self.assertEqual((len(names),len(set(names))),(309,309))
+        for tag in ['#check ','#print axioms ']:
+            found=[s[len(tag):] for s in self.read('lean/Audit.lean').splitlines() if s.startswith(tag+ns)]
+            self.assertEqual(sorted(found),sorted(names))
+        for name in ['distribution','optimal_corrections','best_monotone','adaptive_cost','least_cost',
+                     'expansion','unique_rule','period_threshold','directions_fit','sharp_cdf']:
+            self.assertIn(ns+name,names)
+        self.assertIn('public import WordBases.FoldMixtureTheorem',self.read('lean/WordBases.lean'))
+
+    def test_predict_reader(self):
+        d=json.loads(self.read('evidence/predict-browser.json'))
+        self.assertEqual((d['protocol'],d['offline'],d['requests'],d['errors']),('file:',True,[],[]))
+        self.assertEqual([d[k] for k in ('links','lengths','shifts','cuts','periods','roots','floors',
+                         'differences','histograms','rejected','layoutsPerSize')],
+                         [10,25,22,60,61,2048,2048,533,1024,32,8])
+        self.assertEqual(len(set(d['sizes'])),32)
+
+    def test_predict_docs(self):
+        log=self.read('evidence/count-prediction.log')
+        for item in ['61 22 68 675580128','4096 864 5277','4096 5400000 1024','5810955',
+                     '2530576 6560623368908 6560623368909','All count-prediction checks passed']:
+            self.assertIn(item,log)
+        self.assertTrue((v.ROOT/'output/pdf/count-prediction.pdf').read_bytes().startswith(b'%PDF-'))
+        for f in ['README.md','notes/REPLICATION.md','notes/count-prediction.md']:
+            for label in ['count-prediction.pdf','predict.html','count_prediction.py','40/93','675,580,128']:
                 self.assertIn(label,self.read(f))
 
 

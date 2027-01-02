@@ -43,3 +43,4 @@ public import WordBases.FoldOrbitTheorem
 public import WordBases.FoldFrequencyTheorem
 public import WordBases.FoldGrowingTheorem
 public import WordBases.FoldAdvanceTheorem
+public import WordBases.FoldMixtureTheorem

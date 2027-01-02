@@ -1,3 +1,39 @@
+test_predict_atom_totals (__main__.CountPrediction.test_predict_atom_totals) ... ok
+test_predict_column_identity (__main__.CountPrediction.test_predict_column_identity) ... ok
+test_predict_cost_enclosures (__main__.CountPrediction.test_predict_cost_enclosures) ... ok
+test_predict_cost_width (__main__.CountPrediction.test_predict_cost_width) ... ok
+test_predict_cut_csv (__main__.CountPrediction.test_predict_cut_csv) ... ok
+test_predict_declarations (__main__.CountPrediction.test_predict_declarations) ... ok
+test_predict_differences (__main__.CountPrediction.test_predict_differences) ... ok
+test_predict_direct_bins (__main__.CountPrediction.test_predict_direct_bins) ... ok
+test_predict_docs (__main__.CountPrediction.test_predict_docs) ... ok
+test_predict_domains (__main__.CountPrediction.test_predict_domains) ... ok
+test_predict_early_corrections (__main__.CountPrediction.test_predict_early_corrections) ... ok
+test_predict_finite_gain (__main__.CountPrediction.test_predict_finite_gain) ... ok
+test_predict_first_lengths (__main__.CountPrediction.test_predict_first_lengths) ... ok
+test_predict_floors (__main__.CountPrediction.test_predict_floors) ... ok
+test_predict_half_integer (__main__.CountPrediction.test_predict_half_integer) ... ok
+test_predict_harmonic (__main__.CountPrediction.test_predict_harmonic) ... ok
+test_predict_incomplete_tails (__main__.CountPrediction.test_predict_incomplete_tails) ... ok
+test_predict_labels (__main__.CountPrediction.test_predict_labels) ... ok
+test_predict_last_conflict (__main__.CountPrediction.test_predict_last_conflict) ... ok
+test_predict_law_edges (__main__.CountPrediction.test_predict_law_edges) ... ok
+test_predict_law_segments (__main__.CountPrediction.test_predict_law_segments) ... ok
+test_predict_length_csv (__main__.CountPrediction.test_predict_length_csv) ... ok
+test_predict_log (__main__.CountPrediction.test_predict_log) ... ok
+test_predict_one_trillion (__main__.CountPrediction.test_predict_one_trillion) ... ok
+test_predict_peak (__main__.CountPrediction.test_predict_peak) ... ok
+test_predict_period_csv (__main__.CountPrediction.test_predict_period_csv) ... ok
+test_predict_period_multiples (__main__.CountPrediction.test_predict_period_multiples) ... ok
+test_predict_period_witnesses (__main__.CountPrediction.test_predict_period_witnesses) ... ok
+test_predict_rational_atoms (__main__.CountPrediction.test_predict_rational_atoms) ... ok
+test_predict_reader (__main__.CountPrediction.test_predict_reader) ... ok
+test_predict_rises (__main__.CountPrediction.test_predict_rises) ... ok
+test_predict_rounding_conventions (__main__.CountPrediction.test_predict_rounding_conventions) ... ok
+test_predict_shift_csv (__main__.CountPrediction.test_predict_shift_csv) ... ok
+test_predict_signed_limits (__main__.CountPrediction.test_predict_signed_limits) ... ok
+test_predict_strict_support (__main__.CountPrediction.test_predict_strict_support) ... ok
+test_predict_ticks (__main__.CountPrediction.test_predict_ticks) ... ok
 test_arbitrary_placement_and_bounds (__main__.CrossChecks.test_arbitrary_placement_and_bounds) ... ok
 test_browser_counts_by_first_piece (__main__.CrossChecks.test_browser_counts_by_first_piece) ... ok
 test_constant_and_linear_terms (__main__.CrossChecks.test_constant_and_linear_terms) ... ok
@@ -308,11 +344,11 @@ test_grid_step (__main__.TwoGridPoints.test_grid_step) ... ok
 test_grid_switch_csv (__main__.TwoGridPoints.test_grid_switch_csv) ... ok
 test_grid_trillion (__main__.TwoGridPoints.test_grid_trillion) ... ok
 test_grid_unresolved (__main__.TwoGridPoints.test_grid_unresolved) ... ok
+Lean run: all 37 signed uniform classes match the four-word sieve.
+Lean run: all 37 signed uniform classes match the four-word sieve.
+Lean run: all 37 signed uniform classes match the four-word sieve.
 
 ----------------------------------------------------------------------
-Ran 310 tests in 25.009s
+Ran 346 tests in 23.514s
 
 OK
-Lean run: all 37 signed uniform classes match the four-word sieve.
-Lean run: all 37 signed uniform classes match the four-word sieve.
-Lean run: all 37 signed uniform classes match the four-word sieve.

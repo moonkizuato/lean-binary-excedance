@@ -1,0 +1,12 @@
+Periods excluded, last pair and first joint cutoff 61 22 68 675580128
+Signed floor probes, columns and individual cells 4096 864 5277
+Equality lengths, direct comparisons, large endpoint differences 4096 5400000 1024
+Truncated path lengths, upward ties, downward ties 600000 39 338599
+Intervals checked through a trillion 5810955
+Signed frequencies as counts 15819561576 268934875675 429819482263 268932193126 15818887360
+Complete cell costs, direct variation enclosure in millionths 2530576 6560623368908 6560623368909
+Checked predict-lengths.csv 25 rows
+Checked predict-shifts.csv 22 rows
+Checked predict-cuts.csv 60 rows
+Checked predict-periods.csv 61 rows
+All count-prediction checks passed

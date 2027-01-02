@@ -6,6 +6,48 @@ from pypdf import PdfReader, PdfWriter
 import compose
 
 PAPERS = {
+    "count-prediction": [
+        "Counting three-point exceptions in sums of spotted tilings",
+        "PREDICTING THE COUNT",
+        [
+            "Overview",
+            "Two rows and a square test",
+            "The counting staircase",
+            "The error law",
+            "Predicting the count",
+            "The price of a perfect fit",
+            "A cell and its terminal value",
+            "A cycle of twenty-seven cells",
+            "A sharp lower bound",
+            "Reflection and the median",
+            "Rounding at half-integers",
+            "All optimal shifts",
+            "Five signed errors",
+            "The minimax correction",
+            "A moving correction",
+            "Accumulated changes",
+            "Monotone corrections",
+            "A cost for improvement",
+            "The two turns",
+            "The running projection",
+            "Optimality for every prefix",
+            "An exact price formula",
+            "A telescoping error",
+            "The harmonic correction",
+            "The effect of strict ties",
+            "A table of sixty-two decisions",
+            "Possible periods",
+            "The exact cutoff",
+            "Uniqueness across prefixes",
+            "Rational thresholds",
+            "Summing a whole column",
+            "Equality and signed counts",
+            "Computing a cost enclosure",
+            "A trillion as endpoint",
+            "Formalization guide",
+            "Context and references"
+        ]
+    ],
     "two-grid-points": [
         "Two grid points between support transitions in sums of spotted tilings",
         "TWO GRID POINTS",
@@ -307,7 +349,7 @@ def build(source, target):
             out.add_outline_item(sections[i], i)
     finally:
         compose.SECTIONS = previous
-    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency', 'cubic-switches', 'two-grid-points')))
+    compose.math_text_maps(out, out, small_symbols=(source.stem in ('sparse-ends', 'support-switches', 'transition-shift', 'four-sites', 'gap-switches', 'early-frequency', 'cubic-switches', 'two-grid-points', 'count-prediction')))
     out.write(target)
     check = PdfReader(target)
     print(len(check.pages), 'pages,', len(check.outline), 'bookmarks')

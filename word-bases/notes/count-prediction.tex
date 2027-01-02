@@ -1,0 +1,926 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=32mm,outer=32mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{12,75,81}
+\definecolor{mute}{RGB}{63,84,94}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Counting three-point exceptions in sums of spotted tilings},pdfauthor={},
+  pdfsubject={An error law, optimal rounding and the least variation of a perfect fit}]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{empty}
+\linespread{1.61}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{11pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\head}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[2]{{\small\bfseries\color{mute}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\small\color{mute}\textsf{#1}}\par}
+\newcommand{\pp}{\par\newpage}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\leantag}[1]{\par{\small\raggedright\color{mute}Lean\quad\texttt{#1}}\par}
+\definecolor{cloud}{RGB}{232,242,239}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-20pt\relax}{\small\color{ink}\raggedright #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newcommand{\So}{675\,000\,000}
+\newcommand{\Sa}{675\,000\,001}
+\newcommand{\K}{67\,500}
+\newcommand{\cost}{V_*}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\smalltable}{\small\renewcommand{\arraystretch}{1.02}}
+\definecolor{rust}{RGB}{163,73,32}
+\begin{document}
+\tagline{ANONYMOUS REVIEW DRAFT \quad / \quad ENUMERATIVE COMBINATORICS}
+\vspace{4pt}
+{\LARGE\bfseries\color{ink}Counting three-point exceptions\\[3pt]in sums of spotted tilings\par}
+
+\head{Abstract.} At the second change of support size in a weighted sum of two spotted tilings, a reciprocal grid usually contains two points between the transition and its forecast. We study the running count of lengths with three points. Its error about a square-root trend has a limiting law given by 27 uniform intervals. The uniform rate of convergence is of order $M^{-1/2}$ in the sense of a matching upper bound and a subsequence lower bound.
+
+Adding one to the trend and rounding gives the correct count with limiting frequency $40/93$. No constant or monotone correction does better in the limit. A bound in terms of total variation extends the comparison to corrections chosen separately for every sample.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(320,91)
+\put(16,21){\color{mute}\rule{288pt}{0.45pt}}
+\put(28,22){\color{mute}\rule{40pt}{2pt}}
+\put(84,22){\color{mute}\rule{40pt}{31pt}}
+\put(140,22){\color{ink}\rule{40pt}{50pt}}
+\put(196,22){\color{mute}\rule{40pt}{31pt}}
+\put(252,22){\color{mute}\rule{40pt}{2pt}}
+\put(48,35){\makebox(0,0){\small $53$}}
+\put(104,64){\makebox(0,0){\small $901$}}
+\put(160,83){\makebox(0,0){\small $1440$}}
+\put(216,64){\makebox(0,0){\small $901$}}
+\put(272,35){\makebox(0,0){\small $53$}}
+\put(48,9){\makebox(0,0){\small $-2$}}
+\put(104,9){\makebox(0,0){\small $-1$}}
+\put(160,9){\makebox(0,0){\small $0$}}
+\put(216,9){\makebox(0,0){\small $+1$}}
+\put(272,9){\makebox(0,0){\small $+2$}}
+\end{picture}
+
+{\small\color{mute}Count minus prediction, with limiting frequencies in units of $1/3348$.}
+\end{center}
+
+\boxnote{For perfect fitting we compute the least total variation, including its harmonic correction. A periodic decision table at half-integers can attain the minimum for every sample exactly when its period is a multiple of 62. The first sample ruling out all smaller positive periods ends at length $675\,580\,128$.}
+\pp
+\sect{01 \quad MODEL}{Two rows and a square test}
+
+Split a row of $n$ sites into nonempty consecutive tiles. Choose one site in each tile and write the length of that tile there. All other entries are zero. This is the spotted-tiling representation of [1]. Add the vectors of two rows, keeping the order of the rows. Give a pair with $h$ tiles in total weight $z^h$, where $z>0$. Sum weights over the pairs producing each vector.
+
+A winner has the largest such sum. At the second support transition $\tau_n$, winners with three and with four occupied sites coexist. With $N=n-1$, the limiting prediction for the transition is $s_n=\sqrt{27/(4N)}$. Consider integers strictly between $N\tau_n$ and $Ns_n$. Each corresponds to a grid weight $j/N$ at which the predicted support size is one too small.
+
+\head{Input from [2].} Put $n_0=\Sa$. For $n\ge n_0$, let
+\[
+ P_n=Ns_n=\frac{\sqrt{27(n-1)}}2,\qquad m=\floor{P_n}.
+\]
+There are three such integers precisely when
+\[
+                   1\le 27(n-1)-4m^2\le65.                    \tag{1}
+\]
+Otherwise there are two. In particular the excluded equality at the upper endpoint of the grid interval matters at a perfect square.
+
+Let $C(n)$ count the lengths in $[n_0,n]$ satisfying (1). All subsequent arguments may start directly from the integer test (1). The tiling interpretation and proof of the test are in the companion paper.
+\leantag{FoldAdvanceInteger, FoldAdvanceThird, FoldAdvanceExact}
+\pp
+\sect{02 \quad NOTATION}{The counting staircase}
+
+Set $m_0=\K$. For $m\ge m_0$ define
+\[
+ L_m=1+\floor{4m^2/27},\quad U_m=1+\floor{(4m^2+65)/27},
+ \quad b_m=U_m-L_m .
+\]
+Then $L_{m_0}=n_0$, $U_m<L_{m+1}$ and (1) picks exactly the disjoint blocks $L_m<n\le U_m$. Each block has length two or three. Its size depends only on $m\bmod 27$, since shifting $m$ by 27 adds the same integer to both floors.
+
+Let $F_m=C(L_m)$. Starting with $F_{m_0}=0$ gives $F_{m+1}=F_m+b_m$. For $0\le i<27$ and $j\ge0$ write
+\[
+ F_{m_0+27j+i}=62j+B_i,\qquad E_m=27(F_m+155000)-62m .
+\]
+The following table lists one period of $B_i$ and $E_{m_0+i}=27B_i-62i$. The entry $B_{27}=62$ closes a period.
+\begin{center}
+\smalltable
+\begin{tabular}{c@{\quad}rrrrrrrrr}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8\\
+$B$&0&2&4&7&9&11&14&16&18\\
+$E$&0&$-8$&$-16$&3&$-5$&$-13$&6&$-2$&$-10$\\
+\midrule
+$i$&9&10&11&12&13&14&15&16&17\\
+$B$&20&22&25&28&30&32&34&36&39\\
+$E$&$-18$&$-26$&$-7$&12&4&$-4$&$-12$&$-20$&$-1$\\
+\midrule
+$i$&18&19&20&21&22&23&24&25&26\\
+$B$&42&44&46&48&50&53&55&57&60\\
+$E$&18&10&2&$-6$&$-14$&5&$-3$&$-11$&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $L_m\le n\le L_{m+1}$ we have $C(n)=F_m+\min(n,U_m)-L_m$. At a shared endpoint both formulas agree.
+\pp
+\sect{03 \quad THEOREM A}{The error law}
+
+We measure the error in two scales. The scale of the count is $y_n$, while the larger scale $D_n$ gives integer endpoints for the limiting distribution.
+\[
+ T_n=\frac{62}{27}P_n-155000,\qquad y_n=C(n)-T_n,\qquad D_n=27y_n .
+\]
+By [2], $-26\le D_n\le80$ and every point of this interval is a subsequential limit. We ask how often the length visits each part of it. Define
+\[
+ S=M-\So,\quad A_M(x)=\#\{n_0\le n\le M:D_n<x\}.
+\]
+Use $e_i=E_{m_0+i+1}$ for $0\le i<27$, with the terminal label in each cell. Write $[t]_0^{62}=\max(0,\min(62,t))$.
+
+\head{Theorem A.} For $M\ge n_0$, uniformly for all real $x$,
+\[
+ \abs{A_M(x)-S G(x)}<40\sqrt M,\qquad
+ G(x)=\frac{1}{1674}\sum_{i=0}^{26}[x-e_i]_0^{62}.             \tag{2}
+\]
+At $x=18$ the absolute error exceeds $\sqrt M/8$ for arbitrarily large $M$. The law $G$ is symmetric about 27, its unique median. It is the law of a uniformly chosen $e_i$ plus an independent uniform variable on $[0,62]$.
+
+For $M\ge 1\,350\,000\,000$ we have $S\ge M/2$, so the empirical fraction differs from $G$ by less than $80/\sqrt M$. This statement counts lengths with equal weight. The 27 components arise even though the cells have unequal sizes.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(352,77)
+\put(17,20){\color{ink}\rule{18.03pt}{1.5pt}}
+\put(35,20){\color{ink}\rule{6.03pt}{3.0pt}}
+\put(41,20){\color{ink}\rule{6.03pt}{4.5pt}}
+\put(47,20){\color{ink}\rule{6.03pt}{6.0pt}}
+\put(53,20){\color{ink}\rule{3.03pt}{7.5pt}}
+\put(56,20){\color{ink}\rule{3.03pt}{9.0pt}}
+\put(59,20){\color{ink}\rule{3.03pt}{10.5pt}}
+\put(62,20){\color{ink}\rule{3.03pt}{12.0pt}}
+\put(65,20){\color{ink}\rule{6.03pt}{13.5pt}}
+\put(71,20){\color{ink}\rule{3.03pt}{15.0pt}}
+\put(74,20){\color{ink}\rule{3.03pt}{16.5pt}}
+\put(77,20){\color{ink}\rule{3.03pt}{18.0pt}}
+\put(80,20){\color{ink}\rule{3.03pt}{19.5pt}}
+\put(83,20){\color{ink}\rule{3.03pt}{21.0pt}}
+\put(86,20){\color{ink}\rule{3.03pt}{22.5pt}}
+\put(89,20){\color{ink}\rule{3.03pt}{24.0pt}}
+\put(92,20){\color{ink}\rule{3.03pt}{25.5pt}}
+\put(95,20){\color{ink}\rule{6.03pt}{27.0pt}}
+\put(101,20){\color{ink}\rule{3.03pt}{28.5pt}}
+\put(104,20){\color{ink}\rule{3.03pt}{30.0pt}}
+\put(107,20){\color{ink}\rule{3.03pt}{31.5pt}}
+\put(110,20){\color{ink}\rule{3.03pt}{33.0pt}}
+\put(113,20){\color{ink}\rule{6.03pt}{34.5pt}}
+\put(119,20){\color{ink}\rule{6.03pt}{36.0pt}}
+\put(125,20){\color{ink}\rule{6.03pt}{37.5pt}}
+\put(131,20){\color{ink}\rule{18.03pt}{39.0pt}}
+\put(149,20){\color{ink}\rule{54.03pt}{40.5pt}}
+\put(203,20){\color{ink}\rule{18.03pt}{39.0pt}}
+\put(221,20){\color{ink}\rule{6.03pt}{37.5pt}}
+\put(227,20){\color{ink}\rule{6.03pt}{36.0pt}}
+\put(233,20){\color{ink}\rule{6.03pt}{34.5pt}}
+\put(239,20){\color{ink}\rule{3.03pt}{33.0pt}}
+\put(242,20){\color{ink}\rule{3.03pt}{31.5pt}}
+\put(245,20){\color{ink}\rule{3.03pt}{30.0pt}}
+\put(248,20){\color{ink}\rule{3.03pt}{28.5pt}}
+\put(251,20){\color{ink}\rule{6.03pt}{27.0pt}}
+\put(257,20){\color{ink}\rule{3.03pt}{25.5pt}}
+\put(260,20){\color{ink}\rule{3.03pt}{24.0pt}}
+\put(263,20){\color{ink}\rule{3.03pt}{22.5pt}}
+\put(266,20){\color{ink}\rule{3.03pt}{21.0pt}}
+\put(269,20){\color{ink}\rule{3.03pt}{19.5pt}}
+\put(272,20){\color{ink}\rule{3.03pt}{18.0pt}}
+\put(275,20){\color{ink}\rule{3.03pt}{16.5pt}}
+\put(278,20){\color{ink}\rule{3.03pt}{15.0pt}}
+\put(281,20){\color{ink}\rule{6.03pt}{13.5pt}}
+\put(287,20){\color{ink}\rule{3.03pt}{12.0pt}}
+\put(290,20){\color{ink}\rule{3.03pt}{10.5pt}}
+\put(293,20){\color{ink}\rule{3.03pt}{9.0pt}}
+\put(296,20){\color{ink}\rule{3.03pt}{7.5pt}}
+\put(299,20){\color{ink}\rule{6.03pt}{6.0pt}}
+\put(305,20){\color{ink}\rule{6.03pt}{4.5pt}}
+\put(311,20){\color{ink}\rule{6.03pt}{3.0pt}}
+\put(317,20){\color{ink}\rule{18.03pt}{1.5pt}}
+\put(17,19){\color{mute}\rule{318pt}{0.5pt}}
+\put(175,19){\color{rust}\rule{1.5pt}{45pt}}
+\put(17,8){\makebox(0,0){\small $-26$}}
+\put(149,8){\makebox(0,0){\small $18$}}
+\put(176,8){\makebox(0,0){\small\color{rust} $27$}}
+\put(203,8){\makebox(0,0){\small $36$}}
+\put(335,8){\makebox(0,0){\small $80$}}
+\put(176,71){\makebox(0,0){\small\color{mute} $1/62$}}
+\end{picture}
+
+{\small\color{mute}Density of the limiting law. The vertical line marks the median.}
+\end{center}
+\leantag{distribution, square\_error, uniform\_cdf, sharp\_cdf}
+\pp
+\sect{04 \quad THEOREM B}{Predicting the count}
+
+For a correction $f_n$ let $g_n$ be an integer within $1/2$ of $T_n+f_n$. Unless specified, every tie may be settled separately. Define
+\[
+ H_M(g)=\#\{n_0\le n\le M:g_n=C(n)\},\qquad
+ V_M(f)=\sum_{n=n_0}^{M-1}|f_{n+1}-f_n|.
+\]
+We call $H_M(g)/S$ the hit fraction and $V_M(f)$ the total variation. The natural index for whole cycles is $J=\floor{\sqrt{(M-1)/108}}$.
+
+\head{Theorem B.} For a fixed correction $z$ the limiting hit fraction is
+\[
+ h(z)=G(27z+27/2)-G(27z-27/2).
+\]
+Its maximum $40/93$ is attained exactly on $[17/18,19/18]$. At $z=1$ every error is at most two in absolute value, and the five limiting frequencies appear on page 1.
+
+For any correction on the sample, even one chosen after seeing all the counts,
+\[
+ \left|H_M(g)-\sum_{n=n_0}^{M}h(f_n)\right|
+           \le \bigl(600+95V_M(f)\bigr)J .                     \tag{3}
+\]
+Thus $V_M(f)=o(\sqrt M)$ precludes a positive limiting gain over $40/93$. For monotone corrections the upper bound $H_M(g)\le(40/93)S+1075J$ is independent of their range. It covers rounding every affine function of $P_n$.
+
+\boxnote{Prediction here compares simple formulas with an exact count already available from page 3. No assumption of independence between successive lengths enters the results.}
+\pp
+\sect{05 \quad THEOREM C}{The price of a perfect fit}
+
+Set $\cost(M)=\min_f V_M(f)$ under the constraints $|f_n-y_n|\le1/2$ on the sample. This asks for a correction allowing every count to be recovered by nearest-integer rounding, with arbitrary decisions at half-integers. Such a correction can use the exact counts.
+
+\head{Theorem C.} One path $f^*$ minimizes all prefixes simultaneously. Define
+\[
+ \mathcal H_m=\sum_{i=m_0}^{m-1}\frac1i,\qquad
+ R_m=\frac{70}{27}(m-m_0)-\frac{961}{27}\mathcal H_m+\frac{E_m}{27}.
+\]
+For every $m\ge m_0$,
+\[
+ |\cost(L_m)-R_m|<1/2000,\qquad
+ |\cost(L_m)-R_m-c|\le48/m                                  \tag{4}
+\]
+for a single $c$ with $|c|\le16/67500$. For general $M$, $\cost(M)/P_M$ tends to $70/27$.
+
+\head{Periodic decisions.} At $k+1/2$ let a table choose down or up from the residue $k\bmod p$ for an integer $p>0$. At every sufficiently large $M$, depending on $p$, a table and a perfect fit of cost $\cost(M)$ exist exactly if $62\mid p$. The first upper endpoint excluding every $p<62$ is $675\,580\,128$.
+
+A fixed convention which always rounds up at ties, or always rounds down, has infimum $\cost(M)$ but no minimizer once $M\ge675\,000\,003$. The path $f^*$ and its decisions on all nonnegative half-integers are unique if the same path is to minimize every prefix.
+\leantag{least\_cost, expansion, period\_criterion, unique\_rule}
+\pp
+\sect{06 \quad PROOF OF A}{A cell and its terminal value}
+
+Assign to $m$ the integer cell $(L_m,L_{m+1}]$. It has a short rising part and a long part where $C$ is constant. The quantity
+\[
+                    Y_n=E_{m+1}+62(m+1-P_n)
+\]
+agrees with $D_n$ throughout $U_m\le n\le L_{m+1}$. Indeed $C(n)=F_{m+1}$ there. This replacement affects at most $b_m-1\le2$ lengths per cell.
+
+For a real $x$, put $\rho=[x-E_{m+1}]_0^{62}/62$ and
+\[
+                         B(t)=1+\floor{4t^2/27}.
+\]
+On the entire cell $m<P_n\le m+1$. Hence $Y_n<x$ holds precisely when $P_n>m+1-\rho$, or equivalently $n>B(m+1-\rho)$. For $\rho=0$ the set is empty. For $\rho=1$ the entire cell contributes. The strict comparison at an integer square agrees with the floor in $B$.
+
+\head{Local estimate.} Write $A_{(a,b]}(x)$ for the number of lengths in $(a,b]$ with $D_n<x$. The substitution above gives
+\[
+ \left|A_{(L_m,L_{m+1}]}(x)-
+        \bigl(L_{m+1}-B(m+1-\rho)\bigr)\right|\le2 .            \tag{5}
+\]
+The terminal label is essential. Using $E_m$ at the left of the cell would describe the value before the short block contributes its two or three increments.
+
+\boxnote{In (5), both $m$ and $m+1$ indicate positions in the square-root coordinate. The count is a difference of lengths in the original integer coordinate.}
+\leantag{flat\_test, tail\_set, cell\_count}
+\pp
+\sect{07 \quad PROOF OF A}{A cycle of twenty-seven cells}
+
+Write $m=27j+i$ with $0\le i<27$ and $j\ge2500$. Removing both floors from (5) costs at most one. The real difference is
+\[
+     \frac4{27}\bigl((m+1)^2-(m+1-\rho)^2\bigr)
+      =\rho\left(8j+\frac{8i+8-4\rho}{27}\right).
+\]
+The second term inside the parentheses is between 0 and 8. Thus replacing the parentheses by $8j+4$ costs at most four. Including the two altered lengths in (5) gives a total error at most seven, uniformly in $i,j,x$.
+
+Put $A_j^*=L_{27j}=108j^2+1$. The $j$th cycle $(A_j^*,A_{j+1}^*]$ has $216j+108=27(8j+4)$ lengths. Summing the cell estimates yields
+\[
+ \left| A_{(A_j^*,A_{j+1}^*]}(x)-(216j+108)G(x)\right|
+ \le 27\cdot 7=189 .                                         \tag{6}
+\]
+Each label contributes the same leading coefficient to the sum.
+
+\head{Stopping inside a cycle.} The first length $n_0=A_{2500}^*$ is counted on its own. There are $J-2500$ complete cycles, then at most $216J+108$ further lengths. The absolute error is at most
+\[
+ 1+189(J-2500)+216J+108\le406J<40\sqrt M,
+\]
+since $108J^2+1\le M$. This proves (2).
+\leantag{one\_cell, cycle\_error, prefix\_error, cdf\_square}
+\pp
+\sect{08 \quad PROOF OF A}{A sharp lower bound}
+
+A single long interval without any observations below the threshold gives a lower bound for the error at one of its endpoints. Choose $m=27j+17$. The terminal label here is $E_{m+1}=18$. Thus $D_n\ge18$ throughout $U_m<n\le L_{m+1}$. Direct expansion gives
+\[
+ U_m=108j^2+136j+46,\quad L_{m+1}=108j^2+144j+49 .
+\]
+The length of this interval is exactly $8j+3$. By page 10, $G(18)=11/31$. Write $d(M)=A_M(18)-(M-\So)G(18)$. Then
+\[
+                  d(U_m)-d(L_{m+1})=(8j+3)\frac{11}{31}.
+\]
+At least one endpoint therefore has $|d(M)|>4j/3$. Both endpoints lie between $A_j^*$ and $A_{j+1}^*$. Since $A_{j+1}^*\le110j^2$ for $j\ge2500$, the same endpoint satisfies $|d(M)|>\sqrt M/8$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,84)
+\put(25,16){\color{mute}\rule{260pt}{0.5pt}}
+\put(52,16){\color{mute}\rule{0.5pt}{52pt}}
+\put(260,16){\color{mute}\rule{0.5pt}{42pt}}
+\color{rust}\multiput(52,68)(1,-0.25){209}{\rule{1.2pt}{1.3pt}}\color{mute}
+\put(52,68){\color{rust}\makebox(0,0){\rule{4pt}{4pt}}}
+\put(260,16){\color{rust}\makebox(0,0){\rule{4pt}{4pt}}}
+\put(52,6){\makebox(0,0){\small $U_m$}}
+\put(260,6){\makebox(0,0){\small $L_{m+1}$}}
+\put(190,68){\makebox(0,0){\small $d(M)$ drops at rate $11/31$}}
+\end{picture}
+\end{center}
+
+Such an endpoint occurs in every complete cycle. Dividing by $S\le M$ gives the asserted subsequence lower bound on the fraction. This proves sharpness in order even with a threshold fixed in advance.\proofend
+\leantag{wide\_tail, stretch, sharp\_error}
+\pp
+\sect{09 \quad PROOF OF A}{Reflection and the median}
+
+The 27 entries on page 3, rotated by one place to give the terminal labels, satisfy $e_i+e_{26-i}=-8$. For real $t$ the two clipped quantities $[t]_0^{62}$ and $[62-t]_0^{62}$ add to 62. Pairing components consequently gives
+\[
+                       G(x)+G(54-x)=1 .                        \tag{7}
+\]
+The symmetry centre is 27. In particular $G(27)=1/2$.
+
+For $18\le x\le36$ all 27 intervals contain $x$. The mean label is $-4$ by reflection. This gives the simple linear part
+\[
+                   G(x)=(x+4)/62,\qquad 18\le x\le36.
+\]
+In particular $G(18)=11/31$ and $G(36)=20/31$. The support is the whole interval $[-26,80]$.
+
+\head{Two useful bounds.} For all $x\le x'$ we have $0\le G(x')-G(x)\le(x'-x)/62$. On the support there is also a lower bound,
+\[
+          G(x')-G(x)\ge (x'-x)/1674\quad(-26\le x\le x'\le80).
+\]
+Indeed the two extreme intervals $[-26,36]$ and $[18,80]$ cover the support. At least one component contributes to each part of $[x,x']$. The median is therefore unique.
+
+\boxnote{The limiting distribution is continuous. Finite samples can carry mass at a single threshold. The strict comparison in $A_M$ keeps the two issues separate.}
+\leantag{reflection, mirror, centre, lower\_slope, median\_iff}
+\pp
+\sect{10 \quad PROOF OF B}{Rounding at half-integers}
+
+Take a constant correction $z$. Let $a=27z-27/2$ and $b=a+27$. A correct prediction requires $a\le D_n\le b$. Also, $a<D_n<b$ suffices for a correct prediction. These two statements hold under every choice at ties. If ties go up, the exact test is $a<D_n\le b$.
+
+Suppose on a length interval $I$ of size $s$ we know
+\[
+                       |A_I(x)-sG(x)|\le R\quad(x\in\R).
+\]
+For any $\delta>0$, the number of hits lies between
+\[
+            A_I(b)-A_I(a+\delta)
+            \quad\hbox{and}\quad A_I(b+\delta)-A_I(a).
+\]
+Apply the estimate twice and let $\delta$ decrease to zero in the bounds involving $G$. Its continuity gives
+\[
+         \left|\#\{\mbox{hits in }I\}-s\bigl(G(b)-G(a)\bigr)\right|\le 2R .
+                                                                    \tag{8}
+\]
+This argument also works if the endpoints of the open and closed tests are themselves chosen after observing the interval.
+
+Taking $I=[n_0,M]$ and using page 8 gives
+\[
+ |H_M(g)-S h(z)|\le812J,\qquad
+ \left|H_M(g)/S-h(z)\right|<160/\sqrt M
+\]
+for $M\ge1\,350\,000\,000$. The first inequality already holds from $n_0$. Both bounds are uniform over all real $z$ and all tie conventions.
+\leantag{hit\_necessary, hit\_sufficient, fixed\_count, uniform\_success}
+\pp
+\sect{11 \quad PROOF OF B}{All optimal shifts}
+
+The numerator $1674h(z)$ is the total overlap length of $[a,a+27]$ with the 27 intervals $[e_i,e_i+62]$, where $a=27z-27/2$. Each overlap is at most 27. The two extreme intervals intersect on $[18,36]$, of length 18. Their combined contribution is at most $27+18=45$. Thus
+\[
+                1674h(z)\le 25\cdot27+45=720 .
+\]
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(348,97)
+\put(15,78){\color{ink}\rule{186pt}{3pt}}
+\put(147,55){\color{ink}\rule{186pt}{3pt}}
+\put(129,32){\color{rust}\rule{81pt}{3pt}}
+\put(147,35){\color{mute}\rule{0.5pt}{43pt}}
+\put(201,35){\color{mute}\rule{0.5pt}{43pt}}
+\put(15,89){\makebox(0,0){\small $-26$}}
+\put(201,89){\makebox(0,0){\small $36$}}
+\put(135,66){\makebox(0,0){\small $18$}}
+\put(333,67){\makebox(0,0){\small $80$}}
+\put(129,20){\makebox(0,0){\small $12$}}
+\put(210,20){\makebox(0,0){\small $39$}}
+\put(174,5){\makebox(0,0){\small\color{mute}An optimal window at the left edge of the plateau.}}
+\end{picture}
+\end{center}
+
+After removing the extremes, the largest left endpoint is 12 and the smallest right endpoint is $-20+62=42$. Hence all 25 remaining overlaps are full exactly when $12\le a\le15$. Throughout this range the window includes the intersection of the extremes and is contained in their union, so the bound 45 is attained as well. Outside the range a middle interval loses length.
+
+We obtain $720/1674=40/93$ exactly for $17/18\le z\le19/18$. This proves the whole equality statement, including the two boundary values.\proofend
+\leantag{pair\_upper, middle\_strict, optimal\_endpoints, success\_iff}
+\pp
+\sect{12 \quad PROOF OF B}{Five signed errors}
+
+Take the unit correction. If $g_n$ is a nearest integer to $T_n+1$, the bounds on $D_n$ give
+\[
+       -26/27-1-1/2\le C(n)-g_n\le 80/27-1+1/2 .
+\]
+The endpoints lie strictly between $-3$ and 3. The five possible integer errors are therefore $-2,-1,0,1,2$. For each $w\in\mathbb Z$, the event $C(n)-g_n=w$ is a correct prediction by $g_n+w$ for the shift $1+w$. Its limiting probability is $h(1+w)$, with the same finite error as in (8).
+
+\head{Integer evaluation.} At a half-integer argument the mixture has the form
+\[
+ 3348G(k/2)=\sum_{i=0}^{26}\max(0,\min(124,k-2e_i)).
+\]
+At $k=-27,27$ the sums are 53 and 954, respectively. Subtracting gives $954-53=901$. Equation (7) gives the reflected entries, and the preceding optimization gives the middle entry.
+
+\begin{center}
+\smalltable
+\begin{tabular}{crrrrr}
+\toprule
+Error $w$&$-2$&$-1$&0&1&2\\
+\midrule
+$3348h(1+w)$&53&901&1440&901&53\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The limiting mean signed error is zero. Each of the two extreme errors occurs with a positive limiting frequency. Thus the bound of two cannot be improved even by discarding a finite initial segment.
+\leantag{twiceArea, five\_values, signed\_errors, error\_bound}
+\pp
+\sect{13 \quad PROOF OF B}{The minimax correction}
+
+A different question asks how large the unrounded error can be for a fixed shift $z$. The answer on every infinite tail is
+\[
+ \sup_{n\ge B}|C(n)-(T_n+z)|=\frac{53}{27}+|z-1|,
+ \qquad B\ge n_0 .                                             \tag{9}
+\]
+Indeed $y_n$ belongs to $[-26/27,80/27]$. This interval has centre 1 and radius $53/27$, giving the upper bound. Both endpoints occur as limits along unbounded sequences by [2]. Equivalently, (2) and the positive mass of every one-sided neighbourhood imply the same recurrence. Taking the farther endpoint gives the lower bound in (9).
+
+Consequently $z=1$ is the unique minimax correction before rounding. The optimal interval on page 12 arises from a different objective, namely the mass captured by a window of fixed width.
+
+\head{After rounding.} For any $z$, arbitrarily late lengths have $|y_n-z|>3/2$ by (9). Since the rounding error is at most $1/2$, the resulting integer error at those lengths has magnitude at least two. At the unit correction it never exceeds two.
+
+\boxnote{A useful distinction for finite samples is that all the shifts on the optimal plateau have the same limiting frequency, but they can give different hit counts at the same upper endpoint. Page 34 gives an example.}
+\leantag{radius\_error, radius\_tight, best\_radius, miss\_twice}
+\pp
+\sect{14 \quad PROOF OF B}{A moving correction}
+
+Suppose the correction remains in $[a,b]$ on an interval $I$ of $s$ lengths. Set $\ell(t)=27t-27/2$ and $r(t)=\ell(t)+27$. A hit necessarily puts $D_n$ in the outer interval $[\ell(a),r(b)]$. A value in the inner interval $(\ell(b),r(a))$ guarantees a hit, with this test empty if the ends cross.
+
+Assume $|A_I(x)-sG(x)|\le R$ at every $x$. Applying the one-sided bounds used in (8) gives
+\[
+ \begin{aligned}
+ H_I&\le s\bigl(G(r(b))-G(\ell(a))\bigr)+2R,\\
+ H_I&\ge s\bigl(G(r(a))-G(\ell(b))\bigr)-2R .
+ \end{aligned}
+\]
+The lower inequality still holds when the inner interval is empty, since then its right side is nonpositive.
+
+For each $t\in[a,b]$, changing either of these differences to $h(t)$ costs at most $27(b-a)/62$. The two endpoints together move by $27(b-t)+27(t-a)$. Apply the Lipschitz estimate from page 10, then sum with $t=f_n$ to get
+\[
+              \left|H_I-\sum_{n\in I}h(f_n)\right|
+                       \le 2R+\frac{27s}{62}(b-a).             \tag{10}
+\]
+This is a deterministic comparison. No independence assumption is made between the data and the corrections.
+\leantag{outer\_mass, inner\_mass, band\_estimate}
+\pp
+\sect{15 \quad PROOF OF B}{Accumulated changes}
+
+On a complete cycle $I=(A_j^*,A_{j+1}^*]$, take as $a,b$ the minimum and maximum on the closed interval including the left endpoint. Their difference is at most $V_{A_{j+1}^*}(f)-V_{A_j^*}(f)$ by the triangle inequality. By (6) we may take $R=189$. Also $s=216j+108\le217J$ and $217\cdot27/62<95$. Thus
+\[
+ \left|H_I-\sum_{n\in I}h(f_n)\right|
+ \le 378+95J\bigl(V_{A_{j+1}^*}(f)-V_{A_j^*}(f)\bigr).
+\]
+
+\head{Complete cycles.} Summing this estimate up to $A_J^*$ telescopes the variation terms. With the initial length contributing at most one, the total absolute error so far is bounded by
+\[
+                      1+378(J-2500)+95J V_{A_J^*}(f).
+\]
+On the final incomplete cycle, both the number of hits and the sum of individual limiting probabilities are between zero and the number of lengths, at most $216J+108$. It follows that
+\[
+ \left|H_M(g)-\sum_{n=n_0}^{M}h(f_n)\right|
+                         \le (600+95V_M(f))J .
+\]
+This proves (3). Applying the maximum of $h$ term by term gives an upper bound with $(40/93)S$ in place of the sum.
+
+\boxnote{The variation counts changes only within the sample. The value of the correction at the first length is free.}
+\leantag{var\_band, cycle\_variation, moving\_estimate, moving\_upper}
+\pp
+\sect{16 \quad PROOF OF B}{Monotone corrections}
+
+A monotone correction can have an arbitrarily large range. We first project it onto the interval $[-3/2,7/2]$, pointwise. This preserves the two implications used on page 15. Indeed a centre $t\le-3/2$ gives $r(t)\le-27$ and a centre $t\ge7/2$ gives $\ell(t)\ge81$. At either extreme the closed hit interval misses the whole support $[-26,80]$, even after projection.
+
+We retain the original hit indicators. For the projected correction these indicators still obey the necessary closed test and the sufficient open test. This is all that (10) needs. The projection is increasing in its argument, so it preserves both directions of monotonicity.
+
+\head{Piecewise monotonicity.} If $[n_0,M]$ splits into $k$ successive monotone segments sharing endpoints, the variation after projection is at most $5k$. It telescopes separately on each segment. Hence
+\[
+                 H_M(g)\le \frac{40}{93}S+(600+475k)J .         \tag{11}
+\]
+Even $k=o(\sqrt M)$ cannot give a fixed positive limiting improvement.
+
+Rounding $aP_n+b$ amounts to using
+\[
+                 f_n=(a-62/27)P_n+b+155000 .
+\]
+This is monotone for every pair of real coefficients. Thus the excess in (11) is at most $1075J$ uniformly over both coefficients. The unit shift is in this family, so the best fraction over these affine fits tends to $40/93$.
+\leantag{trim\_valid, pieces\_upper, affine\_upper, best\_monotone}
+\pp
+\sect{17 \quad PROOF OF B}{A cost for improvement}
+
+Suppose $M\ge1\,350\,000\,000$ and $H_M(g)/S\ge40/93+u$ for $u>0$. Combining (3) with $S\ge M/2\ge54J^2$ gives the necessary inequality
+\[
+                      54uJ\le600+95V_M(f).
+\]
+If $uJ\ge24$, then $600\le25uJ$, so $uJ\le4V_M(f)$. Since $M\le110J^2$, this proves
+\[
+                         u^2M\le1760V_M(f)^2 .                  \tag{12}
+\]
+A gain bounded away from zero therefore requires variation at least of order $\sqrt M$. Page 24 will show that this order is sufficient even for a perfect fit.
+
+\head{What is being optimized?} The cost in (12) measures how much a correction changes as the length runs through every integer of the sample. It does not charge for the initial level, computation time, or the number of parameters used to describe a formula. The data may determine the entire path. Hence (12) is also an obstruction to retrospective fitting with a small variation budget.
+
+\boxnote{For a fixed constant correction, (8) gives the error in the hit fraction. For a varying correction, (3) gives the error about the average of the local probabilities. A varying correction need not have a limiting hit fraction.}
+\leantag{excess\_cost, variation\_necessary, adaptive\_cost}
+\pp
+\sect{18 \quad PROOF OF C}{The two turns}
+
+The residual $y=C-T$ increases from $L_m$ to $U_m$, then decreases to $L_{m+1}$. Both excursions exceed one. We record explicit estimates that will also control the cost of traversing a short block.
+
+Put $P_L=P_{L_m}$ and $P_U=P_{U_m}$. The two floors give
+\[
+ 4m^2-27<4P_L^2\le4m^2<4P_U^2\le4m^2+65 .
+\]
+Factoring the differences of squares yields
+\[
+            0\le m-P_L\le7/m,\qquad 0\le P_U-m\le17/m .
+\]
+In particular each displacement is at most $1/1000$ throughout our range. Since $T_n$ is strictly increasing,
+\[
+ 0<T_{U_m}-T_{L_m}<1/100,\qquad T_{L_{m+1}}-T_{U_m}>2 .
+\]
+Every step on the short block raises $C$ by one, and every step afterwards leaves it fixed. This proves the asserted monotonicity. The sizes of the rise and fall are
+\[
+ \begin{aligned}
+ y_{U_m}-y_{L_m} &= b_m-(T_{U_m}-T_{L_m})>1,\\
+ y_{U_m}-y_{L_{m+1}} &= T_{L_{m+1}}-T_{U_m}>1 .
+ \end{aligned}                                                  \tag{13}
+\]
+Both strict inequalities matter when we ask which endpoints of the allowed band a minimizing path must visit.
+\leantag{begin\_spacing, end\_spacing, excursions, up, down}
+\pp
+\sect{19 \quad PROOF OF C}{The running projection}
+
+To fit the count exactly with some choice at ties, one must have
+\[
+                    f_n\in I_n=[y_n-1/2,y_n+1/2] .
+\]
+Start at $f^*_{n_0}=y_{n_0}+1/2$ and update by
+\[
+ f^*_{n+1}=\max\{y_{n+1}-1/2,\min(y_{n+1}+1/2,f_n^*)\}.           \tag{14}
+\]
+The new value is the closest point in the next interval to the current value. The update belongs to the classical play operator and truncated variation framework [4]. Here we give a direct proof for this sequence, including the choice of a free initial point.
+
+On a rising segment starting at $a$, $f_n^*\le y_n+1/2\le y_{n+1}+1/2$. Thus the minimum in (14) selects $f_n^*$. Induction gives
+\[
+        f_n^*=\max(y_n-1/2,f_a^*)\qquad\mbox{on a rise}.
+\]
+The path is nondecreasing there. On a falling segment it is nonincreasing and equals $\min(y_n+1/2,f_a^*)$.
+
+By (13), a complete segment moves the band by more than its width. At each turn we consequently have
+\[
+                 f^*_{L_m}=y_{L_m}+1/2,\qquad
+                 f^*_{U_m}=y_{U_m}-1/2 .                       \tag{15}
+\]
+This holds at the first left endpoint by construction. No look ahead is used once the target residuals are supplied.
+\leantag{follow\_tracks, rise\_run, fall\_run, turn\_up, start\_turn}
+\pp
+\sect{20 \quad PROOF OF C}{Optimality for every prefix}
+
+On any segment $[a,b]$ a feasible competitor $f$ has variation at least
+\[
+                  \max(0,|y_b-y_a|-1) .                       \tag{16}
+\]
+Indeed the variation is at least the absolute change between the endpoints, and each endpoint of $f$ can differ from its target by only $1/2$.
+
+Cut the sample at $L_m$ and $U_m$. The final segment may end before the next turn. On a rise from $a$ to $b$, (14)--(15) give
+\[
+          V_b(f^*)-V_a(f^*)=f_b^*-f_a^*=\max(0,y_b-y_a-1).
+\]
+On a fall the change is $\max(0,y_a-y_b-1)$. In both cases this is exactly (16), also on the final incomplete segment. Since the segments share endpoints, their variation costs add. Thus $\cost(M)=V_M(f^*)$ for every $M$.
+
+\head{Rigidity at a complete rise.} If any competitor attains this total, it must attain every individual segment bound. On a full rise $[L_m,U_m]$ the bound is strictly positive. Equality forces
+\[
+                    f_{L_m}=y_{L_m}+1/2,\quad
+                    f_{U_m}=y_{U_m}-1/2 .                     \tag{17}
+\]
+Any inward movement of either value increases the minimum distance between the chosen points, and later segments cannot offset that cost.
+
+\boxnote{The argument permits a different competitor for every endpoint $M$. Forcing the two decisions in (17) does not require uniqueness on a single finite sample.}
+\leantag{competitor, from\_left, optimal\_tracking, forced}
+\pp
+\sect{21 \quad PROOF OF C}{An exact price formula}
+
+Write $t_m=2(T_{U_m}-T_{L_m})$ and $W_m=\sum_{i=m_0}^{m-1}t_i$. Both parts of a complete cell have positive costs by (13). Adding the two copies of (16) gives
+\[
+ \cost(L_{m+1})-\cost(L_m)=b_m-2+T_{L_{m+1}}-T_{L_m}-t_m.
+\]
+Here $T_{L_{m_0}}=0$. Telescoping gives the exact formula
+\[
+               \cost(L_m)=F_m-2(m-m_0)+T_{L_m}-W_m .          \tag{18}
+\]
+
+\head{A partial cell.} For $L_m\le M\le L_{m+1}$ let $v=\min(U_m,M)$. With $a_+=\max(0,a)$, (16) gives the two unfinished costs
+\[
+ \begin{aligned}
+ \cost(M)-\cost(L_m)
+  &=\bigl(v-L_m-(T_v-T_{L_m})-1\bigr)_+\\
+  &\quad+\bigl(T_M-T_v-1\bigr)_+ .
+ \end{aligned}                                                 \tag{19}
+\]
+These formulas already determine the cost using one short sum per cell. A different estimate is needed if $M$ has hundreds of digits.
+
+\head{The denominator that remains.} From $P_U^2-P_L^2=27b_m/4$ it follows that
+\[
+                  t_m(P_L+P_U)=31 b_m .
+\]
+The denominator is close to $2m$. Replacing it by $2m$ makes each cost a periodic numerator divided by the cell index. The accumulated effect is harmonic.
+\leantag{price\_rise, price\_fall, price\_identity, toll\_eq}
+\pp
+\sect{22 \quad PROOF OF C}{A telescoping error}
+
+Put $s_m=P_L+P_U$. By page 19, $s_m\ge m+1$ and $|s_m-2m|\le 1/1000$. Since $b_m\le3$,
+\[
+ \left|t_m-\frac{31 b_m}{2m}\right|
+   =\frac{31b_m|2m-s_m|}{2m s_m}
+   \le \frac1m-\frac1{m+1}.                                   \tag{20}
+\]
+The identity $27b_m=62+E_{m+1}-E_m$ removes the oscillation in the numerator. Set
+\[
+       d_m=W_m-\frac{961}{27}\mathcal H_m-\frac{31 E_m}{54m} .
+\]
+Then $d_{m_0}=0$ and
+\[
+  d_{m+1}-d_m=t_m-\frac{31 b_m}{2m}
+          +\frac{31E_{m+1}}{54}\left(\frac1m-\frac1{m+1}\right).
+\]
+As $|31E_{m+1}/54|\le15$, summation gives
+\[
+                    |d_j-d_m|\le\frac{16}{m}-\frac{16}{j}
+                    \qquad(j\ge m\ge m_0).                    \tag{21}
+\]
+In particular the intervals $[d_m-16/m,d_m+16/m]$ are nested. Their lengths tend to zero. Let $-c$ be their common point. We have $|d_m+c|\le16/m$ and $|c|\le16/m_0$.
+
+The coefficient $961/27$ in (4) is $(31/2)(62/27)$, the factor in the reciprocal approximation multiplied by the mean block size.
+\leantag{toll\_error, drift\_next, drift\_tail, drift\_constant}
+\pp
+\sect{23 \quad PROOF OF C}{The harmonic correction}
+
+Substitute $F_m=(62/27)(m-m_0)+E_m/27$ and the expression for $W_m$ into (18). For the approximation $R_m$ on page 6 this gives
+\[
+       \cost(L_m)-R_m+d_m=
+                     \frac{62}{27}(P_{L_m}-m)-\frac{31E_m}{54m}.
+\]
+The absolute value on the right is at most $(17+15)/m$. By (21),
+\[
+ |\cost(L_m)-R_m|\le16/m_0+16/m<1/2000 .
+\]
+Using $|d_m+c|\le16/m$ gives $|\cost(L_m)-R_m-c|\le48/m$, proving (4).
+
+\head{An arbitrary last length.} With $m=\floor{P_M}$, put $M$ between $L_m$ and $L_{m+1}$. The endpoint errors after dropping $E_m/27$ from $R_m$ have magnitude below one. Monotonicity of $\cost$, $m\le P_M<m+1$ and $\mathcal H_{m+1}=\mathcal H_m+1/m$ now give
+\[
+ \left|\cost(M)-\frac{70}{27}(P_M-m_0)
+                 +\frac{961}{27}\mathcal H_m\right|<4 .        \tag{22}
+\]
+This implies $27\cost(M)^2<1225(M-1)$. Also, for $m\ge k\ge m_0$, $\mathcal H_m\le\mathcal H_k+m/k$. Divide by $P_M$, let $M$ grow and then take $k$ arbitrarily large. We obtain
+\[
+              \lim_{M\to\infty}\frac{\cost(M)}{P_M}=\frac{70}{27}.
+\]
+\leantag{approximation\_bound, expansion, tracking\_upper, cost\_limit}
+\pp
+\sect{24 \quad PROOF OF C}{The effect of strict ties}
+
+At $L_{m_0}$ the required choice at a tie is down, by (17). At $U_{m_0}=\allowbreak675\,000\,003$ it is up. Always choosing the same direction at a half-integer therefore precludes attaining the minimum on any sample containing this first rise.
+
+\head{The infimum is unchanged.} Let $\epsilon>0$ and take $\eta=\min(\epsilon,1)$. Define $\delta_n=\eta/n-\eta/(n+1)$ and project $f_n^*$ into the smaller interval
+\[
+               [y_n-1/2+\delta_n,\ y_n+1/2-\delta_n] .
+\]
+Call the new path $\tilde f$. The interval is nonempty since $0<\delta_n\le1/2$. At every length $|\tilde f_n-y_n|<1/2$, so there is a unique nearest integer, namely $C(n)$. The displacement from $f_n^*$ is at most $\delta_n$.
+
+By the triangle inequality, for every $M$,
+\[
+ V_M(\tilde f)-\cost(M)
+      \le 2\sum_{n=n_0}^M\delta_n
+      \le 2\eta/n_0<\epsilon.
+\]
+The same perturbation works for all prefixes, including arbitrarily large ones. Thus every tie rule has the same infimum. Whether this infimum is attained is a separate question.
+
+\boxnote{A perfectly correct rule can be obtained without ties. Attaining the least possible variation, however, forces specific ties that cannot be moved away from their endpoints.}
+\leantag{strict\_approach, gap\_cost, up\_gap, down\_gap}
+\pp
+\sect{25 \quad PROOF OF C}{A table of sixty-two decisions}
+
+For a half-integer $k+1/2$ with $k\ge0$ define the rule
+\[
+   \mbox{round down}\quad\Longleftrightarrow\quad
+           k\bmod 62\in\{B_0,\ldots,B_{26}\}.                  \tag{23}
+\]
+By page 3 the downward addresses $k$ are exactly the integers $F_m$ with $m\ge m_0$. We verify (23) on $T_n+f_n^*$.
+
+\head{Upper tie.} At $f_n^*=y_n+1/2$ we need to round down at $k=C(n)$. On a rise this is possible only at its left end. Indeed $y_n$ strictly increases and the maximum formula on page 20 cannot return the new upper endpoint at any later step. On a fall the count is constant and equals $F_{m+1}$. In either case (23) gives the required decision.
+
+\head{Lower tie.} At $f_n^*=y_n-1/2$ we need to round up at $k=C(n)-1$. Strict decrease after $U_m$ excludes this tie there by the minimum formula on page 20. On a rise, the path starts at the upper endpoint. A lower tie requires $y_n-y_{L_m}\ge1$. Because $T_n$ strictly increases, at least two increments of $C$ have occurred. Consequently
+\[
+                         F_m<k<F_{m+1}.
+\]
+The address is nonnegative and (23) rounds up. This proves that (23) attains the minimum simultaneously on every sample. A multiple of 62 implements the same rule by repeating the table.
+\leantag{high\_label, low\_label, directions\_iff, directions\_fit}
+\pp
+\sect{26 \quad PROOF OF C}{Possible periods}
+
+For a given positive integer $p$, choose any rule depending at $k+1/2$ only on $k\bmod p$. A path minimizing a finite prefix is forced by (17) to round down at $F_m$ and up at $F_{m+1}-1$ for every completed rise in the sample.
+
+In particular the choice at zero is down. Two families of forced upward addresses from the table on page 3 are
+\[
+         F_{m_0+27j+3}-1=62j+6,\qquad F_{m_0+27j+14}-1=62j+31 .
+\]
+
+\head{Obstruction.} If $62\nmid p$, there is $1\le r\le31$ with $rp\equiv6$ or $31$ modulo 62. For odd $p$ take $r=31$. For $p=2a$ even, $31\nmid a$ and a nonzero residue $r$ solves $ra\equiv3$ modulo 31. The formal proof verifies the same elementary assertion on 61 residues.
+
+Write $rp=62j+6$ or $62j+31$ as appropriate. Then $j\le\floor{p/2}$. A forced upward choice at $rp$ contradicts the downward choice at zero. Thus for
+\[
+                        M\ge U_{67513+27\floor{p/2}}
+\]
+a period-$p$ rule can attain the minimum exactly when $62\mid p$. This proof allows both the table and the path to be chosen anew at every endpoint.
+
+\boxnote{Here a period is an allowed table length. A particular table can be made of repeats of a shorter one. The least positive period valid at every length is 62.}
+\leantag{forced\_bits, witness\_classes, period\_criterion, every\_prefix}
+\pp
+\sect{27 \quad PROOF OF C}{The exact cutoff}
+
+A separate finite argument determines exactly when all periods $1$ through $61$ first fail. Let $a_i=F_{m_0+i}=62\floor{i/27}+B_{i\bmod27}$. For each such $p$, the first 30 rises give a pair $0\le i,j<30$ satisfying
+\[
+                         a_i\equiv a_{j+1}-1\pmod p .          \tag{24}
+\]
+This finite assertion can be checked by testing the $30^2$ pairs for each $p$. The Lean file \texttt{Thirty} supplies one pair per $p$ and checks all the bounds and congruences. The two addresses require opposite decisions. All 30 rises are complete at $M=U_{67529}=675\,580\,128$.
+
+\head{Why the preceding length works.} For $0\le k<68$ the decisions in (23) agree at $k$ and $k\bmod46$. Indeed for $46\le k<68$ the downward addresses are
+\[
+                   46,48,50,53,55,57,60,62,64,66 .
+\]
+Subtracting 46 gives exactly the downward addresses below 22. At length $675\,580\,127$ the count is 68. Thus all lower ties encountered so far have $k<68$, and all upper ties have $k\le68$. An upper tie at 68 is impossible since $68$ lies strictly between 66 and 69, successive boundary counts.
+
+The first 46 decisions of (23), repeated, therefore work up to this endpoint. One length later $22.5$ and $68.5$ require opposite choices. The cutoff is exact.\proofend
+\leantag{check\_clashes, short\_obstruction, early\_table, period\_threshold}
+\pp
+\sect{28 \quad PROOF OF C}{Uniqueness across prefixes}
+
+Suppose a single feasible path minimizes every prefix. The first rise forces $f_{n_0}=y_{n_0}+1/2$. If $f_n=f_n^*$, subtracting the two successive minimum costs shows
+\[
+            |f_{n+1}-f_n|=|f_{n+1}^*-f_n^*|.
+\]
+There is a unique closest point in $I_{n+1}$ to $f_n^*$. This proves $f=f^*$ throughout the sample range by induction.
+
+Every nonnegative half-integer is visited. Given $k\ge0$, take $m$ with $F_m\le k<F_{m+1}$. When $k=F_m$, the input at $L_m$ is $k+1/2$. Otherwise set $j=k+1-F_m$. We have $2\le j\le b_m$ and $n=L_m+j$ satisfies
+\[
+        C(n)=k+1,\qquad y_n-y_{L_m}=j-(T_n-T_{L_m})>1 .
+\]
+The rising formula on page 20 gives $f_n^*=y_n-1/2$, again with input $k+1/2$. Hence each decision is forced for a common minimizing path. The table in (23) is unique on these addresses.\proofend
+
+\boxnote{This is a statement about one path minimizing every prefix. At a single endpoint there can be room to choose intermediate values while preserving the same total variation. Page 21 explains why the two endpoint decisions on each completed rise are still forced.}
+
+\leantag{only\_project, only\_follow, inside\_address, unique\_rule}
+\pp
+\sect{29 \quad EXACT COMPUTATION}{Rational thresholds}
+
+The following numerical procedures supplement the formal results. We first compute $A_M(x)$ exactly for a rational cut $x$, without enumerating the lengths. Set $m=\floor{P_M}$. Count $n_0$ separately, including it exactly when $x>0$. Include all cells indexed by $m_0,\ldots,m-1$ and then $(L_m,M]$.
+
+For a whole cell with index $d$, start from the surrogate count $L_{d+1}-B(d+1-\rho)$ of page 7, where $\rho=[x-E_{d+1}]_0^{62}/62$. The surrogate differs from the true value only at $n=L_d+t$ with $1\le t<b_d$. There the true and surrogate comparisons respectively have the form
+\[
+ E_d+27w-62(P_n-d)<x,\qquad w=t\quad\mbox{or}\quad w=b_d .
+\]
+Add the first indicator and subtract the second.
+
+\head{Grouping the corrections.} Write $\delta=E_d+27w-x$ and $r=4d^2\bmod27$. When $\delta\le0$ the comparison holds since $P_n>d$. Otherwise, squaring $P_n>d+\delta/62$ gives
+\[
+                      961(27t-r)>124d\delta+\delta^2 .          \tag{25}
+\]
+For fixed $d\bmod27$, $t$ and $w$, this cuts out an initial segment of the allowed cell indices. The comparison remains strict, including for cuts arbitrarily close to $E_d+27w$.
+
+For the last cell we check at most two early lengths directly. The remaining count is $\max(0,M-\max(U_m-1,B(m+1-\rho)))$ with $\rho$ for this last cell.
+\pp
+\sect{30 \quad EXACT COMPUTATION}{Summing a whole column}
+
+Fix a residue $0\le i<27$ and let $d=27j+i$, where $j$ runs consecutively from 2500 over the complete cells in that residue. Now $\rho$ is fixed. Cancelling the common quadratic and integral linear terms gives
+\[
+ L_{d+1}-B(d+1-\rho)
+   =\floor{\frac{4(i+1)^2}{27}}-
+     \floor{\frac{4(i+1-\rho)^2}{27}-8j\rho}.                   \tag{26}
+\]
+The terms on the right can be summed with a Euclidean recursion. Define
+\[
+ Q(n,m,a,b)=\sum_{j=0}^{n-1}\floor{\frac{aj+b}{m}}\qquad(m>0).
+\]
+For $\rho=p/q$ in (26), use $m=27q^2$, $a=-216pq$ and $b=4((i+1)q-p)^2+2500a$ in the second sum.
+
+\head{Recursion.} Divide $a,b$ by $m$ using remainders in $[0,m)$. The quotients contribute their respective multiples of $n(n-1)/2$ and $n$. With $a,b$ now the remainders, write $an+b=hm+v$, $0\le v<m$. If $h=0$ the sum is zero. Otherwise $a>0$, and counting by positive heights $k=1,\ldots,h$ gives
+\[
+ \sum_{k=1}^h\floor{(an+b-mk)/a}
+                         =Q(h,a,m,v).
+\]
+The new denominator is strictly smaller. The recursion uses only integer operations, even for negative initial slopes.
+
+\boxnote{There are at most 27 nonempty columns. The correction counts in (25) use a bounded number of integer divisions per column. The number of floor recursion steps depends on the rational cut.}
+\pp
+\sect{31 \quad EXACT COMPUTATION}{Equality and signed counts}
+
+When $D_n$ is rational, so is $\sqrt{27(n-1)}$. Its square is an integer, hence the root is an integer and $n=3u^2+1$ for some integer $u\ge15000$. Conversely all such lengths give integral $D_n$. Indeed $P_n=9u/2$. For $u$ even we have $n=L_{P_n}$, giving $D_n=E_{P_n}$. For $u$ odd the fractional part of $P_n$ is $1/2$, placing $n$ past the short block by page 19. Then $D_n=E_{\floor{P_n}+1}+31$.
+
+\begin{center}
+\smalltable
+\begin{tabular}{crrrrrr}
+\toprule
+$u\bmod6$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$D_{3u^2+1}$ & 0 & 18 & $-18$ & 27 & 18 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any rational $x$ the number of equalities through $M$ follows by counting these six residues up to $\floor{\sqrt{(M-1)/3}}$. Add the equality count to $A_M(x)$ to obtain the count $A_M^{\le}(x)$ with a weak comparison.
+
+For a rational shift $z$ and signed error $w$, put $a=27(z+w)-27/2$. With half-up rounding the number of occurrences of $w$ is
+\[
+                       A_M^{\le}(a+27)-A_M^{\le}(a) .
+\]
+With half-down rounding use $A_M$ instead. In particular, there are no half ties for $z=1$, since neither endpoint for an integer $w$ can be integral.
+\pp
+\sect{32 \quad EXACT COMPUTATION}{Computing a cost enclosure}
+
+For large $m$ use (4) and (19). The harmonic sum can be enclosed efficiently by writing
+\[
+ \mathcal H_m=\log(m/m_0)+\frac12(1/m_0-1/m)+\theta,\qquad
+             0\le\theta\le\frac18(1/m_0^2-1/m^2).
+\]
+Indeed on $[i,i+1]$ the trapezoidal average of $1/x$ exceeds its integral by
+\[
+  \frac{2t}{1-t^2}-\log\frac{1+t}{1-t},\qquad t=\frac1{2i+1}.
+\]
+Expanding the logarithm gives an error between zero and $2t^3/(1-t^2)$. This is at most $(1/i^2-1/(i+1)^2)/8$, since $4i(i+1)\le(2i+1)^2$. Sum over $i$ and account for the two endpoints.
+
+\head{Rational arithmetic.} Reduce $m/m_0$ by powers of two to $1\le x\le2$. For both $x$ and 2 use the expansion of $\log x$ in $t=(x-1)/(x+1)$. The sum of $2t^{2j+1}/(2j+1)$ for $0\le j<24$ is a lower bound. The remainder is at most $2t^{49}/(49(1-t^2))$.
+
+To evaluate (19) take integer square roots after scaling by $10^{16}$. Two downward truncations in the same difference introduce an absolute error at most one scaled unit. Taking positive parts cannot increase that error. The implementation rounds the lower and upper cost bounds outwards to millionths.
+
+\boxnote{The bound $1/2000$ in (4) is uniform. At the first cell use the exact initial cost zero. The arithmetic on this page supplies computational enclosures in addition to the Lean estimates.}
+\pp
+\sect{33 \quad REPLICATION}{A trillion as endpoint}
+
+For $M=10^{12}$ the sample contains $999\,325\,000\,000$ lengths. The final count is $5\,810\,954$. The estimate with correction 1 gives this same integer at $M$. Over the whole sample the five signed counts are as follows.
+\begin{center}
+\smalltable
+\begin{tabular}{rrr}
+\toprule
+$C(n)-g_n$ & Number of lengths & Limiting fraction\\
+\midrule
+$-2$& $15\,819\,561\,576$ & $53/3348$\\
+$-1$& $268\,934\,875\,675$ & $901/3348$\\
+0& $429\,819\,482\,263$ & $40/93$\\
+1& $268\,932\,193\,126$ & $901/3348$\\
+2& $15\,818\,887\,360$ & $53/3348$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The floor recursion agrees with a second calculation over $5\,810\,955$ intervals of constant count. On an interval where $C=k$, the test for $C-g\ge w$ is $3844(n-1)<27(2(k+155000-w)-1)^2$ for the thresholds $w=-1,0,1,2$. This gives the four cumulative cuts directly.
+
+Summing the costs of $2\,530\,576$ complete cells with root enclosures and then (19) gives $6\,560\,623.368908\le\cost(M)\le6\,560\,623.368909$. This tighter interval is contained in the fast enclosure on page 33.
+
+\head{Finite versus limiting.} At this endpoint $z=35/36$ gives $429\,819\,530\,405$ hits. That is $48\,142$ more than $z=1$. Both have the same limit. We make no claim of finite optimality for either value.
+\pp
+\sect{34 \quad REPLICATION}{Formalization guide}
+
+The aggregate Lean module is \texttt{WordBases.FoldMixtureTheorem}. The 64 new files have prefix \texttt{FoldMixture}. In the following guide a name in typewriter font indicates the suffix of a file. The starting arithmetic, including (1), is in \texttt{FoldAdvanceTheorem} and its imports.
+
+\head{Distribution.} Read \texttt{Cell}, \texttt{Weight}, \texttt{Cycle}, \texttt{Prefix}, \texttt{Uniform} and \texttt{Sharp} for the uniform upper bound and the subsequence lower bound. The 27 labels appear in \texttt{Residues}. The proof also covers all real thresholds between the tabulated values.
+
+\head{Prediction.} The files \texttt{Optimal}, \texttt{Bias}, \texttt{Five} and \texttt{Minimax} give the fixed-shift theory. Read \texttt{Local} and \texttt{Moving} for (3), then \texttt{Segments}, \texttt{Affine}, \texttt{Excess} and \texttt{Limits} for its consequences.
+
+\head{Variation and ties.} The projection starts in \texttt{Track}. See \texttt{Minimum} and \texttt{Price} for the exact costs, \texttt{Expansion} and \texttt{Rate} for the asymptotic estimates. Read \texttt{Strict}, \texttt{Remainder}, \texttt{Periods}, \texttt{Thirty}, \texttt{Deadline} and \texttt{Addresses} for attainment and uniqueness.
+
+\boxnote{Run \texttt{lake build} and \texttt{python replay.py --all} inside the pinned Lean project. Run \texttt{python -B checks/count\_prediction.py} from the enclosing directory. The programs and numerical results on pages 30--34 are separate checks outside the formal proofs. The offline companion is \texttt{predict.html}.}
+\pp
+\sect{35 \quad BACKGROUND}{Context and references}
+
+The row model comes from spotted tilings [1]. The integer criterion in [2] allows the frequency and prediction questions here to be studied independently of the transfer estimates needed to prove that criterion.
+
+The square-root phase is related to classical work on discrepancy for fractional parts of $\alpha\sqrt n$, including [3]. We count against a distribution assembled from 27 labels. The two exceptional positions per cell allowed in (5) are small for the limit but enter the finite error estimate.
+
+The running projection belongs to the theory of the play operator [4]. The particular issues here are the explicit cost for this count, its periodic and harmonic contributions, and the restrictions on tie decisions that realize the cost.
+
+\head{References.}\par
+{\small\raggedright
+[1] B. Hopkins. \href{https://math.colgate.edu/~integers/a6intproc11/a6intproc11.pdf}{Spotted Tilings and $n$-Color Compositions}. Integers 12B (2012/13), A6.\par
+[2] \emph{Two grid points between support transitions in sums of spotted tilings}. Companion manuscript and Lean development.\par
+[3] C. Baxa. \href{https://dml.cz/bitstream/handle/10338.dmlcz/120536/ActaOstrav_06-1998-1_4.pdf}{Some remarks on the discrepancy of the sequence $(\alpha\sqrt n)$}. Acta Math. Inform. Univ. Ostraviensis 6 (1998), 27--30.\par
+[4] R. Ghomrasni and R. {\L}ochowski. \href{https://arxiv.org/abs/1311.6405}{The play operator, the truncated variation and the generalisation of the Jordan decomposition}. Math. Methods Appl. Sci. 38 (2015), 403--419.\par}
+
+\raggedright\head{AI assistance.} AI assisted with derivations, formal proofs, programs, numerical verification and drafting. This anonymous review draft has not undergone independent peer review and makes no claim of historical priority.
+\end{document}

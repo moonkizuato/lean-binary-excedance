@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>三点例外，能猜中多少？ · Word Bases</title>
+<style>
+:root{--bg:#f5f4eb;--paper:#fffef9;--ink:#112e39;--ocean:#075e58;--surf:#d9ede2;--muted:#526b6c;--line:#c9d7ce;--rust:#a13e20;--peach:#fce4d2;--serif:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,main,footer{margin:auto;width:min(1144px,92%)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,.number,.display{font-family:var(--serif);font-weight:700;line-height:1.27}
+h1{font-size:clamp(31px,4vw,54px);margin:27px 0 12px;letter-spacing:.03em}
+h2{font-size:clamp(23px,2.5vw,30px)}
+h3{font-size:20px}
+a{color:var(--ocean);text-underline-offset:4px}
+a:hover{color:var(--rust)}
+small,.small,dt,figcaption{font-size:14px;color:var(--muted)}
+header{padding-top:22px;margin-bottom:24px}
+.top,.flex,nav,.toolbar,.tagrow,.range,.ticks,.radio{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+.top,.range,.ticks,.tagrow{justify-content:space-between}
+.top{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.14em;color:var(--ocean);display:flex;align-items:center;gap:12px}
+.logo{width:33px;height:23px;flex-shrink:0}
+nav{font-size:14px;gap:7px 18px}
+.lead{max-width:900px;color:#364f54}
+.overline{font-weight:700;color:var(--ocean);font-size:13px;letter-spacing:.05em}
+.kicker{color:var(--rust);font:bold 15px/1.3 Georgia,serif;letter-spacing:.12em}
+button,input,select{font:inherit;color:inherit;line-height:1.42}
+button,select,input:not([type=range]){border:1px solid #acbfb5;border-radius:7px;background:var(--paper);min-height:42px;padding:8px 13px}
+input:not([type=range]){width:100%;background:white}
+button,summary,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--ocean);background:var(--surf);color:var(--ocean)}
+button.primary{background:var(--ocean);color:white;font-weight:700;border-color:var(--ocean)}
+button.primary:hover{background:#004841}
+button.mini{font-size:14px;min-height:35px;padding:6px 10px}
+input[type=range]{width:100%;height:22px;margin:9px 0 0;accent-color:var(--ocean);cursor:pointer}
+[aria-invalid=true]:not([type=range]){border-color:var(--rust)!important}
+:focus-visible{outline:3px solid #d57238;outline-offset:3px}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,7fr);gap:18px}
+.panel{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:clamp(17px,2.3vw,28px)}
+.panel h2+.small,.panel h2+p,.panel h3+p{margin-top:9px}
+main>section+section,main>section+details{margin-top:20px}
+.controls{display:flex;flex-direction:column;gap:17px}
+.controls .flex{margin-top:6px;gap:8px}
+label,.lab{font-weight:700;font-size:15px}
+label[for=shift]{flex:1}
+#shift{width:128px;text-align:right}
+#length{font-size:17px}
+.toolbar{margin-top:10px;gap:7px}
+.ticks{font-size:13px;color:var(--muted);line-height:1.4}
+.error{color:var(--rust);font-weight:600;font-size:14px}
+.band{background:#103a40;color:#f9f7e9;border-color:transparent;display:flex;flex-direction:column;justify-content:space-between}
+.band .small,.band dt,.band figcaption{color:#c4dcd5}
+.band .overline{color:#c4e5dc}
+.band .tag{background:#264f51;color:#f6f6ef}
+.band .tag.optimal{background:#c5ecce;color:#084839}
+.tag{padding:5px 11px;border-radius:6px;font-size:14px;font-weight:600;background:var(--surf);color:var(--ocean);line-height:1.45}
+.stat{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;margin:13px 0 4px;gap:12px}
+.display{font-size:clamp(35px,4.5vw,59px);letter-spacing:-.02em}
+.number{font-size:clamp(25px,2.6vw,36px);line-height:1.3}
+.result{color:#c6f2d7}
+.band .number{font-size:clamp(22px,2.6vw,34px)}
+#density{width:100%;display:block;margin:8px auto 0;max-height:194px;overflow:visible}
+#density text{fill:#e0efe9;font:15px system-ui,sans-serif}
+#density .median{fill:#ffd096}
+.figline{display:flex;gap:10px;align-items:baseline}
+.figline:before{content:"";flex:0 0 11px;width:11px;height:11px;border-radius:2px;background:#ffc586;display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.explain{margin-top:14px}
+.code{font:16px/1.8 var(--serif);font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.nums>div{border-left:2px solid var(--line);padding:1px 0 1px 13px}
+.nums dd{font-weight:700;color:var(--ocean);font-size:17px}
+.info{border-radius:7px;padding:13px 16px;background:#e5f2e9;margin-top:16px;font-size:15px;color:#164941}
+.info.warm{background:var(--peach);color:#7f311a}
+.distrow{display:grid;grid-template-columns:44px minmax(45px,1fr) 80px 80px;align-items:center;gap:8px;padding:8px 0;text-align:right;font-size:14px}
+.distrow strong{text-align:center}
+.distrow.head{color:var(--muted);font-size:13px;margin-top:12px;border-bottom:1px solid var(--line)}
+.track{background:#ebf0eb;display:block;border-radius:3px;height:13px;position:relative}
+.track i{height:100%;background:#648781;border-radius:3px;position:absolute;left:0;top:0}
+.track b{height:21px;position:absolute;top:-4px;border-left:2px solid var(--rust)}
+.distrow.best{color:var(--ocean);font-weight:700}
+.best .track i{background:var(--ocean)}
+.rulegrid{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:19px 0}
+.bit{display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 15px/1.25 system-ui,sans-serif;background:#e7eeeb;border:1px solid transparent;color:#3d5a5e;border-radius:5px;padding:5px 1px}
+.bit b{font-size:17px}
+.bit.dn{color:#005044;background:#cce9d9}
+.bit.mark{border-color:var(--rust);background:var(--peach);color:var(--rust)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+summary{font-weight:600;color:var(--ocean)}
+details p{margin-top:10px}
+details table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:right;padding:7px 5px;font-size:14px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+iframe{border:0}
+footer{padding:28px 0 42px}
+footer nav{margin-top:11px}
+</style>
+
+<style>
+#cost{font:600 21px/1.55 var(--serif);color:var(--ocean)}
+#cdf{margin-top:14px}
+#cut{width:110px}
+#p{width:76px}
+#success,#finite{font-family:Georgia,serif}
+#raw{margin:9px 0}
+.controls .range{gap:6px}
+@media(max-width:920px){
+.grid{grid-template-columns:minmax(286px,5fr) minmax(0,7fr)}
+.panel{padding:19px}
+.grid2{grid-template-columns:1fr}
+.rulegrid{grid-template-columns:repeat(13,1fr)}
+.band .stat{grid-template-columns:1fr}
+.stat{gap:7px}
+.band dl div+div dd{font-size:22px}
+}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr}
+.band .stat{grid-template-columns:1.2fr 1fr}
+.top{gap:11px}
+.rulegrid{grid-template-columns:repeat(10,1fr)}
+header{padding-top:16px}
+h1{margin-top:19px}
+p,.lead{font-size:15px}
+.controls{gap:12px}
+.panel{padding:17px}
+.grid,.grid2{gap:13px}
+main>section+section{margin-top:13px}
+.band .stat{gap:6px}
+#density text{font-size:20px}
+}
+@media(max-width:495px){
+.rulegrid{grid-template-columns:repeat(8,1fr);gap:4px}
+#density text{font-size:23px}
+.distrow{grid-template-columns:36px minmax(27px,1fr) 65px 65px;gap:5px;font-size:13px}
+.distrow.head{font-size:12px}
+.band .stat{grid-template-columns:1fr}
+.display{font-size:42px}
+.band dl div+div dd{font-size:25px}
+.nums{grid-template-columns:1fr;gap:12px}
+.bit{font-size:13px}
+nav{gap:5px 14px}
+.panel h2{font-size:22px}
+.toolbar{gap:6px}
+button.mini{font-size:13px;min-height:38px}
+}
+@media(max-width:365px){
+header,main,footer{width:94%}
+.panel{padding:14px}
+.radio{gap:9px}
+h1{font-size:27px}
+.rulegrid{grid-template-columns:repeat(7,1fr)}
+#shift{width:110px}
+}
+@media print{.panel{break-inside:avoid}.band,.band .small,.band dt,.band figcaption,.band .overline,.result{color:#102e38}*{print-color-adjust:exact}.band{background:#f1f7f3}#density{background:#103a40}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">
+   <svg class="logo" viewBox="0 0 33 23" aria-hidden="true">
+    <path d="M0 20h10v-8h11V4h12" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="4" cy="5" r="3.4" fill="#b0502d"/>
+   </svg>WORD BASES &nbsp; / &nbsp; 21
+  </div>
+  <nav aria-label="相关材料"><a href="grid.html">三点判据</a><a href="notes/count-prediction.md">中文说明</a><a href="output/pdf/count-prediction.pdf">论文 PDF</a></nav>
+ </div>
+ <h1>三点例外，能猜中多少？</h1>
+ <p class="lead">两行带标记的铺砖相加，第二次切换的实际位置与预测位置之间通常有两个网格点。碰到三个，就把这个长度记作一次例外。我们从 675,000,001 开始累计，用一条平方根曲线加上常数，猜每个长度上的累计次数。</p>
+</header>
+<main>
+ <section class="grid" aria-label="预测器">
+  <div class="panel controls">
+   <div class="tagrow"><h2>选择预测规则</h2><button id="reset" class="mini" type="button">恢复默认</button></div>
+   <div>
+    <label for="length">样本末端 M</label>
+    <div class="flex"><input id="length" inputmode="numeric" autocomplete="off" value="1000000000000" maxlength="201" aria-describedby="nhelp"></div>
+    <div class="small" id="nhelp">含首尾，可输入至 10<sup>200</sup> 的整数。</div>
+    <div class="toolbar" id="examples">
+     <button class="mini" data-n="675580127">675580127</button>
+     <button class="mini" data-n="675580128">675580128</button>
+     <button class="mini" data-n="1000000000000">10¹²</button>
+     <button class="mini" data-n="1000000000000000000000000000000">10³⁰</button>
+    </div>
+   </div>
+   <div>
+    <div class="range"><label for="shift">常数修正 z</label><input id="shift" value="1" maxlength="39" autocomplete="off" aria-describedby="zhelp"></div>
+    <input type="range" id="move" min="-270" max="630" step="1" value="180" aria-label="调整常数修正，每步一百八十分之一">
+    <div class="ticks"><span>−1.5</span><span>1</span><span>3.5</span></div>
+    <div class="toolbar">
+     <button class="mini" data-z="0">不修正</button><button class="mini" data-z="17/18">17/18</button>
+     <button class="mini" data-z="35/36">35/36</button><button class="mini" data-z="1">1</button><button class="mini" data-z="19/18">19/18</button>
+    </div>
+    <p class="small" id="zhelp">可输入小数或分数，计算以输入框为准。</p>
+   </div>
+   <div class="radio"><label for="tie">恰好在半整数时</label><select id="tie"><option value="up">向上取整</option><option value="down">向下取整</option></select></div>
+   <p id="alert" class="error" role="alert" hidden></p>
+  </div>
+  <div class="panel band">
+   <div class="tagrow"><span class="overline">01 &nbsp; / &nbsp; 累计次数的命中率</span><span class="tag" id="optimal"></span></div>
+   <dl class="stat" aria-live="polite">
+    <div><dt>当前样本</dt><dd id="finite" class="display result"></dd></div>
+    <div><dt>长度趋于无穷时</dt><dd id="success" class="number"></dd></div>
+   </dl>
+   <p class="small" id="raw"></p><p id="delta" class="small"></p>
+   <figure>
+    <svg id="density" viewBox="0 0 590 190" role="img" aria-label="误差 D 的极限密度与命中窗口"></svg>
+    <figcaption class="figline" id="window"></figcaption>
+   </figure>
+   <p class="small explain">给趋势加上 17/18 到 19/18 之间的任一常数，含两端，都能达到最高极限命中率 40/93。在 10¹² 处试着切换 1 和 35/36。</p>
+  </div>
+ </section>
+ <section class="grid2" aria-label="核对预测">
+  <div class="panel">
+   <div class="kicker">02</div>
+   <h2>末端这一次，差多少？</h2>
+   <p>记累计次数为 C，平方根趋势为 T。每个长度 n 都用同一个 z，把 T(n) + z 取到最近的整数。</p>
+   <p class="code explain">T(n) = 31√(27(n − 1)) / 27 − 155000</p>
+   <dl class="nums">
+    <div><dt>实际次数 C(M)</dt><dd id="actual"></dd></div>
+    <div><dt>预测次数</dt><dd id="guess"></dd></div>
+   </dl>
+   <p class="info" id="verdict"></p>
+   <details id="criterion"><summary>怎样精确判断三点例外？</summary>
+    <p>把 √(27(n − 1)) / 2 向下取整得到 m。余量 A = 27(n − 1) − 4m² 满足 1 ≤ A ≤ 65 时恰有三个网格点。A 等于 0 时，有一个整数落在开区间的端点上，必须排除。</p>
+    <p id="rem"></p>
+    <p>同一个 m 对应的例外连续出现两次或三次。每 27 个完整区块共有 62 次例外，可以整组跳过。</p>
+   </details>
+  </div>
+  <div class="panel">
+   <div class="kicker">03</div>
+   <h2>所有长度上的误差</h2>
+   <p class="small">误差 = 实际次数 − 预测次数。横条表示样本比例，竖线标出极限比例。正值表示低估。</p>
+   <div class="distrow head"><span>误差</span><span></span><span>样本</span><span>极限</span></div>
+   <div id="dist"></div>
+   <details id="totals"><summary>查看精确个数与极限分数</summary>
+    <table><thead><tr><th style="width:18%">误差</th><th style="width:48%">长度个数</th><th>极限</th></tr></thead><tbody id="hist"></tbody></table>
+   </details>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="grid2">
+   <div>
+    <div class="kicker">04</div>
+    <h2>把等号单独数出来</h2>
+    <p>把未取整的偏差放大 27 倍，得到 D = 27(C − T)。上图叠加了 27 段等宽的均匀分布，中心在 27。极限中单点没有质量，有限样本里确实可能正好相等。</p>
+    <p class="small explain">当 D 为有理数时，它只能取 −18、0、18、27 或 36。对应的长度都能写成 n = 1 + 3u²，其中 u 为整数。</p>
+   </div>
+   <div>
+    <div class="flex">
+     <label for="cut">阈值 x</label><input id="cut" value="18" maxlength="39" autocomplete="off">
+     <button data-x="-18" class="mini">−18</button><button data-x="18" class="mini">18</button><button data-x="27" class="mini">27</button>
+    </div>
+    <p id="xerr" role="alert" class="error" hidden></p>
+    <dl class="nums">
+     <div><dt>满足 D &lt; x 的长度</dt><dd id="less"></dd></div>
+     <div><dt>满足 D = x 的长度</dt><dd id="equal"></dd></div>
+    </dl>
+    <p class="info" id="cdf"></p>
+   </div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="grid2">
+   <div>
+    <div class="kicker">05</div>
+    <h2>如果允许事后逐次修正</h2>
+    <p>已知全部真实次数后，可以让修正量随 n 改变，直到每次都猜中。把相邻两次修正量之差取绝对值再相加，得到总代价。下方给出最小代价的保守区间。</p>
+    <p class="small explain">允许在半整数处按需选择方向。这里的代价与上方的常数修正和固定取整规则无关。</p>
+    <p id="cost" class="explain"></p>
+   </div>
+   <div>
+    <h3>半整数的方向表至少多长？</h3>
+    <p>遇到 k + 1/2 时，按 k 除以周期 p 的余数选方向。试着缩短周期，看看哪两次必选的方向会撞到同一个余数。</p>
+    <div class="flex explain">
+     <label for="p">周期 p</label><input type="number" id="p" min="1" max="62" step="1" value="46">
+     <button data-p="1" class="mini">1</button><button data-p="46" class="mini">46</button><button data-p="62" class="mini">62</button>
+    </div>
+    <p role="alert" id="perr" class="error" hidden></p>
+    <p class="info" id="clash"></p>
+   </div>
+  </div>
+  <div class="tagrow explain"><h3>可对任意样本使用的 62 格表</h3><span class="small">↓ 向下 &nbsp; ↑ 向上 &nbsp; 橙色标出冲突对在本表的位置</span></div>
+  <div class="rulegrid" id="bits" aria-label="以 k 除以 62 的余数为下标"></div>
+  <p class="small">选 p = 46，依次试试末端 675580127 和 675580128。后一个长度首次同时排除了 1 到 61 的所有周期。能对任意长样本达到最小代价的正整数周期恰好是 62 的倍数。</p>
+ </section>
+ <details>
+  <summary>精度、方法与复核范围</summary>
+  <p>这个页面用大整数和有理数计算严格不等式、累积个数和分数。按 27 个余数分别对取整函数求和，末尾不足一块时另算。最小代价区间使用论文中的调和级数的部分和估计与有理数对数上下界，两端向外取至小数点后六位。</p>
+  <p>百分比和图形用于显示，精确分数见展开表格。修正量和阈值接受整数、小数或分数，分母须为正，每个整数部分和小数部分最多 18 位。修改无效时保留最近一次有效的结果。可离线使用。</p>
+  <p>论文给出了数学证明和 Lean 定理索引。这里的快速计数、绘图与数值区间程序另用 Python 和浏览器交叉检查。程序测试的范围见复核材料。</p>
+ </details>
+</main>
+<footer>
+ <div class="overline">复核材料 &nbsp; / &nbsp; WORD BASES</div>
+ <nav aria-label="验证文件">
+  <a href="lean/WordBases/FoldMixtureTheorem.lean">Lean 定理</a>
+  <a href="checks/count_prediction.py">Python 复算</a>
+  <a href="evidence/predict-lengths.csv">样本表</a>
+  <a href="evidence/predict-shifts.csv">常数修正表</a>
+  <a href="evidence/predict-cuts.csv">阈值表</a>
+  <a href="evidence/predict-periods.csv">冲突表</a>
+  <a href="notes/REPLICATION.md">复核步骤</a>
+ </nav>
+</footer>
+<script>
+'use strict';
+const START=675000001n, FIRST=67500n, LIMIT=10n**200n;
+const B=[0,2,4,7,9,11,14,16,18,20,22,25,28,30,32,34,36,39,42,44,46,48,50,53,55,57,60].map(BigInt);
+const E=B.map((v,i)=>27n*v-62n*BigInt(i));
+const A=[0n,18n,-18n,27n,18n,36n];
+const min=(a,b)=>a<b?a:b, max=(a,b)=>a>b?a:b;
+const clamp=(n,r)=>min(r,max(n,0n));
+const div=(a,b)=>a/b-(a%b<0n?1n:0n);
+const ceil=(a,b)=>-div(-a,b);
+function root(a){
+ if(a<2n)return a;
+ let v=1n<<BigInt(Math.ceil(a.toString(2).length/2));
+ for(;;){
+  const w=(v+a/v)>>1n;
+  if(w>=v)return v;
+  v=w;
+ }
+}
+function frac(p,q=1n){
+ if(q<=0n)throw Error('denominator');
+ let a=p<0n?-p:p,b=q;
+ while(b)[a,b]=[b,a%b];
+ return [p/a,q/a];
+}
+function parse(s){
+ const m=/^([+-]?)(?:(\d{1,18})(?:\/(\d{1,18}))?|(\d{0,18})\.(\d{1,18}))$/.exec(s.trim());
+ if(!m||m[3]&&BigInt(m[3])===0n)return null;
+ const a=m[2]||((m[4]||'0')+m[5]),b=m[3]||('1'+'0'.repeat((m[5]||'').length));
+ return frac((m[1]==='-'?-1n:1n)*BigInt(a),BigInt(b));
+}
+const str=([p,q])=>q===1n?String(p):p+'/'+q;
+function law([p,q]){
+ let v=0n;
+ for(const e of E)v+=clamp(p-e*q,62n*q);
+ return frac(v,1674n*q);
+}
+function hit([p,q]){
+ const [a,b]=law([54n*p+27n*q,2n*q]),[c,d]=law([54n*p-27n*q,2n*q]);
+ return frac(a*d-b*c,b*d);
+}
+const cell=n=>root(27n*(n-1n)/4n);
+const full=m=>62n*(m/27n-2500n)+B[Number(m%27n)];
+const left=m=>1n+4n*m*m/27n, right=m=>1n+(4n*m*m+65n)/27n;
+function count(n){
+ const m=cell(n);
+ return full(m)+min(n,right(m))-left(m);
+}
+function guess(n,[p,q],down){
+ const r=27n*(n-1n)*(62n*q)**2n,u=root(r),v=u+27n*(2n*p+q);
+ return div(v,54n*q)-155000n-BigInt(down&&v%(54n*q)===0n&&u*u===r);
+}
+function compare(n,[p,q]){
+ const a=27n*(count(n)+155000n)*q-p,v=a*a-27n*(n-1n)*(31n*q)**2n;
+ return a<0n||v<0n?-1:Number(v>0n);
+}
+// Euclidean reflection sums a linear floor even for a negative slope.
+function floorSum(n,m,a,b){
+ let answer=0n;
+ while(n){
+  const u=div(a,m),v=div(b,m);
+  answer+=n*(n-1n)/2n*u+n*v;
+  a-=u*m;b-=v*m;
+  const y=a*n+b;
+  n=y/m;b=y%m;
+  [a,m]=[m,a];
+ }
+ return answer;
+}
+function early(i,t,h,[x,q],label){
+ const p=(E[Number(i)]+27n*label)*q-x;
+ if(p<=0n)return h;
+ const r=27n*t-4n*i*i%27n,a=961n*r*q*q-p*p-124n*(FIRST+i)*p*q;
+ return clamp(ceil(a,124n*27n*p*q),h);
+}
+function phase(i,[p,q]){
+ return frac(clamp(p-E[Number((i+1n)%27n)]*q,62n*q),62n*q);
+}
+function column(i,h,x){
+ const [p,q]=phase(i,x),u=i+1n,a=-216n*p*q,b=4n*(u*q-p)**2n;
+ let t=h*(4n*u*u/27n)-floorSum(h,27n*q*q,a,b+2500n*a);
+ const jump=right(i)-left(i);
+ for(let k=1n;k<jump;k++)t+=early(i,k,h,x,k)-early(i,k,h,x,jump);
+ return t;
+}
+function below(n,x){
+ const [v,d]=x;
+ if(v<=-26n*d)return 0n;
+ if(v>80n*d)return n-START+1n;
+ const m=cell(n),u=right(m),[p,q]=phase(m,x);
+ const cut=1n+4n*((m+1n)*q-p)**2n/(27n*q*q);
+ let t=BigInt(v>0n)+max(0n,n-max(u-1n,cut));
+ for(let k=left(m)+1n;k<=n&&k<u;k++)t+=BigInt(compare(k,x)<0);
+ for(let i=0n;i<27n;i++){
+  const h=(m-FIRST-i+26n)/27n;
+  if(h)t+=column(i,h,x);
+ }
+ return t;
+}
+function equal(n,[p,q]){
+ const m=root((n-1n)/3n);
+ let sum=0n;
+ for(let i=0;i<6;i++)if(A[i]*q===p)sum+=(m-BigInt(i))/6n-2499n;
+ return sum;
+}
+function hist(n,[p,q],down){
+ const k=-div(p,q),rows=[];
+ let prev=0n;
+ for(let w=k-2n;w<=k+3n;w++){
+  const v=p+w*q,x=frac(54n*v+27n*q,2n*q);
+  const b=below(n,x)+(down?0n:equal(n,x)),f=hit([v,q]);
+  if(b<prev)throw Error('order');
+  if(b>prev||f[0]||!w)rows.push([w,b-prev,f]);
+  prev=b;
+ }
+ if(prev!==n-START+1n)throw Error('sum');
+ return rows;
+}
+// The logarithm is bounded by 24 terms and a geometric tail.
+// The rounding of each term is outward on the common fixed-point scale.
+const SCALE=10n**16n, UNIT=10n**45n;
+function logs(a,b){
+ const x=a-b,y=a+b;
+ if(x===0n)return [0n,0n];
+ let lo=0n,hi=0n,v=x,w=y;
+ for(let j=1n;j<49n;j+=2n){
+  const n=UNIT*2n*v,d=j*w;
+  lo+=n/d;hi+=ceil(n,d);
+  v*=x*x;w*=y*y;
+ }
+ return [lo,hi+ceil(2n*UNIT*v*y*y,49n*w*(y*y-x*x))];
+}
+const logTwo=logs(2n,1n);
+function harmonic(m){
+ const k=BigInt((m/FIRST).toString(2).length-1),[l,h]=logs(m,FIRST<<k);
+ const a=UNIT*(m-FIRST),b=2n*FIRST*m;
+ const c=UNIT*(m*m-FIRST*FIRST),d=8n*FIRST*FIRST*m*m;
+ return [k*logTwo[0]+l+a/b,k*logTwo[1]+h+ceil(a,b)+ceil(c,d)];
+}
+const tick=n=>root(27n*(n-1n)*(31n*SCALE)**2n)/27n-155000n*SCALE;
+function cost(n){
+ const m=cell(n),a=left(m),u=min(n,right(m)),[l,h]=harmonic(m);
+ const ta=tick(a),tu=tick(u),tn=tick(n);
+ const rise=(u-a-1n)*SCALE-(tu-ta),fall=tn-tu-SCALE;
+ const base=UNIT*(70n*(m-FIRST)+E[Number(m%27n)]);
+ const delta=m===FIRST?0n:27n*UNIT/2000n;
+ const partial=e=>(max(0n,rise+e)+max(0n,fall+e))*27n*(UNIT/SCALE);
+ const d=27n*UNIT/1000000n;
+ return [max(0n,div(base-961n*h-delta+partial(-1n),d)),ceil(base-961n*l+delta+partial(1n),d)];
+}
+function conflict(p){
+ for(let i=0n;i<30n;i++){
+  for(let j=0n;j<=i;j++){
+   for(const [r,s] of [[j,i],[i,j]]){
+    const a=full(FIRST+r),b=full(FIRST+s+1n)-1n;
+    if((a-b)%p===0n)return [p,r,s,a,b,a%p,right(FIRST+i)];
+   }
+  }
+ }
+ return null;
+}
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const pct=([a,b],k=4)=>{
+ const h=10n**BigInt(k),v=(200n*a*h+b)/(2n*b);
+ return v/h+'.'+String(v%h).padStart(k,'0')+'%';
+};
+const decimal=v=>fmt(v/1000000n)+'.'+String(v%1000000n).padStart(6,'0');
+const signed=w=>w>0n?'+'+w:String(w).replace('-','−');
+const fmtFrac=f=>str(f).replace('-','−');
+const xcoord=t=>30+5*(t+26);
+const edges=E.flatMap(e=>[Number(e),Number(e)+62]).sort((a,b)=>a-b);
+function density([p,q],down){
+ const x=frac(54n*p-27n*q,2n*q),y=frac(54n*p+27n*q,2n*q);
+ const pos=([n,d])=>xcoord(Math.max(-26,Math.min(80,Number(n)/Number(d))));
+ const lo=pos(x),hi=pos(y);
+ let path='M30 145';
+ for(let j=1;j<edges.length;j++){
+  const t=edges[j-1],k=E.filter(e=>Number(e)<=t&&t<Number(e)+62).length;
+  path+='V'+(145-4.5*k)+'H'+xcoord(edges[j]);
+ }
+ path+='V145Z';
+ $('density').innerHTML='<defs><clipPath id="active"><rect x="'+lo+'" width="'+(hi-lo)+'" height="147"/></clipPath></defs>'+
+ '<path d="'+path+'" fill="#5c938a"/><path d="'+path+'" fill="#ffc586" clip-path="url(#active)"/>'+
+ '<path d="M30 145H560 M295 8V145" stroke="#c4dcd5" stroke-width="1.4" stroke-dasharray="5 4"/>'+
+ [-26,0,27,54,80].map(t=>'<text x="'+xcoord(t)+'" y="176" text-anchor="middle" class="'+(t===27?'median':'')+'">'+signed(BigInt(t))+'</text>').join('');
+ put('window','橙色为命中窗口与极限密度重叠的部分。命中条件为 '+fmtFrac(x)+(down?' ≤ D < ':' < D ≤ ')+fmtFrac(y)+'。');
+}
+function pressed(key,val){
+ for(const b of document.querySelectorAll('[data-'+key+']')){
+  b.setAttribute('aria-pressed',String(b.dataset[key]===val));
+ }
+}
+function validity(id,box,error){
+ $(id).setAttribute('aria-invalid',String(Boolean(error)));
+ $(box).hidden=!error;put(box,error||'');
+}
+function showPeriod(n,p){
+ const v=conflict(p);
+ let text='可行。按下方 62 格表选择方向，在任意样本上都能达到最小代价。';
+ $('clash').classList.toggle('warm',!!v&&n>=v[6]);
+ if(v){
+  const [,,,a,b,r,c]=v;
+  text='k = '+a+' 要向下，k = '+b+' 要向上。两者除以 '+p+' 的余数都是 '+r+'。';
+  if(n>=c)text+='样本已包含这两次要求，周期 '+p+' 无法达到最小代价。';
+  else{
+   text+='到 M = '+fmt(c)+'，这两次要求才同时出现。';
+   text+=p===46n?'当前样本可以用 46 格表达到最小代价。':'仅凭这对位置还不能排除当前样本。';
+  }
+ }
+ put('clash',text);
+ $('bits').innerHTML=Array.from({length:62},(_,i)=>{
+  const k=BigInt(i),dn=B.includes(k),mark=v&&(k===v[3]%62n||k===v[4]%62n);
+  return '<span class="bit'+(dn?' dn':'')+(mark?' mark':'')+'" aria-label="'+i+(dn?' 向下':' 向上')+'">'+i+'<b>'+(dn?'↓':'↑')+'</b></span>';
+ }).join('');
+ pressed('p',String(p));
+}
+function display(n,z,down){
+ const rows=hist(n,z,down),w0=rows.find(([w])=>w===0n);
+ const size=n-START+1n,num=w0?w0[1]:0n,f=hit(z);
+ const best=f[0]*93n===40n*f[1];
+ put('optimal',best?'已达最高极限命中率':'可调到最优区间');
+ $('optimal').classList.toggle('optimal',best);
+ put('finite',pct([num,size]));
+ put('success',pct(f));
+ put('raw',fmt(size)+' 个长度中猜中 '+fmt(num)+' 个。极限值为 '+str(f)+'。');
+ const diff=num-(z[0]===z[1]?num:hist(n,[1n,1n],down).find(([w])=>!w)[1]);
+ put('delta',z[0]===z[1]?'':('与同样取整的 z = 1 相比，'+(diff===0n?'命中次数相同。':(diff>0n?'多':'少')+'猜中 '+fmt(max(diff,-diff))+' 次。')));
+ $('delta').hidden=z[0]===z[1];
+ density(z,down);
+ const c=count(n),g=guess(n,z,down),m=cell(n),a=27n*(n-1n)-4n*m*m;
+ put('actual',fmt(c));put('guess',fmt(g));
+ put('verdict',(c===g?'本次猜中。':(c>g?'本次低估 ':'本次高估 ')+max(c-g,g-c)+' 次。')+
+  (a>=1n&&a<=65n?'末端长度本身是三点例外。':'末端长度本身只有两个网格点。'));
+ $('verdict').classList.toggle('warm',c!==g);
+ put('rem','末端的 m = '+fmt(m)+'，A = '+fmt(a)+'。');
+ $('dist').innerHTML=rows.map(([w,b,t])=>'<div class="distrow'+(w===0n?' best':'')+'"><strong>'+signed(w)+'</strong>'+
+  '<span class="track"><i style="width:'+pct([b,size])+'"></i><b style="left:'+pct(t)+'"></b></span>'+
+  '<span>'+pct([b,size],2)+'</span><span>'+pct(t,2)+'</span></div>').join('');
+ $('hist').innerHTML=rows.map(([w,b,t])=>'<tr><td>'+signed(w)+'</td><td>'+fmt(b)+'</td><td>'+str(t)+'</td></tr>').join('');
+ const [l,r]=cost(n);
+ put('cost',decimal(l)+' ≤ 最小代价 ≤ '+decimal(r));
+}
+let nNow=10n**12n,zNow=[1n,1n],xNow=[18n,1n],pNow=46n;
+function refresh(){
+ const s=$('length').value.trim(),n=/^\d{1,201}$/.test(s)?BigInt(s):0n;
+ const z=parse($('shift').value),x=parse($('cut').value);
+ const p=/^\d{1,2}$/.test($('p').value)?BigInt($('p').value):0n;
+ const badN=n<START||n>LIMIT,badZ=!z||2n*z[0]<-3n*z[1]||2n*z[0]>7n*z[1];
+ const badP=p<1n||p>62n;
+ if(!badN)nNow=n;
+ if(!badZ)zNow=z;
+ if(x)xNow=x;
+ if(!badP)pNow=p;
+ const msg=(badN?'M 应为 675000001 至 10²⁰⁰ 的整数。':'')+
+           (badZ?'z 应为 −1.5 至 3.5 的整数、小数或分数。':'');
+ validity('length','alert',msg?msg+'无效项沿用上一次有效值。':'');
+ $('length').setAttribute('aria-invalid',String(badN));
+ $('shift').setAttribute('aria-invalid',String(badZ));
+ validity('cut','xerr',x?'':'请输入整数、小数或分数。沿用上一次有效值。');
+ validity('p','perr',badP?'请输入 1 至 62 的整数。沿用上一次有效值。':'');
+ const [a,b]=zNow;
+ $('move').value=String(div(360n*a+b,2n*b));
+ pressed('n',String(nNow));pressed('z',str(zNow));pressed('x',str(xNow));
+ display(nNow,zNow,$('tie').value==='down');
+ const t=below(nNow,xNow),lim=law(xNow);
+ put('less',fmt(t));put('equal',fmt(equal(nNow,xNow)));
+ put('cdf','严格小于的占比为 '+pct([t,nNow-START+1n])+'，极限为 '+str(lim)+'（'+pct(lim)+'）。');
+ showPeriod(nNow,pNow);
+}
+for(const id of ['length','shift','tie','cut','p'])$(id).addEventListener('input',refresh);
+$('move').addEventListener('input',()=>{$('shift').value=str(frac(BigInt($('move').value),180n));refresh()});
+for(const [k,id] of Object.entries({n:'length',z:'shift',x:'cut',p:'p'})){
+ for(const b of document.querySelectorAll('[data-'+k+']'))b.addEventListener('click',()=>{$(id).value=b.dataset[k];refresh()});
+}
+$('reset').addEventListener('click',()=>{
+ $('length').value='1000000000000';$('shift').value='1';$('tie').value='up';
+ $('cut').value='18';$('p').value='46';refresh();
+});
+refresh();
+</script>
+</body>
+</html>

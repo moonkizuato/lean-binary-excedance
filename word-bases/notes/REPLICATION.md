@@ -30,10 +30,13 @@ The [displaced-reflection paper](../output/pdf/displaced-reflection.pdf) constru
 
 [Two grid points](../output/pdf/two-grid-points.pdf) locates the transitions on the reciprocal grid. The [sixteenth reader](../grid.html) displays the strict endpoints and lets you invert the rank-two exception count. See the [Chinese guide](two-grid-points.md).
 
+[Predicting the count](../output/pdf/count-prediction.pdf) gives a sharp error law and a minimum variation problem for the three-point exceptions. The [seventeenth reader](../predict.html) compares samples with limiting predictions. See the [Chinese guide](count-prediction.md).
+
 ## What each check establishes
 
 | Claim | How to check it | Scope |
 |---|---|---|
+| Predicting the count | [Main results](../lean/WordBases/FoldMixtureTheorem.lean), [minimax](../lean/WordBases/FoldMixtureMinimax.lean), [period cutoff](../lean/WordBases/FoldMixtureDeadline.lean) | Distribution, optimal rounding, moving corrections and the least total variation for a perfect fit. |
 | Two grid points | [Advance](../lean/WordBases/FoldAdvanceTheorem.lean), [exceptions](../lean/WordBases/FoldAdvanceSharp.lean), [discrepancy](../lean/WordBases/FoldAdvanceLimits.lean) | A common advance at growing ranks, a simultaneous grid law and exact rank-two arithmetic. |
 | Cubic support bound | [Growing prefix](../lean/WordBases/FoldGrowingTheorem.lean), [inversion](../lean/WordBases/FoldGrowingRoot.lean), [example](../lean/WordBases/FoldGrowingTrillion.lean) | Simultaneous support switches and a uniform location estimate when $n-1\ge[32(K+2)]^3$. |
 | Frequency and fluctuations | [Counting](../lean/WordBases/FoldFrequencyExact.lean), [selection](../lean/WordBases/FoldFrequencySelect.lean), [joint law](../lean/WordBases/FoldFrequencyTheorem.lean) | Exact prefix counts and inverse, natural density, sharp extrema and conditional uniform limits for the centered discrepancy. |
@@ -92,7 +95,7 @@ A weight is a Hamming weight. Decimal codes always denote ordinary binary expans
 
 ## 1. Check the distributed data
 
-Use Python 3.10 or newer. These forty-four commands require only its standard library.
+Use Python 3.10 or newer. These forty-five commands require only its standard library.
 
 ```sh
 python -B checks/verify.py
@@ -139,6 +142,7 @@ python -B checks/gap_switches.py
 python -B checks/early_frequency.py
 python -B checks/cubic_switches.py
 python -B checks/two_grid_points.py
+python -B checks/count_prediction.py
 ```
 
 The verifier reads [209 signed records](../evidence/reduced.txt), checks the saved [Lean output](../evidence/lean-census.log), and reads the lists in the Lean sources. It verifies 146 Gram determinants by direct permutation counting with a subset dynamic program. The independent tests also enumerate all permutations through order seven. They reject missing or duplicate records, an altered sign, a false or missing Boolean result and a malformed lifting certificate.
@@ -186,6 +190,19 @@ Run `python -B checks/sparse_ends.py --weight 1/1000 --length 5457796`. The last
 The [log](../evidence/sparse-ends.log) covers 1,140,573 ordered pairs through length eight, 1,799 comparisons of two cutoff algorithms and 64 exact ties. The scan of denominators 512 through one million is finite. No search is needed in the Lean proofs. [The odd-length classification](../lean/WordBases/FoldEndsOdd.lean) gives all rational ties with the two-site vector at $0<z\le1/512$ for odd lengths at least three. [The even case](../lean/WordBases/FoldEndsClassification.lean) reduces to an integer equation. We do not decide the existence of a rational tie at even lengths.
 
 The 48 `FoldEnds` files add 228 named results. See page 20 of the [paper](../output/pdf/sparse-ends.pdf) for declaration names. [Positions](../lean/WordBases/FoldEndsPositions.lean) evaluates the loss from moving either endpoint inward. [Three sites](../lean/WordBases/FoldEndsFirstThree.lean) and [larger supports](../lean/WordBases/FoldEndsMany.lean) give the complete list in the window. [Expansion](../lean/WordBases/FoldEndsExpansion.lean) bounds the remainder in the two-term last-length formula by $1<R<14/3$.
+
+### Predicting the count
+
+The [paper](../output/pdf/count-prediction.pdf), [Chinese guide](count-prediction.md) and [offline reader](../predict.html) start with the cumulative count $C(n)$ of three-point exceptions from $675000001$ through $n$. Give each length one vote. With $T_n=31\sqrt{27(n-1)}/27-155000$, the [limit distribution](../lean/WordBases/FoldMixtureUniform.lean) of $27(C(n)-T_n)$ is an equal mixture of 27 uniform intervals. Its distribution function approximates the empirical one with a uniform error of order $M^{-1/2}$ and a [matching subsequence](../lean/WordBases/FoldMixtureSharp.lean).
+
+Rounding $T_n+z$ gives limiting hit rate at most $40/93$. Equality holds [exactly on a closed interval](../lean/WordBases/FoldMixtureOptimal.lean). The [variation estimate](../lean/WordBases/FoldMixtureMoving.lean) also bounds the gain for a correction chosen separately for each sample. For retrospective perfect fits see [the harmonic correction](../lean/WordBases/FoldMixtureExpansion.lean) and [the period criterion](../lean/WordBases/FoldMixturePeriods.lean). The endpoint 675,580,128 is the first that rules out every shorter period than 62 at minimum variation.
+
+~~~sh
+python -B checks/count_prediction.py --length 1000000000000 --shift 35/36 --cut 18
+python -B checks/count_prediction.py --period 46
+~~~
+
+The [default run](../evidence/count-prediction.log) checks the [length table](../evidence/predict-lengths.csv), [shifts](../evidence/predict-shifts.csv), [strict thresholds and atoms](../evidence/predict-cuts.csv) and [period conflicts](../evidence/predict-periods.csv). Cost bounds are outward rounded in millionths. For a trillion as endpoint, the signed histogram agrees with a direct sum over 5,810,955 constant intervals. An independent sum over 2,530,576 complete cells and the final partial cell fits inside the cost enclosure. Pages 30–34 describe these additional arithmetic checks. The fast algorithms and numerical examples there are outside the Lean proofs.
 
 ### Two grid points
 
@@ -311,7 +328,7 @@ The [C++17 counter](../checks/shift.cpp) uses the interval crossing a fixed posi
 
 [paths.py](../checks/paths.py) applies the bit recurrence, followed by integer elimination. It reconstructs every [histogram row](../evidence/path-histogram.csv) for widths 1 through 11. A blank gap index marks the zero level. The [summary](../evidence/path-lists.json) also covers 43,906 contractions through chain size ten in an independent enumeration by domain and image, the one-light profile at all heights through width eight and offsets zero to four, and the six-row counterexample at offset one. Compare the [log](../evidence/paths.log). Positive offsets require separate treatment. The first list of 65 sets persists, and one more set appears. The figure 66 is the result of finite enumeration.
 
-Both programs compare their evidence by default. Use `--write` only in a working copy to regenerate the CSV and JSON files. Selected paper matrices and binary strings are read back from the TeX source by [test_evidence.py](../checks/test_evidence.py). The 310 regression tests also include exact coefficient checks of the rational series, numerical comparisons at selected large widths, and invalid inputs. These checks do not by themselves prove any limiting assertion.
+Both programs compare their evidence by default. Use `--write` only in a working copy to regenerate the CSV and JSON files. Selected paper matrices and binary strings are read back from the TeX source by [test_evidence.py](../checks/test_evidence.py). The 346 regression tests also include exact coefficient checks of the rational series, numerical comparisons at selected large widths, and invalid inputs. These checks do not by themselves prove any limiting assertion.
 
 The rank enumeration of partial injective contractions has a published form in [Ahmed et al., Theorem 2.4](https://doi.org/10.55016/ojs/cdm.v19i2.62669), with totals [A094864](https://oeis.org/A094864). Distinguish this known enumeration from its realization by determinant levels. The two papers include the precise scope of formalization and references.
 
@@ -548,7 +565,7 @@ lake env leanchecker --fresh WordBases
 lake env lean -DwarningAsError=true --run CheckProfiles.lean
 ```
 
-The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 5,023 named roots from 849 project modules, including 4,188 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 3,432 type checks with axiom reports. Of 5,023 theorem roots, 4,409 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
+The saved run built the project in a fresh directory with the matching dependency cache. [replay.py](../lean/replay.py) builds again, checks the audit statements with warnings treated as errors, inspects the compiled environment, and exports all named library theorems with their dependencies. [ExportRoots.lean](../lean/ExportRoots.lean) takes a file of names to avoid command-length limits. The export contained 5,332 named roots from 913 project modules, including 4,497 roots in `WordBases`. The only dependencies of axiom kind were `propext`, `Classical.choice` and `Quot.sound`. The six bundled checkers accepted the same export. The audit pairs 3,741 type checks with axiom reports. Of 5,332 theorem roots, 4,718 are public and 614 private. See the [replay transcript](../evidence/replay.log) and [fresh run](../evidence/fresh.log). The final exit-status line of the latter was recorded by the calling shell.
 
 [CheckProfiles.lean](../lean/CheckProfiles.lean) is an optional separate computation. It visits every admissible profile through arity twelve, calculates the product with the same function used in Corollary 20, and counts the extra four-row examples. The [output](../evidence/lean-profiles.csv) contains 5,864,776 product choices and 64,008 additional examples. The regression suite checks each row against the independent recurrence below. This enumeration is not a premise of a formal theorem.
 
@@ -648,6 +665,8 @@ tectonic -X compile --untrusted --outdir paper-build notes/cubic-switches.tex
 python -B notes/compose_marked.py paper-build/cubic-switches.pdf paper-build/cubic-switches-review.pdf
 tectonic -X compile --untrusted --outdir paper-build notes/two-grid-points.tex
 python -B notes/compose_marked.py paper-build/two-grid-points.pdf paper-build/two-grid-points-review.pdf
+tectonic -X compile --untrusted --outdir paper-build notes/count-prediction.tex
+python -B notes/compose_marked.py paper-build/count-prediction.pdf paper-build/count-prediction-review.pdf
 ```
 
 The build used Tectonic 0.17.0, Python 3.12, ReportLab 4.4.10 with its Vera fonts and pypdf 6.21.4. The paper can also be typeset with XeLaTeX in two passes if the page breaks are preserved. A rebuild can change metadata and font encoding. Check the visible pages and bookmark structure.
@@ -674,6 +693,7 @@ node checks/test_gaps.cjs
 node checks/test_frequency.cjs
 node checks/test_cubic.cjs
 node checks/test_grid.cjs
+node checks/test_predict.cjs
 ```
 
 The [browser transcript](../evidence/browser.json) records the tested versions. The test compares both signed determinants for all 146 rows with the CSV data, verifies 164 parameter choices, checks eight viewport widths and exercises the input limits. The shorter test checks the entire 100-bit six-word subfamily and the supplied profile table. The optional `--all-profiles` flag additionally traverses every feasible profile through arity twelve and checks every combination of the displayed local replacements. Across arities one through twelve the full test covered 290,511 feasible profiles and 5,928,784 sets from the baseline construction. The 749,856 combinations of one-row switches form a subset. The baseline does not generally exhaust a profile. Separately the test checks the codes, binary strings, lengths, signs, trailing runs and chart controls for all 195 rows of the four complete lists. These add 12 and 14 sets to the baseline in the two mixed-ending cases. The explorer thus shows 21,514 sets through arity eight and 5,928,810 through arity twelve. The test also verifies the density display against the 20-row table, all 47 seed families, the four independent controls and one explicit inserted example per marked profile in the tested range. The browser log records the profile counts for this additional test separately. Allow several minutes for the full browser test. Network requests and page errors are treated as failures. The rank tests additionally compare the seven maximum-length filters with all unfiltered ranks through size nine. They check selected ranks at sizes ten through twenty and compare every filter count with the separate recurrence. These constructed sets overlap the other tables and must not be added to them.
@@ -692,7 +712,7 @@ The [eighth command](../checks/test_golden.cjs) compares all 305 heights, seven 
 
 The [ninth command](../checks/test_marked.cjs) checks 1,901 slider settings, 3,802 exact endpoint trials, 11,406 maximum-to-twos ratios, 24,276 ordered pairs and 4,873 nonempty targets across six lengths, including the shared-cut tie. It checks ten viewport widths without network access. See [the transcript](../evidence/marked-browser.json).
 
-All sixteen HTML pages run locally without installing software or starting a server.
+All seventeen HTML pages run locally without installing software or starting a server.
 
 The [tenth command](../checks/test_ends.cjs) tests the ninth reader against all 20 saved rows. An independent length search using the unshifted masses checks 1,377 cutoffs, including inputs longer than 100 digits. The test checks 144 weight brackets, 100 exact odd ties and 13 viewport widths, including inputs outside the classification window. See [the transcript](../evidence/ends-browser.json).
 
@@ -709,6 +729,8 @@ The [fifteenth command](../checks/test_frequency.cjs) checks the fourteenth read
 The [sixteenth command](../checks/test_cubic.cjs) exercises the fifteenth reader at 29 widths and six layouts per width. It checks 4,096 inverse queries, 262 brackets and 1,001 slider positions, compares 24 lengths and 22 sample intervals, checks twelve links and rejects 32 invalid entries. See [the transcript](../evidence/cubic-browser.json).
 
 The [seventeenth command](../checks/test_grid.cjs) exercises the sixteenth reader at 32 widths and eight layouts per width. It verifies 4,096 inverse queries, 261 brackets, all 27 residues, 32,768 mesh decisions, 24 lengths, 24 sample intervals, 23 ordinals, twelve local links and rejection of 32 invalid entries. See [the transcript](../evidence/grid-browser.json).
+
+The [eighteenth command](../checks/test_predict.cjs) exercises the seventeenth reader at 32 widths with eight layouts per width. It checks 25 lengths, both tie policies for 22 shifts, 60 rational cuts, 61 period conflicts, 2,048 roots, 2,048 signed floor sums, 533 threshold differences, 1,024 signed histogram differences, ten local links and rejection of 32 invalid entries. See [the transcript](../evidence/predict-browser.json).
 
 ## Scope and integrity
 
